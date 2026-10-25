@@ -80,6 +80,23 @@ export const StakingDropdown = ({
   );
 
   const hasStakeTokenBalance = stakeData.balances.stakeTokenBalance !== '0';
+
+  const openUnstake = () => {
+    trackEvent(STAKE.STAKE_TOKEN, {
+      action: STAKE.OPEN_WITHDRAW_MODAL,
+      asset: stakeData.symbol,
+      tokenAddress: stakeData.tokenAddress,
+      isUnstakeWindowActive,
+      unstakeTimeRemaining,
+    });
+    openUmbrellaUnstake(
+      stakeData.tokenAddress,
+      stakeData.underlyingTokenAddress,
+      stakeData.stataTokenData.asset,
+      stakeData.symbol
+    );
+  };
+
   return (
     <div>
       {!hasStakeTokenBalance && !hasUnclaimedRewards ? (
@@ -107,10 +124,22 @@ export const StakingDropdown = ({
           <Trans>Stake</Trans>
         </Button>
       ) : (
-        <>
+        <Stack direction="row" alignItems="center" gap={1}>
+          {/* The unstake window is time-limited, so surface Withdraw instead of hiding it in the menu */}
+          {isUnstakeWindowActive && hasStakeTokenBalance && (
+            <Button
+              variant="contained"
+              size={size}
+              fullWidth={fullWidth}
+              onClick={openUnstake}
+              sx={{ whiteSpace: 'nowrap' }}
+            >
+              <Trans>Withdraw</Trans>
+            </Button>
+          )}
           <IconButton
             style={{
-              width: fullWidth ? '100%' : 'auto',
+              width: fullWidth && !isUnstakeWindowActive ? '100%' : 'auto',
               backgroundColor: theme.palette.mode === 'light' ? '#F7F7F9' : '#383D51',
               borderRadius: 4,
             }}
@@ -174,19 +203,7 @@ export const StakingDropdown = ({
               <StyledMenuItem
                 onClick={() => {
                   handleClose();
-                  trackEvent(STAKE.STAKE_TOKEN, {
-                    action: STAKE.OPEN_WITHDRAW_MODAL,
-                    asset: stakeData.symbol,
-                    tokenAddress: stakeData.tokenAddress,
-                    isUnstakeWindowActive,
-                    unstakeTimeRemaining,
-                  });
-                  openUmbrellaUnstake(
-                    stakeData.tokenAddress,
-                    stakeData.underlyingTokenAddress,
-                    stakeData.stataTokenData.asset,
-                    stakeData.symbol
-                  );
+                  openUnstake();
                 }}
                 disabled={!isUnstakeWindowActive}
               >
@@ -261,7 +278,7 @@ export const StakingDropdown = ({
               <Typography>Add token to wallet</Typography>
             </StyledMenuItem> */}
           </Menu>
-        </>
+        </Stack>
       )}
     </div>
   );
