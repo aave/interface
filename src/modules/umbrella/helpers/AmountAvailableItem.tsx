@@ -7,12 +7,14 @@ export const AmountAvailableItem = ({
   symbol,
   name,
   value,
+  valueUsd,
   aToken,
   waToken,
 }: {
   symbol: string;
   name: string;
   value: string;
+  valueUsd?: string;
   aToken?: boolean;
   waToken?: boolean;
 }) => {
@@ -32,7 +34,19 @@ export const AmountAvailableItem = ({
       }
       width="100%"
     >
-      <FormattedNumber value={value} compact variant="subheader2" />
+      <Stack direction="column" alignItems="flex-end">
+        <FormattedNumber value={value} compact variant="subheader2" />
+        {valueUsd !== undefined && (
+          <FormattedNumber
+            value={valueUsd}
+            compact
+            symbol="USD"
+            variant="helperText"
+            color="fg-2"
+            symbolsColor="fg-2"
+          />
+        )}
+      </Stack>
     </Row>
   );
 };

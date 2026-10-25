@@ -64,6 +64,7 @@ export const AvailableToClaimTooltipContent = ({ stakeData }: { stakeData: Merge
             symbol={reward.rewardTokenSymbol}
             name={reward.rewardTokenSymbol}
             value={reward.accrued}
+            valueUsd={reward.accruedUsd}
           />
         ))}
       </Box>

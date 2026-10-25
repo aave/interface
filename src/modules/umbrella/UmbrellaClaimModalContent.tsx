@@ -255,6 +255,7 @@ export const UmbrellaClaimModalContent = ({ stakeData }: UmbrellaClaimModalConte
         <DetailsNumberLine
           description={<Trans>Total</Trans>}
           value={selectedRewardClaimableBalance.toString()}
+          symbol="USD"
         />
       </TxModalDetails>
 
