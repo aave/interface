@@ -257,6 +257,7 @@ export const StakingDropdown = ({
                 });
                 openUmbrellaClaim(stakeData.tokenAddress);
               }}
+              disabled={!hasUnclaimedRewards}
             >
               <StartIcon />
               <Typography>Claim</Typography>
