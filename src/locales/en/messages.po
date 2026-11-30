@@ -2118,6 +2118,10 @@ msgstr "View TX"
 msgid "The Aave Balancer Pool Token (ABPT) is a liquidity pool token. You can receive ABPT by depositing a combination of AAVE + wstETH in the Balancer liquidity pool. You can then stake your BPT in the Safety Module to secure the protocol and earn Safety Incentives."
 msgstr "The Aave Balancer Pool Token (ABPT) is a liquidity pool token. You can receive ABPT by depositing a combination of AAVE + wstETH in the Balancer liquidity pool. You can then stake your BPT in the Safety Module to secure the protocol and earn Safety Incentives."
 
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "The token reports {value}, above the cap, so the oracle uses the cap. It grows at most {growth}% a year."
+msgstr "The token reports {value}, above the cap, so the oracle uses the cap. It grows at most {growth}% a year."
+
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 #: src/components/transactions/ClaimRewards/RewardsSelect.tsx
@@ -4429,10 +4433,6 @@ msgstr "Current APR"
 #: src/components/transactions/CancelCowOrder/CancelCowOrderModalContent.tsx
 msgid "Cancel order"
 msgstr "Cancel order"
-
-#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
-msgid "The token reports a rate above the cap, so the oracle uses the cap. It grows at most {growth}% a year."
-msgstr "The token reports a rate above the cap, so the oracle uses the cap. It grows at most {growth}% a year."
 
 #: src/components/ConnectWalletPaperStaking.tsx
 msgid "Please, connect your wallet"

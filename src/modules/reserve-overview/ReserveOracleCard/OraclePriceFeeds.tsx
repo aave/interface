@@ -4,6 +4,7 @@ import { Trans } from '@lingui/macro';
 import { Box, Paper, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { ReactNode } from 'react';
 import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
+import { LIST_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
 import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
@@ -27,38 +28,38 @@ const FeedAnswer = ({ feed }: { feed: ReserveOracleFeed }) => {
     return <>${formatOraclePrice(feed.answer.value)}</>;
   }
   return (
-    <Box component="span" sx={{ display: 'inline-flex', gap: '0.25rem' }}>
+    <Box component="span" sx={{ display: 'inline-flex', flexWrap: 'wrap', columnGap: '0.25rem' }}>
       <FormattedNumber value={feed.answer.value} visibleDecimals={4} compact={false} variant="h5" />
       {pair.length === 2 && pair.join('/')}
     </Box>
   );
 };
 
+// A fifth decimal keeps a rate just under its cap apart from it.
+const formatRate = (value: string) =>
+  new Intl.NumberFormat('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 5 }).format(
+    Number(value)
+  );
+
 const CappedRateAnswer = ({ rate }: { rate: ReserveOracleCappedRate }) => {
   const capped = valueToBigNumber(rate.rate.value).gt(rate.maxRate.value);
   const growth = valueToBigNumber(rate.maxYearlyGrowth.value).multipliedBy(100).toFixed(2);
-  const cap = (
-    <FormattedNumber value={rate.maxRate.value} visibleDecimals={4} compact={false} variant="h5" />
-  );
+  const value = formatRate(rate.rate.value);
+  const cap = formatRate(rate.maxRate.value);
 
   return (
     <Box
       component="span"
       sx={{ display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', columnGap: '0.25rem' }}
     >
-      <FormattedNumber
-        value={capped ? rate.maxRate.value : rate.rate.value}
-        visibleDecimals={4}
-        compact={false}
-        variant="h5"
-      />
+      {capped ? cap : value}
       <ContentWithTooltip
         withoutHover
         placement="top"
         tooltipContent={
           capped ? (
             <Trans>
-              The token reports a rate above the cap, so the oracle uses the cap. It grows at most{' '}
+              The token reports {value}, above the cap, so the oracle uses the cap. It grows at most{' '}
               {growth}% a year.
             </Trans>
           ) : (
@@ -145,7 +146,7 @@ export const OraclePriceFeeds = ({
   reserve: ReserveWithId;
 }) => {
   const { breakpoints } = useTheme();
-  const downToSm = useMediaQuery(breakpoints.down('sm'));
+  const showCards = useMediaQuery(breakpoints.down(LIST_CARDS_BELOW));
   const rows = usePriceFeedRows(oracle, reserve);
 
   return (
@@ -154,7 +155,7 @@ export const OraclePriceFeeds = ({
         <Trans>Oracle Price Feeds</Trans>
       </Typography>
 
-      {downToSm ? (
+      {showCards ? (
         rows.map((row) => (
           <Box
             key={row.key}
