@@ -16,6 +16,7 @@ import { GENERAL } from 'src/utils/events';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
 
 import { BorrowApyGraph } from '../graphs/ApyGraphContainer';
+import { ReserveApyRow } from '../ReserveApyRow';
 import { ReserveCard } from '../ReserveCard';
 import { ReserveCollectorInfo } from '../ReserveCollectorInfo';
 import { ReserveConfigSection } from '../ReserveConfigSection';
@@ -27,7 +28,6 @@ import { ReserveStatAmount } from '../ReserveStat/components/ReserveStatAmount';
 import { ReserveStatsRow } from '../ReserveStatsRow';
 import { BorrowCapSummary, getBorrowCapSummary } from './borrowCapSummary';
 import { DynamicBorrowCapBanner } from './components/DynamicBorrowCapBanner';
-import { ReserveApyRow } from './components/ReserveApyRow';
 import { formatDuration } from './formatDuration';
 
 const BORROWABLE_DEFAULT_SORT: ConfigSort = { key: 'supplied', desc: true };
@@ -216,6 +216,12 @@ export const ReserveBorrowCard = ({
                 average={average}
                 timeRange={timeRange}
                 loading={loading}
+                averageTooltip={
+                  <Trans>
+                    Average variable borrow APY over the selected time period, matching the chart
+                    above.
+                  </Trans>
+                }
                 sx={{ mt: '1rem' }}
               />
             )}

@@ -7,7 +7,7 @@ import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { NoData } from 'src/components/primitives/NoData';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
 
-import { TIME_RANGES } from '../../graphs/GraphTimeRangeSelector';
+import { TIME_RANGES } from '../graphs/GraphTimeRangeSelector';
 
 interface ReserveApyRowProps {
   apyLabel: ReactNode;
@@ -15,6 +15,8 @@ interface ReserveApyRowProps {
   /** Omit timeRange to hide the time-averaged APY (e.g. when no chart is shown). */
   timeRange?: TimeWindow;
   average?: number;
+  /** Tooltip for the average, e.g. which APY it averages. */
+  averageTooltip?: ReactNode;
   loading?: boolean;
   sx?: SxProps<Theme>;
 }
@@ -31,6 +33,7 @@ export const ReserveApyRow = ({
   apy,
   timeRange,
   average,
+  averageTooltip,
   loading,
   sx,
 }: ReserveApyRowProps) => {
@@ -50,9 +53,7 @@ export const ReserveApyRow = ({
         <Item
           label={
             <TextWithTooltip {...tooltipLabelProps} text={<Trans>{rangeLabel} Average</Trans>}>
-              <Trans>
-                Average variable borrow APY over the selected time period, matching the chart above.
-              </Trans>
+              <>{averageTooltip}</>
             </TextWithTooltip>
           }
         >
