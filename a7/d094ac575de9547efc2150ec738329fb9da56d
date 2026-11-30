@@ -1,0 +1,39 @@
+src/components/transactions/Swap/constants/__tests__/cowPartnerFeeRecipient.test.ts
+  s_ae3045cbc2fcc5::t_285871cf7d99bb 1-36
+src/components/transactions/Swap/constants/cow.constants.ts
+  s_ae3045cbc2fcc5::t_d87be920926a53 103-112,119-120,131
+src/components/transactions/Swap/hooks/useSwapOrderAmounts.ts
+  s_ae3045cbc2fcc5::t_577966ef2f5e7d 88-89
+src/layouts/MainLayout.tsx
+  s_ae3045cbc2fcc5::t_994a17d324fe02 14,21
+src/locales/el/messages.js
+  s_ae3045cbc2fcc5::t_6a0074ab0030e9 1
+src/locales/en/messages.js
+  s_ae3045cbc2fcc5::t_6e432c1c7cc68d 1
+src/locales/en/messages.po
+  s_ae3045cbc2fcc5::t_eb24b62bf0db55 134-137,460-463,4323-4326
+src/locales/es/messages.js
+  s_ae3045cbc2fcc5::t_65496d30a02214 1
+src/locales/fr/messages.js
+  s_ae3045cbc2fcc5::t_cd53a971389626 1
+src/modules/governance/ProposalsV3List.tsx
+  s_ae3045cbc2fcc5::t_3488ce4c206794 60-70
+src/modules/governance/proposal/ProposalOverview.tsx
+  s_ae3045cbc2fcc5::t_045cbbf83140e6 299-316
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a7d094ac575de9547efc2150ec738329fb9da56d",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
