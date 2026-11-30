@@ -2,7 +2,6 @@ import { ProtocolAction } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
 import { Box, Button, Divider } from '@mui/material';
 import { BorrowableOnlyInEModeTooltip } from 'src/components/infoTooltips/BorrowableOnlyInEModeTooltip';
-import { KernelAirdropTooltip } from 'src/components/infoTooltips/KernelAirdropTooltip';
 import { SpkAirdropTooltip } from 'src/components/infoTooltips/SpkAirdropTooltip';
 import { SuperFestTooltip } from 'src/components/infoTooltips/SuperFestTooltip';
 import { VariableAPYTooltip } from 'src/components/infoTooltips/VariableAPYTooltip';
@@ -63,7 +62,6 @@ export const MarketAssetsListMobileItem = ({ ...reserve }: ReserveWithProtocolIn
       showExternalIncentivesTooltips={{
         superFestRewards: externalIncentivesTooltipsSupplySide.superFestRewards,
         spkAirdrop: externalIncentivesTooltipsSupplySide.spkAirdrop,
-        kernelPoints: externalIncentivesTooltipsSupplySide.kernelPoints,
       }}
     >
       <Row caption={<Trans>Total supplied</Trans>} captionVariant="description" mb={3}>
@@ -89,7 +87,6 @@ export const MarketAssetsListMobileItem = ({ ...reserve }: ReserveWithProtocolIn
             <>
               {externalIncentivesTooltipsSupplySide.superFestRewards && <SuperFestTooltip />}
               {externalIncentivesTooltipsSupplySide.spkAirdrop && <SpkAirdropTooltip />}
-              {externalIncentivesTooltipsSupplySide.kernelPoints && <KernelAirdropTooltip />}
             </>
           }
           market={currentMarket}
