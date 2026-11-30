@@ -1755,10 +1755,6 @@ msgstr "You cancelled the transaction."
 msgid "Invalid return value of the flashloan executor function"
 msgstr "Invalid return value of the flashloan executor function"
 
-#: src/components/infoTooltips/KernelAirdropTooltip.tsx
-msgid "Learn more about the Kernel points distribution"
-msgstr "Learn more about the Kernel points distribution"
-
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 msgid "Voting closes"
 msgstr "Voting closes"
@@ -4345,10 +4341,6 @@ msgstr "Maximum amount available to borrow is limited because protocol borrow ca
 #: src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
 msgid "Custom slippage"
 msgstr "Custom slippage"
-
-#: src/components/infoTooltips/KernelAirdropTooltip.tsx
-msgid "This asset is eligible for Kernel points incentive program. Aave Labs does not guarantee the program and accepts no liability."
-msgstr "This asset is eligible for Kernel points incentive program. Aave Labs does not guarantee the program and accepts no liability."
 
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 msgid "You have no rewards to claim at this time."
