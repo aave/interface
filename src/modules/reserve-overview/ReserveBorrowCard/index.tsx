@@ -192,7 +192,7 @@ export const ReserveBorrowCard = ({
               </ReserveStat>
             )}
 
-            {hasBorrowCap && (
+            {dynamicCap && hasBorrowCap && (
               <ReserveStat label={capTooltip(<Trans>Maximum Cap Limit</Trans>, 'Borrow cap')}>
                 <ReserveStatAmount
                   usd={borrowInfo.borrowCap.usd}
