@@ -1,0 +1,63 @@
+src/modules/reserve-overview/ReserveOracleCard/index.tsx
+  s_40ef4e5b304c37::t_2fd71204a7daed 235
+  s_40ef4e5b304c37::t_b48a9008e2afe5 7,10,21-28,151
+  s_40ef4e5b304c37::t_dbe8d08f19c052 12
+  s_40ef4e5b304c37::t_ddefef0e3e4644 242-247
+  s_40ef4e5b304c37::t_9600b6e2a09773 111
+  s_40ef4e5b304c37::t_bca7f2c8e41944 8
+  s_40ef4e5b304c37::t_5e8fa829ec6165 1-6,9,11,13-20,29-79,81-110,112-119,121-150,152-168,170-234,236-241,248-335
+  s_40ef4e5b304c37::t_2a97aacd1815e4 120
+  s_40ef4e5b304c37::t_49328ab3a63ca7 80
+  s_40ef4e5b304c37::t_8c2e7ef6241f74 169
+src/modules/reserve-overview/ReserveConfiguration.tsx
+  s_40ef4e5b304c37::t_3c1d67bc56bf68 6
+  s_40ef4e5b304c37::t_5d91f68aa6fa5e 42
+src/components/ContentWithTooltip.tsx
+  s_40ef4e5b304c37::t_ef43c42360bc9d 10
+public/icons/other/chainlink.svg
+  s_40ef4e5b304c37::t_746dae3301f4dd 1
+src/locales/en/messages.js
+  s_40ef4e5b304c37::t_a145a86a671ca6 1
+src/locales/fr/messages.js
+  s_40ef4e5b304c37::t_a145a86a671ca6 1
+src/modules/reserve-overview/ReserveTopDetailsWrapper.tsx
+  s_40ef4e5b304c37::t_a7070541708312 190
+  s_40ef4e5b304c37::t_b620ca9325ba58 27,30-33
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  s_40ef4e5b304c37::t_95c80e0a6b66e0 18,21
+  s_40ef4e5b304c37::t_4c0da6d050de5e 62-66
+  s_40ef4e5b304c37::t_efe1fc6420fb36 14
+  s_40ef4e5b304c37::t_5cc87614bcb601 57,59-61,67
+src/locales/es/messages.js
+  s_40ef4e5b304c37::t_a145a86a671ca6 1
+src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+  s_40ef4e5b304c37::t_c47ca0b5ccfc25 1-76,83-208
+  s_40ef4e5b304c37::t_4a2c3e0f2f981a 77-82
+pages/reserve-overview.page.tsx
+  s_40ef4e5b304c37::t_0bfb69396608dc 95-98
+src/locales/el/messages.js
+  s_40ef4e5b304c37::t_a145a86a671ca6 1
+src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
+  s_40ef4e5b304c37::t_d092cc779d15dc 55
+  s_40ef4e5b304c37::t_ab92a56985d80b 9
+src/locales/en/messages.po
+  s_40ef4e5b304c37::t_a145a86a671ca6 150-153,481-484,538-541,594-596,680-687,873-876,899-901,998-1001,1062-1065,1135-1138,1274-1277,1282-1285,1303-1306,1460-1463,1681-1684,1745-1748,1779-1781,1823-1825,1948-1950,2077-2080,2206-2209,2278-2281,2501-2504,2517-2520,2645-2649,2872-2875,2889-2892,3203-3206,3531-3534,3678-3681,3786-3788,3996-3999,4016-4019,4215-4217,4357,4545-4546
+  s_40ef4e5b304c37::t_27b3089462d4bd 593,898,1778,1822,1947,3785,4214,4544
+  s_40ef4e5b304c37::t_8678d3a5fcecee 4547
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b884d414f88348ae30020d9675e74861156cf0ca",
+  "prompts": {},
+  "sessions": {
+    "s_40ef4e5b304c37": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac97cf5a-92ae-4640-bfca-01f33f74093b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
