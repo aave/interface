@@ -870,6 +870,10 @@ msgstr "Maximum amount available to borrow is <0/> {0} (<1/>)."
 msgid "Check errors"
 msgstr "Check errors"
 
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "(Capped)"
+msgstr "(Capped)"
+
 #: src/modules/reserve-overview/ReserveOracleCard/index.tsx
 msgid "The price is set by the oracle administrator or governance."
 msgstr "The price is set by the oracle administrator or governance."
@@ -1098,6 +1102,10 @@ msgstr "Av. to Claim"
 #: src/ui-config/errorMapping.tsx
 msgid "Collateral is (mostly) the same currency that is being borrowed"
 msgstr "Collateral is (mostly) the same currency that is being borrowed"
+
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "Feed"
+msgstr "Feed"
 
 #: src/modules/governance/proposal/VotersListModal.tsx
 #: src/modules/governance/proposal/VotersListModal.tsx
@@ -1423,6 +1431,10 @@ msgstr "sGHO"
 msgid "Please connect your wallet to swap tokens."
 msgstr "Please connect your wallet to swap tokens."
 
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "(Cap {cap})"
+msgstr "(Cap {cap})"
+
 #: src/components/infoTooltips/MigrationDisabledTooltip.tsx
 msgid "Asset cannot be migrated to {marketName} v3 Market since collateral asset will enable isolation mode."
 msgstr "Asset cannot be migrated to {marketName} v3 Market since collateral asset will enable isolation mode."
@@ -1566,6 +1578,10 @@ msgstr "Swapping"
 #: src/components/MarketAssetCategoryFilter.tsx
 msgid "ETH Correlated"
 msgstr "ETH Correlated"
+
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "Last Update"
+msgstr "Last Update"
 
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 msgid "You can not use this currency as collateral"
@@ -2117,10 +2133,20 @@ msgstr "Withdrawing"
 msgid "Execution fee"
 msgstr "Execution fee"
 
+#: src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+#: src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+#: src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+msgid "{age} ago"
+msgstr "{age} ago"
+
 #: src/modules/governance/proposal/VotingResults.tsx
 #: src/modules/governance/proposal/VotingResults.tsx
 msgid "Not reached"
 msgstr "Not reached"
+
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "The highest rate the oracle uses. It grows at most {growth}% a year."
+msgstr "The highest rate the oracle uses. It grows at most {growth}% a year."
 
 #: src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
 msgid "Auto"
@@ -2644,6 +2670,7 @@ msgstr "Representative smart contract wallet (ie. Safe) addresses on other chain
 
 #: src/modules/reserve-overview/ReserveOracleCard/index.tsx
 #: src/modules/reserve-overview/ReserveOracleCard/index.tsx
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -2870,6 +2897,7 @@ msgid "An error has occurred fetching the proposal."
 msgstr "An error has occurred fetching the proposal."
 
 #: src/modules/reserve-overview/ReserveOracleCard/index.tsx
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
 msgid "Provider"
 msgstr "Provider"
 
@@ -3191,6 +3219,10 @@ msgstr "Total borrowed"
 #: src/ui-config/errorMapping.tsx
 msgid "The collateral balance is 0"
 msgstr "The collateral balance is 0"
+
+#: src/modules/reserve-overview/ReserveOracleCard/index.tsx
+msgid "The longest the price goes without an update. Each feed has its own, listed under Oracle Price Feeds."
+msgstr "The longest the price goes without an update. Each feed has its own, listed under Oracle Price Feeds."
 
 #: src/components/ChainAvailabilityText.tsx
 msgid "Available on"
@@ -3528,10 +3560,6 @@ msgstr "Claim all merit rewards"
 msgid "Total APY"
 msgstr "Total APY"
 
-#: src/modules/reserve-overview/ReserveOracleCard/index.tsx
-msgid "The longest the price goes without an update. Each feed has its own."
-msgstr "The longest the price goes without an update. Each feed has its own."
-
 #: src/modules/umbrella/helpers/StakingDropdown.tsx
 msgid "Cooling down"
 msgstr "Cooling down"
@@ -3595,6 +3623,10 @@ msgstr "View"
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 msgid "Unavailable"
 msgstr "Unavailable"
+
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "Last Price"
+msgstr "Last Price"
 
 #: src/components/transactions/Borrow/ParameterChangewarning.tsx
 msgid "<0>Attention:</0> Parameter changes via governance can alter your account health factor and risk of liquidation. Follow the <1>Aave governance forum</1> for updates."
@@ -3864,6 +3896,10 @@ msgstr "GHO yield with instant withdraws."
 msgid "Both"
 msgstr "Both"
 
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "Oracle Price Feeds"
+msgstr "Oracle Price Feeds"
+
 #: src/components/transactions/StkGhoMigrate/StkGhoMigrateModal.tsx
 msgid "Migrate stkGHO to sGHO"
 msgstr "Migrate stkGHO to sGHO"
@@ -4116,6 +4152,10 @@ msgstr "Invalid expiration"
 #: src/modules/umbrella/AvailableToClaimItem.tsx
 msgid "Rewards available to claim"
 msgstr "Rewards available to claim"
+
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "Token Contract Read"
+msgstr "Token Contract Read"
 
 #: src/components/transactions/GovVote/GovVoteModalContent.tsx
 msgid "Thank you for voting"
@@ -4389,6 +4429,10 @@ msgstr "Current APR"
 #: src/components/transactions/CancelCowOrder/CancelCowOrderModalContent.tsx
 msgid "Cancel order"
 msgstr "Cancel order"
+
+#: src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+msgid "The token reports a rate above the cap, so the oracle uses the cap. It grows at most {growth}% a year."
+msgstr "The token reports a rate above the cap, so the oracle uses the cap. It grows at most {growth}% a year."
 
 #: src/components/ConnectWalletPaperStaking.tsx
 msgid "Please, connect your wallet"

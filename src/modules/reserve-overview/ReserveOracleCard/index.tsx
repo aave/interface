@@ -25,6 +25,7 @@ import {
   OracleLink,
   ProviderValue,
 } from './OracleParts';
+import { hasPriceFeedsTable, OraclePriceFeeds } from './OraclePriceFeeds';
 import { formatOraclePrice, getLatestFeedUpdate, getOracleAdministrations } from './oracleUtils';
 
 export const ORACLE_CARD_ID = 'oracle-configuration';
@@ -117,7 +118,10 @@ const useDetailItems = (oracle: ReserveOracle, reserve: ReserveWithId): DetailIt
           key: 'heartbeat',
           label: <Trans>Heartbeat</Trans>,
           tooltip: (
-            <Trans>The longest the price goes without an update. Each feed has its own.</Trans>
+            <Trans>
+              The longest the price goes without an update. Each feed has its own, listed under
+              Oracle Price Feeds.
+            </Trans>
           ),
           value: <Trans>Multiple price feeds</Trans>,
         }
@@ -320,16 +324,21 @@ export const ReserveOracleCard = ({ reserve }: { reserve: ReserveWithId }) => {
   const { data: oracle, isLoading } = useReserveOracle(reserve);
 
   return (
-    <Box id={ORACLE_CARD_ID} sx={{ scrollMarginTop: '6rem' }}>
-      <ReserveCard title={<Trans>Oracle Configuration</Trans>}>
-        {isLoading ? (
-          <OracleLoading />
-        ) : oracle ? (
-          <OracleDetails oracle={oracle} reserve={reserve} />
-        ) : (
-          <OracleUnavailable />
-        )}
-      </ReserveCard>
-    </Box>
+    <>
+      <Box id={ORACLE_CARD_ID} sx={{ scrollMarginTop: '6rem' }}>
+        <ReserveCard title={<Trans>Oracle Configuration</Trans>}>
+          {isLoading ? (
+            <OracleLoading />
+          ) : oracle ? (
+            <OracleDetails oracle={oracle} reserve={reserve} />
+          ) : (
+            <OracleUnavailable />
+          )}
+        </ReserveCard>
+      </Box>
+      {oracle && hasPriceFeedsTable(oracle) && (
+        <OraclePriceFeeds oracle={oracle} reserve={reserve} />
+      )}
+    </>
   );
 };

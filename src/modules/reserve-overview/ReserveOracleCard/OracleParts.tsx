@@ -123,6 +123,12 @@ const Age = ({ age }: { age: OracleAge }) => {
   return <Plural value={age.count} one="# day" other="# days" />;
 };
 
+export const TimeAgo = ({ date }: { date: string }) => {
+  const now = useNow(MINUTE_MS);
+  const age = <Age age={getOracleAge(date, now)} />;
+  return <Trans>{age} ago</Trans>;
+};
+
 const StatusDot = ({ color }: { color: FigmaColorName }) => (
   <Box
     component="span"
@@ -141,9 +147,11 @@ const StatusDot = ({ color }: { color: FigmaColorName }) => (
 export const FeedStatus = ({
   feeds,
   lastUpdatedAt,
+  short,
 }: {
   feeds: ReserveOracleFeed[];
   lastUpdatedAt: string;
+  short?: boolean;
 }) => {
   const now = useNow(MINUTE_MS);
   const freshness = getOracleFreshness(feeds, now);
@@ -154,8 +162,8 @@ export const FeedStatus = ({
     return (
       <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
         <StatusDot color={color} />
-        <Typography variant="description" color="fg-3">
-          <Trans>Updated {age} ago</Trans>
+        <Typography variant="description" color="fg-3" sx={{ whiteSpace: 'nowrap' }}>
+          {short ? <Trans>{age} ago</Trans> : <Trans>Updated {age} ago</Trans>}
         </Typography>
       </Box>
     );
@@ -182,8 +190,12 @@ export const FeedStatus = ({
           )
         }
       >
-        <Typography variant="description" color={color} sx={dottedUnderline}>
-          <Trans>Last price {age} ago</Trans>
+        <Typography
+          variant="description"
+          color={color}
+          sx={{ ...dottedUnderline, whiteSpace: 'nowrap' }}
+        >
+          {short ? <Trans>{age} ago</Trans> : <Trans>Last price {age} ago</Trans>}
         </Typography>
       </ContentWithTooltip>
     </Box>
