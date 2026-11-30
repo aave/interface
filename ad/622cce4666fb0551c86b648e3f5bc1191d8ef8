@@ -1,0 +1,25 @@
+src/locales/en/messages.js
+  s_79dc40ba0b6494::t_bbd4b867d8c59b 1
+src/locales/el/messages.js
+  s_79dc40ba0b6494::t_bbd4b867d8c59b 1
+src/locales/fr/messages.js
+  s_79dc40ba0b6494::t_bbd4b867d8c59b 1
+src/locales/es/messages.js
+  s_79dc40ba0b6494::t_bbd4b867d8c59b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ad622cce4666fb0551c86b648e3f5bc1191d8ef8",
+  "prompts": {},
+  "sessions": {
+    "s_79dc40ba0b6494": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c35211f-3b78-4641-bb71-6129540a16d5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
