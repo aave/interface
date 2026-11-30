@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/macro';
 import { useMediaQuery, useTheme } from '@mui/material';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { mapAaveProtocolIncentives } from 'src/components/incentives/incentives.helper';
 import { VariableAPYTooltip } from 'src/components/infoTooltips/VariableAPYTooltip';
 import { TABLE_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
@@ -9,6 +9,9 @@ import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
 import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
 
 import { ReserveWithId } from '../../hooks/app-data-provider/useAppDataProvider';
+import { useCurrentTimestamp } from '../../hooks/useCurrentTimestamp';
+import { useDynamicBorrowCapResolver } from '../../hooks/useDynamicBorrowCap';
+import { getInstantBorrowLiquidity, InstantBorrowLiquidityData } from './InstantBorrowLiquidity';
 import { MarketAssetsListItem } from './MarketAssetsListItem';
 import { MarketAssetsListItemLoader } from './MarketAssetsListItemLoader';
 import { MarketAssetsListMobileItem } from './MarketAssetsListMobileItem';
@@ -41,6 +44,10 @@ const listHeaders = [
     ),
     sortKey: 'borrowInfo.apy.value',
   },
+  {
+    title: <Trans>Instant borrow liquidity</Trans>,
+    sortKey: 'instantBorrowLiquidity',
+  },
 ];
 
 type MarketAssetsListProps = {
@@ -50,6 +57,7 @@ type MarketAssetsListProps = {
 export type ReserveWithProtocolIncentives = ReserveWithId & {
   supplyProtocolIncentives: ReturnType<typeof mapAaveProtocolIncentives>;
   borrowProtocolIncentives: ReturnType<typeof mapAaveProtocolIncentives>;
+  instantBorrowLiquidity?: InstantBorrowLiquidityData;
 };
 
 export default function MarketAssetsList({ reserves, loading }: MarketAssetsListProps) {
@@ -57,6 +65,24 @@ export default function MarketAssetsList({ reserves, loading }: MarketAssetsList
   const isTableChangedToCards = useMediaQuery(theme.breakpoints.down(TABLE_CARDS_BELOW));
   const [sortName, setSortName] = useState('');
   const [sortDesc, setSortDesc] = useState(false);
+  const now = useCurrentTimestamp(15) * 1000;
+  const resolveDynamicCap = useDynamicBorrowCapResolver(now);
+  const instantLiquidity = useMemo(
+    () =>
+      new Map(
+        reserves.map((reserve) => [
+          reserve.id,
+          getInstantBorrowLiquidity(reserve, resolveDynamicCap(reserve)),
+        ])
+      ),
+    [reserves, resolveDynamicCap]
+  );
+  const instantLiquidityUsd = (reserve: ReserveWithId) =>
+    instantLiquidity
+      .get(reserve.id)
+      ?.summary.availableToBorrow.multipliedBy(reserve.usdExchangeRate)
+      .toNumber() ?? 0;
+
   const sortedReserves = [...reserves].sort((a, b) => {
     if (!sortName) return 0;
 
@@ -92,6 +118,11 @@ export default function MarketAssetsList({ reserves, loading }: MarketAssetsList
         bValue = Number(b.borrowInfo?.apy.value) || 0;
         break;
 
+      case 'instantBorrowLiquidity':
+        aValue = instantLiquidityUsd(a);
+        bValue = instantLiquidityUsd(b);
+        break;
+
       default:
         return 0;
     }
@@ -104,6 +135,7 @@ export default function MarketAssetsList({ reserves, loading }: MarketAssetsList
     ...reserve,
     supplyProtocolIncentives: mapAaveProtocolIncentives(reserve.incentives, 'supply'),
     borrowProtocolIncentives: mapAaveProtocolIncentives(reserve.incentives, 'borrow'),
+    instantBorrowLiquidity: instantLiquidity.get(reserve.id),
   }));
   // Show loading state when loading
   if (loading) {

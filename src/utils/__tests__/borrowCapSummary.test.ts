@@ -87,4 +87,46 @@ describe('getBorrowCapSummary', () => {
     expect(summary.availableToBorrow.toFixed()).toBe('0');
     expect(summary.next?.availableToBorrow.toFixed()).toBe('0');
   });
+
+  describe('limitedBy', () => {
+    it('is liquidity when supplied is the lowest limit', () => {
+      expect(
+        getBorrowCapSummary({ totalBorrowed: '10', totalSupplied: '50', maxCap: '100' }).limitedBy
+      ).toBe('liquidity');
+    });
+
+    it('is liquidity when there is no max cap', () => {
+      expect(
+        getBorrowCapSummary({ totalBorrowed: '10', totalSupplied: '50', maxCap: '0' }).limitedBy
+      ).toBe('liquidity');
+    });
+
+    it('is maxCap when the max cap is the lowest limit', () => {
+      expect(
+        getBorrowCapSummary({ totalBorrowed: '10', totalSupplied: '500', maxCap: '100' }).limitedBy
+      ).toBe('maxCap');
+    });
+
+    it('is dynamicCap when the dynamic cap is below the other limits', () => {
+      expect(
+        getBorrowCapSummary({
+          totalBorrowed: '2700',
+          totalSupplied: '4000',
+          maxCap: '3000',
+          dynamicCap: dynamicCap(),
+        }).limitedBy
+      ).toBe('dynamicCap');
+    });
+
+    it('is maxCap when the dynamic cap has reached the max cap', () => {
+      expect(
+        getBorrowCapSummary({
+          totalBorrowed: '2900',
+          totalSupplied: '4000',
+          maxCap: '3000',
+          dynamicCap: dynamicCap({ currentCap: '3000' }),
+        }).limitedBy
+      ).toBe('maxCap');
+    });
+  });
 });
