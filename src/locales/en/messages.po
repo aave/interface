@@ -131,6 +131,10 @@ msgstr "Total worth"
 msgid "User did not borrow the specified currency"
 msgstr "User did not borrow the specified currency"
 
+#: src/modules/governance/ProposalsV3List.tsx
+msgid "Author: {0}"
+msgstr "Author: {0}"
+
 #: src/modules/history/HistoryFilterMenu.tsx
 msgid "Rate change"
 msgstr "Rate change"
@@ -452,6 +456,10 @@ msgstr "Debt ceiling limits the amount possible to borrow against this asset by 
 #: src/components/caps/CapsTooltip.tsx
 msgid "This asset has almost reached its supply cap. There can only be {messageValue} supplied to this market."
 msgstr "This asset has almost reached its supply cap. There can only be {messageValue} supplied to this market."
+
+#: src/modules/governance/ProposalsV3List.tsx
+msgid "Proposal ID: {0}"
+msgstr "Proposal ID: {0}"
 
 #: src/components/transactions/Swap/warnings/postInputs/ShieldSwapWarning.tsx
 msgid "Aave Shield: Transaction blocked"
@@ -1776,10 +1784,6 @@ msgstr "You cancelled the transaction."
 #: src/ui-config/errorMapping.tsx
 msgid "Invalid return value of the flashloan executor function"
 msgstr "Invalid return value of the flashloan executor function"
-
-#: src/components/infoTooltips/KernelAirdropTooltip.tsx
-msgid "Learn more about the Kernel points distribution"
-msgstr "Learn more about the Kernel points distribution"
 
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 msgid "Voting closes"
@@ -4316,6 +4320,10 @@ msgstr "Please, connect your wallet"
 msgid "Merit Program rewards can be claimed"
 msgstr "Merit Program rewards can be claimed"
 
+#: src/modules/governance/proposal/ProposalOverview.tsx
+msgid "Proposal ID"
+msgstr "Proposal ID"
+
 #: src/modules/sGho/SGhoSavingsRate.tsx
 msgid "APY, fixed rate"
 msgstr "APY, fixed rate"
@@ -4396,10 +4404,6 @@ msgstr "Maximum amount available to borrow is limited because protocol borrow ca
 #: src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
 msgid "Custom slippage"
 msgstr "Custom slippage"
-
-#: src/components/infoTooltips/KernelAirdropTooltip.tsx
-msgid "This asset is eligible for Kernel points incentive program. Aave Labs does not guarantee the program and accepts no liability."
-msgstr "This asset is eligible for Kernel points incentive program. Aave Labs does not guarantee the program and accepts no liability."
 
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 msgid "You have no rewards to claim at this time."
