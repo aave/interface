@@ -1,6 +1,5 @@
 import { Box, Button } from '@mui/material';
 import { ArrowUpRightIcon } from 'src/components/icons/ArrowUpRightIcon';
-import { getAaveProPositionUrl } from 'src/components/MarketSwitcher';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link, ROUTES } from 'src/components/primitives/Link';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
@@ -30,9 +29,8 @@ const TOKENS_SX = { display: 'inline-flex', alignItems: 'center', gap: '0.5rem' 
 interface EarnMigrationStatusProps {
   status: TxStatus;
   chainId: number;
-  user: string;
-  /** The V4 spoke the position was moved to. */
-  spokeAddress: string;
+  /** Where the migrated position is managed in Aave Pro. */
+  positionUrl: string;
   txHash?: string;
   /** Set once the migration is mined. */
   receipt?: MigrationReceipt;
@@ -50,8 +48,7 @@ interface EarnMigrationStatusProps {
 export const EarnMigrationStatus = ({
   status,
   chainId,
-  user,
-  spokeAddress,
+  positionUrl,
   txHash,
   receipt,
   symbol,
@@ -133,7 +130,7 @@ export const EarnMigrationStatus = ({
         {close}
         <Button
           component={Link}
-          href={getAaveProPositionUrl(chainId, spokeAddress, user)}
+          href={positionUrl}
           variant="outlined"
           size="large"
           endIcon={<ArrowUpRightIcon sx={{ color: 'fg-chevron' }} />}

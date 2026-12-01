@@ -259,6 +259,11 @@ export const getAaveProPositionUrl = (chainId: number, spokeAddress: string, use
     btoa(`${chainId}::${getAddress(spokeAddress)}::${getAddress(user)}`)
   )}`;
 
+// An asset's earn page on a hub in Aave Pro, where a position supplied to earn is managed. `hubId`
+// is the V4 API's own id for the hub.
+export const getAaveProEarnUrl = (chainId: number, hubId: string, token: string) =>
+  `${AAVE_PRO_URL}explore/earn/${chainId}/${encodeURIComponent(hubId)}/${token.toLowerCase()}`;
+
 type V4Link = {
   id: string;
   label: string;

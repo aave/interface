@@ -7,6 +7,7 @@ import { CuratorNames } from 'src/components/CuratorBy';
 import { DynamicCard } from 'src/components/DynamicCard';
 import { DescriptionItem } from 'src/components/DynamicCard/DescriptionItem';
 import { EmptyStatePaper } from 'src/components/EmptyStatePaper';
+import { getAaveProEarnUrl, getAaveProPositionUrl } from 'src/components/MarketSwitcher';
 import { Link, ROUTES } from 'src/components/primitives/Link';
 import { SelectTargetModal } from 'src/components/SelectTargetModal';
 import { TokenAmountInput } from 'src/components/TokenAmountInput';
@@ -307,8 +308,17 @@ export const ReviewEarnMigration = ({
       <EarnMigrationStatus
         status={run.status}
         chainId={opportunity.market.chain.chainId}
-        user={user}
-        spokeAddress={hub.id}
+        // An earn position is managed on its hub's earn page. Without the V4 API's hub, fall back
+        // to the wallet's position on the spoke.
+        positionUrl={
+          hub.reserve
+            ? getAaveProEarnUrl(
+                opportunity.market.chain.chainId,
+                hub.reserve.hubId,
+                hub.reserve.token
+              )
+            : getAaveProPositionUrl(opportunity.market.chain.chainId, hub.id, user)
+        }
         txHash={run.txHash}
         receipt={run.receipt}
         symbol={currency.symbol}
