@@ -187,7 +187,11 @@ export const ReserveTopDetailsWrapper = ({
           {isGho ? (
             <GhoReserveTopDetails reserve={poolReserve} />
           ) : (
-            <ReserveTopDetails underlyingAsset={underlyingAsset} onShowOracle={onShowOracle} />
+            <ReserveTopDetails
+              underlyingAsset={underlyingAsset}
+              reserve={poolReserve}
+              onShowOracle={onShowOracle}
+            />
           )}
         </Box>
       </Box>
