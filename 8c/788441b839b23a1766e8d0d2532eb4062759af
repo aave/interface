@@ -1,0 +1,23 @@
+src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+  s_40ef4e5b304c37::t_fd32b165891506 3,7,14,32-33,36-40,58,89-95,106-115,152-153,157-160,163,165-176,198,245
+  s_40ef4e5b304c37::t_70a5ea3a418694 199
+  s_40ef4e5b304c37::t_aa8ea5bec6134f 227
+src/modules/reserve-overview/ReserveOracleCard/index.tsx
+  s_40ef4e5b304c37::t_fd32b165891506 8,33-39,43,94-102,105-110,114,235-279,284,296-298,300-303,305-306,313,320,325
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c788441b839b23a1766e8d0d2532eb4062759af",
+  "prompts": {},
+  "sessions": {
+    "s_40ef4e5b304c37": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac97cf5a-92ae-4640-bfca-01f33f74093b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
