@@ -1,0 +1,25 @@
+src/modules/v4Migration/V4MigrationEarnFlow/components/EarnMigrationStatus/index.tsx
+  s_36fe408f2b1273::t_2ab7e889a08433 32-33,51,133
+src/components/MarketSwitcher.tsx
+  s_36fe408f2b1273::t_2ab7e889a08433 262-266
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_36fe408f2b1273::t_c48110bd218f62 320
+  s_36fe408f2b1273::t_0cdc543a800e6f 10,315-319
+  s_36fe408f2b1273::t_2ab7e889a08433 311-314,321
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0effab8ce183915c8f5e8cf7051a289f02767a2e",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
