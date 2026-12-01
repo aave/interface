@@ -8,7 +8,6 @@ import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
 import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
 import { ListItem } from 'src/components/lists/ListItem';
-import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { textCenterEllipsis } from 'src/helpers/text-center-ellipsis';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useRootStore } from 'src/store/root';
@@ -19,6 +18,17 @@ import { formatOraclePrice } from './oracleUtils';
 export const hasPriceFeedsTable = (oracle: ReserveOracle) =>
   oracle.feeds.length > 1 || (oracle.cappedRates?.length ?? 0) > 0;
 
+// Four significant digits below 1, so a small ratio like LDO / ETH (0.000143) keeps its digits.
+const formatRatio = (value: string) => {
+  const ratio = Number(value);
+  return new Intl.NumberFormat(
+    'en-US',
+    ratio > 0 && ratio < 1
+      ? { minimumSignificantDigits: 4, maximumSignificantDigits: 4 }
+      : { minimumFractionDigits: 4, maximumFractionDigits: 4 }
+  ).format(ratio);
+};
+
 // A feed answers in its quote's units: dollars for `BTC / USD`, BTC per WBTC for `WBTC / BTC`.
 const FeedAnswer = ({ feed }: { feed: ReserveOracleFeed }) => {
   if (!feed.answer) return <>-</>;
@@ -28,8 +38,8 @@ const FeedAnswer = ({ feed }: { feed: ReserveOracleFeed }) => {
   }
   return (
     <Box component="span" sx={{ display: 'inline-flex', flexWrap: 'wrap', columnGap: '0.25rem' }}>
-      <FormattedNumber value={feed.answer.value} visibleDecimals={4} compact={false} variant="h5" />
-      {pair.length === 2 && pair.join('/')}
+      {formatRatio(feed.answer.value)}
+      {pair.length === 2 && <span>{pair.join('/')}</span>}
     </Box>
   );
 };
