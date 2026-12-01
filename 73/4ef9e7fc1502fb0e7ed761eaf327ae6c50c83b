@@ -1,0 +1,25 @@
+src/hooks/useReserveOracle.ts
+  s_40ef4e5b304c37::t_6f2f422bae3eb1 1-40
+src/modules/reserve-overview/ReserveOracleCard/__tests__/oracleUtils.test.ts
+  s_40ef4e5b304c37::t_7f287fc65d294d 1-124
+src/modules/reserve-overview/ReserveOracleCard/oracleUtils.ts
+  s_40ef4e5b304c37::t_cb88f784f42a28 1-87
+src/ui-config/queries.ts
+  s_40ef4e5b304c37::t_75f6b164e8a94a 20-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "734ef9e7fc1502fb0e7ed761eaf327ae6c50c83b",
+  "prompts": {},
+  "sessions": {
+    "s_40ef4e5b304c37": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac97cf5a-92ae-4640-bfca-01f33f74093b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

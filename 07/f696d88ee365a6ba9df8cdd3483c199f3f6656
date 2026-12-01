@@ -1,0 +1,24 @@
+src/layouts/AppHeader.tsx
+  s_36fe408f2b1273::t_7f29e683669d04 328-329
+  s_36fe408f2b1273::t_0b362e44926cb4 37
+src/locales/en/messages.po
+  s_36fe408f2b1273::t_a9ac720e03ccf7 3934,5217
+src/modules/v4Migration/V4MigrationNavButton/index.tsx
+  s_36fe408f2b1273::t_99e6e7e88997c6 1-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "07f696d88ee365a6ba9df8cdd3483c199f3f6656",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}

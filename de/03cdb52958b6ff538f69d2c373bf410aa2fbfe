@@ -1,0 +1,19 @@
+src/hooks/app-data-provider/useMarketsData.ts
+  s_d9e1b8eeaaa1af::t_eb4045cbf92773 2,24-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de03cdb52958b6ff538f69d2c373bf410aa2fbfe",
+  "prompts": {},
+  "sessions": {
+    "s_d9e1b8eeaaa1af": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe56cfa9-a9d5-4290-a1aa-4463c51a650f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mark Grothe <grothem@gmail.com>"
+    }
+  }
+}

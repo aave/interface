@@ -1,0 +1,54 @@
+src/hooks/useReserveOracle.ts
+  s_40ef4e5b304c37::t_925635b9bb010e 1-7,9-34,36,38-39
+  s_40ef4e5b304c37::t_e985070e275cb6 8
+  s_40ef4e5b304c37::t_590a44e59168f1 35,37
+src/locales/es/messages.js
+  s_40ef4e5b304c37::t_a145a86a671ca6 1
+src/locales/en/messages.js
+  s_40ef4e5b304c37::t_a145a86a671ca6 1
+src/modules/reserve-overview/ReserveOracleCard/__tests__/oracleUtils.test.ts
+  s_40ef4e5b304c37::t_cc0f792f74a58f 106
+  s_40ef4e5b304c37::t_edcfe9f1efe520 1-105,107-114
+src/modules/reserve-overview/ReserveOracleCard/oracleUtils.ts
+  s_40ef4e5b304c37::t_8759969aff9c54 1-87
+src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
+  s_40ef4e5b304c37::t_ab92a56985d80b 9
+  s_40ef4e5b304c37::t_d092cc779d15dc 55
+src/locales/fr/messages.js
+  s_40ef4e5b304c37::t_a145a86a671ca6 1
+src/locales/en/messages.po
+  s_40ef4e5b304c37::t_a145a86a671ca6 150-153,481-484,538-541,593-596,680-687,873-876,898-901,998-1001,1062-1065,1135-1142,1278-1281,1286-1289,1307-1310,1464-1467,1685-1688,1749-1752,1782-1785,1826-1829,1951-1954,2081-2084,2210-2213,2282-2285,2505-2508,2521-2524,2649-2653,2876-2879,2893-2896,3207-3210,3678-3681,3785-3788,3996-3999,4016-4019,4214-4217,4357,4544-4546
+  s_40ef4e5b304c37::t_8678d3a5fcecee 4547
+src/modules/reserve-overview/ReserveOracleCard/index.tsx
+  s_40ef4e5b304c37::t_2fd71204a7daed 414
+  s_40ef4e5b304c37::t_930f19f59789ec 127-133
+  s_40ef4e5b304c37::t_5e8fa829ec6165 1-126,134-413,415-509
+src/locales/el/messages.js
+  s_40ef4e5b304c37::t_a145a86a671ca6 1
+src/ui-config/queries.ts
+  s_40ef4e5b304c37::t_28f68fe72a04a8 20-25
+src/modules/reserve-overview/ReserveConfiguration.tsx
+  s_40ef4e5b304c37::t_5d91f68aa6fa5e 42
+  s_40ef4e5b304c37::t_3c1d67bc56bf68 6
+public/icons/other/chainlink.svg
+  s_40ef4e5b304c37::t_746dae3301f4dd 1
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  s_40ef4e5b304c37::t_efe1fc6420fb36 14
+  s_40ef4e5b304c37::t_5cc87614bcb601 56,58-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4bc4dfc2588f60c7bc4eb4a354c745bf3762a6a8",
+  "prompts": {},
+  "sessions": {
+    "s_40ef4e5b304c37": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac97cf5a-92ae-4640-bfca-01f33f74093b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
