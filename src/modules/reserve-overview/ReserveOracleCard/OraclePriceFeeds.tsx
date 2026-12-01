@@ -4,7 +4,6 @@ import { Trans } from '@lingui/macro';
 import { Box, Paper, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { ReactNode } from 'react';
 import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
-import { LIST_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
 import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
@@ -120,7 +119,7 @@ const usePriceFeedRows = (oracle: ReserveOracle, reserve: ReserveWithId): PriceF
       heartbeat: '-',
       lastPrice: <CappedRateAnswer rate={rate} />,
       lastUpdate: rate.lastChangedAt ? (
-        <Typography variant="description" color="fg-3">
+        <Typography variant="h5" color="fg-3">
           <TimeAgo date={rate.lastChangedAt} />
         </Typography>
       ) : (
@@ -146,12 +145,17 @@ export const OraclePriceFeeds = ({
   reserve: ReserveWithId;
 }) => {
   const { breakpoints } = useTheme();
-  const showCards = useMediaQuery(breakpoints.down(LIST_CARDS_BELOW));
+  // Five columns stop fitting a provider logo and link below `sm`.
+  const showCards = useMediaQuery(breakpoints.down('sm'));
   const rows = usePriceFeedRows(oracle, reserve);
 
   return (
     <Paper variant="card" sx={{ overflow: 'hidden' }}>
-      <Typography variant="h3" component="h2" sx={{ p: '1.5rem', pb: '1rem' }}>
+      <Typography
+        variant="h5"
+        component="h2"
+        sx={{ fontSize: '1rem', p: '1rem', pb: '15px', borderBottom: 1, borderColor: 'border-0' }}
+      >
         <Trans>Oracle Price Feeds</Trans>
       </Typography>
 
@@ -160,22 +164,24 @@ export const OraclePriceFeeds = ({
           <Box
             key={row.key}
             sx={{
-              px: '1.5rem',
-              py: '1rem',
+              p: '1rem',
               display: 'grid',
               gridTemplateColumns: 'auto 1fr',
               columnGap: '1rem',
               rowGap: '0.5rem',
-              borderTop: '1px solid',
-              borderColor: 'border-0',
+              '&:not(:last-child)': { borderBottom: 1, borderColor: 'border-0' },
             }}
           >
             {COLUMNS.map(({ key, title }) => (
               <Box key={key} sx={{ display: 'contents' }}>
-                <Typography variant="description" color="fg-3">
+                <Typography variant="base" color="fg-3">
                   {title}
                 </Typography>
-                <Typography variant="h5" component="div" sx={{ justifySelf: 'end' }}>
+                <Typography
+                  variant="h5"
+                  component="div"
+                  sx={{ justifySelf: 'end', textAlign: 'right' }}
+                >
                   {row[key]}
                 </Typography>
               </Box>
@@ -184,17 +190,20 @@ export const OraclePriceFeeds = ({
         ))
       ) : (
         <>
-          <ListHeaderWrapper px={5} sx={{ position: 'static' }}>
+          <ListHeaderWrapper
+            px={4}
+            sx={{ position: 'static', alignItems: 'center', minHeight: '3rem', py: 0 }}
+          >
             {COLUMNS.map(({ key, title }) => (
-              <ListColumn key={key} flex={key === 'name' ? 1.5 : 1}>
+              <ListColumn key={key} p={0}>
                 <ListHeaderTitle>{title}</ListHeaderTitle>
               </ListColumn>
             ))}
           </ListHeaderWrapper>
           {rows.map((row) => (
-            <ListItem key={row.key} px={5} minHeight={56}>
+            <ListItem key={row.key} px={4} minHeight={56} sx={{ py: '0.5rem' }}>
               {COLUMNS.map(({ key }) => (
-                <ListColumn key={key} flex={key === 'name' ? 1.5 : 1}>
+                <ListColumn key={key} p={0}>
                   <Typography variant="h5" component="div">
                     {row[key]}
                   </Typography>

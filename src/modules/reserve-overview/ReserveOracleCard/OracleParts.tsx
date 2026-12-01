@@ -196,7 +196,7 @@ export const FeedStatus = ({
     return (
       <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
         <StatusDot color={color} pulse />
-        <Typography variant="base" color="fg-3" sx={{ whiteSpace: 'nowrap' }}>
+        <Typography variant={short ? 'h5' : 'base'} color="fg-3" sx={{ whiteSpace: 'nowrap' }}>
           {short ? <Trans>{age} ago</Trans> : <Trans>Updated {age} ago</Trans>}
         </Typography>
       </Box>
@@ -224,7 +224,11 @@ export const FeedStatus = ({
           )
         }
       >
-        <Typography variant="base" color={color} sx={{ ...dottedUnderline, whiteSpace: 'nowrap' }}>
+        <Typography
+          variant={short ? 'h5' : 'base'}
+          color={color}
+          sx={{ ...dottedUnderline, whiteSpace: 'nowrap' }}
+        >
           {short ? <Trans>{age} ago</Trans> : <Trans>Last price {age} ago</Trans>}
         </Typography>
       </ContentWithTooltip>
