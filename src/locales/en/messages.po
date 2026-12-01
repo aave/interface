@@ -3931,6 +3931,7 @@ msgstr "<0>Attention:</0> Parameter changes via governance can alter your accoun
 
 #: src/modules/v4Migration/V4MigrationBanner/index.tsx
 #: src/modules/v4Migration/V4MigrationBanner/index.tsx
+#: src/modules/v4Migration/V4MigrationNavButton/index.tsx
 msgid "Migrate to V4"
 msgstr "Migrate to V4"
 
@@ -5209,11 +5210,11 @@ msgstr "Position not found"
 
 #: src/components/transactions/MigrateV3/MigrateV3Actions.tsx
 #: src/components/transactions/StakingMigrate/StakingMigrateActions.tsx
-#: src/layouts/components/MoreMenu.tsx
 #: src/layouts/components/NavItems.tsx
 #: src/modules/stkGho/StkGhoDepositRow.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/V4MigrationBanner/index.tsx
+#: src/modules/v4Migration/V4MigrationNavButton/index.tsx
 #: src/modules/v4Migration/V4MigrationPage/components/PositionsTable/index.tsx
 #: src/modules/v4Migration/V4MigrationPage/components/PositionsTable/index.tsx
 #: src/modules/v4Migration/V4MigrationPage/index.tsx
