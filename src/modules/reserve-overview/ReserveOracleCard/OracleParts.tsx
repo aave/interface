@@ -1,17 +1,17 @@
 import { ReserveOracle, ReserveOracleFeed } from '@aave/graphql';
 import { Plural, Trans } from '@lingui/macro';
-import { Box, Typography } from '@mui/material';
+import { Box, keyframes, Typography } from '@mui/material';
 import { ReactNode, useEffect, useState } from 'react';
 import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
 import { ArrowUpRightIcon } from 'src/components/icons/ArrowUpRightIcon';
-import { tooltipLabelProps } from 'src/components/infoTooltips/tooltipLabelProps';
-import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { flushPercentSx, FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useRootStore } from 'src/store/root';
 import { GENERAL } from 'src/utils/events';
 import { FigmaColorName, figVars } from 'src/utils/figmaColors';
+import { motion } from 'src/utils/motion';
 
 import {
   formatHeartbeat,
@@ -29,9 +29,14 @@ const PROVIDER_ICONS: Record<string, string> = {
 
 const FRESHNESS_COLORS: Record<OracleFreshness, FigmaColorName> = {
   fresh: 'data-green',
-  stale: 'data-honey',
-  outdated: 'data-red',
+  stale: 'yellow-1',
+  outdated: 'red-1',
 };
+
+const pulseRing = keyframes`
+  0% { transform: scale(1); opacity: 0.45; }
+  70%, 100% { transform: scale(3.2); opacity: 0; }
+`;
 
 const useNow = (intervalMs: number) => {
   const [now, setNow] = useState(() => Date.now());
@@ -50,7 +55,7 @@ const dottedUnderline = {
 };
 
 export const InfoLabel = ({ label, children }: { label: ReactNode; children: ReactNode }) => (
-  <TextWithTooltip {...tooltipLabelProps} text={label}>
+  <TextWithTooltip iconSize={16} iconMargin={1} variant="base" textColor="fg-3" text={label}>
     <>{children}</>
   </TextWithTooltip>
 );
@@ -81,7 +86,13 @@ export const OracleLink = ({
           oracle: reserve.usdOracleAddress,
         })
       }
-      sx={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: 'fg-1' }}
+      sx={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '0.25rem',
+        verticalAlign: 'top',
+        color: 'fg-1',
+      }}
     >
       <Box component="span" sx={dottedUnderline}>
         {children}
@@ -92,7 +103,16 @@ export const OracleLink = ({
 };
 
 export const LogoValue = ({ icon, children }: { icon?: string; children: ReactNode }) => (
-  <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem' }}>
+  // The 20px icon overflows the 18px text line instead of growing the row.
+  <Box
+    sx={{
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '0.375rem',
+      height: '1.125rem',
+      verticalAlign: 'top',
+    }}
+  >
     {icon && <img src={icon} alt="" width={20} height={20} />}
     {children}
   </Box>
@@ -123,17 +143,31 @@ const Age = ({ age }: { age: OracleAge }) => {
   return <Plural value={age.count} one="# day" other="# days" />;
 };
 
-const StatusDot = ({ color }: { color: FigmaColorName }) => (
+// The pulse marks a live price; the global reduced-motion rule ends it after one beat.
+const StatusDot = ({ color, pulse }: { color: FigmaColorName; pulse?: boolean }) => (
   <Box
     component="span"
     sx={{
-      width: 6,
-      height: 6,
-      m: '2px',
+      position: 'relative',
+      width: 8,
+      height: 8,
+      m: '4px',
       borderRadius: '50%',
       bgcolor: color,
-      boxShadow: `0 0 0 2px color-mix(in srgb, ${figVars[color]} 25%, transparent)`,
+      boxShadow: `0 0 0 4px color-mix(in srgb, ${figVars[color]} 18%, transparent)`,
       flexShrink: 0,
+      ...(pulse && {
+        '&::after': {
+          content: '""',
+          position: 'absolute',
+          inset: 0,
+          borderRadius: 'inherit',
+          bgcolor: 'inherit',
+          opacity: 0,
+          pointerEvents: 'none',
+          animation: `${pulseRing} 2s ${motion.easing.standard} infinite`,
+        },
+      }),
     }}
   />
 );
@@ -153,8 +187,8 @@ export const FeedStatus = ({
   if (freshness === 'fresh') {
     return (
       <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-        <StatusDot color={color} />
-        <Typography variant="description" color="fg-3">
+        <StatusDot color={color} pulse />
+        <Typography variant="base" color="fg-3">
           <Trans>Updated {age} ago</Trans>
         </Typography>
       </Box>
@@ -182,7 +216,7 @@ export const FeedStatus = ({
           )
         }
       >
-        <Typography variant="description" color={color} sx={dottedUnderline}>
+        <Typography variant="base" color={color} sx={dottedUnderline}>
           <Trans>Last price {age} ago</Trans>
         </Typography>
       </ContentWithTooltip>
@@ -200,6 +234,7 @@ export const FeedSettings = ({ feed }: { feed: ReserveOracleFeed }) => (
         percent
         variant="h5"
         visibleDecimals={2}
+        sx={flushPercentSx}
       />
     ) : (
       '-'

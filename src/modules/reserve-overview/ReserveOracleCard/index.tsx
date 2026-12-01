@@ -5,7 +5,7 @@ import {
   ReserveOracleOwnerKind,
 } from '@aave/graphql';
 import { Trans } from '@lingui/macro';
-import { Box, Divider, Skeleton, Typography } from '@mui/material';
+import { Box, Divider, Skeleton, Stack, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import { ReactNode } from 'react';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
@@ -15,8 +15,6 @@ import { useReserveOracle } from 'src/hooks/useReserveOracle';
 import { useRootStore } from 'src/store/root';
 
 import { ReserveCard } from '../ReserveCard';
-import { ReserveStat } from '../ReserveStat';
-import { ReserveStatsRow } from '../ReserveStatsRow';
 import {
   FeedSettings,
   FeedStatus,
@@ -31,10 +29,17 @@ export const ORACLE_CARD_ID = 'oracle-configuration';
 
 const SAFE_ICON = '/icons/other/safe.png';
 
+const DETAILS_GRID = {
+  display: 'grid',
+  gridTemplateColumns: { xs: '1fr', xsm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+  columnGap: '2.5rem',
+  rowGap: '1.25rem',
+};
+
 const OracleStatus = ({ oracle }: { oracle: ReserveOracle }) => {
   if (oracle.kind === ReserveOracleKind.Fixed) {
     return (
-      <Typography variant="description" color="fg-3">
+      <Typography variant="base" color="fg-3">
         <Trans>Fixed price oracle</Trans>
       </Typography>
     );
@@ -85,13 +90,27 @@ const Administration = ({
 
 type DetailItem = { key: string; label: ReactNode; tooltip: ReactNode; value: ReactNode };
 
-const Detail = ({ label, tooltip, value }: Omit<DetailItem, 'key'>) => (
+const Stat = ({
+  label,
+  tooltip,
+  children,
+}: {
+  label: ReactNode;
+  tooltip: ReactNode;
+  children: ReactNode;
+}) => (
   <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.375rem', minWidth: 0 }}>
     <InfoLabel label={label}>{tooltip}</InfoLabel>
+    {children}
+  </Box>
+);
+
+const Detail = ({ label, tooltip, value }: Omit<DetailItem, 'key'>) => (
+  <Stat label={label} tooltip={tooltip}>
     <Typography variant="h5" component="div" color="fg-1">
       {value}
     </Typography>
-  </Box>
+  </Stat>
 );
 
 const useDetailItems = (oracle: ReserveOracle, reserve: ReserveWithId): DetailItem[] => {
@@ -209,60 +228,56 @@ const OracleDetails = ({ oracle, reserve }: { oracle: ReserveOracle; reserve: Re
   return (
     <>
       {showPrices && (
-        <Box sx={{ mt: '1.375rem' }}>
-          <ReserveStatsRow>
-            {oracle.price && (
-              <ReserveStat
-                label={
-                  <InfoLabel label={<Trans>Oracle price</Trans>}>
-                    <Trans>The price the protocol uses for this asset, in USD.</Trans>
-                  </InfoLabel>
-                }
-              >
-                <Typography variant="h2" sx={{ overflowWrap: 'anywhere' }}>
-                  1 {symbol} = ${formatOraclePrice(oracle.price.value)}
-                </Typography>
-                <Box sx={{ mt: '0.375rem' }}>
-                  <OracleStatus oracle={oracle} />
-                </Box>
-              </ReserveStat>
-            )}
-            {oracle.marketPrice && (
-              <ReserveStat
-                label={
-                  <InfoLabel label={<Trans>Market price</Trans>}>
-                    <Trans>
-                      What CoinGecko reports this asset trades at, to compare with the oracle price.
-                    </Trans>
-                  </InfoLabel>
-                }
-              >
-                <Typography variant="h3" component="div" sx={{ display: 'flex', gap: '0.375rem' }}>
-                  1 {symbol} ={' '}
-                  <FormattedNumber
-                    value={oracle.marketPrice.price}
-                    symbol="USD"
-                    variant="h3"
-                    compact={false}
-                  />
-                </Typography>
-              </ReserveStat>
-            )}
-          </ReserveStatsRow>
-        </Box>
+        // Stacked on narrow screens, where a wrapped row would leave its divider hanging.
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          divider={
+            <Divider
+              orientation="vertical"
+              flexItem
+              sx={{ display: { xs: 'none', sm: 'block' } }}
+            />
+          }
+          sx={{ mt: '1.5rem', gap: { xs: '1.25rem', sm: '2.5rem' } }}
+        >
+          {oracle.price && (
+            <Stat
+              label={<Trans>Oracle price</Trans>}
+              tooltip={<Trans>The price the protocol uses for this asset, in USD.</Trans>}
+            >
+              <Typography variant="h2" sx={{ overflowWrap: 'anywhere' }}>
+                1 {symbol} = ${formatOraclePrice(oracle.price.value)}
+              </Typography>
+              <OracleStatus oracle={oracle} />
+            </Stat>
+          )}
+          {oracle.marketPrice && (
+            <Stat
+              label={<Trans>Market price</Trans>}
+              tooltip={
+                <Trans>
+                  What CoinGecko reports this asset trades at, to compare with the oracle price.
+                </Trans>
+              }
+            >
+              <Typography variant="h3" component="div" sx={{ pt: '5px' }}>
+                1 {symbol} ={' '}
+                <FormattedNumber
+                  value={oracle.marketPrice.price}
+                  symbol="USD"
+                  variant="h3"
+                  compact={false}
+                  sx={{ '& > .MuiTypography-root': { mr: 0 } }}
+                />
+              </Typography>
+            </Stat>
+          )}
+        </Stack>
       )}
 
       {showPrices && <Divider sx={{ mt: '1.5rem' }} />}
 
-      <Box
-        sx={{
-          mt: '1.5rem',
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', xsm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
-          columnGap: '2rem',
-          rowGap: '1.5rem',
-        }}
-      >
+      <Box sx={{ mt: '1.5rem', ...DETAILS_GRID }}>
         {items.map(({ key, ...item }) => (
           <Detail key={key} {...item} />
         ))}
@@ -274,38 +289,36 @@ const OracleDetails = ({ oracle, reserve }: { oracle: ReserveOracle; reserve: Re
 const OracleUnavailable = () => (
   <Box
     sx={{
-      mt: '1.375rem',
-      py: '5.75rem',
+      mt: '1.5rem',
+      minHeight: '14.375rem',
+      py: '3rem',
       px: '1rem',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      gap: '0.5rem',
       border: 1,
-      borderColor: 'border-1',
-      borderRadius: '0.5rem',
+      borderColor: 'border-0',
+      borderRadius: '10px',
       textAlign: 'center',
     }}
   >
     <Typography variant="h5" color="fg-1">
       <Trans>Oracle unavailable</Trans>
     </Typography>
-    <Typography variant="description" color="fg-3" sx={{ mt: '0.5rem' }}>
+    <Typography variant="base" color="fg-3" sx={{ lineHeight: '1.1875rem' }}>
       <Trans>Oracle configuration details aren&apos;t currently available for this reserve.</Trans>
     </Typography>
   </Box>
 );
 
 const OracleLoading = () => (
-  <Box sx={{ mt: '1.375rem' }}>
+  <Box sx={{ mt: '1.5rem' }}>
     <Skeleton width={120} height={20} />
     <Skeleton width={260} height={36} />
     <Skeleton width={160} height={20} />
     <Divider sx={{ mt: '1.5rem' }} />
-    <Box
-      sx={{
-        mt: '1.5rem',
-        display: 'grid',
-        gridTemplateColumns: { xs: '1fr', xsm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
-        gap: '1.5rem 2rem',
-      }}
-    >
+    <Box sx={{ mt: '1.5rem', ...DETAILS_GRID }}>
       {[0, 1, 2].map((index) => (
         <Box key={index}>
           <Skeleton width={110} height={20} />
