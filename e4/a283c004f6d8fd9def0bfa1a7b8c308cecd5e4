@@ -1,0 +1,23 @@
+src/modules/v4Migration/V4MigrationAssetCard/index.tsx
+  s_36fe408f2b1273::t_8f36c8a7b05bea 1-120
+  s_36fe408f2b1273::t_c56fe4ddfcfcd8 121-122
+pages/reserve-overview.page.tsx
+  s_36fe408f2b1273::t_b375b2d9880e72 20
+  s_36fe408f2b1273::t_4a1fb34b1c1276 151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4a283c004f6d8fd9def0bfa1a7b8c308cecd5e4",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
