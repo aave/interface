@@ -236,20 +236,23 @@ export const FeedStatus = ({
   );
 };
 
-export const FeedSettings = ({ feed }: { feed: ReserveOracleFeed }) => (
-  <>
-    {feed.heartbeatSeconds ? formatHeartbeat(feed.heartbeatSeconds) : '-'}
-    {' / '}
-    {feed.deviationThreshold ? (
-      <FormattedNumber
-        value={feed.deviationThreshold.value}
-        percent
-        variant="h5"
-        visibleDecimals={2}
-        sx={flushPercentSx}
-      />
-    ) : (
-      '-'
-    )}
-  </>
-);
+export const FeedSettings = ({ feed }: { feed: ReserveOracleFeed }) => {
+  if (!feed.heartbeatSeconds && !feed.deviationThreshold) return <>-</>;
+  return (
+    <>
+      {feed.heartbeatSeconds ? formatHeartbeat(feed.heartbeatSeconds) : '-'}
+      {' / '}
+      {feed.deviationThreshold ? (
+        <FormattedNumber
+          value={feed.deviationThreshold.value}
+          percent
+          variant="h5"
+          visibleDecimals={2}
+          sx={flushPercentSx}
+        />
+      ) : (
+        '-'
+      )}
+    </>
+  );
+};
