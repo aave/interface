@@ -671,6 +671,10 @@ msgstr "Failed"
 msgid "Health factor"
 msgstr "Health factor"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Earn an Extra"
+msgstr "Earn an Extra"
+
 #: src/components/Warnings/CooldownWarning.tsx
 msgid "The cooldown period is the time required prior to unstaking your tokens (<0/>). You can only withdraw your assets from the Security Module after the cooldown period and within the unstake window. <1>Learn more</1>"
 msgstr "The cooldown period is the time required prior to unstaking your tokens (<0/>). You can only withdraw your assets from the Security Module after the cooldown period and within the unstake window. <1>Learn more</1>"
@@ -3620,10 +3624,6 @@ msgstr "Borrowing is only available in E-Mode"
 #: src/modules/governance/RepresentativesInfoPanel.tsx
 msgid "Representing smart contract wallet (ie. Safe) addresses on other chains."
 msgstr "Representing smart contract wallet (ie. Safe) addresses on other chains."
-
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "Earn an extra"
-msgstr "Earn an extra"
 
 #: src/components/infoTooltips/NetworkCostTooltip.tsx
 msgid "This is the cost of settling your order on-chain, including gas and any LP fees."

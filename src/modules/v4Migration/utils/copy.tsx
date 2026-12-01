@@ -293,7 +293,7 @@ export const MIGRATION_BANNER = {
     label: <Trans>Borrow APY</Trans>,
     tooltip: <Trans>Annual rate charged for borrowing this asset</Trans>,
   },
-  earnExtra: <Trans>Earn an extra</Trans>,
+  earnExtra: <Trans>Earn an Extra</Trans>,
   eligibleToMigrate: <Trans>Eligible to Migrate</Trans>,
   apy: <Trans>APY</Trans>,
   healthFactor: <Trans>Health Factor</Trans>,
