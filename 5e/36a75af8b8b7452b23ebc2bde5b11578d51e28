@@ -1,0 +1,21 @@
+pages/_app.page.tsx
+  s_40ef4e5b304c37::t_ae095d4d31e2dd 120-128
+next.config.js
+  s_40ef4e5b304c37::t_83baeb7a15e2e7 55-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e36a75af8b8b7452b23ebc2bde5b11578d51e28",
+  "prompts": {},
+  "sessions": {
+    "s_40ef4e5b304c37": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac97cf5a-92ae-4640-bfca-01f33f74093b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
