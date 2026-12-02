@@ -32,7 +32,7 @@ import { TypedData, TypedDataDomain, WalletClient } from 'viem';
 import { useWalletClient } from 'wagmi';
 
 import { TrackAnalyticsHandlers } from '../../analytics/useTrackAnalytics';
-import { isBackendValidationError } from '../../errors/shared/ProviderError';
+import { isBackendValidationError, isStaleQuoteError } from '../../errors/shared/ProviderError';
 import { isNativeToken } from '../../helpers/cow';
 import { useSwapGasEstimation } from '../../hooks/useSwapGasEstimation';
 import {
@@ -93,10 +93,6 @@ export const useCanSignPermit = (state: SwapState) => {
     )
   );
 };
-
-// The fee or route the quote priced moved before submit; a fresh quote fixes it.
-const isStaleQuoteError = (error: unknown) =>
-  error instanceof Error && /quote again/i.test(error.message);
 
 /** Resets the action after a failed order; a stale quote shows the re-quote notice and refetches. */
 export const useBackendOrderErrorHandler = (setState: Dispatch<Partial<SwapState>>) => {
