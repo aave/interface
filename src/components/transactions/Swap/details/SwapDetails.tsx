@@ -38,8 +38,8 @@ export const SwapDetails = ({ params, state }: { params: SwapParams; state: Swap
         buyToken={state.buyAmountToken}
         buyAmount={state.buyAmountFormatted}
         buyAmountUSD={state.buyAmountUSD}
-        state={state}
       />
+      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
     </TxModalDetails>
   );
 };
@@ -53,7 +53,6 @@ export const SwapModalTxDetails = ({
   safeSlippage,
   customReceivedTitle,
   sellToken,
-  state,
 }: {
   provider: SwapProvider;
   safeSlippage: number;
@@ -64,11 +63,9 @@ export const SwapModalTxDetails = ({
   buyAmount: string;
   buyAmountUSD: string;
   sellAmountUSD: string;
-  state: SwapState;
 }) => {
   return provider === SwapProvider.COW_PROTOCOL ? (
     <IntentTxDetails
-      state={state}
       sellToken={sellToken}
       buyToken={buyToken}
       safeSlippage={safeSlippage}
@@ -89,14 +86,12 @@ export const SwapModalTxDetails = ({
 };
 
 export const IntentTxDetails = ({
-  state,
   buyToken,
   customReceivedTitle,
   sellAmountUSD,
   buyAmount,
   buyAmountUSD,
 }: {
-  state: SwapState;
   buyToken: SwappableToken;
   sellToken: SwappableToken;
   safeSlippage: number;
@@ -112,8 +107,6 @@ export const IntentTxDetails = ({
 
   return (
     <>
-      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
-
       <Row
         mb={4}
         caption={customReceivedTitle || <Trans>{`Minimum ${buyToken.symbol} received`}</Trans>}

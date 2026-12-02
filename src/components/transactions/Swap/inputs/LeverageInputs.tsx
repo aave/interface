@@ -36,7 +36,7 @@ export const LeverageInputs = ({
       />
     </Box>
 
-    <Box sx={{ ...amountBoxSx, mb: 4 }}>
+    <Box sx={{ ...amountBoxSx, mb: 6 }}>
       <SwitchAssetInput
         pickerOnly
         title={<Trans>Collateral</Trans>}
