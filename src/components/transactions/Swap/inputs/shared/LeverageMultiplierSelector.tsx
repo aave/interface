@@ -108,8 +108,7 @@ export const LeverageMultiplierSelector = ({
         <SelectorTitle />
         <Typography variant="h5" color="fg-1" data-cy="leverageMultiplierValue">
           {formatMultiplier(range.min)}
-          {' → '}
-          {chosen !== undefined ? formatMultiplier(chosen) : '-'}
+          {chosen !== undefined && ` → ${formatMultiplier(chosen)}`}
         </Typography>
       </Box>
 
