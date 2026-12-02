@@ -83,7 +83,7 @@ export const LeverageDetails = ({
     valueToBigNumber(totalDebtUSD).plus(addedDebtUSD).toString()
   );
 
-  const balanceAfter = (symbol: string, iconSymbol: string, amount: string, priceInUSD: string) => (
+  const tokenAmount = (symbol: string, iconSymbol: string, amount: string, usd: string) => (
     <Box
       sx={{
         display: 'flex',
@@ -101,7 +101,7 @@ export const LeverageDetails = ({
             <FormattedNumber value={amount} variant="h5" compact symbol={symbol} />
           </Box>
           <FormattedNumber
-            value={valueToBigNumber(amount).multipliedBy(priceInUSD).toString()}
+            value={usd}
             variant="helperText"
             compact
             symbol="USD"
@@ -113,12 +113,38 @@ export const LeverageDetails = ({
     </Box>
   );
 
+  const balanceAfter = (symbol: string, iconSymbol: string, amount: string, priceInUSD: string) =>
+    tokenAmount(
+      symbol,
+      iconSymbol,
+      amount,
+      valueToBigNumber(amount).multipliedBy(priceInUSD).toString()
+    );
+
   return (
     <TxModalDetails
       gasLimit={state.gasLimit}
       chainId={state.chainId}
       showGasStation={state.showGasStation}
     >
+      <Row caption={<Trans>Buying</Trans>} captionVariant="description" mb={4}>
+        {tokenAmount(
+          collateral.reserve.symbol,
+          collateral.reserve.iconSymbol,
+          state.buyAmountFormatted ?? '0',
+          addedCollateralUSD
+        )}
+      </Row>
+
+      <Row caption={<Trans>Borrowing</Trans>} captionVariant="description" mb={4}>
+        {tokenAmount(
+          debt.reserve.symbol,
+          debt.reserve.iconSymbol,
+          state.sellAmountFormatted ?? '0',
+          addedDebtUSD
+        )}
+      </Row>
+
       <CowCostsDetails state={state} />
 
       {user && (

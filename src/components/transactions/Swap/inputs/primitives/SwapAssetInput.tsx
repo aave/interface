@@ -14,7 +14,7 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
-import { useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { MarketLogo } from 'src/components/MarketSwitcher';
 import { Link } from 'src/components/primitives/Link';
 import { textCenterEllipsis } from 'src/helpers/text-center-ellipsis';
@@ -77,9 +77,11 @@ export interface AssetInputProps {
   balanceTitle?: string;
   showBalance?: boolean;
   allowCustomTokens?: boolean;
-  title?: string;
+  title?: ReactNode;
   swapType: SwapType;
   side: 'input' | 'output';
+  /** Only the token, with the title beside it: no amount field or balance row. */
+  pickerOnly?: boolean;
 }
 
 export const SwitchAssetInput = ({
@@ -102,6 +104,7 @@ export const SwitchAssetInput = ({
   title,
   swapType,
   side,
+  pickerOnly = false,
 }: AssetInputProps) => {
   const theme = useTheme();
   const networkConfig = getNetworkConfig(chainId);
@@ -266,13 +269,20 @@ export const SwitchAssetInput = ({
         width: '100%',
       }}
     >
-      {title && (
+      {title && !pickerOnly && (
         <Typography color="fg-3" sx={{ mb: '0.625rem' }}>
           {title}
         </Typography>
       )}
       <Box ref={inputRef} sx={{ ...amountBoxSx, p: '1.25rem', width: '100%' }}>
         <AmountInputRow
+          label={
+            pickerOnly ? (
+              <Typography variant="h5" color="fg-2">
+                {title}
+              </Typography>
+            ) : undefined
+          }
           value={value}
           loading={loading}
           disabled={disabled}
@@ -627,28 +637,30 @@ export const SwitchAssetInput = ({
           </BasicModal>
         </AmountInputRow>
 
-        <AmountBalanceRow
-          usdValue={usdValue}
-          loading={loading}
-          balance={showBalance ? selectedAsset.balance : undefined}
-          balanceLabel={<Trans>{balanceTitle || 'Balance'}</Trans>}
-          showControls={!disableInput}
-          disabled={disabled}
-          maxDisabled={
-            Number(selectedAsset.balance) === 0 ||
-            Number(value) === Number(forcedMaxValue) ||
-            Number(value) === Number(selectedAsset.balance) ||
-            (!!forcedMaxValue && Number(selectedAsset.balance) < Number(forcedMaxValue))
-          }
-          onPercent={(fraction) => {
-            const maxBase = forcedMaxValue || selectedAsset.balance || '0';
-            const next = valueToBigNumber(maxBase).multipliedBy(fraction).toString();
-            onChange && onChange(next);
-          }}
-          onMax={() => {
-            onChange && onChange(forcedMaxValue || '-1');
-          }}
-        />
+        {!pickerOnly && (
+          <AmountBalanceRow
+            usdValue={usdValue}
+            loading={loading}
+            balance={showBalance ? selectedAsset.balance : undefined}
+            balanceLabel={<Trans>{balanceTitle || 'Balance'}</Trans>}
+            showControls={!disableInput}
+            disabled={disabled}
+            maxDisabled={
+              Number(selectedAsset.balance) === 0 ||
+              Number(value) === Number(forcedMaxValue) ||
+              Number(value) === Number(selectedAsset.balance) ||
+              (!!forcedMaxValue && Number(selectedAsset.balance) < Number(forcedMaxValue))
+            }
+            onPercent={(fraction) => {
+              const maxBase = forcedMaxValue || selectedAsset.balance || '0';
+              const next = valueToBigNumber(maxBase).multipliedBy(fraction).toString();
+              onChange && onChange(next);
+            }}
+            onMax={() => {
+              onChange && onChange(forcedMaxValue || '-1');
+            }}
+          />
+        )}
       </Box>
     </Box>
   );

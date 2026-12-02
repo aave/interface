@@ -18,6 +18,7 @@ import {
   SwapType,
   TokenType,
 } from '../types';
+import { LeverageInputs } from './LeverageInputs';
 import { LimitOrderInputs } from './LimitOrderInputs';
 import { MarketOrderInputs } from './MarketOrderInputs';
 
@@ -721,7 +722,11 @@ export const SwapInputs = ({
     onSwitchReserves,
   };
 
-  if (state.orderType === OrderType.MARKET) {
+  if (params.swapType === SwapType.Leverage) {
+    return (
+      <LeverageInputs params={params} state={state} swapState={swapState} setState={setState} />
+    );
+  } else if (state.orderType === OrderType.MARKET) {
     return (
       <MarketOrderInputs
         params={params}
