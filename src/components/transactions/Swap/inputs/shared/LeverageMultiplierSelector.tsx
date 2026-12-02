@@ -16,6 +16,26 @@ const usableMax = (maxSafeMultiplier: number) =>
 
 const formatMultiplier = (value: number) => `${value.toFixed(2)}x`;
 
+const SelectorTitle = () => (
+  <Typography variant="h5" color="fg-2">
+    <Trans>Target leverage</Trans>
+  </Typography>
+);
+
+// Same height as the loaded selector (slider 34px, presets 28px), so nothing moves when the range arrives.
+const SelectorSkeleton = () => (
+  <Box sx={{ mb: 4 }} data-cy="leverageMultiplierSkeleton">
+    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <SelectorTitle />
+      <Skeleton variant="rectangular" width={88} height={16} sx={{ borderRadius: '4px' }} />
+    </Box>
+    <Box sx={{ height: 34, display: 'flex', alignItems: 'center', px: 2 }}>
+      <Skeleton variant="rectangular" width="100%" height={4} sx={{ borderRadius: '2px' }} />
+    </Box>
+    <Skeleton variant="rectangular" height={28} sx={{ borderRadius: '4px' }} />
+  </Box>
+);
+
 /**
  * Picks the target multiplier of the whole position. The range comes from the latest leverage
  * quote and is kept through a failed one; at or below the current multiplier nothing is chosen.
@@ -27,7 +47,8 @@ export const LeverageMultiplierSelector = ({
   state: SwapState;
   setState: Dispatch<Partial<SwapState>>;
 }) => {
-  const quoted = isBackendRates(state.swapRate) ? state.swapRate.leverage : undefined;
+  const rates = isBackendRates(state.swapRate) ? state.swapRate : undefined;
+  const quoted = rates?.leverage;
   const range = state.leverageRange;
   const chosen = state.leverageMultiplier;
 
@@ -71,9 +92,11 @@ export const LeverageMultiplierSelector = ({
   };
 
   if (!range) {
-    return state.ratesLoading ? (
-      <Skeleton variant="rectangular" height={72} sx={{ borderRadius: '4px', mb: 4 }} />
-    ) : null;
+    // A quote for the current debt asset that landed but isn't read into the range yet.
+    const landing =
+      !!quoted &&
+      rates?.destToken.toLowerCase() === state.destinationToken.underlyingAddress.toLowerCase();
+    return !state.error && (state.ratesLoading || landing) ? <SelectorSkeleton /> : null;
   }
 
   const cannotLeverage = range.max <= Math.max(1, range.min);
@@ -82,9 +105,7 @@ export const LeverageMultiplierSelector = ({
   return (
     <Box sx={{ mb: 4 }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Typography variant="h5" color="fg-2">
-          <Trans>Target leverage</Trans>
-        </Typography>
+        <SelectorTitle />
         <Typography variant="h5" color="fg-1" data-cy="leverageMultiplierValue">
           {formatMultiplier(range.min)}
           {' → '}

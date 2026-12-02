@@ -342,6 +342,10 @@ msgstr "{0} Balance{1}"
 msgid "Supply {symbol}"
 msgstr "Supply {symbol}"
 
+#: src/components/transactions/Swap/details/LeverageDetails.tsx
+msgid "Borrowing"
+msgstr "Borrowing"
+
 #: src/components/transactions/Swap/modals/request/DebtSwapModalContent.tsx
 msgid "Debt sent"
 msgstr "Debt sent"
@@ -511,6 +515,7 @@ msgid "All transactions"
 msgstr "All transactions"
 
 #: src/components/transactions/Repay/RepayTypeSelector.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
@@ -2445,6 +2450,10 @@ msgstr "I confirm the swap knowing that I could lose up to <0>{0}%</0> on this s
 msgid "Covered debt"
 msgstr "Covered debt"
 
+#: src/components/transactions/Swap/inputs/LeverageInputs.tsx
+msgid "Debt asset"
+msgstr "Debt asset"
+
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
 msgid "Safety of your deposited collateral against the borrowed assets and its underlying value."
 msgstr "Safety of your deposited collateral against the borrowed assets and its underlying value."
@@ -3863,6 +3872,10 @@ msgstr "Received Successfully"
 #: src/modules/sGho/SGhoSavingsRate.tsx
 msgid "Savings Rate"
 msgstr "Savings Rate"
+
+#: src/components/transactions/Swap/details/LeverageDetails.tsx
+msgid "Buying"
+msgstr "Buying"
 
 #: src/modules/faucet/FaucetAssetsList.tsx
 msgid "Test Assets"
