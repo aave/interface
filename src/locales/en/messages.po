@@ -61,6 +61,7 @@ msgid "Estimated time"
 msgstr "Estimated time"
 
 #: src/layouts/AppHeader.tsx
+#: src/layouts/components/TestNetModeSwitcher.tsx
 msgid "Test Mode"
 msgstr "Test Mode"
 
