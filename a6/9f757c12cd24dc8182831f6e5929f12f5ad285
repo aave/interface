@@ -1,0 +1,19 @@
+src/layouts/MobileMenu.tsx
+  s_c3f9b38f7e8483::t_04129025bf4e9f 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a69f757c12cd24dc8182831f6e5929f12f5ad285",
+  "prompts": {},
+  "sessions": {
+    "s_c3f9b38f7e8483": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cb6c934-7779-4a0c-a123-058dafbe4128",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christophe Roberge <robergesoftware@gmail.com>"
+    }
+  }
+}
