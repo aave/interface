@@ -1,14 +1,18 @@
 import type {
+  SwapActivity,
   UserBorrowTransaction,
   UserLiquidationCallTransaction,
   UserRepayTransaction,
   UserSupplyTransaction,
-  UserTransactionItem,
+  UserTransactionItem as SdkUserTransactionItem,
   UserUsageAsCollateralTransaction,
   UserWithdrawTransaction,
 } from '@aave/graphql';
 import { OrderStatus } from '@cowprotocol/cow-sdk';
 import { SwapType } from 'src/components/transactions/Swap/types';
+
+// Swap activities become CoW swap rows before they reach the history list.
+export type UserTransactionItem = Exclude<SdkUserTransactionItem, SwapActivity>;
 
 export enum ActionName {
   UserSupplyTransaction,
@@ -275,7 +279,6 @@ export type {
   UserLiquidationCallTransaction,
   UserRepayTransaction,
   UserSupplyTransaction,
-  UserTransactionItem,
   UserUsageAsCollateralTransaction,
   UserWithdrawTransaction,
 } from '@aave/graphql';

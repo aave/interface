@@ -1,4 +1,12 @@
-import type { OrderOperation, OrderStatus as BackendOrderStatus } from '@aave/react';
+import { API_ETH_MOCK_ADDRESS } from '@aave/contract-helpers';
+import type {
+  OrderOperation,
+  OrderStatus as BackendOrderStatus,
+  PositionAmount,
+  SwapActivity,
+  SwapCurrency,
+  UserTransactionItem,
+} from '@aave/react';
 import { OrderStatus } from '@cowprotocol/cow-sdk';
 import { SwapType } from 'src/components/transactions/Swap/types';
 
@@ -57,6 +65,82 @@ type TokenInfo = {
   name: string;
   decimals: number;
   isAToken?: boolean;
+};
+
+export const isSwapActivity = (item: UserTransactionItem): item is SwapActivity =>
+  item.__typename.endsWith('Activity');
+
+/** The CoW order uid that ends an order's explorer link. */
+export const cowUidOf = (explorerUrl: string) =>
+  explorerUrl.replace(/\/+$/, '').split('/').pop()?.toLowerCase() ?? '';
+
+const ACTIVITY_STATUS: Record<SwapActivity['status'], OrderStatus> = {
+  FULFILLED: OrderStatus.FULFILLED,
+  CANCELLED: OrderStatus.CANCELLED,
+  EXPIRED: OrderStatus.EXPIRED,
+};
+
+export const activityStatusOf = (activity: SwapActivity) => ACTIVITY_STATUS[activity.status];
+
+const reserveLeg = (position: PositionAmount) => ({
+  token: {
+    address: position.reserve.underlyingToken.address,
+    symbol: position.reserve.underlyingToken.symbol,
+    name: position.reserve.underlyingToken.name,
+    decimals: position.reserve.underlyingToken.decimals,
+  },
+  amount: position.amount.amount.raw,
+});
+
+const currencyLeg = (currency: SwapCurrency, raw: string) => ({
+  token: {
+    address: currency.__typename === 'Currency' ? currency.address : API_ETH_MOCK_ADDRESS,
+    symbol: currency.symbol,
+    name: currency.name,
+    decimals: currency.decimals,
+  },
+  amount: raw,
+});
+
+/** Source and destination legs of a past swap, in the same order as `tradedAmountsOf`. */
+export const swapActivityLegsOf = (activity: SwapActivity) => {
+  switch (activity.__typename) {
+    case 'TokenSwapActivity':
+      return {
+        src: currencyLeg(activity.sellCurrency, activity.sell.amount.raw),
+        dest: currencyLeg(activity.buyCurrency, activity.buy.amount.raw),
+      };
+    case 'SupplySwapActivity':
+      return { src: reserveLeg(activity.sell), dest: reserveLeg(activity.buy) };
+    case 'WithdrawSwapActivity':
+      return {
+        src: reserveLeg(activity.withdraw),
+        dest: currencyLeg(activity.buyCurrency, activity.buy.amount.raw),
+      };
+    case 'BorrowSwapActivity':
+      return { src: reserveLeg(activity.buy), dest: reserveLeg(activity.sell) };
+    case 'RepayWithSupplyActivity':
+      return { src: reserveLeg(activity.supply), dest: reserveLeg(activity.repay) };
+    case 'LeverageActivity':
+      return { src: reserveLeg(activity.debt), dest: reserveLeg(activity.leverageCollateral) };
+  }
+};
+
+export const swapTypeOfActivity = (activity: SwapActivity): SwapType => {
+  switch (activity.__typename) {
+    case 'TokenSwapActivity':
+      return SwapType.Swap;
+    case 'SupplySwapActivity':
+      return SwapType.CollateralSwap;
+    case 'WithdrawSwapActivity':
+      return SwapType.WithdrawAndSwap;
+    case 'BorrowSwapActivity':
+      return SwapType.DebtSwap;
+    case 'RepayWithSupplyActivity':
+      return SwapType.RepayWithCollateral;
+    case 'LeverageActivity':
+      return SwapType.Leverage;
+  }
 };
 
 export type CowAdapterEntry = {
