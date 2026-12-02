@@ -3233,6 +3233,10 @@ msgstr "User is trying to borrow multiple assets including a siloed one"
 msgid "Please connect your wallet to get free testnet assets."
 msgstr "Please connect your wallet to get free testnet assets."
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "The quote expired before the order was placed. Getting a new quote."
+msgstr "The quote expired before the order was placed. Getting a new quote."
+
 #: src/components/transactions/TxActionsWrapper.tsx
 msgid "Approve Confirmed"
 msgstr "Approve Confirmed"

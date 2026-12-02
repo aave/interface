@@ -24,8 +24,15 @@ const validationCause = (error: unknown): string | undefined => {
 
 export const isBackendValidationError = (error: unknown) => validationCause(error) !== undefined;
 
+/** The quote moved or expired before the order was placed: a fresh quote fixes it. */
+export const isStaleQuoteError = (error: unknown) =>
+  validationCause(error) === 'QuoteExpiredError' ||
+  (error instanceof Error && /quote again/i.test(error.message));
+
 const convertBackendOrderError = ({ rawError, message }: SwapError): ReactNode | undefined => {
   switch (validationCause(rawError)) {
+    case 'QuoteExpiredError':
+      return <Trans>The quote expired before the order was placed. Getting a new quote.</Trans>;
     case 'AmountTooSmallError':
       return <Trans>This amount is too small to cover swap fees.</Trans>;
     case 'InsufficientLiquidityError':
