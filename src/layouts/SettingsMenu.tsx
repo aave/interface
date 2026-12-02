@@ -6,9 +6,11 @@ import { useModalContext } from 'src/hooks/useModal';
 import { DEFAULT_LOCALE } from 'src/libs/LanguageProvider';
 import { useRootStore } from 'src/store/root';
 import { SETTINGS } from 'src/utils/events';
+import { PROD_ENV } from 'src/utils/marketsAndNetworksConfig';
 
 import { LanguageListItem, LanguagesList } from './components/LanguageSwitcher';
 import { ShieldSwitcher } from './components/ShieldSwitcher';
+import { TestNetModeSwitcher } from './components/TestNetModeSwitcher';
 import { ThemeListItem, ThemesList } from './components/ThemeSwitcher';
 
 export const LANG_MAP = {
@@ -77,6 +79,7 @@ export function SettingsMenu() {
 
       <Menu {...MENU_PROPS} anchorEl={anchorEl} open={view === 'settings'} onClose={handleClose}>
         <ShieldSwitcher component={MenuItem} />
+        {PROD_ENV && <TestNetModeSwitcher component={MenuItem} />}
         <LanguageListItem onClick={handleLanguageClick} component={MenuItem} />
         <ThemeListItem onClick={() => setView('themes')} component={MenuItem} />
 
