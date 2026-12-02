@@ -117,6 +117,15 @@ type NextPageWithLayout = NextPage & {
   getLayout?: (page: React.ReactElement) => React.ReactNode;
 };
 
+// The SDK fetches with credentials: 'omit', so Vercel's login cookie never reached the proxy.
+if (typeof window !== 'undefined') {
+  const browserFetch = window.fetch.bind(window);
+  window.fetch = (input, init) =>
+    String(input).includes('/v3-staging-graphql/')
+      ? browserFetch(input, { ...init, credentials: 'same-origin' })
+      : browserFetch(input, init);
+}
+
 export const client = AaveClient.create({
   environment: {
     ...staging,
