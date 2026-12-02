@@ -117,7 +117,15 @@ type NextPageWithLayout = NextPage & {
   getLayout?: (page: React.ReactElement) => React.ReactNode;
 };
 
-export const client = AaveClient.create({ environment: staging });
+export const client = AaveClient.create({
+  environment: {
+    ...staging,
+    backend:
+      typeof window === 'undefined'
+        ? staging.backend
+        : `${window.location.origin}/v3-staging-graphql/`,
+  },
+});
 
 interface MyAppProps extends AppProps {
   emotionCache?: EmotionCache;

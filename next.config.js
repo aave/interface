@@ -52,6 +52,15 @@ module.exports = withSentryConfig(
     ...(process.env.STATIC_EXPORT === 'true' ? { output: 'export' } : {}),
     trailingSlash: true,
     pageExtensions,
+    // V3 staging sends no CORS header, so the preview reaches it through its own origin.
+    async rewrites() {
+      return [
+        {
+          source: '/v3-staging-graphql/',
+          destination: 'https://api.v3.staging.aave.com/graphql',
+        },
+      ];
+    },
     // NOTE: Needed for SAFE testing locally
     // async headers() {
     //   return [
