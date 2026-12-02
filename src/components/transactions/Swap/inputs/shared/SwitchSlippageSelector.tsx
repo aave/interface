@@ -217,6 +217,8 @@ export const SwitchSlippageSelector = ({
         id="switch-slippage-selector-button"
         sx={{
           opacity: 0.85,
+          // The theme's 36px button height would make this row taller than its text
+          height: 'auto',
           py: 1,
           px: 1,
           minWidth: 0,

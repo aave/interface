@@ -26,7 +26,7 @@ export const LeverageInputs = ({
   setState: Dispatch<Partial<SwapState>>;
 }) => (
   <>
-    <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: '0.5rem' }}>
+    <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: -2, mb: '0.5rem' }}>
       <SwitchSlippageSelector
         slippageValidation={state.slippageValidation}
         slippage={state.slippage}

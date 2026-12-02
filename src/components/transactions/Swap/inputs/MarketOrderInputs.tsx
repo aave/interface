@@ -36,6 +36,7 @@ export const MarketOrderInputs = ({
           justifyContent:
             params.inputInputTitle || swapState.showNetworkSelector ? 'space-between' : 'flex-end',
           alignItems: 'center',
+          mt: -2,
           mb: '0.5rem',
         }}
       >
