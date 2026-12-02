@@ -3,7 +3,6 @@ import { normalize } from '@aave/math-utils';
 import { OrderId, useAaveClient } from '@aave/react';
 import { Trans } from '@lingui/macro';
 import { CircularProgress, Typography } from '@mui/material';
-import { BigNumber } from 'ethers';
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { DarkTooltip } from 'src/components/infoTooltips/DarkTooltip';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
@@ -106,6 +105,7 @@ export type SwapTxSuccessViewProps = {
   resultScreenTokensFromTitle?: ReactNode;
   resultScreenTokensToTitle?: ReactNode;
   resultScreenTitleItems?: ReactNode;
+  resultScreenSuccessDescription?: ReactNode;
   invalidateAppState: () => void;
   /**
    * Showcase/dev only: pins the CoW order result and skips order tracking and polling.
@@ -176,6 +176,7 @@ export const SwapResultView = ({
       resultScreenTokensFromTitle={params.resultScreenTokensFromTitle}
       resultScreenTokensToTitle={params.resultScreenTokensToTitle}
       resultScreenTitleItems={params.resultScreenTitleItems}
+      resultScreenSuccessDescription={params.resultScreenSuccessDescription}
       trackingHandlers={trackingHandlers}
     />
   );
@@ -201,6 +202,7 @@ export const SwapTxSuccessView = ({
   resultScreenTokensFromTitle,
   resultScreenTokensToTitle,
   resultScreenTitleItems,
+  resultScreenSuccessDescription,
   invalidateAppState,
   previewOrder,
   trackingHandlers,
@@ -212,7 +214,11 @@ export const SwapTxSuccessView = ({
 
   // Do polling each 10 seconds until the order get's filled
   const [orderStatus, setOrderStatus] = useState<OrderResultStatus>(previewOrder?.status ?? 'open');
-  const [surplus, setSurplus] = useState<bigint | undefined>(previewOrder?.surplus);
+  const [surplus, setSurplus] = useState<{ amount: bigint; inSellToken: boolean } | undefined>(
+    previewOrder?.surplus !== undefined
+      ? { amount: previewOrder.surplus, inSellToken: isInvertedSwap }
+      : undefined
+  );
   const [inAmount, setInAmount] = useState<string>(!isInvertedSwap ? amount : outAmount);
   const [outFinalAmount, setOutFinalAmount] = useState<string>(
     !isInvertedSwap ? outAmount : amount
@@ -236,29 +242,29 @@ export const SwapTxSuccessView = ({
 
   // Poll the order status for UI updates
   const interval = useRef<NodeJS.Timeout | null>(null);
-  const onFilled = (executedSellAmount: string, executedBuyAmount: string) => {
+  const onFilled = (
+    executedSellAmount: string,
+    executedBuyAmount: string,
+    returnedSellAmount?: string
+  ) => {
     setOrderStatus('succeed');
+    // Leverage borrows, and repay with collateral withdraws, the order's full sell amount; the unsold part goes to the wallet.
+    const drawnSell = normalize(
+      (BigInt(executedSellAmount) + BigInt(returnedSellAmount ?? 0)).toString(),
+      sellDecimals
+    );
+    // A sell order spends its whole sell amount and a buy order gets exactly its buy amount, so only one side can beat its limit.
+    const extraBuy = BigInt(executedBuyAmount) - parseUnits(outAmount, buyDecimals);
+    const unspentSell = parseUnits(amount, sellDecimals) - BigInt(executedSellAmount);
     setSurplus(
-      BigNumber.from(isInvertedSwap ? executedSellAmount : executedBuyAmount)
-        .sub(
-          BigNumber.from(
-            !isInvertedSwap
-              ? parseUnits(outAmount, buyDecimals)
-              : parseUnits(inAmount, sellDecimals)
-          )
-        )
-        .toBigInt()
+      extraBuy > BigInt(0)
+        ? { amount: extraBuy, inSellToken: false }
+        : unspentSell > BigInt(0)
+        ? { amount: unspentSell, inSellToken: true }
+        : undefined
     );
-    setOutFinalAmount(
-      !isInvertedSwap
-        ? normalize(executedBuyAmount, buyDecimals)
-        : normalize(executedSellAmount, sellDecimals)
-    );
-    setInAmount(
-      !isInvertedSwap
-        ? normalize(executedSellAmount, sellDecimals)
-        : normalize(executedBuyAmount, buyDecimals)
-    );
+    setOutFinalAmount(!isInvertedSwap ? normalize(executedBuyAmount, buyDecimals) : drawnSell);
+    setInAmount(!isInvertedSwap ? drawnSell : normalize(executedBuyAmount, buyDecimals));
     if (interval.current) {
       clearInterval(interval.current);
     }
@@ -284,7 +290,7 @@ export const SwapTxSuccessView = ({
       setBackendExplorerUrl(order.explorerUrl);
       const traded = tradedAmountsOf(order.operation);
       if (order.__typename === 'OrderFulfilled' && traded) {
-        onFilled(traded.sell, traded.buy);
+        onFilled(traded.sell, traded.buy, traded.returned);
       } else if (order.__typename === 'OrderCancelled' || order.__typename === 'OrderExpired') {
         onClosed(order.__typename === 'OrderExpired' ? 'expired' : 'failed');
       }
@@ -334,8 +340,10 @@ export const SwapTxSuccessView = ({
     (status === 'pending' && !isNativeToken(symbol));
 
   const surplusFormatted = surplus
-    ? Number(normalize(surplus.toString(), isInvertedSwap ? sellDecimals : buyDecimals))
+    ? Number(normalize(surplus.amount.toString(), surplus.inSellToken ? sellDecimals : buyDecimals))
     : undefined;
+  // An inverted swap sells its destination token.
+  const surplusSymbol = surplus?.inSellToken === isInvertedSwap ? outSymbol : symbol;
 
   const titleItems = resultScreenTitleItems || <Trans>tokens</Trans>;
 
@@ -375,7 +383,9 @@ export const SwapTxSuccessView = ({
         status === 'pending' ? (
           <Trans>You&apos;ve successfully submitted an order.</Trans>
         ) : status === 'success' ? (
-          <Trans>You&apos;ve successfully swapped {titleItems}.</Trans>
+          resultScreenSuccessDescription ?? (
+            <Trans>You&apos;ve successfully swapped {titleItems}.</Trans>
+          )
         ) : (
           <Trans>The order couldn&apos;t be filled.</Trans>
         )
@@ -417,7 +427,7 @@ export const SwapTxSuccessView = ({
                 color="fg-1"
                 component="span"
               />{' '}
-              {outSymbol}
+              {surplusSymbol}
             </span>
           </TxResultRow>
         )}

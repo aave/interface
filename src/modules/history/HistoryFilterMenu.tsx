@@ -25,6 +25,7 @@ const filterLabels: Record<FilterOptions, React.ReactNode> = {
   [FilterOptions.DEBT_SWAP]: <Trans>Debt Swap</Trans>,
   [FilterOptions.REPAY_WITH_COLLATERAL]: <Trans>Repay with Collateral</Trans>,
   [FilterOptions.WITHDRAW_AND_SWAP]: <Trans>Withdraw and Swap</Trans>,
+  [FilterOptions.LEVERAGE]: <Trans>Leverage</Trans>,
 };
 
 const filterOptions = Object.keys(FilterOptions)

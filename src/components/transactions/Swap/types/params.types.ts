@@ -80,6 +80,8 @@ export type TokensSwapParams = {
   resultScreenTokensToTitle?: ReactNode;
   /** Label for the title items in the result screen. */
   resultScreenTitleItems?: ReactNode;
+  /** Replaces the result screen's "successfully swapped" line. */
+  resultScreenSuccessDescription?: ReactNode;
 };
 
 export const isProtocolSwapParams = (params: SwapParams): params is ProtocolSwapParams => {

@@ -81,7 +81,9 @@ export const LeverageModalContent = ({ underlyingAsset }: { underlyingAsset: str
     destinationReserve: findUserReserve(defaultDebtToken?.underlyingAddress),
     resultScreenTokensFromTitle: <Trans>Collateral added</Trans>,
     resultScreenTokensToTitle: <Trans>Debt drawn</Trans>,
-    resultScreenTitleItems: <Trans>position</Trans>,
+    resultScreenSuccessDescription: (
+      <Trans>You&apos;ve successfully leveraged your position.</Trans>
+    ),
 
     inputInputTitleSell: 'Supply',
     outputInputTitleSell: 'Borrow',

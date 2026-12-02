@@ -1619,6 +1619,8 @@ msgstr "These assets are temporarily restricted. Supplying and borrowing are una
 #: src/components/transactions/Swap/details/LeverageDetails.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+#: src/modules/history/actions/ActionDetails.tsx
+#: src/modules/history/HistoryFilterMenu.tsx
 msgid "Leverage"
 msgstr "Leverage"
 
@@ -3337,10 +3339,6 @@ msgstr "Liquidated collateral"
 msgid "dashboard"
 msgstr "dashboard"
 
-#: src/components/transactions/Swap/modals/request/LeverageModalContent.tsx
-msgid "position"
-msgstr "position"
-
 #: src/components/transactions/Borrow/BorrowActions.tsx
 msgid "Borrowing {symbol}"
 msgstr "Borrowing {symbol}"
@@ -4605,6 +4603,10 @@ msgstr "Your {networkName} wallet is empty. Get free test {0} at"
 #: src/components/transactions/Warnings/AAVEWarning.tsx
 msgid "tokens, please go to the"
 msgstr "tokens, please go to the"
+
+#: src/components/transactions/Swap/modals/request/LeverageModalContent.tsx
+msgid "You've successfully leveraged your position."
+msgstr "You've successfully leveraged your position."
 
 #: src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
 msgid "and withdrawn"

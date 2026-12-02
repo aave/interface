@@ -27,6 +27,7 @@ export enum ActionName {
   DebtSwap,
   RepayWithCollateral,
   WithdrawAndSwap,
+  Leverage,
 }
 export type TransactionHistoryItem<T = unknown> = {
   id: string;
@@ -73,6 +74,7 @@ export type SwapActionFields = {
   [ActionName.DebtSwap]: CowSwapSubset | ParaswapSubset;
   [ActionName.RepayWithCollateral]: CowSwapSubset | ParaswapSubset;
   [ActionName.WithdrawAndSwap]: CowSwapSubset | ParaswapSubset;
+  [ActionName.Leverage]: CowSwapSubset;
 };
 
 export const isParaswapSubset = (
@@ -94,7 +96,8 @@ export type TransactionHistoryItemUnion =
   | TransactionHistoryItem<SwapActionFields[ActionName.CollateralSwap]>
   | TransactionHistoryItem<SwapActionFields[ActionName.DebtSwap]>
   | TransactionHistoryItem<SwapActionFields[ActionName.RepayWithCollateral]>
-  | TransactionHistoryItem<SwapActionFields[ActionName.WithdrawAndSwap]>;
+  | TransactionHistoryItem<SwapActionFields[ActionName.WithdrawAndSwap]>
+  | TransactionHistoryItem<SwapActionFields[ActionName.Leverage]>;
 
 export const transactionHistoryItemTypeToSwapType = (type: ActionName): SwapType | undefined => {
   switch (type) {
@@ -108,6 +111,8 @@ export const transactionHistoryItemTypeToSwapType = (type: ActionName): SwapType
       return SwapType.RepayWithCollateral;
     case ActionName.WithdrawAndSwap:
       return SwapType.WithdrawAndSwap;
+    case ActionName.Leverage:
+      return SwapType.Leverage;
     default:
       return undefined;
   }
@@ -127,6 +132,8 @@ export const swapTypeToTransactionHistoryItemType = (
       return ActionName.RepayWithCollateral;
     case SwapType.WithdrawAndSwap:
       return ActionName.WithdrawAndSwap;
+    case SwapType.Leverage:
+      return ActionName.Leverage;
     default:
       return undefined;
   }
@@ -144,14 +151,16 @@ export const isSwapTransaction = (
   | TransactionHistoryItem<SwapActionFields[ActionName.CollateralSwap]>
   | TransactionHistoryItem<SwapActionFields[ActionName.DebtSwap]>
   | TransactionHistoryItem<SwapActionFields[ActionName.RepayWithCollateral]>
-  | TransactionHistoryItem<SwapActionFields[ActionName.WithdrawAndSwap]> => {
+  | TransactionHistoryItem<SwapActionFields[ActionName.WithdrawAndSwap]>
+  | TransactionHistoryItem<SwapActionFields[ActionName.Leverage]> => {
   return (
     'action' in txn &&
     (txn.action === ActionName.Swap ||
       txn.action === ActionName.CollateralSwap ||
       txn.action === ActionName.DebtSwap ||
       txn.action === ActionName.RepayWithCollateral ||
-      txn.action === ActionName.WithdrawAndSwap) &&
+      txn.action === ActionName.WithdrawAndSwap ||
+      txn.action === ActionName.Leverage) &&
     (isCowSwapSubset(txn) || isParaswapSubset(txn))
   );
 };
@@ -216,7 +225,8 @@ export const hasSrcOrDestToken = (txn: TransactionHistoryItemUnion): boolean => 
       txn.action === ActionName.CollateralSwap ||
       txn.action === ActionName.DebtSwap ||
       txn.action === ActionName.RepayWithCollateral ||
-      txn.action === ActionName.WithdrawAndSwap)
+      txn.action === ActionName.WithdrawAndSwap ||
+      txn.action === ActionName.Leverage)
   );
 };
 
@@ -234,6 +244,7 @@ export enum FilterOptions {
   DEBT_SWAP,
   REPAY_WITH_COLLATERAL,
   WITHDRAW_AND_SWAP,
+  LEVERAGE,
 }
 
 export interface HistoryFilters {
@@ -265,6 +276,8 @@ export const actionFilterMap = (action: ActionName): number => {
       return FilterOptions.REPAY_WITH_COLLATERAL;
     case ActionName.WithdrawAndSwap:
       return FilterOptions.WITHDRAW_AND_SWAP;
+    case ActionName.Leverage:
+      return FilterOptions.LEVERAGE;
   }
 };
 
