@@ -407,7 +407,7 @@ packages:
         optional: true
 
   '@aave/client@file:vendor/aave-sdk/aave-client-0.12.0.tgz':
-    resolution: {integrity: sha512-iO1LLqm4p4+QM/mKcD4cKXlgeBLvuBGmX8HoUyV/h/f4sB0u5XT5tSSNHiEWtHTdsCUP5MMn5VYpQ5ll9quq0g==, tarball: file:vendor/aave-sdk/aave-client-0.12.0.tgz}
+    resolution: {integrity: sha512-LFYx2XUkXLj34Uw8z61XysRCec2d7A8LZErdWGPty9yv8Pacu7G6J02MnAxdSQu449KHyFf789Bl67tvZKcpVA==, tarball: file:vendor/aave-sdk/aave-client-0.12.0.tgz}
     version: 0.12.0
     peerDependencies:
       '@privy-io/server-auth': ^1.32.5
@@ -443,7 +443,7 @@ packages:
     resolution: {integrity: sha512-kMldPrDNPSYCfBKBKzweQxjv2jKDmiYS0AiEjGqV6kxPVz/R+S9ckiBby2r7gNshORwlbqg6YfAJOKkYnsxSmw==}
 
   '@aave/graphql@file:vendor/aave-sdk/aave-graphql-0.13.0.tgz':
-    resolution: {integrity: sha512-PCtiB1h9tcK2FWgeCJqKhyfeMQ2gEMYOe3vMR0l3H+bOZfG6w/ak2hqUezqMEbulR5FPRYGkNDMqjs49vdwFcg==, tarball: file:vendor/aave-sdk/aave-graphql-0.13.0.tgz}
+    resolution: {integrity: sha512-yOIUcuEZbXNdQLxbd6iuUGjSs8OUL1VHydyKMomqlev/UEIDaIhDIckYR5m1Lcv0SRt6Rrc9zTQizOXQPWrtpQ==, tarball: file:vendor/aave-sdk/aave-graphql-0.13.0.tgz}
     version: 0.13.0
 
   '@aave/math-utils@1.38.0':
@@ -453,7 +453,7 @@ packages:
       tslib: ^2.4.x
 
   '@aave/react@file:vendor/aave-sdk/aave-react-0.10.0.tgz':
-    resolution: {integrity: sha512-xiWLEQD4vMDPbdW+s9blcRi3fX88fKG6F8wlPfmAjYo+Ix1Qu590cqRc3L3BZXCE+2ArzztuhKlRk6tuBau3wA==, tarball: file:vendor/aave-sdk/aave-react-0.10.0.tgz}
+    resolution: {integrity: sha512-MBjOlpPAzGK7rQD08Gf5pfhTlM+0jadyPxUUb7nydKdZsH7f80FMHsQbv+iXQWZAxssfJ03t/82QTahJF2aR6Q==, tarball: file:vendor/aave-sdk/aave-react-0.10.0.tgz}
     version: 0.10.0
     peerDependencies:
       '@privy-io/react-auth': ^2.20.0
@@ -11492,7 +11492,7 @@ snapshots:
       '@types/node': 20.5.1
       chalk: 4.1.2
       cosmiconfig: 8.3.6(typescript@5.9.3)
-      cosmiconfig-typescript-loader: 4.4.0(@types/node@20.5.1)(cosmiconfig@8.3.6(typescript@5.9.3))(ts-node@10.9.2(@types/node@20.5.1)(typescript@5.9.3))(typescript@5.9.3)
+      cosmiconfig-typescript-loader: 4.4.0(@types/node@20.5.1)(cosmiconfig@8.3.6(typescript@5.9.3))(ts-node@10.9.2(@types/node@26.1.1)(typescript@5.9.3))(typescript@5.9.3)
       lodash.isplainobject: 4.0.6
       lodash.merge: 4.6.2
       lodash.uniq: 4.5.0
@@ -17645,7 +17645,7 @@ snapshots:
 
   core-util-is@1.0.3: {}
 
-  cosmiconfig-typescript-loader@4.4.0(@types/node@20.5.1)(cosmiconfig@8.3.6(typescript@5.9.3))(ts-node@10.9.2(@types/node@20.5.1)(typescript@5.9.3))(typescript@5.9.3):
+  cosmiconfig-typescript-loader@4.4.0(@types/node@20.5.1)(cosmiconfig@8.3.6(typescript@5.9.3))(ts-node@10.9.2(@types/node@26.1.1)(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
       '@types/node': 20.5.1
       cosmiconfig: 8.3.6(typescript@5.9.3)
