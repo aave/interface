@@ -102,6 +102,7 @@ const swapActivityToHistoryItem = (activity: SwapActivity): TransactionHistoryIt
     chainId: activity.chain.chainId,
     viaBackend: true,
     explorerUrl: activity.explorerUrl,
+    settlementTxHash: activity.settlementTxHash ?? undefined,
   };
 };
 

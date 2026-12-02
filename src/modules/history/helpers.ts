@@ -165,38 +165,83 @@ const groupDateFormatter = new Intl.DateTimeFormat(undefined, {
   day: 'numeric',
 });
 
+export interface HistoryRow {
+  id: string;
+  transaction: TransactionHistoryItemUnion;
+  /** Supply, Borrow, Repay... rows emitted by this swap's settlement transaction. */
+  legs: TransactionHistoryItemUnion[];
+}
+
 export interface TransactionDateGroup {
   date: string;
   /** Newest transaction in the group, for ordering the groups themselves. */
   latest: number;
-  rows: { id: string; transaction: TransactionHistoryItemUnion }[];
+  rows: HistoryRow[];
 }
 
+const NO_LEGS: TransactionHistoryItemUnion[] = [];
+
+const settlementTxHashOf = (transaction: TransactionHistoryItemUnion) => {
+  if (!isSwapTransaction(transaction)) return undefined;
+  const hash = isCowSwapSubset(transaction) ? transaction.settlementTxHash : transaction.txHash;
+  return hash ? hash.toLowerCase() : undefined;
+};
+
+const sdkTxHashOf = (transaction: TransactionHistoryItemUnion) =>
+  isSDKTransaction(transaction) && 'txHash' in transaction && transaction.txHash
+    ? transaction.txHash.toLowerCase()
+    : undefined;
+
 /**
- * Groups transactions under their formatted day, newest day first. Ordering is done on the raw
+ * Moves the SDK rows a swap's settlement emitted (an adapter's Supply, Borrow, Repay...) under
+ * that swap, so a position swap reads as one row. Works on the whole loaded list: a page boundary
+ * can split a swap from its legs, and they rejoin once the next page lands.
+ */
+export const foldSwapLegs = (transactions: TransactionHistoryItemUnion[]): HistoryRow[] => {
+  const swapHashes = new Set<string>();
+  transactions.forEach((transaction) => {
+    const hash = settlementTxHashOf(transaction);
+    if (hash) swapHashes.add(hash);
+  });
+
+  const legsByHash = new Map<string, TransactionHistoryItemUnion[]>();
+  const parents: TransactionHistoryItemUnion[] = [];
+  transactions.forEach((transaction) => {
+    const hash = sdkTxHashOf(transaction);
+    if (hash && swapHashes.has(hash)) {
+      legsByHash.set(hash, [...(legsByHash.get(hash) ?? []), transaction]);
+    } else {
+      parents.push(transaction);
+    }
+  });
+
+  return parents.map((transaction) => {
+    const hash = settlementTxHashOf(transaction);
+    const legs = (hash && legsByHash.get(hash)) || NO_LEGS;
+    // A hash's legs go to its first swap row only.
+    if (hash) legsByHash.delete(hash);
+    return { id: getTransactionId(transaction), transaction, legs };
+  });
+};
+
+/**
+ * Groups rows under their formatted day, newest day first. Ordering is done on the raw
  * timestamps rather than by re-parsing the formatted label: `new Date('18. September 2026')` is
  * `Invalid Date` in plenty of locales, which would silently collapse the comparator to a no-op.
- * Row ids come along because the caller needs a stable React key per row anyway.
  */
-export const groupByDate = (
-  transactions: TransactionHistoryItemUnion[]
-): TransactionDateGroup[] => {
+export const groupByDate = (rows: HistoryRow[]): TransactionDateGroup[] => {
   const groups = new Map<string, TransactionDateGroup>();
 
-  transactions.forEach((transaction) => {
-    const timestamp = Date.parse(transaction.timestamp);
+  rows.forEach((row) => {
+    const timestamp = Date.parse(row.transaction.timestamp);
     const date = groupDateFormatter.format(new Date(timestamp));
 
     const group = groups.get(date);
     if (group) {
       group.latest = Math.max(group.latest, timestamp);
-      group.rows.push({ id: getTransactionId(transaction), transaction });
+      group.rows.push(row);
     } else {
-      groups.set(date, {
-        date,
-        latest: timestamp,
-        rows: [{ id: getTransactionId(transaction), transaction }],
-      });
+      groups.set(date, { date, latest: timestamp, rows: [row] });
     }
   });
 

@@ -9,7 +9,7 @@ import { applyTxHistoryFilters, useTransactionHistory } from 'src/hooks/useTrans
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 
-import { groupByDate } from './helpers';
+import { foldSwapLegs, groupByDate } from './helpers';
 import { HistoryExportMenu } from './HistoryExportMenu';
 import { HistoryFilterMenu } from './HistoryFilterMenu';
 import { HistoryItemLoader } from './HistoryItemLoader';
@@ -57,11 +57,19 @@ export const HistoryWrapper = () => {
     () => transactions?.pages?.flatMap((page) => page) || [],
     [transactions]
   );
-  const filteredTxns = useMemo(
-    () => applyTxHistoryFilters({ searchQuery, filterQuery, txns: flatTxns }),
-    [searchQuery, filterQuery, flatTxns]
-  );
-  const dateGroups = useMemo(() => groupByDate(filteredTxns), [filteredTxns]);
+  const historyRows = useMemo(() => foldSwapLegs(flatTxns), [flatTxns]);
+  // Filters match the top rows only, so a swap's legs never show without their swap.
+  const filteredRows = useMemo(() => {
+    const kept = new Set(
+      applyTxHistoryFilters({
+        searchQuery,
+        filterQuery,
+        txns: historyRows.map((row) => row.transaction),
+      })
+    );
+    return historyRows.filter((row) => kept.has(row.transaction));
+  }, [searchQuery, filterQuery, historyRows]);
+  const dateGroups = useMemo(() => groupByDate(filteredRows), [filteredRows]);
 
   const resetFilters = () => {
     setSearchQuery('');
@@ -77,7 +85,7 @@ export const HistoryWrapper = () => {
     );
   }
 
-  const isEmpty = filteredTxns.length === 0;
+  const isEmpty = filteredRows.length === 0;
 
   // Four sibling states rather than a ternary tree, so the list branch can stay long without
   // burying the three short ones.
@@ -131,8 +139,13 @@ export const HistoryWrapper = () => {
         {dateGroups.map(({ date, rows }) => (
           <Fragment key={date}>
             <HistoryDateHeading>{date}</HistoryDateHeading>
-            {rows.map(({ id, transaction }) => (
-              <TransactionRowItem key={id} transaction={transaction} stacked={stackRows} />
+            {rows.map(({ id, transaction, legs }) => (
+              <TransactionRowItem
+                key={id}
+                transaction={transaction}
+                legs={legs}
+                stacked={stackRows}
+              />
             ))}
           </Fragment>
         ))}
