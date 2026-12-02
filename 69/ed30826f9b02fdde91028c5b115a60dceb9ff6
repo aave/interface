@@ -1,0 +1,23 @@
+public/icons/tokens/usat.svg
+  s_ae3045cbc2fcc5::t_bbd50bd5785117 1
+src/hooks/app-data-provider/useMarketsData.ts
+  s_ae3045cbc2fcc5::t_de093d121d431d 2,24-26
+src/utils/queryHash.ts
+  s_ae3045cbc2fcc5::t_8ca8c5782db762 1-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "69ed30826f9b02fdde91028c5b115a60dceb9ff6",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
