@@ -136,7 +136,9 @@ export const queryKeysFactory = {
     user: string,
     market?: string,
     selectedSlippage?: string,
-    leverageMultiplier?: string
+    leverageMultiplier?: string,
+    swapType?: string,
+    side?: string
   ) => [
     ...queryKeysFactory.user(user),
     chainId,
@@ -148,6 +150,8 @@ export const queryKeysFactory = {
     market,
     selectedSlippage,
     leverageMultiplier,
+    swapType,
+    side,
     'swapQuote',
   ],
   gasPrices: (chainId: number) => [chainId, 'gasPrices'],
