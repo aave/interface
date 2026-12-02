@@ -5,8 +5,10 @@ import {
   OrderDirection,
   OrderId,
   PageSize,
+  SwapActivity,
   useAaveClient,
   useUserTransactionHistory,
+  UseUserTransactionHistoryArgs,
 } from '@aave/react';
 import { Cursor } from '@aave/types';
 import { OrderBookApi } from '@cowprotocol/cow-sdk';
@@ -32,7 +34,6 @@ import {
   isCowSwapSubset,
   swapTypeToTransactionHistoryItemType,
   TransactionHistoryItemUnion,
-  UserTransactionItem,
 } from 'src/modules/history/types';
 import { ERC20Service } from 'src/services/Erc20Service';
 import { useRootStore } from 'src/store/root';
@@ -40,10 +41,15 @@ import { queryKeysFactory } from 'src/ui-config/queries';
 import { TOKEN_LIST } from 'src/ui-config/TokenList';
 import { getProvider } from 'src/utils/marketsAndNetworksConfig';
 import {
+  activityStatusOf,
   CowAdapterEntry,
+  cowUidOf,
   getAdapterSwapHistory,
   historyStatusOf,
+  isSwapActivity,
   ParaswapAdapterEntry,
+  swapActivityLegsOf,
+  swapTypeOfActivity,
   tradedAmountsOf,
 } from 'src/utils/swapAdapterHistory';
 import { useShallow } from 'zustand/shallow';
@@ -56,6 +62,68 @@ const sortTransactionsByTimestampDesc = (
 ) => {
   return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
 };
+
+const HISTORY_TYPES: NonNullable<UseUserTransactionHistoryArgs['filter']> = [
+  'SUPPLY',
+  'WITHDRAW',
+  'BORROW',
+  'REPAY',
+  'USAGE_AS_COLLATERAL',
+  'LIQUIDATION_CALL',
+  'TOKEN_TO_TOKEN_SWAP',
+  'SUPPLY_SWAP',
+  'BORROW_SWAP',
+  'REPAY_WITH_SUPPLY',
+  'WITHDRAW_SWAP',
+  'LEVERAGE',
+];
+
+const reserveSubsetOf = (token: ReturnType<typeof swapActivityLegsOf>['src']['token']) => ({
+  underlyingAsset: token.address,
+  name: token.name,
+  symbol: token.symbol,
+  decimals: token.decimals,
+});
+
+// Past backend swaps render as the CoW rows the backend order flow saves locally.
+const swapActivityToHistoryItem = (activity: SwapActivity): TransactionHistoryItemUnion => {
+  const { src, dest } = swapActivityLegsOf(activity);
+  return {
+    action: swapTypeToTransactionHistoryItemType(swapTypeOfActivity(activity)) ?? ActionName.Swap,
+    id: activity.id,
+    timestamp: activity.timestamp,
+    underlyingSrcToken: reserveSubsetOf(src.token),
+    underlyingDestToken: reserveSubsetOf(dest.token),
+    srcAmount: src.amount,
+    destAmount: dest.amount,
+    status: activityStatusOf(activity),
+    protocol: 'cow',
+    orderId: activity.id,
+    chainId: activity.chain.chainId,
+    viaBackend: true,
+    explorerUrl: activity.explorerUrl,
+  };
+};
+
+// Backend ids and CoW uids of the swaps the backend history already lists.
+const listedSwapKeysOf = (sdkRows: TransactionHistoryItemUnion[]) => {
+  const keys = new Set<string>();
+  for (const row of sdkRows) {
+    if (!isCowSwapSubset(row)) continue;
+    keys.add(row.orderId);
+    if (row.explorerUrl) keys.add(cowUidOf(row.explorerUrl));
+  }
+  return keys;
+};
+
+// Drops CoW orderbook and local rows for swaps the backend history already lists.
+const withoutListedSwaps = (rows: TransactionHistoryItemUnion[], keys: Set<string>) =>
+  keys.size === 0
+    ? rows
+    : rows.filter(
+        (row) =>
+          !isCowSwapSubset(row) || !(keys.has(row.orderId) || keys.has(row.orderId.toLowerCase()))
+      );
 
 export const applyTxHistoryFilters = ({
   searchQuery,
@@ -145,7 +213,7 @@ export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: bool
   const { reserves, loading: reservesLoading } = useAppDataContext();
   const client = useAaveClient();
   const [sdkCursor, setSdkCursor] = useState<Cursor | null>(null);
-  const [sdkTransactions, setSdkTransactions] = useState<UserTransactionItem[]>([]);
+  const [sdkTransactions, setSdkTransactions] = useState<TransactionHistoryItemUnion[]>([]);
   const sdkTransactionIds = useRef<Set<string>>(new Set());
   const [isFetchingAllSdkPages, setIsFetchingAllSdkPages] = useState(true);
   const [hasLoadedInitialSdkPage, setHasLoadedInitialSdkPage] = useState(false);
@@ -163,6 +231,7 @@ export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: bool
       ? evmAddress(account as string)
       : evmAddress('0x0000000000000000000000000000000000000000'),
     chainId: chainId(currentMarketData.chainId),
+    filter: HISTORY_TYPES,
     orderBy: { date: OrderDirection.Desc },
     pageSize: PageSize.Fifty,
     cursor: sdkCursor,
@@ -187,7 +256,10 @@ export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: bool
       return;
     }
 
-    const newTransactions = sdkData.items.filter((transaction) => {
+    const items = sdkData.items.map((item) =>
+      isSwapActivity(item) ? swapActivityToHistoryItem(item) : item
+    );
+    const newTransactions = items.filter((transaction) => {
       const transactionId = getTransactionId(transaction);
       if (sdkTransactionIds.current.has(transactionId)) {
         return false;
@@ -229,7 +301,7 @@ export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: bool
     }
   }, [sdkError, hasLoadedInitialSdkPage]);
 
-  const getSDKTransactions = (): UserTransactionItem[] => {
+  const getSDKTransactions = (): TransactionHistoryItemUnion[] => {
     return sdkTransactions;
   };
 
@@ -243,7 +315,7 @@ export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: bool
 
     const allTransactions: TransactionHistoryItemUnion[] = [
       ...sdkTransactions,
-      ...allCowSwapOrders,
+      ...withoutListedSwaps(allCowSwapOrders, listedSwapKeysOf(sdkTransactions)),
     ];
 
     const filteredTxns = applyTxHistoryFilters({ searchQuery, filterQuery, txns: allTransactions });
@@ -574,12 +646,14 @@ export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: bool
       };
     }
 
+    const listedSwapKeys = listedSwapKeysOf(sdkTransactions);
     const pagesWithSdk = data.pages.map((page, index) => {
+      const unlisted = withoutListedSwaps(page, listedSwapKeys);
       if (index === 0) {
-        const combined = [...sdkTransactions, ...page];
+        const combined = [...sdkTransactions, ...unlisted];
         return combined.sort(sortTransactionsByTimestampDesc);
       }
-      return page;
+      return unlisted;
     });
 
     return {
