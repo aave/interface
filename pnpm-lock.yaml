@@ -407,7 +407,7 @@ packages:
         optional: true
 
   '@aave/client@file:vendor/aave-sdk/aave-client-0.12.0.tgz':
-    resolution: {integrity: sha512-LFYx2XUkXLj34Uw8z61XysRCec2d7A8LZErdWGPty9yv8Pacu7G6J02MnAxdSQu449KHyFf789Bl67tvZKcpVA==, tarball: file:vendor/aave-sdk/aave-client-0.12.0.tgz}
+    resolution: {integrity: sha512-sWVuvbs3QxuLIXi3GVW2+tm8mVXsnJSYkBCQmI9QR0Hrd+5s2mAmPTvy3Vdu6bG0oDe7wdjthXVYmnTraIJIhg==, tarball: file:vendor/aave-sdk/aave-client-0.12.0.tgz}
     version: 0.12.0
     peerDependencies:
       '@privy-io/server-auth': ^1.32.5
@@ -443,7 +443,7 @@ packages:
     resolution: {integrity: sha512-kMldPrDNPSYCfBKBKzweQxjv2jKDmiYS0AiEjGqV6kxPVz/R+S9ckiBby2r7gNshORwlbqg6YfAJOKkYnsxSmw==}
 
   '@aave/graphql@file:vendor/aave-sdk/aave-graphql-0.13.0.tgz':
-    resolution: {integrity: sha512-yOIUcuEZbXNdQLxbd6iuUGjSs8OUL1VHydyKMomqlev/UEIDaIhDIckYR5m1Lcv0SRt6Rrc9zTQizOXQPWrtpQ==, tarball: file:vendor/aave-sdk/aave-graphql-0.13.0.tgz}
+    resolution: {integrity: sha512-WZRJFY381bIz+mHDssEZo93EdkIs0Nn8wAhbZFstX3Lv8RVizPuXqTPAIk1mhgl+xTOe7aauyeHYc6UCjbdalA==, tarball: file:vendor/aave-sdk/aave-graphql-0.13.0.tgz}
     version: 0.13.0
 
   '@aave/math-utils@1.38.0':
@@ -453,7 +453,7 @@ packages:
       tslib: ^2.4.x
 
   '@aave/react@file:vendor/aave-sdk/aave-react-0.10.0.tgz':
-    resolution: {integrity: sha512-MBjOlpPAzGK7rQD08Gf5pfhTlM+0jadyPxUUb7nydKdZsH7f80FMHsQbv+iXQWZAxssfJ03t/82QTahJF2aR6Q==, tarball: file:vendor/aave-sdk/aave-react-0.10.0.tgz}
+    resolution: {integrity: sha512-/WUMTMWGzFfPnzb5Sj5LG77XZzdfyZKMpZn/HZRswRUf78n25noNmZWezB5bo/Of1jxnymO4loCe/VSeaq9CmQ==, tarball: file:vendor/aave-sdk/aave-react-0.10.0.tgz}
     version: 0.10.0
     peerDependencies:
       '@privy-io/react-auth': ^2.20.0
