@@ -46,7 +46,7 @@ import {
   signTypedDataWith,
   toLimitAmount,
   useBackendOrderErrorHandler,
-  useIsPermitInUse,
+  useCanSignPermit,
 } from './SwapActions/SwapActionsViaBackend';
 
 /**
@@ -112,7 +112,7 @@ export const PositionSwapActionsViaBackend = ({
 }) => {
   const { mainTxState, loadingTxns, setMainTxState, approvalTxState } = useModalContext();
   const { data: walletClient } = useWalletClient({ chainId: state.chainId });
-  const permitInUse = useIsPermitInUse(state);
+  const canSignPermit = useCanSignPermit(state);
   const onError = useBackendOrderErrorHandler(setState);
 
   useSwapGasEstimation({
@@ -127,7 +127,7 @@ export const PositionSwapActionsViaBackend = ({
     if (!walletClient) return errAsync(UnexpectedError.from('Wallet is not connected'));
     switch (plan.__typename) {
       case 'Erc20Approval':
-        return approveWith(walletClient, plan, permitInUse);
+        return approveWith(walletClient, plan, canSignPermit);
       case 'PositionSwapAdapterContractApproval':
         return signTypedDataWith(walletClient, plan.bySignature);
       case 'PositionSwapAdapterTransactionApproval':
@@ -146,7 +146,7 @@ export const PositionSwapActionsViaBackend = ({
     if (!walletClient) return errAsync(UnexpectedError.from('Wallet is not connected'));
     switch (plan.__typename) {
       case 'OrderErc20Approval':
-        return approveWith(walletClient, plan, permitInUse);
+        return approveWith(walletClient, plan, canSignPermit);
       case 'OrderAdapterApproval':
         return signTypedDataWith(walletClient, plan.bySignature);
       case 'OrderAdapterTransactionApproval':

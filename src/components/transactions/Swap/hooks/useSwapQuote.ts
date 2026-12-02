@@ -763,7 +763,10 @@ const useMultiProviderSwapQuoteQuery = ({
         state.user,
         currentMarket,
         selectedSlippage,
-        leverageMultiplier?.toString()
+        leverageMultiplier?.toString(),
+        // A backend quote id executes one operation and kind, so another flow must not reuse it.
+        params.swapType,
+        state.side
       ),
     ],
     enabled: (() => {

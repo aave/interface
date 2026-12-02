@@ -25,6 +25,8 @@ import { Dispatch } from 'react';
 import { TxActionsWrapper } from 'src/components/transactions/TxActionsWrapper';
 import { useModalContext } from 'src/hooks/useModal';
 import { useSwapOrdersTracking } from 'src/hooks/useSwapOrdersTracking';
+import { useRootStore } from 'src/store/root';
+import { ApprovalMethod } from 'src/store/walletSlice';
 import { getErrorTextFromError, TxAction } from 'src/ui-config/errorMapping';
 import { TypedData, TypedDataDomain, WalletClient } from 'viem';
 import { useWalletClient } from 'wagmi';
@@ -65,22 +67,30 @@ export const signTypedDataWith = (
   ).map(signatureFrom);
 };
 
-/** Signs the permit unless an open order already holds one on this token, whose nonce it would burn. */
 export const approveWith = (
   walletClient: WalletClient,
   plan: Erc20Approval | OrderErc20Approval,
-  permitInUse: boolean
+  canSignPermit: boolean
 ): ResultAsync<OrderHandlerResult, OrderHandlerError> =>
-  plan.byPermit && !permitInUse
+  plan.byPermit && canSignPermit
     ? signTypedDataWith(walletClient, plan.byPermit)
     : sendTransactionAndWait(walletClient, plan.byTransaction);
 
-/** Whether an open order sells the same token, matching how tracked orders key their sell token. */
-export const useIsPermitInUse = (state: SwapState) => {
+/**
+ * Permit only when the user prefers it and no open order sells the same token, since a second
+ * permit would burn that order's nonce. Matches how tracked orders key their sell token.
+ */
+export const useCanSignPermit = (state: SwapState) => {
   const { hasActiveOrderForSellToken } = useSwapOrdersTracking();
-  return hasActiveOrderForSellToken(
-    state.chainId,
-    state.sellAmountToken?.underlyingAddress || state.sourceToken.addressToSwap
+  const prefersPermit = useRootStore(
+    (store) => store.walletApprovalMethodPreference === ApprovalMethod.PERMIT
+  );
+  return (
+    prefersPermit &&
+    !hasActiveOrderForSellToken(
+      state.chainId,
+      state.sellAmountToken?.underlyingAddress || state.sourceToken.addressToSwap
+    )
   );
 };
 
@@ -150,7 +160,7 @@ export const SwapActionsViaBackend = ({
   const { mainTxState, loadingTxns, setMainTxState, setTxError, approvalTxState } =
     useModalContext();
   const { data: walletClient } = useWalletClient({ chainId: state.chainId });
-  const permitInUse = useIsPermitInUse(state);
+  const canSignPermit = useCanSignPermit(state);
   const onError = useBackendOrderErrorHandler(setState);
 
   useSwapGasEstimation({
@@ -165,7 +175,7 @@ export const SwapActionsViaBackend = ({
     if (!walletClient) return errAsync(UnexpectedError.from('Wallet is not connected'));
     switch (plan.__typename) {
       case 'Erc20Approval':
-        return approveWith(walletClient, plan, permitInUse);
+        return approveWith(walletClient, plan, canSignPermit);
       case 'OrderTypedData':
         return signTypedDataWith(walletClient, plan);
       case 'OrderTransactionRequest':
