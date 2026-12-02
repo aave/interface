@@ -1,0 +1,57 @@
+src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+  s_ae3045cbc2fcc5::t_ce6db7b42fe94b 50-51
+  s_ae3045cbc2fcc5::t_fcb19637d9f9ff 95-99
+  s_ae3045cbc2fcc5::t_9a2ddc07f52652 19-38
+  s_ae3045cbc2fcc5::t_c59a3b63ef1703 108
+src/components/transactions/Swap/inputs/MarketOrderInputs.tsx
+  s_ae3045cbc2fcc5::t_7627c8390a6d5e 82
+  s_ae3045cbc2fcc5::t_faf317e51b3be9 101
+  s_ae3045cbc2fcc5::t_3126ae0176644b 176-177,179-182
+  s_ae3045cbc2fcc5::t_333cea0c7b62d8 194
+  s_ae3045cbc2fcc5::t_93c8eedfe60357 6
+src/locales/en/messages.po
+  s_ae3045cbc2fcc5::t_cf85560ebfcc8c 345-348,518,2453-2456,3872-3874
+  s_ae3045cbc2fcc5::t_023949f9578693 3875
+src/locales/el/messages.js
+  s_ae3045cbc2fcc5::t_cf85560ebfcc8c 1
+src/components/transactions/Swap/inputs/SwapInputs.tsx
+  s_ae3045cbc2fcc5::t_7c3859286f4773 21
+  s_ae3045cbc2fcc5::t_dfa81d5f5c9402 725-729
+src/locales/fr/messages.js
+  s_ae3045cbc2fcc5::t_cf85560ebfcc8c 1
+src/components/transactions/Swap/inputs/primitives/SwapAssetInput.tsx
+  s_ae3045cbc2fcc5::t_f823285281d3a1 272,279-285
+  s_ae3045cbc2fcc5::t_65e880b15d6a04 80,83-84
+  s_ae3045cbc2fcc5::t_0d861ed59ad2b0 107
+  s_ae3045cbc2fcc5::t_ab95c5bc3649bc 17
+  s_ae3045cbc2fcc5::t_b8863c0af0f46f 640-663
+src/components/transactions/AmountInputRow/index.tsx
+  s_ae3045cbc2fcc5::t_1b2d8354474cf7 85,89-91
+  s_ae3045cbc2fcc5::t_978fde12fb285a 72-73
+src/components/transactions/Swap/inputs/LeverageInputs.tsx
+  s_ae3045cbc2fcc5::t_764d370f61f372 1-78
+src/locales/en/messages.js
+  s_ae3045cbc2fcc5::t_cf85560ebfcc8c 1
+src/locales/es/messages.js
+  s_ae3045cbc2fcc5::t_cf85560ebfcc8c 1
+src/components/transactions/Swap/details/LeverageDetails.tsx
+  s_ae3045cbc2fcc5::t_f8c404a68e43a0 86
+  s_ae3045cbc2fcc5::t_721c911579fcfe 104
+  s_ae3045cbc2fcc5::t_4a9b1e1d148d80 116-123,130-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "83fb3daf475fdae59e6c0e0356f8b3a82d213459",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
