@@ -5,7 +5,6 @@ import { QueryClient } from '@tanstack/react-query';
 import { client } from 'pages/_app.page';
 import { useRootStore } from 'src/store/root';
 import { queryKeysFactory } from 'src/ui-config/queries';
-import { BACKEND_POOL_READS } from 'src/utils/sdkEnvironment';
 
 const OPERATION_BY_ACTION: Partial<Record<ProtocolAction, OperationType>> = {
   [ProtocolAction.supply]: OperationType.Supply,
@@ -53,7 +52,7 @@ export const refreshPoolData = async (
   queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
   const { currentMarketData } = useRootStore.getState();
   // The backend indexes no v2 market and no fork.
-  if (!BACKEND_POOL_READS || !currentMarketData.v3 || currentMarketData.isFork) return;
+  if (!currentMarketData.v3 || currentMarketData.isFork) return;
   const refetchBackend = () =>
     queryClient.invalidateQueries({ queryKey: queryKeysFactory.sdkPool });
   const operation = action ? OPERATION_BY_ACTION[action] : undefined;
