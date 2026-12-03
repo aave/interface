@@ -6,6 +6,7 @@ import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { ReserveBorrowCard } from '../ReserveBorrowCard';
 import { ReserveCard } from '../ReserveCard';
 import { ReserveCollectorInfo } from '../ReserveCollectorInfo';
+import { ReserveOracleCard } from '../ReserveOracleCard';
 
 // import { SavingsGho } from './SavingsGho';
 
@@ -51,6 +52,7 @@ export const GhoReserveConfiguration: React.FC<GhoReserveConfigurationProps> = (
       </PanelRow> */}
       <ReserveBorrowCard reserve={reserve} showStats showChart={false} showCollectorInfo={false} />
       <ReserveCollectorInfo reserve={reserve} variant="card" />
+      <ReserveOracleCard reserve={reserve} />
     </>
   );
 };
