@@ -37,7 +37,7 @@ export const RepayWithCollateralDetails = ({
     if (!state.buyAmountFormatted || !currentDebt) return valueToBigNumber('0');
 
     return valueToBigNumber(currentDebt).minus(
-      valueToBigNumber(state.buyAmountFormatted) < valueToBigNumber(currentDebt)
+      valueToBigNumber(state.buyAmountFormatted).lt(currentDebt)
         ? valueToBigNumber(state.buyAmountFormatted)
         : valueToBigNumber(currentDebt)
     );
@@ -72,9 +72,6 @@ export const RepayWithCollateralDetails = ({
 
   return (
     <TxModalDetails gasLimit={state.gasLimit} showGasStation={state.showGasStation}>
-      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
-      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
-
       <DetailsHFLine
         visibleHfChange={!!state.sellAmountFormatted}
         healthFactor={user?.healthFactor}
@@ -98,6 +95,8 @@ export const RepayWithCollateralDetails = ({
         loading={state.ratesLoading}
         hideSymbolSuffix
       />
+      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
+      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
     </TxModalDetails>
   );
 };

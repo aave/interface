@@ -9,12 +9,13 @@ import { useConnectGate } from 'src/hooks/useConnectGate';
 import { useModalContext } from 'src/hooks/useModal';
 import { useRootStore } from 'src/store/root';
 import { figVars } from 'src/utils/figmaColors';
-import { isFeatureEnabled } from 'src/utils/marketsAndNetworksConfig';
+import { isFeatureEnabled, PROD_ENV } from 'src/utils/marketsAndNetworksConfig';
 
 import { DrawerWrapper } from './components/DrawerWrapper';
 import { LanguageListItem, LanguagesList } from './components/LanguageSwitcher';
 import { NavItems } from './components/NavItems';
 import { ShieldSwitcher } from './components/ShieldSwitcher';
+import { TestNetModeSwitcher } from './components/TestNetModeSwitcher';
 import { ThemeListItem, ThemesList } from './components/ThemeSwitcher';
 
 // The drill-in lists the options view can be replaced by. Keys are the submenu state.
@@ -172,6 +173,7 @@ export const MobileMenu = ({ open, setOpen }: MobileMenuProps) => {
                   </ListItemText>
                 </ListItem>
                 <ShieldSwitcher />
+                {PROD_ENV && <TestNetModeSwitcher />}
                 <LanguageListItem onClick={() => setSubmenu('languages')} />
                 <ThemeListItem onClick={() => setSubmenu('themes')} />
               </List>

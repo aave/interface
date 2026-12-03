@@ -80,7 +80,7 @@ export interface AssetInputProps {
   title?: ReactNode;
   swapType: SwapType;
   side: 'input' | 'output';
-  /** Only the token, with the title beside it: no amount field or balance row. */
+  /** Only the token, with the title beside it: no amount field, balance row or box. */
   pickerOnly?: boolean;
 }
 
@@ -274,7 +274,11 @@ export const SwitchAssetInput = ({
           {title}
         </Typography>
       )}
-      <Box ref={inputRef} sx={{ ...amountBoxSx, p: '1.25rem', width: '100%' }}>
+      <Box
+        ref={inputRef}
+        // A picker row sits in its caller's box.
+        sx={{ ...(pickerOnly ? {} : amountBoxSx), p: '1.25rem', width: '100%' }}
+      >
         <AmountInputRow
           label={
             pickerOnly ? (

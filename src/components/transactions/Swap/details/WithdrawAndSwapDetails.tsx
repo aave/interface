@@ -6,7 +6,8 @@ import { calculateHFAfterWithdraw } from 'src/utils/hfUtils';
 import { useShallow } from 'zustand/shallow';
 
 import { DetailsHFLine, DetailsNumberLine, TxModalDetails } from '../../FlowCommons/TxModalDetails';
-import { ProtocolSwapParams, ProtocolSwapState } from '../types';
+import { ProtocolSwapParams, ProtocolSwapState, SwapProvider } from '../types';
+import { CowCostsDetails } from './CowCostsDetails';
 import { SwapModalTxDetails } from './SwapDetails';
 
 export const WithdrawAndSwapDetails = ({
@@ -43,7 +44,6 @@ export const WithdrawAndSwapDetails = ({
   return (
     <TxModalDetails gasLimit={state.gasLimit} showGasStation={state.showGasStation}>
       <SwapModalTxDetails
-        state={state}
         provider={state.provider}
         safeSlippage={state.safeSlippage}
         customReceivedTitle={params.customReceivedTitle}
@@ -66,6 +66,7 @@ export const WithdrawAndSwapDetails = ({
         healthFactor={user ? user.healthFactor : '-1'}
         futureHealthFactor={healthFactorAfterWithdraw.toString(10)}
       />
+      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
     </TxModalDetails>
   );
 };

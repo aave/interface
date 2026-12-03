@@ -145,8 +145,6 @@ export const LeverageDetails = ({
         )}
       </Row>
 
-      <CowCostsDetails state={state} />
-
       {user && (
         <DetailsHFLine
           healthFactor={user.healthFactor}
@@ -209,6 +207,8 @@ export const LeverageDetails = ({
           debt.reserve.priceInUSD
         )}
       </Row>
+
+      <CowCostsDetails state={state} />
     </TxModalDetails>
   );
 };

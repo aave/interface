@@ -65,6 +65,7 @@ msgid "Estimated time"
 msgstr "Estimated time"
 
 #: src/layouts/AppHeader.tsx
+#: src/layouts/components/TestNetModeSwitcher.tsx
 msgid "Test Mode"
 msgstr "Test Mode"
 
@@ -975,6 +976,7 @@ msgstr "You've successfully submitted an order."
 
 #: src/components/transactions/AmountBalanceRow/index.tsx
 #: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+#: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
 msgid "Max"
 msgstr "Max"
 
@@ -1045,6 +1047,10 @@ msgstr "Gas estimation error"
 #: src/components/transactions/FlowCommons/TxResultActions/index.tsx
 msgid "Review Transaction"
 msgstr "Review Transaction"
+
+#: src/components/transactions/CancelCowOrder/CancelBackendOrderActions.tsx
+msgid "This order was already filled or expired."
+msgstr "This order was already filled or expired."
 
 #: src/modules/reserve-overview/Gho/SavingsGho.tsx
 #: src/modules/sGho/SGhoLoggedOutPreview.tsx
@@ -2314,6 +2320,10 @@ msgstr "{symbol} can be supplied to earn yield but is not eligible as collateral
 #: src/modules/umbrella/StakeAssets/UmbrellaAssetsListMobileItem.tsx
 msgid "Available to stake"
 msgstr "Available to stake"
+
+#: src/components/transactions/CancelCowOrder/CancelCowOrderModalContent.tsx
+msgid "You sign the cancellation, or send a transaction when the order can only be cancelled on-chain. Keep in mind that a solver may already have filled your order."
+msgstr "You sign the cancellation, or send a transaction when the order can only be cancelled on-chain. Keep in mind that a solver may already have filled your order."
 
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 msgid "Asset can only be used as collateral in isolation mode only."
@@ -3814,6 +3824,7 @@ msgid "After the cooldown is initiated, you will be able to withdraw your assets
 msgstr "After the cooldown is initiated, you will be able to withdraw your assets immediatley."
 
 #: src/components/transactions/CancelCowOrder/CancelAdapterOrderActions.tsx
+#: src/components/transactions/CancelCowOrder/CancelBackendOrderActions.tsx
 msgid "Cancelling order..."
 msgstr "Cancelling order..."
 
@@ -4326,6 +4337,7 @@ msgid "Current APR"
 msgstr "Current APR"
 
 #: src/components/transactions/CancelCowOrder/CancelAdapterOrderActions.tsx
+#: src/components/transactions/CancelCowOrder/CancelBackendOrderActions.tsx
 #: src/components/transactions/CancelCowOrder/CancelCowOrderModalContent.tsx
 msgid "Cancel order"
 msgstr "Cancel order"

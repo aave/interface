@@ -1,7 +1,8 @@
 import { Trans } from '@lingui/macro';
-import { Box } from '@mui/material';
+import { Box, Divider } from '@mui/material';
 import { Dispatch } from 'react';
 
+import { amountBoxSx } from '../../AssetInput';
 import { isLeverageQuoteUnchosen, SwapParams, SwapState } from '../types';
 import { SwitchAssetInput } from './primitives/SwapAssetInput';
 import { LeverageMultiplierSelector } from './shared/LeverageMultiplierSelector';
@@ -25,7 +26,7 @@ export const LeverageInputs = ({
   setState: Dispatch<Partial<SwapState>>;
 }) => (
   <>
-    <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: '0.5rem' }}>
+    <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: -2, mb: '0.5rem' }}>
       <SwitchSlippageSelector
         slippageValidation={state.slippageValidation}
         slippage={state.slippage}
@@ -35,7 +36,7 @@ export const LeverageInputs = ({
       />
     </Box>
 
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: '15px', mb: 4 }}>
+    <Box sx={{ ...amountBoxSx, mb: 6 }}>
       <SwitchAssetInput
         pickerOnly
         title={<Trans>Collateral</Trans>}
@@ -49,6 +50,7 @@ export const LeverageInputs = ({
         swapType={params.swapType}
         side="input"
       />
+      <Divider />
       <SwitchAssetInput
         pickerOnly
         title={<Trans>Debt asset</Trans>}
