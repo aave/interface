@@ -15,7 +15,7 @@ const SDK_ENVIRONMENT_PRESET = (() => {
 
 export const SDK_ENVIRONMENT = {
   ...SDK_ENVIRONMENT_PRESET,
-  backend: process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || SDK_ENVIRONMENT_PRESET.backend,
+  backend: 'https://api.v3.aave.com/graphql',
 };
 
 installQueryHashFetch(SDK_ENVIRONMENT.backend);
