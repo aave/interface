@@ -66,6 +66,8 @@ export const ActionTextMap = ({ action }: { action: ActionName }) => {
       return <Trans>Repay with Collateral</Trans>;
     case ActionName.WithdrawAndSwap:
       return <Trans>Withdraw and Swap</Trans>;
+    case ActionName.Leverage:
+      return <Trans>Leverage</Trans>;
 
     default:
       return <Trans>Unknown</Trans>;

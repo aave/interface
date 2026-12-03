@@ -69,6 +69,8 @@ interface AmountInputRowProps {
   maxValue?: string;
   onChange?: (value: string) => void;
   onClear?: () => void;
+  /** Shown in place of the amount field, for a row that only picks a token. */
+  label?: ReactNode;
   children: ReactNode;
 }
 
@@ -80,10 +82,13 @@ export const AmountInputRow = ({
   maxValue,
   onChange,
   onClear,
+  label,
   children,
 }: AmountInputRowProps) => (
   <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-    {loading ? (
+    {label !== undefined ? (
+      <Box sx={{ flex: 1, minWidth: 0 }}>{label}</Box>
+    ) : loading ? (
       <Box sx={amountLoadingSx}>
         <CircularProgress color="inherit" size="16px" />
       </Box>

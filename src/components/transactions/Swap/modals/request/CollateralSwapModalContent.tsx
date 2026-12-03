@@ -1,7 +1,7 @@
 import { valueToBigNumber } from '@aave/math-utils';
-import { SupportedChainId, WRAPPED_NATIVE_CURRENCIES } from '@cowprotocol/cow-sdk';
 import { Trans } from '@lingui/macro';
 import { useQueryClient } from '@tanstack/react-query';
+import { EmodeCategory } from 'src/helpers/types';
 import {
   ComputedReserveData,
   useAppDataContext,
@@ -11,14 +11,17 @@ import { ExtendedFormattedUser } from 'src/hooks/pool/useExtendedUserSummaryAndI
 import { useRootStore } from 'src/store/root';
 import { TOKEN_LIST, TokenInfo } from 'src/ui-config/TokenList';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
+import { hasNonZeroEffectiveLtv } from 'src/utils/hfUtils';
 import { useShallow } from 'zustand/shallow';
 
+import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { isSwapSupportedByCowProtocol } from '../../helpers/shared/provider.helpers';
 import { SwappableToken, SwapParams, SwapType, TokenType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
 export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsset: string }) => {
-  const { user, reserves } = useAppDataContext();
+  const { user, reserves, eModes } = useAppDataContext();
   const [account, chainId, currentMarketName] = useRootStore(
     useShallow((store) => [store.account, store.currentChainId, store.currentMarket])
   );
@@ -36,13 +39,22 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
   });
 
   const tokensFrom = getTokensFrom(user, baseTokens, chainId);
-  const tokensTo = getTokensTo(user, reserves, baseTokens, currentMarketName, chainId);
 
   const userSelectedInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
   );
   const defaultInputToken =
     userSelectedInputToken ?? (tokensFrom.length > 0 ? tokensFrom[0] : undefined);
+
+  const tokensTo = getTokensTo(
+    user,
+    reserves,
+    eModes,
+    baseTokens,
+    currentMarketName,
+    chainId,
+    defaultInputToken
+  );
 
   const defaultOutputToken = getDefaultOutputToken(tokensTo, defaultInputToken);
 
@@ -133,7 +145,7 @@ const getDefaultOutputToken = (
   return undefined;
 };
 
-const getTokensFrom = (
+export const getTokensFrom = (
   user: ExtendedFormattedUser | undefined,
   baseTokensInfo: TokenInfo[],
   chainId: number
@@ -150,8 +162,7 @@ const getTokensFrom = (
       );
       if (baseToken) {
         // Prefer showing native symbol (e.g., ETH) instead of WETH when applicable, but keep underlying address
-        const wrappedNative =
-          WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase();
+        const wrappedNative = getWrappedNativeAddress(chainId);
         const isWrappedNative =
           wrappedNative && position.reserve.underlyingAsset.toLowerCase() === wrappedNative;
         const nativeToken = isWrappedNative
@@ -206,18 +217,53 @@ const getTokensFrom = (
     });
 };
 
+// The backend places a collateral swap only when the bought asset ends up as collateral: an
+// existing balance keeps its flag, and a first supply needs a non-zero LTV and no debt ceiling.
+const endsAsCollateral = (
+  reserve: ComputedReserveData,
+  user: ExtendedFormattedUser | undefined,
+  eModes: Record<number, EmodeCategory>
+) => {
+  const position = user?.userReservesData.find(
+    (userReserve) =>
+      userReserve.underlyingAsset.toLowerCase() === reserve.underlyingAsset.toLowerCase()
+  );
+  if (position && position.scaledATokenBalance !== '0') {
+    return position.usageAsCollateralEnabledOnUser;
+  }
+  return (
+    !reserve.isIsolated &&
+    hasNonZeroEffectiveLtv({
+      baseLTVasCollateral: reserve.baseLTVasCollateral,
+      isInEmode: !!user?.isInEmode,
+      emodeEntry: reserve.eModes?.find((e) => e.id === user?.userEmodeCategoryId),
+      isEModeIsolated: !!eModes[user?.userEmodeCategoryId ?? 0]?.isolated,
+    })
+  );
+};
+
 const getTokensTo = (
   user: ExtendedFormattedUser | undefined,
   reserves: ComputedReserveData[],
+  eModes: Record<number, EmodeCategory>,
   baseTokensInfo: TokenInfo[],
   currentMarket: string,
-  chainId: number
+  chainId: number,
+  inputToken: SwappableToken | undefined
 ): SwappableToken[] => {
   // Tokens To should be the potential supply tokens (so we have an aToken)
   const tokensToSupply = reserves.filter(
     (reserve: ComputedReserveData) =>
       !(reserve.isFrozen || reserve.isPaused) &&
-      !displayGhoForMintableMarket({ symbol: reserve.symbol, currentMarket: currentMarket })
+      !displayGhoForMintableMarket({ symbol: reserve.symbol, currentMarket: currentMarket }) &&
+      // ParaSwap still supplies an asset that won't be collateral; ZeroLTVDestinationWarning covers it.
+      (!isSwapSupportedByCowProtocol(
+        chainId,
+        inputToken?.addressToSwap ?? '',
+        reserve.aTokenAddress,
+        SwapType.CollateralSwap
+      ) ||
+        endsAsCollateral(reserve, user, eModes))
   );
 
   const suppliedPositions =
@@ -239,8 +285,7 @@ const getTokensTo = (
         )?.underlyingBalance ?? '0';
 
       // Prefer showing native symbol (e.g., ETH) instead of WETH when applicable, but keep underlying address
-      const wrappedNative =
-        WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase();
+      const wrappedNative = getWrappedNativeAddress(chainId);
       const isWrappedNative =
         wrappedNative && reserve.underlyingAsset.toLowerCase() === wrappedNative;
       const nativeToken = isWrappedNative

@@ -50,9 +50,6 @@ export const DebtSwapDetails = ({
 
   return (
     <TxModalDetails gasLimit={state.gasLimit} showGasStation={state.showGasStation}>
-      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
-      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
-
       <Row caption={<Trans>Borrow apy</Trans>} captionVariant="description" mb={4}>
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
           {state.ratesLoading ? (
@@ -190,6 +187,9 @@ export const DebtSwapDetails = ({
           </Box>
         </Box>
       </Row>
+
+      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
+      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
     </TxModalDetails>
   );
 };

@@ -1,4 +1,6 @@
+import { Trans } from '@lingui/macro';
 import { Alert, SxProps } from '@mui/material';
+import { ReactNode } from 'react';
 
 import { SwapError, SwapProvider, SwapState } from '../../types';
 import { convertCowProtocolErrorMessage } from '../cow/quote.helpers';
@@ -13,15 +15,58 @@ interface QuoteErrorProps {
   state: SwapState;
 }
 
+// The SDK returns typed quote and order refusals as a ValidationError carrying the backend result.
+const validationCause = (error: unknown): string | undefined => {
+  if (!(error instanceof Error) || error.name !== 'ValidationError') return undefined;
+  const cause = error.cause as { __typename?: string } | undefined;
+  return cause?.__typename;
+};
+
+export const isBackendValidationError = (error: unknown) => validationCause(error) !== undefined;
+
+/** The quote moved or expired before the order was placed: a fresh quote fixes it. */
+export const isStaleQuoteError = (error: unknown) =>
+  validationCause(error) === 'QuoteExpiredError' ||
+  (error instanceof Error && /quote again/i.test(error.message));
+
+const convertBackendOrderError = ({ rawError, message }: SwapError): ReactNode | undefined => {
+  switch (validationCause(rawError)) {
+    case 'QuoteExpiredError':
+      return <Trans>The quote expired before the order was placed. Getting a new quote.</Trans>;
+    case 'AmountTooSmallError':
+      return <Trans>This amount is too small to cover swap fees.</Trans>;
+    case 'InsufficientLiquidityError':
+      return <Trans>Insufficient liquidity for this swap.</Trans>;
+    case 'InsufficientBalanceError':
+      return <Trans>Insufficient balance for this swap.</Trans>;
+  }
+  if (/swaps are not (provisioned|offered) on market/i.test(message)) {
+    return <Trans>This swap is not available on this market yet.</Trans>;
+  }
+  if (/quote again/i.test(message)) {
+    return <Trans>The quote changed before the order was placed. Getting a new quote.</Trans>;
+  }
+  // An account in isolation mode can't add another collateral unless the swap empties it.
+  if (/can't be used as collateral for this account/i.test(message)) {
+    return (
+      <Trans>
+        This asset cannot become collateral for your position after the swap. Choose another asset.
+      </Trans>
+    );
+  }
+  return undefined;
+};
+
 export const ProviderError = ({ error, sx, provider, state }: QuoteErrorProps) => {
-  let customErrorMessage;
+  let customErrorMessage: ReactNode | undefined;
 
   switch (provider) {
     case SwapProvider.PARASWAP:
       customErrorMessage = convertParaswapErrorMessage(error.message);
       break;
     case SwapProvider.COW_PROTOCOL:
-      customErrorMessage = convertCowProtocolErrorMessage(error.message);
+      customErrorMessage =
+        convertBackendOrderError(error) ?? convertCowProtocolErrorMessage(error.message);
       break;
     default:
       console.error('No provider error mapping found for', provider, error);

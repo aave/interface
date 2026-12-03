@@ -132,9 +132,6 @@ export const ColalteralSwapDetails = ({ state }: { params: SwapParams; state: Sw
       chainId={state.chainId}
       showGasStation={state.showGasStation}
     >
-      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
-      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
-
       {swapSourceCollateralType !== swapTargetCollateralType && (
         <Row caption={<Trans>Collateralization</Trans>} captionVariant="description" mb={4}>
           <Box
@@ -312,6 +309,9 @@ export const ColalteralSwapDetails = ({ state }: { params: SwapParams; state: Sw
           </Box>
         </Row>
       )}
+
+      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
+      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
     </TxModalDetails>
   );
 };
