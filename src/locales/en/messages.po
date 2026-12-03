@@ -3637,6 +3637,10 @@ msgstr "LTV"
 msgid "Refresh"
 msgstr "Refresh"
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "This asset cannot become collateral for your position after the swap. Choose another asset."
+msgstr "This asset cannot become collateral for your position after the swap. Choose another asset."
+
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "Receive"
 msgstr "Receive"

@@ -46,6 +46,14 @@ const convertBackendOrderError = ({ rawError, message }: SwapError): ReactNode |
   if (/quote again/i.test(message)) {
     return <Trans>The quote changed before the order was placed. Getting a new quote.</Trans>;
   }
+  // An account in isolation mode can't add another collateral unless the swap empties it.
+  if (/can't be used as collateral for this account/i.test(message)) {
+    return (
+      <Trans>
+        This asset cannot become collateral for your position after the swap. Choose another asset.
+      </Trans>
+    );
+  }
   return undefined;
 };
 
