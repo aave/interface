@@ -198,17 +198,18 @@ const sdkTxHashOf = (transaction: TransactionHistoryItemUnion) =>
  * can split a swap from its legs, and they rejoin once the next page lands.
  */
 export const foldSwapLegs = (transactions: TransactionHistoryItemUnion[]): HistoryRow[] => {
-  const swapHashes = new Set<string>();
+  const swapsPerHash = new Map<string, number>();
   transactions.forEach((transaction) => {
     const hash = settlementTxHashOf(transaction);
-    if (hash) swapHashes.add(hash);
+    if (hash) swapsPerHash.set(hash, (swapsPerHash.get(hash) ?? 0) + 1);
   });
 
   const legsByHash = new Map<string, TransactionHistoryItemUnion[]>();
   const parents: TransactionHistoryItemUnion[] = [];
   transactions.forEach((transaction) => {
     const hash = sdkTxHashOf(transaction);
-    if (hash && swapHashes.has(hash)) {
+    // Several swaps in one settlement can't tell their legs apart, so those stay standalone.
+    if (hash && swapsPerHash.get(hash) === 1) {
       legsByHash.set(hash, [...(legsByHash.get(hash) ?? []), transaction]);
     } else {
       parents.push(transaction);
@@ -218,8 +219,6 @@ export const foldSwapLegs = (transactions: TransactionHistoryItemUnion[]): Histo
   return parents.map((transaction) => {
     const hash = settlementTxHashOf(transaction);
     const legs = (hash && legsByHash.get(hash)) || NO_LEGS;
-    // A hash's legs go to its first swap row only.
-    if (hash) legsByHash.delete(hash);
     return { id: getTransactionId(transaction), transaction, legs };
   });
 };
