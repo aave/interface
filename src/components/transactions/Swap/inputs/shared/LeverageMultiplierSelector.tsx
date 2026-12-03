@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/macro';
-import { Alert, Box, Button, Skeleton, Slider, Typography } from '@mui/material';
+import { Alert, Box, Button, Slider, Typography } from '@mui/material';
 import { Dispatch, useEffect } from 'react';
 
 import { isBackendRates, SwapState } from '../../types';
@@ -22,17 +22,28 @@ const SelectorTitle = () => (
   </Typography>
 );
 
-// Same height as the loaded selector (slider 34px, presets 28px), so nothing moves when the range arrives.
-const SelectorSkeleton = () => (
-  <Box sx={{ mb: 4 }} data-cy="leverageMultiplierSkeleton">
+// The selector itself, disabled until the first quote brings the range.
+const PendingSelector = () => (
+  <Box sx={{ mb: 4 }} data-cy="leverageMultiplierPending">
     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
       <SelectorTitle />
-      <Skeleton variant="rectangular" width={88} height={16} sx={{ borderRadius: '4px' }} />
+      <Typography variant="h5" color="fg-3">
+        —x
+      </Typography>
     </Box>
-    <Box sx={{ height: 34, display: 'flex', alignItems: 'center', px: 2 }}>
-      <Skeleton variant="rectangular" width="100%" height={4} sx={{ borderRadius: '2px' }} />
+    <Box sx={{ px: 2 }}>
+      <Slider value={1} min={1} max={2} disabled aria-busy="true" />
     </Box>
-    <Skeleton variant="rectangular" height={28} sx={{ borderRadius: '4px' }} />
+    <Box sx={{ display: 'flex', gap: 1.5 }}>
+      {PRESET_MULTIPLIERS.map((preset) => (
+        <Button key={preset} size="small" fullWidth variant="outlined" disabled>
+          {formatMultiplier(preset)}
+        </Button>
+      ))}
+      <Button size="small" fullWidth variant="outlined" disabled>
+        <Trans>Max</Trans>
+      </Button>
+    </Box>
   </Box>
 );
 
@@ -91,13 +102,7 @@ export const LeverageMultiplierSelector = ({
     });
   };
 
-  if (!range) {
-    // A quote for the current debt asset that landed but isn't read into the range yet.
-    const landing =
-      !!quoted &&
-      rates?.destToken.toLowerCase() === state.destinationToken.underlyingAddress.toLowerCase();
-    return !state.error && (state.ratesLoading || landing) ? <SelectorSkeleton /> : null;
-  }
+  if (!range) return state.error ? null : <PendingSelector />;
 
   const cannotLeverage = range.max <= Math.max(1, range.min);
   const presets = PRESET_MULTIPLIERS.filter((preset) => preset > range.min && preset < range.max);
