@@ -37,7 +37,7 @@ export const RepayWithCollateralDetails = ({
     if (!state.buyAmountFormatted || !currentDebt) return valueToBigNumber('0');
 
     return valueToBigNumber(currentDebt).minus(
-      valueToBigNumber(state.buyAmountFormatted) < valueToBigNumber(currentDebt)
+      valueToBigNumber(state.buyAmountFormatted).lt(currentDebt)
         ? valueToBigNumber(state.buyAmountFormatted)
         : valueToBigNumber(currentDebt)
     );
