@@ -106,7 +106,7 @@ export const useBackendAppData = ({
     userLoading: enabled && !!account && !user && !positionsQuery.isError,
     // Any read this path needs failing sends the market back to RPC.
     failed:
-      (positionsQuery.isError && !positions) ||
+      positionsQuery.isError ||
       (!!eModesQuery?.isError && !eModesQuery.data) ||
       (!!rpcUserReservesQuery?.isError && userEmodeCategoryId === undefined),
   };

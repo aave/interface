@@ -85,7 +85,7 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   const currentMarketData = useRootStore((state) => state.currentMarketData);
 
-  const { data, isPending } = useMarketsData({
+  const { data, isPending, isError: marketsFailed } = useMarketsData({
     client,
     marketData: currentMarketData,
     account: currentAccount,
@@ -137,7 +137,7 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   });
   // Markets the backend doesn't return (v2, forks, some testnets) read from RPC, and so does
   // any market while one of the backend path's reads fails.
-  const servedByBackend = backendHasMarket && !backend.failed;
+  const servedByBackend = backendHasMarket && !marketsFailed && !backend.failed;
   const rpcMarkets =
     (BACKEND_POOL_READS && isPending) || servedByBackend ? [] : [currentMarketData];
 
