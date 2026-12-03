@@ -1,0 +1,29 @@
+.env.example
+  s_235bee033ed77d::t_bf651985fe8f47 14-17
+src/hooks/app-data-provider/useMarketsData.ts
+  s_235bee033ed77d::t_bf651985fe8f47 2,24-26
+src/utils/queryHash.ts
+  s_235bee033ed77d::t_bf651985fe8f47 1-87
+src/utils/sdkEnvironment.ts
+  s_235bee033ed77d::t_bf651985fe8f47 1-21
+pages/_app.page.tsx
+  s_235bee033ed77d::t_bf651985fe8f47 32,120
+public/icons/tokens/usat.svg
+  s_235bee033ed77d::t_bf651985fe8f47 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "109ea42482ee337c90c9366e215df3d1f8851932",
+  "prompts": {},
+  "sessions": {
+    "s_235bee033ed77d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "99aa2a14-e34e-4d19-bf3b-ccf5eca16141",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
