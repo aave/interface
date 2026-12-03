@@ -176,6 +176,7 @@ export const sdkLegacyReserve = (
     supplyAPY: num(supplyInfo.apy.value),
     variableBorrowAPY: num(borrowInfo?.apy.value ?? '0'),
     availableLiquidity: unborrowedRaw.toFixed(),
+    // Uncapped, as math-utils returns it; only availableLiquidityUSD applies the borrow cap.
     formattedAvailableLiquidity: unborrowed.toFixed(),
     unborrowedLiquidity: unborrowed.toFixed(),
     totalDebt: totalDebt.toFixed(),

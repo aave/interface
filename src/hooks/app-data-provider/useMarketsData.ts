@@ -3,6 +3,7 @@ import { markets, userBorrows, userSupplies } from '@aave/client/actions';
 import { useQuery } from '@tanstack/react-query';
 import { MarketDataType } from 'src/ui-config/marketsConfig';
 import { POLLING_INTERVAL, queryKeysFactory } from 'src/ui-config/queries';
+import { BACKEND_POOL_READS } from 'src/utils/sdkEnvironment';
 
 type UseMarketsDataParams = {
   client: AaveClient;
@@ -10,11 +11,11 @@ type UseMarketsDataParams = {
   account?: string | null;
 };
 
-// Same cadence as the RPC reads they replace; paused while the tab is hidden.
-const backendPolling = {
-  refetchInterval: POLLING_INTERVAL,
-  refetchOnWindowFocus: true,
-} as const;
+// Same cadence as the RPC reads they replace; paused while the tab is hidden. One retry, so a
+// backend outage falls back to RPC quickly.
+const backendPolling = BACKEND_POOL_READS
+  ? ({ refetchInterval: POLLING_INTERVAL, refetchOnWindowFocus: true, retry: 1 } as const)
+  : {};
 
 export const useMarketsData = ({ client, marketData, account }: UseMarketsDataParams) => {
   const userAddress = account ? evmAddress(account) : undefined;
