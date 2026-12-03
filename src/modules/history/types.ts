@@ -170,7 +170,6 @@ export const isSwapTransaction = (
 export const getCancellableCowOrder = (transaction: TransactionHistoryItemUnion) =>
   isSwapTransaction(transaction) &&
   isCowSwapSubset(transaction) &&
-  !transaction.viaBackend &&
   transaction.status === OrderStatus.OPEN
     ? transaction
     : undefined;
