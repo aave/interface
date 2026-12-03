@@ -1,0 +1,24 @@
+src/hooks/app-data-provider/useMarketsData.ts
+  s_c7ee164e09fbdc::t_da8b30d4bb7100 15-19
+src/hooks/app-data-provider/refreshPoolData.ts
+  s_c7ee164e09fbdc::t_8fa25e1b1e0950 55
+src/hooks/app-data-provider/useAppDataProvider.tsx
+  s_c7ee164e09fbdc::t_0df5e1b723eab3 134
+  s_c7ee164e09fbdc::t_30d57496a31b87 144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6c561f73faba35e06aeced92de1146946b758e3d",
+  "prompts": {},
+  "sessions": {
+    "s_c7ee164e09fbdc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "81bbf747-cfa7-4921-a270-105ddc8e5181",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
