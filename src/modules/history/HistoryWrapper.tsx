@@ -5,7 +5,7 @@ import { ConnectWalletPaper } from 'src/components/ConnectWalletPaper';
 import { CONTENT_TOP_PADDING } from 'src/components/ContentContainer';
 import { NoSearchResults } from 'src/components/NoSearchResults';
 import { SearchInput } from 'src/components/SearchInput';
-import { applyTxHistoryFilters, useTransactionHistory } from 'src/hooks/useTransactionHistory';
+import { filterHistoryRows, useTransactionHistory } from 'src/hooks/useTransactionHistory';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 
@@ -58,19 +58,10 @@ export const HistoryWrapper = () => {
     [transactions]
   );
   const historyRows = useMemo(() => foldSwapLegs(flatTxns), [flatTxns]);
-  // A swap row stays when it or one of its legs matches, so a leg never shows without its swap.
-  const filteredRows = useMemo(() => {
-    const kept = new Set(
-      applyTxHistoryFilters({
-        searchQuery,
-        filterQuery,
-        txns: historyRows.flatMap((row) => [row.transaction, ...row.legs]),
-      })
-    );
-    return historyRows.filter(
-      (row) => kept.has(row.transaction) || row.legs.some((leg) => kept.has(leg))
-    );
-  }, [searchQuery, filterQuery, historyRows]);
+  const filteredRows = useMemo(
+    () => filterHistoryRows({ searchQuery, filterQuery, rows: historyRows }),
+    [searchQuery, filterQuery, historyRows]
+  );
   const dateGroups = useMemo(() => groupByDate(filteredRows), [filteredRows]);
 
   const resetFilters = () => {

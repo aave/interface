@@ -248,275 +248,290 @@ export const groupByDate = (rows: HistoryRow[]): TransactionDateGroup[] => {
   return Array.from(groups.values()).sort((a, b) => b.latest - a.latest);
 };
 interface FormatTransactionDataParams {
-  data: TransactionHistoryItemUnion[];
+  rows: HistoryRow[];
   csv: boolean;
 }
 
-// Format raw data for CSV/JSON download
+const quoteForCsv = (value: unknown) => `"${JSON.stringify(value).replace(/"/g, '""')}"`;
+
+// What a swap's leg adds to its swap row: the timestamp and tx hash are the swap's own.
+const stepOf = (leg: TransactionHistoryItemUnion) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { id, timestamp, txHash, ...step } = formatTransaction(leg, false);
+  return Object.fromEntries(Object.entries(step).filter(([, value]) => value !== undefined));
+};
+
+// Format rows for CSV/JSON download: one entry per row, a swap's legs in its `steps`.
 export const formatTransactionData = ({
-  data,
+  rows,
   csv,
 }: FormatTransactionDataParams): TransactionHistoryItemUnion[] => {
-  const formattedTransactions = data.map((transaction: TransactionHistoryItemUnion) => {
-    // Structure of the newTransaction object following the actual CSV/JSON order
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const newTransaction: any = {
-      action: '',
-      fromState: undefined,
-      id: '',
-      reserve: undefined,
-      timestamp: 0,
-      toState: undefined,
-      txHash: undefined,
-      amount: undefined,
-      assetPriceUSD: undefined,
-      // For CowSwap
-      underlyingSrcToken: undefined,
-      srcAToken: undefined,
-      underlyingDestToken: undefined,
-      destAToken: undefined,
-      srcAmount: undefined,
-      destAmount: undefined,
-      status: undefined,
-      orderIdorTxHash: undefined,
-      chainId: undefined,
-    };
-
-    if (isSDKTransaction(transaction)) {
-      newTransaction.id = transaction.txHash;
-      newTransaction.txHash = transaction.txHash;
-      newTransaction.timestamp = Math.floor(Date.parse(transaction.timestamp) / 1000);
-
-      if (hasAmountAndReserve(transaction)) {
-        const { amount, reserve } = transaction;
-
-        switch (transaction.__typename) {
-          case 'UserSupplyTransaction':
-            newTransaction.action = 'Supply';
-            break;
-          case 'UserWithdrawTransaction':
-            newTransaction.action = 'Withdraw';
-            break;
-          case 'UserBorrowTransaction':
-            newTransaction.action = 'Borrow';
-            break;
-          case 'UserRepayTransaction':
-            newTransaction.action = 'Repay';
-            break;
-        }
-
-        try {
-          if (amount.amount.raw && reserve.underlyingToken.decimals) {
-            newTransaction.amount = formatUnits(
-              amount.amount.raw,
-              reserve.underlyingToken.decimals
-            );
-          } else if (amount.amount.value) {
-            newTransaction.amount = amount.amount.value;
-          }
-        } catch (error) {
-          console.warn('Error formatting SDK amount:', error);
-          newTransaction.amount = amount.amount.value || amount.amount.raw;
-        }
-
-        newTransaction.assetPriceUSD = reserve.usdExchangeRate;
-
-        const reserveInfo = {
-          name: reserve.underlyingToken.name,
-          symbol: reserve.underlyingToken.symbol,
-          decimals: reserve.underlyingToken.decimals,
-          underlyingAsset: reserve.underlyingToken.address,
-        };
-
-        if (csv) {
-          newTransaction.reserve = `"${JSON.stringify(reserveInfo).replace(/"/g, '""')}"`;
-        } else {
-          newTransaction.reserve = reserveInfo;
-        }
-
-        delete newTransaction.underlyingSrcToken;
-        delete newTransaction.srcAToken;
-        delete newTransaction.underlyingDestToken;
-        delete newTransaction.destAToken;
-        delete newTransaction.srcAmount;
-        delete newTransaction.destAmount;
-        delete newTransaction.status;
-        delete newTransaction.orderId;
-        delete newTransaction.chainId;
-        delete newTransaction.fromState;
-        delete newTransaction.toState;
-      }
-
-      // For UsageAsCollateral transactions
-      else if (transaction.__typename === 'UserUsageAsCollateralTransaction') {
-        const { enabled, reserve } = transaction;
-
-        newTransaction.action = 'UsageAsCollateral';
-        newTransaction.fromState = !enabled;
-        newTransaction.toState = enabled;
-
-        const reserveInfo = {
-          name: reserve.underlyingToken.name,
-          symbol: reserve.underlyingToken.symbol,
-          underlyingAsset: reserve.underlyingToken.address,
-        };
-
-        if (csv) {
-          newTransaction.reserve = `"${JSON.stringify(reserveInfo).replace(/"/g, '""')}"`;
-        } else {
-          newTransaction.reserve = reserveInfo;
-        }
-
-        delete newTransaction.amount;
-        delete newTransaction.assetPriceUSD;
-        delete newTransaction.underlyingSrcToken;
-        delete newTransaction.srcAToken;
-        delete newTransaction.underlyingDestToken;
-        delete newTransaction.destAToken;
-        delete newTransaction.srcAmount;
-        delete newTransaction.destAmount;
-        delete newTransaction.status;
-        delete newTransaction.orderId;
-        delete newTransaction.chainId;
-      }
-
-      // For LiquidationCall transactions
-      else if (hasCollateralReserve(transaction)) {
-        const { collateral, debtRepaid } = transaction;
-
-        newTransaction.action = 'LiquidationCall';
-
-        if (collateral.amount) {
-          try {
-            newTransaction.collateralAmount = formatUnits(
-              collateral.amount.amount.raw || collateral.amount.amount.value,
-              collateral.reserve.underlyingToken.decimals
-            );
-          } catch (error) {
-            newTransaction.collateralAmount = collateral.amount.amount.value;
-          }
-          newTransaction.collateralAmountUSD = collateral.amount.usd;
-        }
-
-        if (debtRepaid.amount) {
-          try {
-            newTransaction.debtRepaidAmount = formatUnits(
-              debtRepaid.amount.amount.raw || debtRepaid.amount.amount.value,
-              debtRepaid.reserve.underlyingToken.decimals
-            );
-          } catch (error) {
-            newTransaction.debtRepaidAmount = debtRepaid.amount.amount.value;
-          }
-          newTransaction.debtRepaidAmountUSD = debtRepaid.amount.usd;
-        }
-
-        const collateralReserveInfo = {
-          name: collateral.reserve.underlyingToken.name,
-          symbol: collateral.reserve.underlyingToken.symbol,
-          underlyingAsset: collateral.reserve.underlyingToken.address,
-        };
-        const debtReserveInfo = {
-          name: debtRepaid.reserve.underlyingToken.name,
-          symbol: debtRepaid.reserve.underlyingToken.symbol,
-          underlyingAsset: debtRepaid.reserve.underlyingToken.address,
-        };
-
-        if (csv) {
-          newTransaction.collateralReserve = `"${JSON.stringify(collateralReserveInfo).replace(
-            /"/g,
-            '""'
-          )}"`;
-          newTransaction.debtReserve = `"${JSON.stringify(debtReserveInfo).replace(/"/g, '""')}"`;
-        } else {
-          newTransaction.collateralReserve = collateralReserveInfo;
-          newTransaction.debtReserve = debtReserveInfo;
-        }
-
-        delete newTransaction.reserve;
-        delete newTransaction.amount;
-        delete newTransaction.assetPriceUSD;
-        delete newTransaction.underlyingSrcToken;
-        delete newTransaction.srcAToken;
-        delete newTransaction.underlyingDestToken;
-        delete newTransaction.destAToken;
-        delete newTransaction.srcAmount;
-        delete newTransaction.destAmount;
-        delete newTransaction.status;
-        delete newTransaction.orderId;
-        delete newTransaction.chainId;
-        delete newTransaction.fromState;
-        delete newTransaction.toState;
-      }
+  const formattedTransactions = rows.map(({ transaction, legs }) => {
+    const formatted = formatTransaction(transaction, csv);
+    if (legs.length > 0) {
+      const steps = legs.map(stepOf);
+      formatted.steps = csv ? quoteForCsv(steps) : steps;
     }
-
-    // For CowSwap transactions
-    else if (isSwapTransaction(transaction) && hasSrcOrDestToken(transaction)) {
-      const {
-        underlyingSrcToken,
-        underlyingDestToken,
-        srcAmount,
-        destAmount,
-        status,
-        chainId,
-        action,
-      } = transaction;
-
-      newTransaction.action = action;
-      newTransaction.id = transaction.id;
-      newTransaction.timestamp = Math.floor(Date.parse(transaction.timestamp) / 1000);
-      newTransaction.status = status;
-      newTransaction.orderIdorTxHash = isCowSwapSubset(transaction)
-        ? transaction.orderId
-        : transaction.txHash;
-      newTransaction.chainId = chainId;
-
-      try {
-        newTransaction.srcAmount = formatUnits(srcAmount, underlyingSrcToken.decimals);
-        newTransaction.destAmount = formatUnits(destAmount, underlyingDestToken.decimals);
-      } catch (error) {
-        console.warn('Error formatting CowSwap amounts:', error);
-        newTransaction.srcAmount = srcAmount;
-        newTransaction.destAmount = destAmount;
-      }
-
-      const srcTokenInfo = {
-        underlyingSrcAsset: underlyingSrcToken.underlyingAsset,
-        name: underlyingSrcToken.name,
-        symbol: underlyingSrcToken.symbol,
-        decimals: underlyingSrcToken.decimals,
-      };
-      const destTokenInfo = {
-        underlyingDestAsset: underlyingDestToken.underlyingAsset,
-        name: underlyingDestToken.name,
-        symbol: underlyingDestToken.symbol,
-        decimals: underlyingDestToken.decimals,
-      };
-
-      if (csv) {
-        newTransaction.underlyingSrcToken = `"${JSON.stringify(srcTokenInfo).replace(/"/g, '""')}"`;
-        newTransaction.underlyingDestToken = `"${JSON.stringify(destTokenInfo).replace(
-          /"/g,
-          '""'
-        )}"`;
-      } else {
-        newTransaction.underlyingSrcToken = srcTokenInfo;
-        newTransaction.underlyingDestToken = destTokenInfo;
-      }
-
-      newTransaction.srcAToken = !!transaction.srcAToken;
-      newTransaction.destAToken = !!transaction.destAToken;
-
-      delete newTransaction.reserve;
-      delete newTransaction.amount;
-      delete newTransaction.assetPriceUSD;
-      delete newTransaction.fromState;
-      delete newTransaction.toState;
-      delete newTransaction.txHash;
-    }
-
-    return newTransaction;
+    return formatted;
   });
   return formattedTransactions.sort((a, b) => {
     return b.timestamp - a.timestamp;
   });
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const formatTransaction = (transaction: TransactionHistoryItemUnion, csv: boolean): any => {
+  // Structure of the newTransaction object following the actual CSV/JSON order
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const newTransaction: any = {
+    action: '',
+    fromState: undefined,
+    id: '',
+    reserve: undefined,
+    timestamp: 0,
+    toState: undefined,
+    txHash: undefined,
+    amount: undefined,
+    assetPriceUSD: undefined,
+    // For CowSwap
+    underlyingSrcToken: undefined,
+    srcAToken: undefined,
+    underlyingDestToken: undefined,
+    destAToken: undefined,
+    srcAmount: undefined,
+    destAmount: undefined,
+    status: undefined,
+    orderIdorTxHash: undefined,
+    chainId: undefined,
+  };
+
+  if (isSDKTransaction(transaction)) {
+    newTransaction.id = transaction.txHash;
+    newTransaction.txHash = transaction.txHash;
+    newTransaction.timestamp = Math.floor(Date.parse(transaction.timestamp) / 1000);
+
+    if (hasAmountAndReserve(transaction)) {
+      const { amount, reserve } = transaction;
+
+      switch (transaction.__typename) {
+        case 'UserSupplyTransaction':
+          newTransaction.action = 'Supply';
+          break;
+        case 'UserWithdrawTransaction':
+          newTransaction.action = 'Withdraw';
+          break;
+        case 'UserBorrowTransaction':
+          newTransaction.action = 'Borrow';
+          break;
+        case 'UserRepayTransaction':
+          newTransaction.action = 'Repay';
+          break;
+      }
+
+      try {
+        if (amount.amount.raw && reserve.underlyingToken.decimals) {
+          newTransaction.amount = formatUnits(amount.amount.raw, reserve.underlyingToken.decimals);
+        } else if (amount.amount.value) {
+          newTransaction.amount = amount.amount.value;
+        }
+      } catch (error) {
+        console.warn('Error formatting SDK amount:', error);
+        newTransaction.amount = amount.amount.value || amount.amount.raw;
+      }
+
+      newTransaction.assetPriceUSD = reserve.usdExchangeRate;
+
+      const reserveInfo = {
+        name: reserve.underlyingToken.name,
+        symbol: reserve.underlyingToken.symbol,
+        decimals: reserve.underlyingToken.decimals,
+        underlyingAsset: reserve.underlyingToken.address,
+      };
+
+      if (csv) {
+        newTransaction.reserve = `"${JSON.stringify(reserveInfo).replace(/"/g, '""')}"`;
+      } else {
+        newTransaction.reserve = reserveInfo;
+      }
+
+      delete newTransaction.underlyingSrcToken;
+      delete newTransaction.srcAToken;
+      delete newTransaction.underlyingDestToken;
+      delete newTransaction.destAToken;
+      delete newTransaction.srcAmount;
+      delete newTransaction.destAmount;
+      delete newTransaction.status;
+      delete newTransaction.orderId;
+      delete newTransaction.chainId;
+      delete newTransaction.fromState;
+      delete newTransaction.toState;
+    }
+
+    // For UsageAsCollateral transactions
+    else if (transaction.__typename === 'UserUsageAsCollateralTransaction') {
+      const { enabled, reserve } = transaction;
+
+      newTransaction.action = 'UsageAsCollateral';
+      newTransaction.fromState = !enabled;
+      newTransaction.toState = enabled;
+
+      const reserveInfo = {
+        name: reserve.underlyingToken.name,
+        symbol: reserve.underlyingToken.symbol,
+        underlyingAsset: reserve.underlyingToken.address,
+      };
+
+      if (csv) {
+        newTransaction.reserve = `"${JSON.stringify(reserveInfo).replace(/"/g, '""')}"`;
+      } else {
+        newTransaction.reserve = reserveInfo;
+      }
+
+      delete newTransaction.amount;
+      delete newTransaction.assetPriceUSD;
+      delete newTransaction.underlyingSrcToken;
+      delete newTransaction.srcAToken;
+      delete newTransaction.underlyingDestToken;
+      delete newTransaction.destAToken;
+      delete newTransaction.srcAmount;
+      delete newTransaction.destAmount;
+      delete newTransaction.status;
+      delete newTransaction.orderId;
+      delete newTransaction.chainId;
+    }
+
+    // For LiquidationCall transactions
+    else if (hasCollateralReserve(transaction)) {
+      const { collateral, debtRepaid } = transaction;
+
+      newTransaction.action = 'LiquidationCall';
+
+      if (collateral.amount) {
+        try {
+          newTransaction.collateralAmount = formatUnits(
+            collateral.amount.amount.raw || collateral.amount.amount.value,
+            collateral.reserve.underlyingToken.decimals
+          );
+        } catch (error) {
+          newTransaction.collateralAmount = collateral.amount.amount.value;
+        }
+        newTransaction.collateralAmountUSD = collateral.amount.usd;
+      }
+
+      if (debtRepaid.amount) {
+        try {
+          newTransaction.debtRepaidAmount = formatUnits(
+            debtRepaid.amount.amount.raw || debtRepaid.amount.amount.value,
+            debtRepaid.reserve.underlyingToken.decimals
+          );
+        } catch (error) {
+          newTransaction.debtRepaidAmount = debtRepaid.amount.amount.value;
+        }
+        newTransaction.debtRepaidAmountUSD = debtRepaid.amount.usd;
+      }
+
+      const collateralReserveInfo = {
+        name: collateral.reserve.underlyingToken.name,
+        symbol: collateral.reserve.underlyingToken.symbol,
+        underlyingAsset: collateral.reserve.underlyingToken.address,
+      };
+      const debtReserveInfo = {
+        name: debtRepaid.reserve.underlyingToken.name,
+        symbol: debtRepaid.reserve.underlyingToken.symbol,
+        underlyingAsset: debtRepaid.reserve.underlyingToken.address,
+      };
+
+      if (csv) {
+        newTransaction.collateralReserve = `"${JSON.stringify(collateralReserveInfo).replace(
+          /"/g,
+          '""'
+        )}"`;
+        newTransaction.debtReserve = `"${JSON.stringify(debtReserveInfo).replace(/"/g, '""')}"`;
+      } else {
+        newTransaction.collateralReserve = collateralReserveInfo;
+        newTransaction.debtReserve = debtReserveInfo;
+      }
+
+      delete newTransaction.reserve;
+      delete newTransaction.amount;
+      delete newTransaction.assetPriceUSD;
+      delete newTransaction.underlyingSrcToken;
+      delete newTransaction.srcAToken;
+      delete newTransaction.underlyingDestToken;
+      delete newTransaction.destAToken;
+      delete newTransaction.srcAmount;
+      delete newTransaction.destAmount;
+      delete newTransaction.status;
+      delete newTransaction.orderId;
+      delete newTransaction.chainId;
+      delete newTransaction.fromState;
+      delete newTransaction.toState;
+    }
+  }
+
+  // For CowSwap transactions
+  else if (isSwapTransaction(transaction) && hasSrcOrDestToken(transaction)) {
+    const {
+      underlyingSrcToken,
+      underlyingDestToken,
+      srcAmount,
+      destAmount,
+      status,
+      chainId,
+      action,
+    } = transaction;
+
+    newTransaction.action = ActionName[action];
+    newTransaction.id = transaction.id;
+    newTransaction.txHash = isCowSwapSubset(transaction)
+      ? transaction.settlementTxHash
+      : transaction.txHash;
+    newTransaction.timestamp = Math.floor(Date.parse(transaction.timestamp) / 1000);
+    newTransaction.status = status;
+    newTransaction.orderIdorTxHash = isCowSwapSubset(transaction)
+      ? transaction.orderId
+      : transaction.txHash;
+    newTransaction.chainId = chainId;
+
+    try {
+      newTransaction.srcAmount = formatUnits(srcAmount, underlyingSrcToken.decimals);
+      newTransaction.destAmount = formatUnits(destAmount, underlyingDestToken.decimals);
+    } catch (error) {
+      console.warn('Error formatting CowSwap amounts:', error);
+      newTransaction.srcAmount = srcAmount;
+      newTransaction.destAmount = destAmount;
+    }
+
+    const srcTokenInfo = {
+      underlyingSrcAsset: underlyingSrcToken.underlyingAsset,
+      name: underlyingSrcToken.name,
+      symbol: underlyingSrcToken.symbol,
+      decimals: underlyingSrcToken.decimals,
+    };
+    const destTokenInfo = {
+      underlyingDestAsset: underlyingDestToken.underlyingAsset,
+      name: underlyingDestToken.name,
+      symbol: underlyingDestToken.symbol,
+      decimals: underlyingDestToken.decimals,
+    };
+
+    if (csv) {
+      newTransaction.underlyingSrcToken = `"${JSON.stringify(srcTokenInfo).replace(/"/g, '""')}"`;
+      newTransaction.underlyingDestToken = `"${JSON.stringify(destTokenInfo).replace(/"/g, '""')}"`;
+    } else {
+      newTransaction.underlyingSrcToken = srcTokenInfo;
+      newTransaction.underlyingDestToken = destTokenInfo;
+    }
+
+    newTransaction.srcAToken = !!transaction.srcAToken;
+    newTransaction.destAToken = !!transaction.destAToken;
+
+    delete newTransaction.reserve;
+    delete newTransaction.amount;
+    delete newTransaction.assetPriceUSD;
+    delete newTransaction.fromState;
+    delete newTransaction.toState;
+  }
+
+  return newTransaction;
 };

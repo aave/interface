@@ -21,7 +21,12 @@ import {
 } from 'src/components/transactions/Swap/constants/shared.constants';
 import { COW_ENV } from 'src/components/transactions/Swap/helpers/cow';
 import { SwapType } from 'src/components/transactions/Swap/types';
-import { getTransactionAction, getTransactionId } from 'src/modules/history/helpers';
+import {
+  foldSwapLegs,
+  getTransactionAction,
+  getTransactionId,
+  HistoryRow,
+} from 'src/modules/history/helpers';
 import {
   actionFilterMap,
   ActionName,
@@ -206,6 +211,22 @@ export const applyTxHistoryFilters = ({
   return filteredTxns;
 };
 
+// A swap row stays when it or one of its legs matches, so a leg never shows without its swap.
+export const filterHistoryRows = ({
+  searchQuery,
+  filterQuery,
+  rows,
+}: HistoryFilters & { rows: HistoryRow[] }) => {
+  const kept = new Set(
+    applyTxHistoryFilters({
+      searchQuery,
+      filterQuery,
+      txns: rows.flatMap((row) => [row.transaction, ...row.legs]),
+    })
+  );
+  return rows.filter((row) => kept.has(row.transaction) || row.legs.some((leg) => kept.has(leg)));
+};
+
 export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: boolean }) => {
   const [currentMarketData, account] = useRootStore(
     useShallow((state) => [state.currentMarketData, state.account])
@@ -309,7 +330,7 @@ export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: bool
   const fetchForDownload = async ({
     searchQuery,
     filterQuery,
-  }: HistoryFilters): Promise<TransactionHistoryItemUnion[]> => {
+  }: HistoryFilters): Promise<HistoryRow[]> => {
     const sdkTransactions = getSDKTransactions();
     const skip = 0;
     const allCowSwapOrders = await fetchCowSwapsHistory(PAGE_SIZE, skip);
@@ -319,8 +340,7 @@ export const useTransactionHistory = ({ isFilterActive }: { isFilterActive: bool
       ...withoutListedSwaps(allCowSwapOrders, listedSwapKeysOf(sdkTransactions)),
     ];
 
-    const filteredTxns = applyTxHistoryFilters({ searchQuery, filterQuery, txns: allTransactions });
-    return filteredTxns;
+    return filterHistoryRows({ searchQuery, filterQuery, rows: foldSwapLegs(allTransactions) });
   };
 
   const fetchCowSwapsHistory = async (first: number, skip: number) => {
