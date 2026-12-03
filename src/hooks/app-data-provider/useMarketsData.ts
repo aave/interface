@@ -1,8 +1,8 @@
 import { AaveClient, chainId, evmAddress, OrderDirection } from '@aave/client';
-import { markets } from '@aave/client/actions';
+import { markets, userBorrows, userSupplies } from '@aave/client/actions';
 import { useQuery } from '@tanstack/react-query';
 import { MarketDataType } from 'src/ui-config/marketsConfig';
-import { queryKeysFactory } from 'src/ui-config/queries';
+import { POLLING_INTERVAL, queryKeysFactory } from 'src/ui-config/queries';
 
 type UseMarketsDataParams = {
   client: AaveClient;
@@ -10,9 +10,16 @@ type UseMarketsDataParams = {
   account?: string | null;
 };
 
+// Same cadence as the RPC reads they replace; paused while the tab is hidden.
+const backendPolling = {
+  refetchInterval: POLLING_INTERVAL,
+  refetchOnWindowFocus: true,
+} as const;
+
 export const useMarketsData = ({ client, marketData, account }: UseMarketsDataParams) => {
   const userAddress = account ? evmAddress(account) : undefined;
   const marketKey = [
+    ...queryKeysFactory.sdkPool,
     ...queryKeysFactory.market(marketData),
     ...queryKeysFactory.user(userAddress ?? 'anonymous'),
   ];
@@ -20,6 +27,7 @@ export const useMarketsData = ({ client, marketData, account }: UseMarketsDataPa
   return useQuery({
     queryKey: marketKey,
     enabled: !!client,
+    ...backendPolling,
     queryFn: async () => {
       const response = await markets(client, {
         chainIds: [chainId(marketData.chainId)],
@@ -33,6 +41,44 @@ export const useMarketsData = ({ client, marketData, account }: UseMarketsDataPa
       }
 
       return response.value;
+    },
+  });
+};
+
+type UseUserPositionsDataParams = UseMarketsDataParams & { enabled: boolean };
+
+export const useUserPositionsData = ({
+  client,
+  marketData,
+  account,
+  enabled,
+}: UseUserPositionsDataParams) => {
+  return useQuery({
+    queryKey: [
+      ...queryKeysFactory.sdkPool,
+      ...queryKeysFactory.market(marketData),
+      ...queryKeysFactory.user(account ?? ''),
+      'positions',
+    ],
+    enabled: enabled && !!account,
+    ...backendPolling,
+    queryFn: async () => {
+      const request = {
+        markets: [
+          {
+            address: evmAddress(marketData.addresses.LENDING_POOL),
+            chainId: chainId(marketData.chainId),
+          },
+        ],
+        user: evmAddress(account as string),
+      };
+      const [supplies, borrows] = await Promise.all([
+        userSupplies(client, request),
+        userBorrows(client, request),
+      ]);
+      if (supplies.isErr()) throw supplies.error;
+      if (borrows.isErr()) throw borrows.error;
+      return { supplies: supplies.value, borrows: borrows.value };
     },
   });
 };

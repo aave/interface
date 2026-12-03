@@ -6,20 +6,26 @@ import { EmodeCategory } from 'src/helpers/types';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
+import { BACKEND_POOL_READS } from 'src/utils/sdkEnvironment';
 
 import { formatEmodes } from '../../store/poolSelectors';
 import {
   ExtendedFormattedUser as _ExtendedFormattedUser,
-  useExtendedUserSummaryAndIncentives,
+  useExtendedUserSummariesAndIncentives,
 } from '../pool/useExtendedUserSummaryAndIncentives';
 import {
   FormattedReservesAndIncentives,
-  usePoolFormattedReserves,
+  usePoolsFormattedReserves,
 } from '../pool/usePoolFormattedReserves';
-import { usePoolReservesHumanized } from '../pool/usePoolReserves';
+import { usePoolsReservesHumanized } from '../pool/usePoolReserves';
 import { usePoolSupportsMulticall } from '../pool/usePoolSupportsMulticall';
-import { useUserPoolReservesHumanized } from '../pool/useUserPoolReserves';
+import { useUserPoolsReservesHumanized } from '../pool/useUserPoolReserves';
 import { FormattedUserReserves } from '../pool/useUserSummaryAndIncentives';
+import {
+  SDK_MARKET_REFERENCE_CURRENCY_DECIMALS,
+  SDK_MARKET_REFERENCE_PRICE_IN_USD,
+} from './sdkLegacyReserves';
+import { useBackendAppData } from './useBackendAppData';
 import { useMarketsData } from './useMarketsData';
 
 /**
@@ -55,6 +61,8 @@ export interface AppDataContextType {
   borrowReserves: ReserveWithId[];
   eModeCategories: EmodeMarketCategory[];
   userState?: MarketUserState;
+  /** The legacy fields below come from the backend; RPC otherwise */
+  servedByBackend: boolean;
   /** Legacy fields (deprecated) kept temporarily for incremental migration */
   reserves: ComputedReserveData[];
   eModes: Record<number, EmodeCategory>;
@@ -120,28 +128,54 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const eModeCategories = sdkMarket?.eModeCategories ?? [];
   const marketUserState = sdkMarket?.userState ?? undefined;
 
-  const { data: reservesData, isPending: reservesDataLoading } =
-    usePoolReservesHumanized(currentMarketData);
-  const { data: formattedPoolReserves, isPending: formattedPoolReservesLoading } =
-    usePoolFormattedReserves(currentMarketData);
-  const baseCurrencyData = reservesData?.baseCurrencyData;
-  // user hooks
+  const backendHasMarket = BACKEND_POOL_READS && !!sdkMarket && !currentMarketData.isFork;
+  const backend = useBackendAppData({
+    market: sdkMarket,
+    marketData: currentMarketData,
+    account: currentAccount || undefined,
+    enabled: backendHasMarket,
+  });
+  // Markets the backend doesn't return (v2, forks, some testnets) read from RPC, and so does
+  // any market while the backend fails to return the user's positions.
+  const servedByBackend = backendHasMarket && !backend.positionsFailed;
+  const rpcMarkets =
+    (BACKEND_POOL_READS && isPending) || servedByBackend ? [] : [currentMarketData];
 
-  const eModes = formattedPoolReserves ? formatEmodes(formattedPoolReserves) : {};
+  const reservesQuery = usePoolsReservesHumanized(rpcMarkets)[0];
+  const formattedReservesQuery = usePoolsFormattedReserves(rpcMarkets)[0];
+  const userReservesQuery = useUserPoolsReservesHumanized(rpcMarkets)[0];
+  const userSummaryQuery = useExtendedUserSummariesAndIncentives(rpcMarkets)[0];
+  const formattedPoolReserves = formattedReservesQuery?.data;
 
   const { data: poolSupportsMulticall } = usePoolSupportsMulticall(currentMarketData);
 
-  const { data: userReservesData, isPending: userReservesDataLoading } =
-    useUserPoolReservesHumanized(currentMarketData);
-  const { data: userSummary, isPending: userSummaryLoading } =
-    useExtendedUserSummaryAndIncentives(currentMarketData);
-  const userReserves = userReservesData?.userReserves;
+  const rpcLoading = (query?: { isPending: boolean }) => !query || query.isPending;
+  const loading = servedByBackend
+    ? backend.reservesLoading || backend.userLoading
+    : isPending ||
+      rpcLoading(reservesQuery) ||
+      rpcLoading(formattedReservesQuery) ||
+      (!!currentAccount && (rpcLoading(userReservesQuery) || rpcLoading(userSummaryQuery)));
 
-  // loading
-  const isReservesLoading = reservesDataLoading || formattedPoolReservesLoading;
-  const isUserDataLoading = userReservesDataLoading || userSummaryLoading;
-
-  const loading = isPending || isReservesLoading || (!!currentAccount && isUserDataLoading);
+  const legacy = servedByBackend
+    ? {
+        reserves: backend.reserves || [],
+        eModes: backend.eModes,
+        user: backend.user,
+        userReserves: backend.userReserves,
+        marketReferencePriceInUsd: SDK_MARKET_REFERENCE_PRICE_IN_USD,
+        marketReferenceCurrencyDecimals: SDK_MARKET_REFERENCE_CURRENCY_DECIMALS,
+      }
+    : {
+        reserves: formattedPoolReserves || [],
+        eModes: formattedPoolReserves ? formatEmodes(formattedPoolReserves) : {},
+        user: userSummaryQuery?.data,
+        userReserves: userReservesQuery?.data?.userReserves || [],
+        marketReferencePriceInUsd:
+          reservesQuery?.data?.baseCurrencyData.marketReferenceCurrencyPriceInUsd || '0',
+        marketReferenceCurrencyDecimals:
+          reservesQuery?.data?.baseCurrencyData.marketReferenceCurrencyDecimals || 0,
+      };
 
   return (
     <AppDataContext.Provider
@@ -153,14 +187,10 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
         borrowReserves,
         eModeCategories,
         userState: marketUserState,
+        servedByBackend,
         // Legacy fields (to be removed once consumers migrate)
-        reserves: formattedPoolReserves || [],
-        eModes,
+        ...legacy,
         poolSupportsMulticall: poolSupportsMulticall ?? false,
-        user: userSummary,
-        userReserves: userReserves || [],
-        marketReferencePriceInUsd: baseCurrencyData?.marketReferenceCurrencyPriceInUsd || '0',
-        marketReferenceCurrencyDecimals: baseCurrencyData?.marketReferenceCurrencyDecimals || 0,
       }}
     >
       {children}

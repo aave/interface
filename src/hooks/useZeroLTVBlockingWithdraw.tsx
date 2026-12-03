@@ -3,8 +3,6 @@ import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvide
 import { useRootStore } from 'src/store/root';
 import { hasNonZeroEffectiveLtv } from 'src/utils/hfUtils';
 
-import { useExtendedUserSummaryAndIncentives } from './pool/useExtendedUserSummaryAndIncentives';
-
 type ZeroLTVUserSummary = {
   totalBorrowsUSD: string;
   isInEmode: boolean;
@@ -61,8 +59,7 @@ export const getZeroLTVBlockingReserves = <T extends ZeroLTVUserSummary>(
 
 export const useZeroLTVBlockingWithdraw = (options?: { ignoreDebt?: boolean }) => {
   const currentMarketData = useRootStore((state) => state.currentMarketData);
-  const { data: userSummary } = useExtendedUserSummaryAndIncentives(currentMarketData);
-  const { eModes } = useAppDataContext();
+  const { user: userSummary, eModes } = useAppDataContext();
 
   if (!currentMarketData.v3 || !userSummary) {
     return [];

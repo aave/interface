@@ -19,3 +19,7 @@ export const SDK_ENVIRONMENT = {
 };
 
 installQueryHashFetch(SDK_ENVIRONMENT.backend);
+
+// Pool reserves, user positions and eModes read from the backend instead of RPC. Off until the
+// configured backend matches the RPC values.
+export const BACKEND_POOL_READS = process.env.NEXT_PUBLIC_ENABLE_BACKEND_POOL_READS === 'true';
