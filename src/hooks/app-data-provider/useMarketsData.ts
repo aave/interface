@@ -18,6 +18,14 @@ const backendPolling = {
   retry: 1,
 } as const;
 
+type SettledState = { dataUpdatedAt: number; errorUpdatedAt: number };
+
+// isError and isPending reset while a query with no data refetches; the timestamps don't.
+export const hasSettled = (query?: SettledState) =>
+  !!query && (query.dataUpdatedAt > 0 || query.errorUpdatedAt > 0);
+export const lastFetchFailed = (query?: SettledState) =>
+  !!query && query.errorUpdatedAt > query.dataUpdatedAt;
+
 export const useMarketsData = ({ client, marketData, account }: UseMarketsDataParams) => {
   const userAddress = account ? evmAddress(account) : undefined;
   const marketKey = [

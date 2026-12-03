@@ -16,7 +16,7 @@ import {
   sdkUserEmodeCategoryId,
   withUnitIndexes,
 } from './sdkLegacyUser';
-import { useUserPositionsData } from './useMarketsData';
+import { lastFetchFailed, useUserPositionsData } from './useMarketsData';
 
 // eMode categories change only through governance.
 const EMODES_STALE_TIME = 60 * 60 * 1000;
@@ -103,11 +103,11 @@ export const useBackendAppData = ({
     user,
     userReserves,
     reservesLoading: enabled && !reserves,
-    userLoading: enabled && !!account && !user && !positionsQuery.isError,
+    userLoading: enabled && !!account && !user && !lastFetchFailed(positionsQuery),
     // Any read this path needs failing sends the market back to RPC.
     failed:
-      positionsQuery.isError ||
-      (!!eModesQuery?.isError && !eModesQuery.data) ||
-      (!!rpcUserReservesQuery?.isError && userEmodeCategoryId === undefined),
+      lastFetchFailed(positionsQuery) ||
+      (lastFetchFailed(eModesQuery) && !eModesQuery?.data) ||
+      (lastFetchFailed(rpcUserReservesQuery) && userEmodeCategoryId === undefined),
   };
 };

@@ -25,7 +25,7 @@ import {
   SDK_MARKET_REFERENCE_PRICE_IN_USD,
 } from './sdkLegacyReserves';
 import { useBackendAppData } from './useBackendAppData';
-import { useMarketsData } from './useMarketsData';
+import { hasSettled, lastFetchFailed, useMarketsData } from './useMarketsData';
 
 /**
  * removes the marketPrefix from a symbol
@@ -84,15 +84,14 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   const currentMarketData = useRootStore((state) => state.currentMarketData);
 
-  const {
-    data,
-    isPending,
-    isError: marketsFailed,
-  } = useMarketsData({
+  const marketsQuery = useMarketsData({
     client,
     marketData: currentMarketData,
     account: currentAccount,
   });
+  const { data } = marketsQuery;
+  const marketsSettled = hasSettled(marketsQuery);
+  const marketsFailed = lastFetchFailed(marketsQuery);
 
   const marketAddress = currentMarketData.addresses.LENDING_POOL.toLowerCase();
 
@@ -141,7 +140,7 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   // Markets the backend doesn't return (v2, forks, some testnets) read from RPC, and so does
   // any market while one of the backend path's reads fails.
   const servedByBackend = backendHasMarket && !marketsFailed && !backend.failed;
-  const rpcMarkets = isPending || servedByBackend ? [] : [currentMarketData];
+  const rpcMarkets = !marketsSettled || servedByBackend ? [] : [currentMarketData];
 
   const reservesQuery = usePoolsReservesHumanized(rpcMarkets)[0];
   const formattedReservesQuery = usePoolsFormattedReserves(rpcMarkets)[0];
@@ -154,7 +153,7 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const rpcLoading = (query?: { isPending: boolean }) => !query || query.isPending;
   const loading = servedByBackend
     ? backend.reservesLoading || backend.userLoading
-    : isPending ||
+    : !marketsSettled ||
       rpcLoading(reservesQuery) ||
       rpcLoading(formattedReservesQuery) ||
       (!!currentAccount && (rpcLoading(userReservesQuery) || rpcLoading(userSummaryQuery)));
