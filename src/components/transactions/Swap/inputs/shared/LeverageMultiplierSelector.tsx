@@ -27,9 +27,6 @@ const PendingSelector = () => (
   <Box sx={{ mb: 4 }} data-cy="leverageMultiplierPending">
     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
       <SelectorTitle />
-      <Typography variant="h5" color="fg-3">
-        —x
-      </Typography>
     </Box>
     <Box sx={{ px: 2 }}>
       <Slider value={1} min={1} max={2} disabled aria-busy="true" />
