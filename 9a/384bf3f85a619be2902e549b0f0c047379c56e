@@ -1,0 +1,27 @@
+src/hooks/app-data-provider/useMarketsData.ts
+  s_c7ee164e09fbdc::t_c3549e7fabebb9 21-28
+src/hooks/app-data-provider/useBackendAppData.ts
+  s_c7ee164e09fbdc::t_dc1c26df85466d 106,109-111
+  s_c7ee164e09fbdc::t_e7b104ad9f2a12 19
+src/hooks/app-data-provider/useAppDataProvider.tsx
+  s_c7ee164e09fbdc::t_76f4a9670b3c85 143
+  s_c7ee164e09fbdc::t_714701a34e3b2b 28
+  s_c7ee164e09fbdc::t_49e1b30f95643b 156
+  s_c7ee164e09fbdc::t_ddf036992250b2 87,92-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9a384bf3f85a619be2902e549b0f0c047379c56e",
+  "prompts": {},
+  "sessions": {
+    "s_c7ee164e09fbdc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "81bbf747-cfa7-4921-a270-105ddc8e5181",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
