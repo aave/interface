@@ -85,7 +85,11 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   const currentMarketData = useRootStore((state) => state.currentMarketData);
 
-  const { data, isPending, isError: marketsFailed } = useMarketsData({
+  const {
+    data,
+    isPending,
+    isError: marketsFailed,
+  } = useMarketsData({
     client,
     marketData: currentMarketData,
     account: currentAccount,
