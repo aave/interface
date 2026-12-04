@@ -14,6 +14,8 @@ interface ContentWithTooltipProps {
   offset?: [number, number];
   /** `card` for panel-shaped content; leave as `tooltip` for a line or two of text. */
   variant?: 'tooltip' | 'card';
+  /** Also open on hover/focus (click still toggles, for touch). */
+  openOnHover?: boolean;
 }
 
 /** Set on the popper to pick the card surface; `PopperProps` has no room for a data attribute. */
@@ -65,6 +67,7 @@ export const ContentWithTooltip = ({
   setOpen,
   offset,
   variant = 'tooltip',
+  openOnHover = false,
 }: ContentWithTooltipProps) => {
   const [openTooltip, setOpenTooltip] = useState(false);
 
@@ -78,8 +81,9 @@ export const ContentWithTooltip = ({
     <Tooltip
       open={formattedOpen}
       onClose={handleClose}
-      disableFocusListener
-      disableHoverListener
+      onOpen={() => (typeof setOpen !== 'undefined' ? setOpen(true) : setOpenTooltip(true))}
+      disableFocusListener={!openOnHover}
+      disableHoverListener={!openOnHover}
       disableTouchListener
       placement={placement}
       PopperComponent={PopperComponent}

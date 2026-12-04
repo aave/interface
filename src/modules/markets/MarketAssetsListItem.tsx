@@ -25,6 +25,7 @@ import { ListItem } from '../../components/lists/ListItem';
 import { FormattedNumber } from '../../components/primitives/FormattedNumber';
 import { Link, ROUTES } from '../../components/primitives/Link';
 import { TokenIcon } from '../../components/primitives/TokenIcon';
+import { InstantBorrowLiquidity } from './InstantBorrowLiquidity';
 import { ReserveWithProtocolIncentives } from './MarketAssetsList';
 import { showBorrowingDisabledNote } from './utils/borrowingDisabled';
 
@@ -158,6 +159,10 @@ export const MarketAssetsListItem = ({ ...reserve }: ReserveWithProtocolIncentiv
         />
         {showBorrowingDisabledNote(reserve) && <ReserveSubheader value={'Disabled'} />}
         {borrowableOnlyInEModeLabels.length > 0 && <BorrowableOnlyInEModeTooltip />}
+      </ListColumn>
+
+      <ListColumn>
+        <InstantBorrowLiquidity reserve={reserve} data={reserve.instantBorrowLiquidity} />
       </ListColumn>
 
       <ListColumn align="right" minWidth={95} maxWidth={95}>

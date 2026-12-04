@@ -436,6 +436,10 @@ msgstr "High price impact (<0>{0}%</0>)! This route will return {1} due to low l
 msgid "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
 msgstr "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Available in <0>{0}</0>"
+msgstr "Available in <0>{0}</0>"
+
 #: src/components/transactions/SGhoVault/SGhoVaultWithdrawModalContent.tsx
 msgid "Not enough sGHO balance"
 msgstr "Not enough sGHO balance"
@@ -881,6 +885,11 @@ msgstr "Protocol borrow cap at 100% for this asset. Further borrowing unavailabl
 #: src/modules/umbrella/helpers/SharesTooltip.tsx
 msgid "Shares"
 msgstr "Shares"
+
+#: src/modules/markets/MarketAssetsList.tsx
+#: src/modules/markets/MarketAssetsListMobileItem.tsx
+msgid "Instant borrow liquidity"
+msgstr "Instant borrow liquidity"
 
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 msgid "stETH supplied as collateral will continue to accrue staking rewards provided by daily rebases."
@@ -1461,9 +1470,17 @@ msgstr "Costs & Fees"
 msgid "deposited"
 msgstr "deposited"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Limited by liquidity"
+msgstr "Limited by liquidity"
+
 #: src/components/transactions/Swap/errors/shared/ZeroLTVBlockingError.tsx
 msgid "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
 msgstr "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
+
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "The {symbol} borrow cap rises automatically as borrowing grows, up to the max cap."
+msgstr "The {symbol} borrow cap rises automatically as borrowing grows, up to the max cap."
 
 #: src/components/incentives/MeritIncentivesTooltipContent.tsx
 #: src/components/incentives/MeritIncentivesTooltipContent.tsx
@@ -1496,6 +1513,10 @@ msgstr "{0}"
 #: src/components/transactions/TxActionsWrapper.tsx
 msgid "Enter amount"
 msgstr "Enter amount"
+
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Limited by maximum cap"
+msgstr "Limited by maximum cap"
 
 #: src/components/transactions/Swap/warnings/postInputs/ZeroLTVDestinationWarning.tsx
 msgid "{0} has a Loan-to-Value of 0, so it will not be enabled as collateral automatically after the swap."
@@ -2142,6 +2163,10 @@ msgstr "stkGHO is now Savings GHO"
 msgid "Enabled"
 msgstr "Enabled"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Borrowing in this market is limited by its maximum borrow cap. Once that is reached, no more can be borrowed until borrowers repay."
+msgstr "Borrowing in this market is limited by its maximum borrow cap. Once that is reached, no more can be borrowed until borrowers repay."
+
 #: src/components/transactions/SGhoVault/SGhoVaultWithdrawModalContent.tsx
 msgid "sGHO balance"
 msgstr "sGHO balance"
@@ -2677,6 +2702,10 @@ msgstr "Target"
 #: src/components/transactions/StkGhoMigrate/StkGhoMigrateModalContent.tsx
 msgid "You'll receive"
 msgstr "You'll receive"
+
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Available to borrow now"
+msgstr "Available to borrow now"
 
 #: src/ui-config/errorMapping.tsx
 msgid "Interest rate rebalance conditions were not met"
@@ -3978,6 +4007,10 @@ msgstr "Staked"
 msgid "Supply APY"
 msgstr "Supply APY"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Maximum cap limit"
+msgstr "Maximum cap limit"
+
 #: src/components/transactions/Swap/details/RepayWithCollateralDetails.tsx
 msgid "Collateral balance after repay"
 msgstr "Collateral balance after repay"
@@ -4053,6 +4086,10 @@ msgstr "Migrate to Aave V3"
 #: src/ui-config/errorMapping.tsx
 msgid "Amount must be greater than 0"
 msgstr "Amount must be greater than 0"
+
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Dynamic Borrow Cap"
+msgstr "Dynamic Borrow Cap"
 
 #: src/components/transactions/MigrateV3/MigrateV3ModalContent.tsx
 msgid "Selected supply assets"
@@ -4578,6 +4615,10 @@ msgstr "Your {networkName} wallet is empty. Get free test {0} at"
 msgid "tokens, please go to the"
 msgstr "tokens, please go to the"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "This is what is left to borrow from {symbol} deposits. It won't increase until more users supply or borrowers repay."
+msgstr "This is what is left to borrow from {symbol} deposits. It won't increase until more users supply or borrowers repay."
+
 #: src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
 msgid "and withdrawn"
 msgstr "and withdrawn"
@@ -4787,6 +4828,7 @@ msgstr "Active {0} borrow is not compatible with this category. Repay your {1} b
 #: src/components/transactions/Warnings/MarketWarning.tsx
 #: src/components/transactions/Warnings/SupplyCapWarning.tsx
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
+#: src/modules/markets/InstantBorrowLiquidity.tsx
 #: src/modules/reserve-overview/BorrowInfo.tsx
 #: src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
 #: src/modules/reserve-overview/ReserveStat/components/CapTooltipLabel/index.tsx
