@@ -293,6 +293,10 @@ msgstr "Connect your wallet to see your supplies, borrowings, and open positions
 msgid "I acknowledge the risks involved."
 msgstr "I acknowledge the risks involved."
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Liquidity Limited"
+msgstr "Liquidity Limited"
+
 #: src/modules/sGho/SGhoHeader.tsx
 #: src/modules/sGho/SGhoSavingsRate.tsx
 #: src/modules/stkGho/StkGhoSavingsRate.tsx
@@ -693,6 +697,10 @@ msgstr "withdrew"
 msgid "All proposals"
 msgstr "All proposals"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "The maximum borrow cap has been reached. Additional borrowing capacity will only become available if the maximum cap is increased."
+msgstr "The maximum borrow cap has been reached. Additional borrowing capacity will only become available if the maximum cap is increased."
+
 #: src/components/transactions/FlowCommons/Success.tsx
 msgid "Add to wallet"
 msgstr "Add to wallet"
@@ -748,6 +756,10 @@ msgstr "Borrowable Assets"
 #: src/components/transactions/Supply/CollateralOptionsList/index.tsx
 msgid "penalty"
 msgstr "penalty"
+
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Borrowing is currently limited by available {symbol} liquidity. More liquidity needs to enter the market before additional {symbol} can be borrowed."
+msgstr "Borrowing is currently limited by available {symbol} liquidity. More liquidity needs to enter the market before additional {symbol} can be borrowed."
 
 #: src/modules/markets/Gho/GhoBanner.tsx
 #: src/modules/markets/Gho/GhoBanner.tsx
@@ -1404,6 +1416,10 @@ msgstr "Maximum amount available to supply is limited because protocol supply ca
 msgid "Available to deposit:"
 msgstr "Available to deposit:"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Maximum borrow cap reached"
+msgstr "Maximum borrow cap reached"
+
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 msgid "E-Mode required"
 msgstr "E-Mode required"
@@ -1466,10 +1482,6 @@ msgstr "Costs & Fees"
 msgid "deposited"
 msgstr "deposited"
 
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Limited by liquidity"
-msgstr "Limited by liquidity"
-
 #: src/components/transactions/Swap/errors/shared/ZeroLTVBlockingError.tsx
 msgid "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
 msgstr "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
@@ -1509,10 +1521,6 @@ msgstr "{0}"
 #: src/components/transactions/TxActionsWrapper.tsx
 msgid "Enter amount"
 msgstr "Enter amount"
-
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Limited by maximum cap"
-msgstr "Limited by maximum cap"
 
 #: src/components/transactions/Swap/warnings/postInputs/ZeroLTVDestinationWarning.tsx
 msgid "{0} has a Loan-to-Value of 0, so it will not be enabled as collateral automatically after the swap."
@@ -2158,10 +2166,6 @@ msgstr "stkGHO is now Savings GHO"
 #: src/modules/dashboard/DashboardEModeButton.tsx
 msgid "Enabled"
 msgstr "Enabled"
-
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Borrowing in this market is limited by its maximum borrow cap. Once that is reached, no more can be borrowed until borrowers repay."
-msgstr "Borrowing in this market is limited by its maximum borrow cap. Once that is reached, no more can be borrowed until borrowers repay."
 
 #: src/components/transactions/SGhoVault/SGhoVaultWithdrawModalContent.tsx
 msgid "sGHO balance"
@@ -4015,10 +4019,6 @@ msgstr "Staked"
 msgid "Supply APY"
 msgstr "Supply APY"
 
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Maximum cap limit"
-msgstr "Maximum cap limit"
-
 #: src/components/transactions/Swap/details/RepayWithCollateralDetails.tsx
 msgid "Collateral balance after repay"
 msgstr "Collateral balance after repay"
@@ -4618,10 +4618,6 @@ msgstr "Your {networkName} wallet is empty. Get free test {0} at"
 #: src/components/transactions/Warnings/AAVEWarning.tsx
 msgid "tokens, please go to the"
 msgstr "tokens, please go to the"
-
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "This is what is left to borrow from {symbol} deposits. It won't increase until more users supply or borrowers repay."
-msgstr "This is what is left to borrow from {symbol} deposits. It won't increase until more users supply or borrowers repay."
 
 #: src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
 msgid "and withdrawn"

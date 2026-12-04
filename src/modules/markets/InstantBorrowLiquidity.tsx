@@ -43,6 +43,23 @@ export const getInstantBorrowLiquidity = (
   };
 };
 
+type HoverCardVariant = InstantBorrowLiquidityData['summary']['limitedBy'];
+
+/**
+ * Which hover card to show, if any:
+ * - the dynamic cap card while the dynamic cap is the limit, since it will rise;
+ * - the liquidity or max cap card once nothing is left to borrow;
+ * - otherwise the dynamic cap card for reserves with a dynamic cap, and no card for the rest.
+ */
+const getHoverCardVariant = ({
+  summary,
+  dynamicCap,
+}: InstantBorrowLiquidityData): HoverCardVariant | undefined => {
+  if (summary.limitedBy === 'dynamicCap') return 'dynamicCap';
+  if (summary.availableToBorrow.lte(0)) return summary.limitedBy;
+  return dynamicCap ? 'dynamicCap' : undefined;
+};
+
 interface InstantBorrowLiquidityProps {
   reserve: ReserveWithId;
   /** Undefined when the reserve can't be borrowed from right now. */
@@ -74,11 +91,19 @@ const TokenAmount = ({ value, symbol }: { value: string; symbol: string }) => (
   </>
 );
 
+const LearnMore = () => (
+  <Link href={DYNAMIC_BORROW_CAP_LEARN_MORE_URL} sx={{ color: 'fg-1', fontWeight: 500 }}>
+    <Trans>Learn more</Trans>
+  </Link>
+);
+
 const HoverCard = ({
   reserve,
+  variant,
   data: { summary, dynamicCap },
 }: {
   reserve: ReserveWithId;
+  variant: HoverCardVariant;
   data: InstantBorrowLiquidityData;
 }) => {
   // Only mounted while the card is open, so the countdown ticks only then.
@@ -101,9 +126,7 @@ const HoverCard = ({
           <Trans>
             The {symbol} borrow cap rises automatically as borrowing grows, up to the max cap.
           </Trans>{' '}
-          <Link href={DYNAMIC_BORROW_CAP_LEARN_MORE_URL} sx={{ color: 'fg-1', fontWeight: 500 }}>
-            <Trans>Learn more</Trans>
-          </Link>
+          <LearnMore />
         </>
       ),
       rows: (
@@ -128,39 +151,32 @@ const HoverCard = ({
       ),
     },
     liquidity: {
-      title: <Trans>Limited by liquidity</Trans>,
+      title: <Trans>Liquidity Limited</Trans>,
       description: (
-        <Trans>
-          This is what is left to borrow from {symbol} deposits. It won&apos;t increase until more
-          users supply or borrowers repay.
-        </Trans>
+        <>
+          <Trans>
+            Borrowing is currently limited by available {symbol} liquidity. More liquidity needs to
+            enter the market before additional {symbol} can be borrowed.
+          </Trans>{' '}
+          <LearnMore />
+        </>
       ),
       rows: availableNow,
     },
     maxCap: {
-      title: <Trans>Limited by maximum cap</Trans>,
+      title: <Trans>Maximum borrow cap reached</Trans>,
       description: (
-        <Trans>
-          Borrowing in this market is limited by its maximum borrow cap. Once that is reached, no
-          more can be borrowed until borrowers repay.
-        </Trans>
-      ),
-      rows: (
         <>
-          {availableNow}
-          <Row
-            label={<Trans>Maximum cap limit</Trans>}
-            value={
-              <TokenAmount
-                value={reserve.borrowInfo?.borrowCap.amount.value ?? '0'}
-                symbol={symbol}
-              />
-            }
-          />
+          <Trans>
+            The maximum borrow cap has been reached. Additional borrowing capacity will only become
+            available if the maximum cap is increased.
+          </Trans>{' '}
+          <LearnMore />
         </>
       ),
+      rows: availableNow,
     },
-  }[summary.limitedBy];
+  }[variant];
 
   return (
     <Box sx={{ minWidth: '18rem' }}>
@@ -180,28 +196,33 @@ export const InstantBorrowLiquidity = ({ reserve, data }: InstantBorrowLiquidity
   if (!data) return <NoData variant="h5" />;
 
   const amount = data.summary.availableToBorrow;
+  const variant = getHoverCardVariant(data);
 
   return (
     <>
-      <ContentWithTooltip
-        openOnHover
-        withoutHover
-        variant="card"
-        placement="bottom"
-        tooltipContent={<HoverCard reserve={reserve} data={data} />}
-      >
-        <FormattedNumber
-          compact
-          value={amount.toFixed()}
-          variant="h5"
-          sx={{
-            textDecorationLine: 'underline',
-            textDecorationStyle: 'dotted',
-            textDecorationColor: (theme) => theme.palette['fg-5'],
-            textUnderlinePosition: 'from-font',
-          }}
-        />
-      </ContentWithTooltip>
+      {variant ? (
+        <ContentWithTooltip
+          openOnHover
+          withoutHover
+          variant="card"
+          placement="bottom"
+          tooltipContent={<HoverCard reserve={reserve} variant={variant} data={data} />}
+        >
+          <FormattedNumber
+            compact
+            value={amount.toFixed()}
+            variant="h5"
+            sx={{
+              textDecorationLine: 'underline',
+              textDecorationStyle: 'dotted',
+              textDecorationColor: (theme) => theme.palette['fg-5'],
+              textUnderlinePosition: 'from-font',
+            }}
+          />
+        </ContentWithTooltip>
+      ) : (
+        <FormattedNumber compact value={amount.toFixed()} variant="h5" />
+      )}
       <ReserveSubheader value={amount.multipliedBy(reserve.usdExchangeRate).toFixed()} />
     </>
   );
