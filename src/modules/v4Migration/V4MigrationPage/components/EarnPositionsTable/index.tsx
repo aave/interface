@@ -87,6 +87,7 @@ const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
   {
     key: 'projectedEarnings',
     title: <Trans>Change in earning</Trans>,
+    eligibleOnly: true,
     getSortValue: (position) =>
       position.projectedEarningsUSD?.after ?? position.projectedEarningsUSD?.current ?? -Infinity,
     render: (position) =>

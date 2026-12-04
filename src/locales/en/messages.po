@@ -972,6 +972,10 @@ msgstr "Borrowing power and assets are limited due to Isolation mode."
 msgid "Change in earning"
 msgstr "Change in earning"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "This position can't be migrated to Aave V4 right now."
+msgstr "This position can't be migrated to Aave V4 right now."
+
 #: src/components/infoTooltips/BorrowCapMaxedTooltip.tsx
 msgid "Protocol borrow cap at 100% for this asset. Further borrowing unavailable."
 msgstr "Protocol borrow cap at 100% for this asset. Further borrowing unavailable."
@@ -991,6 +995,10 @@ msgstr "Borrowed assets"
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 msgid "Collateral usage is limited because of isolation mode. <0>Learn More</0>"
 msgstr "Collateral usage is limited because of isolation mode. <0>Learn More</0>"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Market Capacity Reached"
+msgstr "Market Capacity Reached"
 
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "Swap saved in your <0>history</0> section."
@@ -1146,6 +1154,10 @@ msgstr "System"
 msgid "We couldn't find any assets related to your search."
 msgstr "We couldn't find any assets related to your search."
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Asset Not Listed"
+msgstr "Asset Not Listed"
+
 #: src/modules/migration/MigrationBottomPanel.tsx
 msgid "This action will reduce health factor of V3 below liquidation threshold. Increase migrated collateral or reduce migrated borrow to continue."
 msgstr "This action will reduce health factor of V3 below liquidation threshold. Increase migrated collateral or reduce migrated borrow to continue."
@@ -1234,6 +1246,10 @@ msgstr "Borrowed Value"
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "Disabled"
 msgstr "Disabled"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "No Better Rate"
+msgstr "No Better Rate"
 
 #: src/components/infoTooltips/GhoRateTooltip.tsx
 msgid "Estimated compounding interest rate, that is determined by Aave Governance. This rate may be changed over time depending on the need for the GHO supply to contract/expand."
@@ -1374,6 +1390,10 @@ msgstr "debt"
 msgid "L2 Networks"
 msgstr "L2 Networks"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Asset Not Supported"
+msgstr "Asset Not Supported"
+
 #: src/modules/governance/RepresentativesInfoPanel.tsx
 msgid "Linked addresses"
 msgstr "Linked addresses"
@@ -1426,6 +1446,10 @@ msgstr "Export"
 #: src/components/MarketSwitcher.tsx
 msgid "Supply and borrow the widest range of assets in Aave's deepest market."
 msgstr "Supply and borrow the widest range of assets in Aave's deepest market."
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Aave V4 markets don't have enough room for this position right now."
+msgstr "Aave V4 markets don't have enough room for this position right now."
 
 #: src/components/infoTooltips/RenFILToolTip.tsx
 msgid "This asset is frozen due to an Aave Protocol Governance decision. On the 20th of December 2022, renFIL will no longer be supported and cannot be bridged back to its native network. It is recommended to withdraw supply positions and repay borrow positions so that renFIL can be bridged back to FIL before the deadline. After this date, it will no longer be possible to convert renFIL to FIL. <0>More details</0>"
@@ -2270,6 +2294,7 @@ msgstr "Execution fee"
 msgid "The network fee paid for the transaction"
 msgstr "The network fee paid for the transaction"
 
+#: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/V4MigrationBorrowFlow/components/SelectBorrowMarket/index.tsx
 msgid "No Aave V4 market lists every asset of this position yet."
 msgstr "No Aave V4 market lists every asset of this position yet."
@@ -2621,6 +2646,10 @@ msgstr "Asset is not borrowable in isolation mode"
 #: src/components/infoTooltips/PriceImpactTooltip.tsx
 msgid "Price impact is the spread between the total value of the entry tokens switched and the destination tokens obtained (in USD), which results from the limited liquidity of the trading pair."
 msgstr "Price impact is the spread between the total value of the entry tokens switched and the destination tokens obtained (in USD), which results from the limited liquidity of the trading pair."
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "This position holds an asset that can't be migrated to Aave V4."
+msgstr "This position holds an asset that can't be migrated to Aave V4."
 
 #: src/modules/governance/proposal/ProposalPayloads.tsx
 msgid "Creator"
@@ -3112,6 +3141,10 @@ msgstr "Repaying {0}"
 #: src/components/incentives/MeritIncentivesTooltipContent.tsx
 msgid "from the"
 msgstr "from the"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Show ineligible positions"
+msgstr "Show ineligible positions"
 
 #: src/modules/governance/proposal/ProposalOverview.tsx
 msgid "An error has occurred fetching the proposal."
@@ -3967,6 +4000,10 @@ msgstr "Repayment amount to reach {0}% utilization"
 msgid "Proceed with migration"
 msgstr "Proceed with migration"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "High Market Impact"
+msgstr "High Market Impact"
+
 #: src/components/transactions/Repay/RepayAllowanceControl.tsx
 msgid "Allowance"
 msgstr "Allowance"
@@ -4166,6 +4203,10 @@ msgstr "Depositing"
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Markets this position can't be migrated to"
 msgstr "Markets this position can't be migrated to"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "This position wouldn't get a better rate on Aave V4 right now."
+msgstr "This position wouldn't get a better rate on Aave V4 right now."
 
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 msgid "Borrow Cap"
@@ -4667,6 +4708,10 @@ msgstr "You don't have any bridge transactions"
 msgid "Unstake {symbol}"
 msgstr "Unstake {symbol}"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Migrating this position would move the rates on Aave V4 markets too much."
+msgstr "Migrating this position would move the rates on Aave V4 markets too much."
+
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "Asset has been successfully sent to CCIP contract. You can check the status of the transactions below."
 msgstr "Asset has been successfully sent to CCIP contract. You can check the status of the transactions below."
@@ -5034,6 +5079,10 @@ msgid "Discord channel"
 msgstr "Discord channel"
 
 #: src/modules/v4Migration/utils/copy.tsx
+msgid "Not Available"
+msgstr "Not Available"
+
+#: src/modules/v4Migration/utils/copy.tsx
 msgid "Value"
 msgstr "Value"
 
@@ -5240,6 +5289,10 @@ msgstr "Eligible for incentives through Merkl and Boosted Yield via Self."
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 msgid "Executes"
 msgstr "Executes"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Hide ineligible positions"
+msgstr "Hide ineligible positions"
 
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 msgid "Borrowed Successfully"

@@ -1,6 +1,12 @@
 import { MigrationOpportunity } from '../../hooks/useMigrationApi';
 import { getMigrationMarketTitle } from './markets';
-import { BorrowMigrationPosition, EarnMigrationPosition, MigrationAsset, Variation } from './types';
+import {
+  BorrowMigrationPosition,
+  EarnMigrationPosition,
+  IneligibleReason,
+  MigrationAsset,
+  Variation,
+} from './types';
 
 type Currency = MigrationOpportunity['supplies'][number]['currency'];
 
@@ -47,6 +53,36 @@ type Target = MigrationOpportunity['targets'][number];
 export const listsPosition = (target: Target) =>
   !target.criteria.some((result) => result.criterion === 'ASSET_SUPPORTED' && !result.met);
 
+/**
+ * The order the API judges a spoke in. A spoke that fails one criterion is not judged on the later
+ * ones, which then read as unmet too, so only the first unmet one says why it was ruled out.
+ */
+const CRITERIA_ORDER: IneligibleReason[] = [
+  'ASSET_SUPPORTED',
+  'ASSET_ALLOWED',
+  'LIQUIDITY_CAP',
+  'RATE_IMPACT',
+  'NET_APY',
+];
+
+const stageOf = (target: Target) => {
+  const unmet = new Set(
+    target.criteria.filter(({ met }) => !met).map(({ criterion }) => criterion)
+  );
+  return CRITERIA_ORDER.findIndex((criterion) => unmet.has(criterion));
+};
+
+/**
+ * The one reason shown for a position with no spoke to move to. Every spoke has its own, so this
+ * takes the spoke that came closest: a position one spoke turned down on rates alone is "no better
+ * rate", even if other spokes do not list its asset at all.
+ */
+const toIneligibleReason = (opportunity: MigrationOpportunity): IneligibleReason | undefined => {
+  if (opportunity.bestTarget) return undefined;
+  const furthest = Math.max(-1, ...opportunity.targets.map(stageOf));
+  return CRITERIA_ORDER[furthest] ?? 'UNAVAILABLE';
+};
+
 /** The earn opportunity a row of the earn table was built from. */
 export const findEarnOpportunity = (opportunities: MigrationOpportunity[], id: string) =>
   opportunities.find((opportunity) => {
@@ -72,6 +108,7 @@ const toEarnPosition = (opportunity: MigrationOpportunity): EarnMigrationPositio
   return {
     id: positionId(opportunity, supply.currency.address.toLowerCase()),
     canMigrate: !!target,
+    ineligibleReason: toIneligibleReason(opportunity),
     asset: toAsset(supply.currency),
     marketName: getMigrationMarketTitle(opportunity.market),
     supplied: { amount: supply.amount.amount.value, usd: supply.amount.usd },
@@ -90,6 +127,7 @@ const toBorrowPosition = (opportunity: MigrationOpportunity): BorrowMigrationPos
   return {
     id: positionId(opportunity),
     canMigrate: !!target,
+    ineligibleReason: toIneligibleReason(opportunity),
     chainId: opportunity.market.chain.chainId,
     marketName: getMigrationMarketTitle(opportunity.market),
     netBalanceUSD: toNumber(opportunity.netBalanceUsd),

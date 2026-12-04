@@ -4,6 +4,18 @@ export interface Variation<T> {
   after?: T;
 }
 
+/**
+ * Why a position has no V4 spoke to move to: the migration API's criterion it fell at, or
+ * `UNAVAILABLE` when the API gave none.
+ */
+export type IneligibleReason =
+  | 'ASSET_SUPPORTED'
+  | 'ASSET_ALLOWED'
+  | 'LIQUIDITY_CAP'
+  | 'RATE_IMPACT'
+  | 'NET_APY'
+  | 'UNAVAILABLE';
+
 export interface MigrationAsset {
   symbol: string;
   name: string;
@@ -14,6 +26,8 @@ export interface EarnMigrationPosition {
   id: string;
   /** False when no V4 spoke is eligible for the position. Defaults to migratable. */
   canMigrate?: boolean;
+  /** Set when `canMigrate` is false. */
+  ineligibleReason?: IneligibleReason;
   asset: MigrationAsset;
   marketName: string;
   supplied: { amount: string; usd: string };
@@ -25,6 +39,8 @@ export interface BorrowMigrationPosition {
   id: string;
   /** False when no V4 spoke is eligible for the position. Defaults to migratable. */
   canMigrate?: boolean;
+  /** Set when `canMigrate` is false. */
+  ineligibleReason?: IneligibleReason;
   chainId: number;
   marketName: string;
   netBalanceUSD?: number;

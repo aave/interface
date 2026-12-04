@@ -298,3 +298,46 @@ export const MIGRATION_BANNER = {
   apy: <Trans>APY</Trans>,
   healthFactor: <Trans>Health Factor</Trans>,
 };
+
+export const INELIGIBLE_POSITIONS = {
+  show: <Trans>Show ineligible positions</Trans>,
+  hide: <Trans>Hide ineligible positions</Trans>,
+};
+
+/**
+ * Why a position cannot be migrated, by the migration API's criterion it fell at. The key type is
+ * `IneligibleReason`; it is spelled out here so this file stays free of the page's types.
+ */
+export const INELIGIBLE_REASONS: Record<
+  'ASSET_SUPPORTED' | 'ASSET_ALLOWED' | 'LIQUIDITY_CAP' | 'RATE_IMPACT' | 'NET_APY' | 'UNAVAILABLE',
+  { label: ReactNode; tooltip: ReactNode }
+> = {
+  ASSET_SUPPORTED: {
+    label: <Trans>Asset Not Listed</Trans>,
+    tooltip: <Trans>No Aave V4 market lists every asset of this position yet.</Trans>,
+  },
+  ASSET_ALLOWED: {
+    label: <Trans>Asset Not Supported</Trans>,
+    tooltip: <Trans>This position holds an asset that can&apos;t be migrated to Aave V4.</Trans>,
+  },
+  LIQUIDITY_CAP: {
+    label: <Trans>Market Capacity Reached</Trans>,
+    tooltip: (
+      <Trans>Aave V4 markets don&apos;t have enough room for this position right now.</Trans>
+    ),
+  },
+  RATE_IMPACT: {
+    label: <Trans>High Market Impact</Trans>,
+    tooltip: (
+      <Trans>Migrating this position would move the rates on Aave V4 markets too much.</Trans>
+    ),
+  },
+  NET_APY: {
+    label: <Trans>No Better Rate</Trans>,
+    tooltip: <Trans>This position wouldn&apos;t get a better rate on Aave V4 right now.</Trans>,
+  },
+  UNAVAILABLE: {
+    label: <Trans>Not Available</Trans>,
+    tooltip: <Trans>This position can&apos;t be migrated to Aave V4 right now.</Trans>,
+  },
+};
