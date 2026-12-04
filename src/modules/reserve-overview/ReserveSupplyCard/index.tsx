@@ -69,7 +69,7 @@ export const ReserveSupplyCard = ({ reserve, showChart }: ReserveSupplyCardProps
       incentives={supplyProtocolIncentives}
       address={reserve.aToken.address}
       symbol={symbol}
-      variant="h3"
+      variant="h2"
       market={currentMarketData.market}
       protocolAction={ProtocolAction.supply}
       inlineIncentives
@@ -80,7 +80,7 @@ export const ReserveSupplyCard = ({ reserve, showChart }: ReserveSupplyCardProps
     <ReserveCard title={<Trans>Supply</Trans>}>
       <ReserveStatusAlerts reserve={reserve} />
 
-      <Box sx={{ mt: '1.375rem' }}>
+      <Box sx={{ mt: '1.5rem' }}>
         <ReserveStatsRow>
           <ReserveStat
             label={
@@ -119,12 +119,14 @@ export const ReserveSupplyCard = ({ reserve, showChart }: ReserveSupplyCardProps
         </ReserveStatsRow>
       </Box>
 
+      <Divider sx={{ my: '2.5rem' }} />
+
       {showChart ? (
         <SupplyApyGraph
           chain={currentMarketData.chainId}
           underlyingToken={reserve.underlyingToken.address}
           market={currentMarketData.addresses.LENDING_POOL}
-          renderFooter={({ average, timeRange, loading }) => (
+          renderHeader={({ average, timeRange, loading }) => (
             <ReserveApyRow
               apyLabel={<Trans>APY</Trans>}
               apy={apyCard}
@@ -133,23 +135,17 @@ export const ReserveSupplyCard = ({ reserve, showChart }: ReserveSupplyCardProps
               loading={loading}
               averageTooltip={
                 <Trans>
-                  Average supply APY over the selected time period, matching the chart above.
+                  Average supply APY over the selected time period, matching the chart below.
                 </Trans>
               }
-              sx={{ mt: '1rem' }}
             />
           )}
         />
       ) : (
-        <>
-          <Divider sx={{ mt: '2rem' }} />
-          <ReserveApyRow apyLabel={<Trans>APY</Trans>} apy={apyCard} sx={{ mt: '1.5rem' }} />
-        </>
+        <ReserveApyRow apyLabel={<Trans>APY</Trans>} apy={apyCard} />
       )}
 
-      <Divider sx={{ mt: '2.5rem' }} />
-
-      <Box sx={{ mt: '2.375rem' }}>
+      <Box sx={{ mt: '2.5rem' }}>
         <ReserveConfigSection
           enabled={canBeCollateral}
           title={

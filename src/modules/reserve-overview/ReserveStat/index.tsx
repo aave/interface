@@ -13,7 +13,13 @@ export const ReserveStat = ({ label, ring, children }: ReserveStatProps) => (
       variant="description"
       color="fg-3"
       component="div"
-      sx={{ display: 'flex', alignItems: 'center' }}
+      // Labels are 14/18 in the design; `description` alone is 14/20.
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        lineHeight: '1.125rem',
+        '& .MuiTypography-root': { lineHeight: 'inherit' },
+      }}
     >
       {label}
     </Typography>
