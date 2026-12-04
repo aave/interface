@@ -230,10 +230,6 @@ msgstr "Light"
 msgid "Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to help manage risks involved."
 msgstr "Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to help manage risks involved."
 
-#: src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
-msgid "The cap rises automatically as borrowing grows, in steps of {0}%, up to a maximum increase of <0/> {symbol} with a {delay} delay between updates."
-msgstr "The cap rises automatically as borrowing grows, in steps of {0}%, up to a maximum increase of <0/> {symbol} with a {delay} delay between updates."
-
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "Surplus"
 msgstr "Surplus"
@@ -3287,9 +3283,17 @@ msgstr "Activate Cooldown"
 msgid "Net APY"
 msgstr "Net APY"
 
+#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+msgid "Average supply APY over the selected time period, matching the chart below."
+msgstr "Average supply APY over the selected time period, matching the chart below."
+
 #: src/components/transactions/FlowCommons/GasEstimationError.tsx
 msgid "There was some error. Please try changing the parameters or <0>copy the error</0>"
 msgstr "There was some error. Please try changing the parameters or <0>copy the error</0>"
+
+#: src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
+msgid "The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a maximum increase of {maxIncrease} {symbol} with a {delay} delay between updates."
+msgstr "The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a maximum increase of {maxIncrease} {symbol} with a {delay} delay between updates."
 
 #: src/layouts/SupportModal.tsx
 msgid "Submit"
@@ -3513,6 +3517,10 @@ msgstr "Cooldown time left"
 #: src/modules/staking/BuyWithFiatModal.tsx
 msgid "{0} on-ramp service is provided by External Provider and by selecting you agree to Terms of the Provider. Your access to the service might be reliant on the External Provider being operational."
 msgstr "{0} on-ramp service is provided by External Provider and by selecting you agree to Terms of the Provider. Your access to the service might be reliant on the External Provider being operational."
+
+#: src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
+msgid "The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a maximum increase of {maxIncrease} {symbol}."
+msgstr "The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a maximum increase of {maxIncrease} {symbol}."
 
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 msgid "In E-Mode some assets are not borrowable. Exit E-Mode to get access to all assets"
@@ -4584,10 +4592,6 @@ msgstr "Category {selectedEmodeId}"
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
 msgstr "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
-
-#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
-msgid "Average supply APY over the selected time period, matching the chart above."
-msgstr "Average supply APY over the selected time period, matching the chart above."
 
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 #: src/modules/governance/proposal/ProposalTimeline.tsx

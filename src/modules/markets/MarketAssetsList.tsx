@@ -9,8 +9,6 @@ import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
 import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
 
 import { ReserveWithId } from '../../hooks/app-data-provider/useAppDataProvider';
-import { useCurrentTimestamp } from '../../hooks/useCurrentTimestamp';
-import { useDynamicBorrowCapResolver } from '../../hooks/useDynamicBorrowCap';
 import { getInstantBorrowLiquidity, InstantBorrowLiquidityData } from './InstantBorrowLiquidity';
 import { MarketAssetsListItem } from './MarketAssetsListItem';
 import { MarketAssetsListItemLoader } from './MarketAssetsListItemLoader';
@@ -65,17 +63,9 @@ export default function MarketAssetsList({ reserves, loading }: MarketAssetsList
   const isTableChangedToCards = useMediaQuery(theme.breakpoints.down(TABLE_CARDS_BELOW));
   const [sortName, setSortName] = useState('');
   const [sortDesc, setSortDesc] = useState(false);
-  const now = useCurrentTimestamp(15) * 1000;
-  const resolveDynamicCap = useDynamicBorrowCapResolver(now);
   const instantLiquidity = useMemo(
-    () =>
-      new Map(
-        reserves.map((reserve) => [
-          reserve.id,
-          getInstantBorrowLiquidity(reserve, resolveDynamicCap(reserve)),
-        ])
-      ),
-    [reserves, resolveDynamicCap]
+    () => new Map(reserves.map((reserve) => [reserve.id, getInstantBorrowLiquidity(reserve)])),
+    [reserves]
   );
   const instantLiquidityUsd = (reserve: ReserveWithId) =>
     instantLiquidity

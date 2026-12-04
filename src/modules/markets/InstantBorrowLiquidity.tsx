@@ -8,38 +8,38 @@ import { NoData } from 'src/components/primitives/NoData';
 import { ReserveSubheader } from 'src/components/ReserveSubheader';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useCurrentTimestamp } from 'src/hooks/useCurrentTimestamp';
-import { DYNAMIC_BORROW_CAP_LEARN_MORE_URL, DynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
-import { BorrowCapSummary, getBorrowCapSummary } from 'src/utils/borrowCapSummary';
+import {
+  BorrowCapSummary,
+  borrowCapSummaryInput,
+  BorrowLimitReason,
+  getBorrowCapSummary,
+} from 'src/utils/borrowCapSummary';
+import {
+  DYNAMIC_BORROW_CAP_LEARN_MORE_URL,
+  DynamicBorrowCap,
+  getNextUpdateAt,
+} from 'src/utils/dynamicBorrowCap';
 import { formatDuration } from 'src/utils/formatDuration';
 
 export type InstantBorrowLiquidityData = {
-  summary: BorrowCapSummary;
+  summary: BorrowCapSummary & { limitedBy: Exclude<BorrowLimitReason, 'unavailable'> };
   dynamicCap: DynamicBorrowCap | null;
 };
 
 /** What can be borrowed right now, or undefined when borrowing is unavailable. */
 export const getInstantBorrowLiquidity = (
-  reserve: ReserveWithId,
-  dynamicCap: DynamicBorrowCap | null
+  reserve: ReserveWithId
 ): InstantBorrowLiquidityData | undefined => {
   const borrowInfo = reserve.borrowInfo;
-  if (
-    !borrowInfo ||
-    borrowInfo.borrowingState === 'DISABLED' ||
-    reserve.isFrozen ||
-    reserve.isPaused
-  ) {
-    return undefined;
-  }
+  if (!borrowInfo) return undefined;
+
+  const summary = getBorrowCapSummary(borrowCapSummaryInput(borrowInfo));
+  // Frozen, paused, inactive or borrowing disabled: nothing can be borrowed.
+  if (summary.limitedBy === 'unavailable') return undefined;
 
   return {
-    dynamicCap,
-    summary: getBorrowCapSummary({
-      totalBorrowed: borrowInfo.total.amount.value,
-      totalSupplied: reserve.supplyInfo.total.value,
-      maxCap: borrowInfo.borrowCap.amount.value,
-      dynamicCap,
-    }),
+    summary: { ...summary, limitedBy: summary.limitedBy },
+    dynamicCap: borrowInfo.dynamicCap ?? null,
   };
 };
 
@@ -85,6 +85,7 @@ const HoverCard = ({
   const timestamp = useCurrentTimestamp(15);
   const now = timestamp ? timestamp * 1000 : Date.now();
   const symbol = reserve.underlyingToken.symbol;
+  const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap) : null;
   const availableNow = (
     <Row
       label={<Trans>Available to borrow now</Trans>}
@@ -108,13 +109,13 @@ const HoverCard = ({
       rows: (
         <>
           {availableNow}
-          {dynamicCap && summary.next && (
+          {nextUpdateAt !== null && summary.next && (
             <Row
               label={
                 <Trans>
                   Available in{' '}
                   <Box component="span" sx={{ color: 'fg-1', fontWeight: 500 }}>
-                    {formatDuration(dynamicCap.nextUpdateAt - now)}
+                    {formatDuration(nextUpdateAt - now)}
                   </Box>
                 </Trans>
               }

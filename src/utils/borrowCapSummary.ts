@@ -1,24 +1,29 @@
+import { BorrowLimit } from '@aave/graphql';
 import { valueToBigNumber } from '@aave/math-utils';
 import { BigNumber } from 'bignumber.js';
-import { DynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
+import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
+import { DynamicBorrowCap } from 'src/utils/dynamicBorrowCap';
 
 export type BorrowCapSummaryInput = {
   totalBorrowed: string;
-  totalSupplied: string;
-  /** Absolute max borrow cap; '0' means no cap. */
-  maxCap: string;
+  /** The pool's available liquidity (borrowInfo.availableLiquidity). */
+  availableLiquidity: string;
+  /** Live borrow cap; '0' means no cap. With a dynamic cap this is the current dynamic cap. */
+  borrowCap: string;
+  /** borrowInfo.instantBorrowLiquidity, computed by the backend. */
+  instantBorrowLiquidity: { amount: string; limitedBy: BorrowLimit };
   dynamicCap?: DynamicBorrowCap | null;
 };
 
 /** Which constraint sets the current borrow limit. */
-export type BorrowLimitReason = 'dynamicCap' | 'maxCap' | 'liquidity';
+export type BorrowLimitReason = 'dynamicCap' | 'maxCap' | 'liquidity' | 'unavailable';
 
 export type BorrowCapSummary = {
-  /** What borrowing is currently limited to: min(dynamic cap, max cap, supplied). */
+  /** What borrowing is currently limited to: min(borrow cap, borrowed + available liquidity). */
   borrowLimit: BigNumber;
   availableToBorrow: BigNumber;
   limitedBy: BorrowLimitReason;
-  /** Only set when the reserve has a dynamic cap. */
+  /** Only set when the reserve has a dynamic cap that can be raised. */
   next?: {
     availableToBorrow: BigNumber;
     /** Change in available-to-borrow once the cap is next raised. */
@@ -28,43 +33,49 @@ export type BorrowCapSummary = {
 
 const clampZero = (value: BigNumber) => BigNumber.max(value, 0);
 
+const toReason = (
+  limitedBy: BorrowLimit,
+  borrowCap: string,
+  dynamicCap: DynamicBorrowCap | null | undefined
+): BorrowLimitReason => {
+  switch (limitedBy) {
+    case BorrowLimit.LIQUIDITY:
+      return 'liquidity';
+    case BorrowLimit.BORROW_CAP:
+      // A dynamic cap that has reached its max won't rise any further, so it reads as "max cap".
+      return dynamicCap &&
+        valueToBigNumber(borrowCap).lt(valueToBigNumber(dynamicCap.maxCap.amount.value))
+        ? 'dynamicCap'
+        : 'maxCap';
+    default:
+      return 'unavailable';
+  }
+};
+
 export const getBorrowCapSummary = ({
   totalBorrowed,
-  totalSupplied,
-  maxCap,
+  availableLiquidity,
+  borrowCap,
+  instantBorrowLiquidity,
   dynamicCap,
 }: BorrowCapSummaryInput): BorrowCapSummary => {
   const borrowed = valueToBigNumber(totalBorrowed);
-  const supplied = valueToBigNumber(totalSupplied);
-  const hasMaxCap = maxCap !== '0';
-  const limits = [supplied];
-  if (hasMaxCap) limits.push(valueToBigNumber(maxCap));
-  const staticLimit = BigNumber.min(...limits);
+  const liquidityLimit = borrowed.plus(availableLiquidity);
+  const borrowLimit =
+    borrowCap === '0' ? liquidityLimit : BigNumber.min(valueToBigNumber(borrowCap), liquidityLimit);
+  const availableToBorrow = valueToBigNumber(instantBorrowLiquidity.amount);
+  const limitedBy = toReason(instantBorrowLiquidity.limitedBy, borrowCap, dynamicCap);
 
-  // On a tie, the more permanent constraint wins: a dynamic cap that has reached
-  // the max cap won't rise any further, so it reads as "max cap".
-  const dynamicLimit = dynamicCap ? valueToBigNumber(dynamicCap.currentCap) : undefined;
-  const limitedBy: BorrowLimitReason =
-    dynamicLimit && dynamicLimit.lt(staticLimit)
-      ? 'dynamicCap'
-      : hasMaxCap && valueToBigNumber(maxCap).lte(supplied)
-      ? 'maxCap'
-      : 'liquidity';
+  const maxNextCap = dynamicCap?.maxNextCap?.amount.value;
+  if (!maxNextCap || limitedBy === 'unavailable') {
+    return { borrowLimit, availableToBorrow, limitedBy };
+  }
 
-  const borrowLimit = dynamicLimit ? BigNumber.min(dynamicLimit, staticLimit) : staticLimit;
-  const availableToBorrow = clampZero(borrowLimit.minus(borrowed));
-
-  if (!dynamicCap) return { borrowLimit, availableToBorrow, limitedBy };
-
-  // The next cap is set relative to what is borrowed at update time, so the
-  // headroom it gives is stable with usage: min(step% of borrowed, max increase),
-  // still bounded by the absolute cap and supplied liquidity.
-  const step = BigNumber.min(
-    borrowed.multipliedBy(dynamicCap.stepPercent).dividedBy(100),
-    valueToBigNumber(dynamicCap.maxIncrease)
+  // maxNextCap is the backend's upper bound on the next cap: it already accounts
+  // for the step, min/max increase, max cap and supply cap.
+  const nextAvailable = clampZero(
+    BigNumber.min(valueToBigNumber(maxNextCap), liquidityLimit).minus(borrowed)
   );
-  const nextLimit = BigNumber.min(borrowed.plus(step), ...limits);
-  const nextAvailable = clampZero(nextLimit.minus(borrowed));
 
   return {
     borrowLimit,
@@ -76,3 +87,17 @@ export const getBorrowCapSummary = ({
     },
   };
 };
+
+/** Summary inputs straight from a reserve's borrow info. */
+export const borrowCapSummaryInput = (
+  borrowInfo: NonNullable<ReserveWithId['borrowInfo']>
+): BorrowCapSummaryInput => ({
+  totalBorrowed: borrowInfo.total.amount.value,
+  availableLiquidity: borrowInfo.availableLiquidity.amount.value,
+  borrowCap: borrowInfo.borrowCap.amount.value,
+  instantBorrowLiquidity: {
+    amount: borrowInfo.instantBorrowLiquidity.amount.amount.value,
+    limitedBy: borrowInfo.instantBorrowLiquidity.limitedBy,
+  },
+  dynamicCap: borrowInfo.dynamicCap,
+});

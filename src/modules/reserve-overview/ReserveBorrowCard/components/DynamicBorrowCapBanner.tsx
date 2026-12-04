@@ -3,7 +3,11 @@ import { Box, Typography } from '@mui/material';
 import { DynamicCapIcon } from 'src/components/icons/DynamicCapIcon';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
-import { DYNAMIC_BORROW_CAP_LEARN_MORE_URL, DynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
+import {
+  DYNAMIC_BORROW_CAP_LEARN_MORE_URL,
+  DynamicBorrowCap,
+  getStepPercent,
+} from 'src/utils/dynamicBorrowCap';
 import { figSurfaceShadow, figVars } from 'src/utils/figmaColors';
 import { formatDuration } from 'src/utils/formatDuration';
 
@@ -13,9 +17,20 @@ interface DynamicBorrowCapBannerProps {
 }
 
 export const DynamicBorrowCapBanner = ({ dynamicCap, symbol }: DynamicBorrowCapBannerProps) => {
-  const delay = formatDuration(dynamicCap.updateIntervalSeconds * 1000, {
-    adjective: true,
-  });
+  const stepPercent = getStepPercent(dynamicCap);
+  const maxIncrease = (
+    <FormattedNumber
+      value={dynamicCap.maxIncrease.amount.value}
+      compact
+      variant="description"
+      color="fg-3"
+      sx={{ lineHeight: 'inherit' }}
+    />
+  );
+  const delay =
+    dynamicCap.updateIntervalSeconds !== null
+      ? formatDuration(dynamicCap.updateIntervalSeconds * 1000, { adjective: true })
+      : null;
 
   return (
     <Box
@@ -51,17 +66,17 @@ export const DynamicBorrowCapBanner = ({ dynamicCap, symbol }: DynamicBorrowCapB
           <Trans>This asset has a dynamic borrow cap</Trans>
         </Typography>
         <Typography variant="description" color="fg-3" sx={{ lineHeight: '1.1875rem' }}>
-          <Trans>
-            The cap rises automatically as borrowing grows, in steps of {dynamicCap.stepPercent}%,
-            up to a maximum increase of{' '}
-            <FormattedNumber
-              value={dynamicCap.maxIncrease}
-              compact
-              variant="description"
-              color="fg-3"
-            />{' '}
-            {symbol} with a {delay} delay between updates.
-          </Trans>{' '}
+          {delay ? (
+            <Trans>
+              The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a
+              maximum increase of {maxIncrease} {symbol} with a {delay} delay between updates.
+            </Trans>
+          ) : (
+            <Trans>
+              The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a
+              maximum increase of {maxIncrease} {symbol}.
+            </Trans>
+          )}{' '}
           <Link
             href={DYNAMIC_BORROW_CAP_LEARN_MORE_URL}
             sx={{

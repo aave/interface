@@ -22,9 +22,18 @@ interface ReserveApyRowProps {
 }
 
 const Item = ({ label, children }: { label: ReactNode; children: ReactNode }) => (
-  <Box sx={{ display: 'flex', alignItems: 'baseline', gap: '0.375rem' }}>
-    <Box sx={{ display: 'flex', alignItems: 'center', alignSelf: 'center' }}>{label}</Box>
-    {children}
+  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        lineHeight: '1.125rem',
+        '& .MuiTypography-root': { lineHeight: 'inherit' },
+      }}
+    >
+      {label}
+    </Box>
+    <Box sx={{ '& .MuiTypography-h2': { lineHeight: '2rem' } }}>{children}</Box>
   </Box>
 );
 
@@ -58,11 +67,11 @@ export const ReserveApyRow = ({
           }
         >
           {loading ? (
-            <Skeleton width={56} height={22} />
+            <Skeleton width={72} height={32} />
           ) : average === undefined ? (
-            <NoData variant="h3" color="fg-3" />
+            <NoData variant="h2" color="fg-3" />
           ) : (
-            <FormattedNumber value={average} percent variant="h3" />
+            <FormattedNumber value={average} percent variant="h2" />
           )}
         </Item>
       )}

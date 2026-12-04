@@ -10,9 +10,13 @@ import { VariableAPYTooltip } from 'src/components/infoTooltips/VariableAPYToolt
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useCurrentTimestamp } from 'src/hooks/useCurrentTimestamp';
-import { useDynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
 import { useRootStore } from 'src/store/root';
-import { BorrowCapSummary, getBorrowCapSummary } from 'src/utils/borrowCapSummary';
+import {
+  BorrowCapSummary,
+  borrowCapSummaryInput,
+  getBorrowCapSummary,
+} from 'src/utils/borrowCapSummary';
+import { getNextUpdateAt, getStepPercent } from 'src/utils/dynamicBorrowCap';
 import { GENERAL } from 'src/utils/events';
 import { formatDuration } from 'src/utils/formatDuration';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
@@ -47,7 +51,6 @@ export const ReserveBorrowCard = ({
 }: ReserveBorrowCardProps) => {
   const currentMarketData = useRootStore((store) => store.currentMarketData);
   const now = useCurrentTimestamp(15) * 1000;
-  const dynamicCap = useDynamicBorrowCap(reserve, now);
   const borrowableRows = useBorrowableConfigRows(reserve);
 
   const symbol = reserve.underlyingToken.symbol;
@@ -84,14 +87,10 @@ export const ReserveBorrowCard = ({
   const renderStats = () => {
     if (!borrowInfo) return null;
 
-    const hasBorrowCap = borrowInfo.borrowCap.amount.value !== '0';
+    const dynamicCap = borrowInfo.dynamicCap ?? null;
+    const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap) : null;
     const apyValue = Number(borrowInfo.apy.value);
-    const summary = getBorrowCapSummary({
-      totalBorrowed: borrowInfo.total.amount.value,
-      totalSupplied: reserve.supplyInfo.total.value,
-      maxCap: borrowInfo.borrowCap.amount.value,
-      dynamicCap,
-    });
+    const summary = getBorrowCapSummary(borrowCapSummaryInput(borrowInfo));
     const toUsdAmount = (amount: BorrowCapSummary['borrowLimit']) => ({
       usd: amount.multipliedBy(reserve.usdExchangeRate).toFixed(),
       amount: { value: amount.toFixed() },
@@ -121,7 +120,7 @@ export const ReserveBorrowCard = ({
         incentives={mapAaveProtocolIncentives(reserve.incentives, 'borrow')}
         address={reserve.vToken.address}
         symbol={symbol}
-        variant="h3"
+        variant="h2"
         market={currentMarketData.market}
         protocolAction={ProtocolAction.borrow}
         inlineIncentives
@@ -131,12 +130,12 @@ export const ReserveBorrowCard = ({
     return (
       <>
         {dynamicCap && (
-          <Box sx={{ mt: '2rem' }}>
+          <Box sx={{ mt: '1.5rem' }}>
             <DynamicBorrowCapBanner dynamicCap={dynamicCap} symbol={symbol} />
           </Box>
         )}
 
-        <Box sx={{ mt: dynamicCap ? '2rem' : '1.375rem' }}>
+        <Box sx={{ mt: dynamicCap ? '2.5rem' : '1.5rem' }}>
           <ReserveStatsRow>
             <ReserveStat label={capTooltip(<Trans>Total Borrowed</Trans>, 'Total borrowed')}>
               <ReserveStatAmount
@@ -164,19 +163,19 @@ export const ReserveBorrowCard = ({
               />
             </ReserveStat>
 
-            {dynamicCap && summary.next && (
+            {dynamicCap && nextUpdateAt !== null && summary.next && (
               <ReserveStat
                 label={statTooltip(
                   <Trans>
                     Available to Borrow in{' '}
                     <Box component="span" sx={{ color: 'fg-1', fontWeight: 500 }}>
-                      {formatDuration(dynamicCap.nextUpdateAt - now)}
+                      {formatDuration(nextUpdateAt - now)}
                     </Box>
                   </Trans>,
                   'Available to borrow next',
                   <Trans>
                     The amount that will be available to borrow once the dynamic cap next rises. The
-                    cap rises by {dynamicCap.stepPercent}% of total borrowed, up to the maximum
+                    cap rises by {getStepPercent(dynamicCap)}% of total borrowed, up to the maximum
                     increase or the maximum cap limit, whichever is lower.
                   </Trans>
                 )}
@@ -192,11 +191,11 @@ export const ReserveBorrowCard = ({
               </ReserveStat>
             )}
 
-            {dynamicCap && hasBorrowCap && (
+            {dynamicCap && (
               <ReserveStat label={capTooltip(<Trans>Maximum Cap Limit</Trans>, 'Borrow cap')}>
                 <ReserveStatAmount
-                  usd={borrowInfo.borrowCap.usd}
-                  amount={borrowInfo.borrowCap.amount.value}
+                  usd={dynamicCap.maxCap.usd}
+                  amount={dynamicCap.maxCap.amount.value}
                   symbol={symbol}
                 />
               </ReserveStat>
@@ -204,12 +203,14 @@ export const ReserveBorrowCard = ({
           </ReserveStatsRow>
         </Box>
 
+        <Divider sx={{ my: '2.5rem' }} />
+
         {showChart ? (
           <BorrowApyGraph
             chain={currentMarketData.chainId}
             underlyingToken={reserve.underlyingToken.address}
             market={currentMarketData.addresses.LENDING_POOL}
-            renderFooter={({ average, timeRange, loading }) => (
+            renderHeader={({ average, timeRange, loading }) => (
               <ReserveApyRow
                 apyLabel={apyLabel}
                 apy={apyCard}
@@ -222,14 +223,12 @@ export const ReserveBorrowCard = ({
                     above.
                   </Trans>
                 }
-                sx={{ mt: '1rem' }}
               />
             )}
           />
         ) : (
           <>
-            <Divider sx={{ mt: '2rem' }} />
-            <ReserveApyRow apyLabel={apyLabel} apy={apyCard} sx={{ mt: '1.5rem' }} />
+            <ReserveApyRow apyLabel={apyLabel} apy={apyCard} />
           </>
         )}
 
@@ -237,7 +236,7 @@ export const ReserveBorrowCard = ({
           <ReserveCollectorInfo
             reserve={reserve}
             variant="row"
-            sx={{ mt: showChart ? '1.0625rem' : '2.5rem' }}
+            sx={{ mt: '2.5rem', minHeight: '1.25rem' }}
           />
         )}
 
@@ -252,7 +251,7 @@ export const ReserveBorrowCard = ({
     <ReserveCard title={<Trans>Borrow</Trans>}>
       {stats}
 
-      <Box sx={{ mt: stats ? '2.375rem' : '1.375rem' }}>
+      <Box sx={{ mt: stats ? '2.5rem' : '1.375rem' }}>
         <ReserveConfigSection
           enabled={canBeBorrowed}
           title={
