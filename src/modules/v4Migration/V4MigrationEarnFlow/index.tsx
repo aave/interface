@@ -13,8 +13,9 @@ import { getNetworkConfig } from 'src/utils/marketsAndNetworksConfig';
 import { useMigrationOpportunities } from '../hooks/useMigrationApi';
 import { useV4SupplyReserves } from '../hooks/useV4Reserves';
 import { MIGRATE_FLOW } from '../utils/copy';
-import { MIGRATION_MARKETS } from '../V4MigrationPage/utils/markets';
+import { getMigrationMarketTitle, MIGRATION_MARKETS } from '../V4MigrationPage/utils/markets';
 import { findEarnOpportunity, parsePositionId } from '../V4MigrationPage/utils/opportunities';
+import { V4MigrationPositionSummary } from '../V4MigrationPositionSummary';
 import { ReviewEarnMigration } from './components/ReviewEarnMigration';
 import { SelectEarnHub } from './components/SelectEarnHub';
 import { toEarnHubs } from './utils/hubs';
@@ -138,10 +139,20 @@ const EarnFlowSteps = ({
   }
 
   return (
-    <SelectEarnHub
-      chainId={chainId}
-      hubs={hubs}
-      onSelect={(picked) => router.push(ROUTES.migrationEarnV4(positionId, picked.id))}
-    />
+    <>
+      <V4MigrationPositionSummary
+        chainId={chainId}
+        marketName={opportunity ? getMigrationMarketTitle(opportunity.market) : ''}
+        balanceUSD={Number(supply?.amount.usd ?? 0)}
+        apy={Number(opportunity?.apy?.value ?? 0)}
+        earningsUSD={Number(opportunity?.yearlyEarningsUsd ?? 0)}
+        loading={!opportunity}
+      />
+      <SelectEarnHub
+        chainId={chainId}
+        hubs={hubs}
+        onSelect={(picked) => router.push(ROUTES.migrationEarnV4(positionId, picked.id))}
+      />
+    </>
   );
 };

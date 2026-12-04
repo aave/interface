@@ -329,3 +329,55 @@ export const useV4SupplyApyHistory = (reserveId: string | undefined) =>
     staleTime: 5 * 60_000,
     select: toApySamples,
   });
+
+const USER_SUPPLIES_QUERY = gql`
+  query V4UserSupplies($request: UserSuppliesRequest!) {
+    userSupplies(request: $request) {
+      reserve {
+        id
+      }
+      isCollateral
+    }
+  }
+`;
+
+interface UserSuppliesResponse {
+  userSupplies: Array<{ reserve: { id: string }; isCollateral: boolean }>;
+}
+
+export interface V4UserSupply {
+  /** The V4 API's reserve id, as `V4SupplyReserve.id`. */
+  reserveId: string;
+  /** Whether the wallet has switched the reserve on as collateral, for everything it holds there. */
+  isCollateral: boolean;
+}
+
+const toUserSupplies = ({ userSupplies }: UserSuppliesResponse): V4UserSupply[] =>
+  userSupplies.map(({ reserve, isCollateral }) => ({ reserveId: reserve.id, isCollateral }));
+
+/** The V4 API names a spoke by its chain and address, base64-encoded. */
+const toSpokeId = (chainId: number, spokeAddress: string) => btoa(`${chainId}::${spokeAddress}`);
+
+/** What `user` already supplies on one V4 spoke. Empty for a wallet with no position there. */
+export const useV4UserSupplies = (
+  chainId: number | undefined,
+  spokeAddress: string | undefined,
+  user: string | undefined
+) =>
+  useQuery({
+    queryKey: ['v4', 'userSupplies', chainId, spokeAddress?.toLowerCase(), user?.toLowerCase()],
+    queryFn: ({ signal }) =>
+      request<UserSuppliesResponse>({
+        url: V4_API_URL,
+        document: USER_SUPPLIES_QUERY,
+        variables: {
+          request: {
+            query: { userSpoke: { spoke: toSpokeId(chainId ?? 0, spokeAddress ?? ''), user } },
+          },
+        },
+        signal,
+      }),
+    enabled: chainId !== undefined && !!spokeAddress && !!user,
+    staleTime: 60_000,
+    select: toUserSupplies,
+  });

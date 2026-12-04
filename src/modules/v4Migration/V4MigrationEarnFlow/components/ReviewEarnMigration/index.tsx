@@ -1,12 +1,14 @@
 import { Trans } from '@lingui/macro';
-import { Box, Button, CircularProgress, Switch, Typography } from '@mui/material';
+import { Box, Button, CircularProgress, Switch, Tooltip, Typography } from '@mui/material';
 import { BigNumber } from 'bignumber.js';
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { AssetGroup } from 'src/components/AssetGroup';
 import { CuratorNames } from 'src/components/CuratorBy';
 import { DynamicCard } from 'src/components/DynamicCard';
 import { DescriptionItem } from 'src/components/DynamicCard/DescriptionItem';
 import { EmptyStatePaper } from 'src/components/EmptyStatePaper';
+import { CheckIcon } from 'src/components/icons/CheckIcon';
+import { CloseIcon } from 'src/components/icons/CloseIcon';
 import { getAaveProEarnUrl, getAaveProPositionUrl } from 'src/components/MarketSwitcher';
 import { Link, ROUTES } from 'src/components/primitives/Link';
 import { SelectTargetModal } from 'src/components/SelectTargetModal';
@@ -21,6 +23,7 @@ import {
   useMigrationEarnPreview,
 } from '../../../hooks/useMigrationApi';
 import { useSignsWithOwnKey } from '../../../hooks/useSignsWithOwnKey';
+import { useV4UserSupplies } from '../../../hooks/useV4Reserves';
 import {
   collateralExposureRow,
   HUB_PICKER,
@@ -34,7 +37,7 @@ import {
   PREVIEW_TITLES,
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
-import { change, pct, usd } from '../../../utils/previewCells';
+import { change, pct } from '../../../utils/previewCells';
 import {
   getMigrationMarketData,
   getMigrationMarketTitle,
@@ -56,19 +59,44 @@ const PREVIEW_DEBOUNCE_MS = 400;
 
 const MAX_EXPOSURE_ASSETS = 4;
 
+// MUI fades a disabled switch's track to 12%, which on a light card leaves a white thumb on white.
+const DISABLED_SWITCH_SX = {
+  '& .MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track': { opacity: 1 },
+} as const;
+
+const COLLATERAL_STATE_SX = { display: 'flex', alignItems: 'center', gap: '0.875rem' } as const;
+
+const stateIconSx = (active: boolean) => ({ fontSize: 20, color: active ? 'fg-1' : 'fg-4' });
+
+/** Whether the supply is collateral on V3: the cross or the tick, whichever applies, stands out. */
+const V3CollateralState = ({ isCollateral }: { isCollateral: boolean }) => (
+  <Box
+    role="img"
+    aria-label={PREVIEW_ROWS.useAsCollateral.v3State(isCollateral)}
+    sx={COLLATERAL_STATE_SX}
+  >
+    <CloseIcon sx={stateIconSx(!isCollateral)} />
+    <CheckIcon sx={stateIconSx(isCollateral)} />
+  </Box>
+);
+
 const previewRows = ({
   opportunity,
+  supply,
   hub,
   preview,
   loading,
   useAsCollateral,
+  collateralSwitch,
   onChangeHub,
 }: {
   opportunity: MigrationOpportunity;
+  supply: Supply;
   hub: EarnHub;
   preview?: MigrationPreview;
   loading: boolean;
   useAsCollateral: boolean;
+  collateralSwitch: ReactNode;
   onChangeHub?: () => void;
 }): V4MigrationPreviewRow[] => {
   const source = preview?.source;
@@ -77,12 +105,20 @@ const previewRows = ({
     .map((targetHub) => targetHub.externalCurator)
     .filter((curator): curator is NonNullable<typeof curator> => !!curator)
     .map(({ name, icon }) => ({ name, icon }));
-  const apy = target?.apy?.after?.value;
-  const earnings = target?.yearlyEarningsUsd?.after;
+  // The V4 side starts from what the wallet already holds on the spoke: nothing, for most.
+  const fromZero = (variation: { current: string | null; after: string | null } | undefined) =>
+    variation && { current: variation.current ?? '0', after: variation.after };
   const v3Market = getMigrationMarketData(opportunity.market);
   const exposure = hub.reserve?.exposure ?? [];
 
   return [
+    {
+      id: 'useAsCollateral',
+      label: PREVIEW_ROWS.useAsCollateral.label,
+      tooltip: PREVIEW_ROWS.useAsCollateral.tooltip,
+      v3: <V3CollateralState isCollateral={supply.isCollateral} />,
+      v4: collateralSwitch,
+    },
     {
       id: 'market',
       ...PREVIEW_ROWS.market,
@@ -93,6 +129,19 @@ const previewRows = ({
       id: 'curator',
       ...PREVIEW_ROWS.curator,
       v4: curators.length ? <CuratorNames curators={curators} /> : undefined,
+      loading,
+    },
+    {
+      id: 'netBalance',
+      ...PREVIEW_ROWS.netBalance,
+      v3: change(
+        source && {
+          current: source.current.netBalanceUsd,
+          after: source.after.netBalanceUsd,
+        },
+        'usd'
+      ),
+      v4: change(fromZero(target?.netBalanceUsd ?? undefined), 'usd'),
       loading,
     },
     {
@@ -107,7 +156,17 @@ const previewRows = ({
         },
         'percent'
       ),
-      v4: apy === undefined || apy === null ? undefined : pct(Number(apy)),
+      v4: change(
+        fromZero(
+          target?.apy
+            ? {
+                current: target.apy.current?.value ?? null,
+                after: target.apy.after?.value ?? null,
+              }
+            : undefined
+        ),
+        'percent'
+      ),
       loading,
     },
     {
@@ -120,7 +179,7 @@ const previewRows = ({
         },
         'usd'
       ),
-      v4: earnings === undefined || earnings === null ? undefined : usd(Number(earnings)),
+      v4: change(fromZero(target?.yearlyEarningsUsd ?? undefined), 'usd'),
       loading,
     },
     ...(useAsCollateral
@@ -170,23 +229,37 @@ const previewKey = (hubId: string, amount: string, useAsCollateral: boolean) =>
 
 interface PreviewProps {
   opportunity: MigrationOpportunity;
+  supply: Supply;
   hub: EarnHub;
   useAsCollateral: boolean;
+  /** The switch that sets `useAsCollateral`, shown on the V4 side of its row. */
+  collateralSwitch: ReactNode;
   /** Opens the list of hubs. Missing when there is no other hub to move to. */
   onChangeHub?: () => void;
 }
 
 const Preview = ({
   opportunity,
+  supply,
   hub,
   useAsCollateral,
+  collateralSwitch,
   onChangeHub,
   preview,
   loading = false,
 }: PreviewProps & { preview?: MigrationPreview; loading?: boolean }) => (
   <V4MigrationPreview
     title={PREVIEW_TITLES.earn}
-    rows={previewRows({ opportunity, hub, preview, loading, useAsCollateral, onChangeHub })}
+    rows={previewRows({
+      opportunity,
+      supply,
+      hub,
+      preview,
+      loading,
+      useAsCollateral,
+      collateralSwitch,
+      onChangeHub,
+    })}
   />
 );
 
@@ -195,6 +268,7 @@ const LivePreview = ({
   opportunity,
   hub,
   useAsCollateral,
+  collateralSwitch,
   onChangeHub,
   user,
   supply,
@@ -202,7 +276,6 @@ const LivePreview = ({
   onPreviewed,
 }: PreviewProps & {
   user: string;
-  supply: Supply;
   amount: string;
   /** Called once the API confirms this amount, with this collateral setting, can be migrated. */
   onPreviewed: (key: string) => void;
@@ -248,8 +321,10 @@ const LivePreview = ({
   return (
     <Preview
       opportunity={opportunity}
+      supply={supply}
       hub={hub}
       useAsCollateral={useAsCollateral}
+      collateralSwitch={collateralSwitch}
       onChangeHub={onChangeHub}
       preview={data}
       loading={loading}
@@ -283,8 +358,16 @@ export const ReviewEarnMigration = ({
   const { readOnlyMode } = useWeb3Context();
   const { run, migrate, reset } = useMigration();
   const [wantsCollateral, setWantsCollateral] = useState(false);
+  // The V4 collateral setting covers everything a wallet holds in a reserve. If it is already on
+  // where this supply lands, the supply becomes collateral whatever is chosen here, so the switch
+  // shows that and cannot be turned off.
+  const v4Supplies = useV4UserSupplies(opportunity.market.chain.chainId, hub.id, user);
+  const landingReserveId = hub.reserve?.id;
+  const alreadyCollateral =
+    !!landingReserveId &&
+    !!v4Supplies.data?.some((held) => held.isCollateral && held.reserveId === landingReserveId);
   // The choice is kept across hubs, and only applies on one that takes the asset as collateral.
-  const useAsCollateral = wantsCollateral && hub.canUseAsCollateral;
+  const useAsCollateral = (wantsCollateral || alreadyCollateral) && hub.canUseAsCollateral;
   const [hubPickerOpen, setHubPickerOpen] = useState(false);
   // Permits authorise the move, and a contract wallet cannot sign them.
   const contractWallet = useSignsWithOwnKey(user, opportunity.market.chain.chainId).data === false;
@@ -341,6 +424,25 @@ export const ReviewEarnMigration = ({
     hub: item,
   }));
   const openHubPicker = hubs.length > 1 && !signing ? () => setHubPickerOpen(true) : undefined;
+  const collateralSwitch = (
+    <Tooltip
+      title={
+        alreadyCollateral ? PREVIEW_ROWS.useAsCollateral.alreadyCollateral(currency.symbol) : ''
+      }
+      placement="top"
+    >
+      {/* A disabled input fires no pointer events, so the tooltip listens on this wrapper. */}
+      <Box component="span" sx={{ display: 'inline-flex' }}>
+        <Switch
+          checked={useAsCollateral || alreadyCollateral}
+          onChange={(_, checked) => setWantsCollateral(checked)}
+          disabled={alreadyCollateral || !hub.canUseAsCollateral || signing}
+          inputProps={{ 'aria-label': MIGRATE_AMOUNT.useAsCollateral.ariaLabel() }}
+          sx={DISABLED_SWITCH_SX}
+        />
+      </Box>
+    </Tooltip>
+  );
 
   return (
     <Box sx={STACK_SX}>
@@ -386,28 +488,12 @@ export const ReviewEarnMigration = ({
         </DynamicCard.Inner>
       </DynamicCard>
 
-      <DynamicCard>
-        <DynamicCard.Inner>
-          <DescriptionItem
-            label={MIGRATE_AMOUNT.useAsCollateral.label}
-            labelTooltip={MIGRATE_AMOUNT.useAsCollateral.tooltip}
-            value={
-              <Switch
-                checked={useAsCollateral}
-                onChange={(_, checked) => setWantsCollateral(checked)}
-                disabled={!hub.canUseAsCollateral || signing}
-                inputProps={{ 'aria-label': MIGRATE_AMOUNT.useAsCollateral.ariaLabel() }}
-              />
-            }
-          />
-        </DynamicCard.Inner>
-      </DynamicCard>
-
       {previewAmount ? (
         <LivePreview
           opportunity={opportunity}
           hub={hub}
           useAsCollateral={useAsCollateral}
+          collateralSwitch={collateralSwitch}
           onChangeHub={openHubPicker}
           user={user}
           supply={supply}
@@ -417,8 +503,10 @@ export const ReviewEarnMigration = ({
       ) : (
         <Preview
           opportunity={opportunity}
+          supply={supply}
           hub={hub}
           useAsCollateral={useAsCollateral}
+          collateralSwitch={collateralSwitch}
           onChangeHub={openHubPicker}
         />
       )}

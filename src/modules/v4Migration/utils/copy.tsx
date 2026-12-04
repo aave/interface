@@ -77,6 +77,24 @@ export const PREVIEW_TITLES = {
 };
 
 export const PREVIEW_ROWS = {
+  useAsCollateral: {
+    label: <Trans>Use as collateral</Trans>,
+    tooltip: (
+      <Trans>
+        This asset can be used as collateral and will affect your borrowing power and Health Factor
+      </Trans>
+    ),
+    /** On the switch when the wallet already has the asset as collateral where it is going. */
+    alreadyCollateral: (symbol: string) => (
+      <Trans>
+        You already use {symbol} as collateral in this market, so the migrated amount will be
+        collateral too.
+      </Trans>
+    ),
+    /** Read out for the V3 side's mark, which is an icon alone. */
+    v3State: (isCollateral: boolean) =>
+      isCollateral ? t`Used as collateral` : t`Not used as collateral`,
+  },
   market: {
     label: <Trans>Market</Trans>,
     tooltip: <Trans>The market where your assets are deposited and your position is managed</Trans>,

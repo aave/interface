@@ -575,6 +575,10 @@ msgstr "Spanish"
 msgid "Withdrawing GHO"
 msgstr "Withdrawing GHO"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "You already use {symbol} as collateral in this market, so the migrated amount will be collateral too."
+msgstr "You already use {symbol} as collateral in this market, so the migrated amount will be collateral too."
+
 #: src/components/transactions/DelegationTxsWrapper.tsx
 msgid "Signing"
 msgstr "Signing"
@@ -1599,6 +1603,10 @@ msgstr "Claiming {symbol}"
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 msgid "Borrowing of this asset is limited to a certain amount to minimize liquidity pool insolvency."
 msgstr "Borrowing of this asset is limited to a certain amount to minimize liquidity pool insolvency."
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Not used as collateral"
+msgstr "Not used as collateral"
 
 #: src/components/transactions/FlowCommons/TxResultView/index.tsx
 msgid "All done"
@@ -2879,6 +2887,7 @@ msgid "Controller"
 msgstr "Controller"
 
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+#: src/modules/v4Migration/utils/copy.tsx
 msgid "Used as collateral"
 msgstr "Used as collateral"
 
@@ -3615,6 +3624,7 @@ msgid "Withdraw and Swap"
 msgstr "Withdraw and Swap"
 
 #: src/modules/v4Migration/utils/copy.tsx
+#: src/modules/v4Migration/utils/copy.tsx
 msgid "This asset can be used as collateral and will affect your borrowing power and Health Factor"
 msgstr "This asset can be used as collateral and will affect your borrowing power and Health Factor"
 
@@ -3645,6 +3655,10 @@ msgstr "Earn into sGHO"
 #: src/ui-config/errorMapping.tsx
 msgid "Zero address not valid"
 msgstr "Zero address not valid"
+
+#: src/modules/v4Migration/V4MigrationPositionSummary/index.tsx
+msgid "Earnings"
+msgstr "Earnings"
 
 #: src/ui-config/errorMapping.tsx
 msgid "Invalid bridge protocol fee"
@@ -4199,6 +4213,10 @@ msgstr "No eligible assets to swap."
 #: src/components/transactions/SGhoVault/SGhoVaultDepositActions.tsx
 msgid "Depositing"
 msgstr "Depositing"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Use as collateral"
+msgstr "Use as collateral"
 
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Markets this position can't be migrated to"
