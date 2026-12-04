@@ -16,6 +16,7 @@ src/modules/markets/InstantBorrowLiquidity.tsx
   s_79ba07dc5a6825::t_b28013ccdaae46 11-21,25,31,34-38,88,112,118
 src/utils/dynamicBorrowCap.ts
   s_79ba07dc5a6825::t_6486b08989831d 1,5,7-8,10,17-19,21-22,24-26,28-30
+  s_79ba07dc5a6825::t_2feecb15f77e77 2-4,6,9,11-16,20,23,27
 src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
   s_79ba07dc5a6825::t_611b14f784e97b 26,29,52-53,59,80,89,110,127,159-169,176
   s_79ba07dc5a6825::t_3d171648e3fe71 177
