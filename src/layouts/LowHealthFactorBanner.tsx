@@ -1,0 +1,83 @@
+import { Trans } from '@lingui/macro';
+import { Alert, Button, Container } from '@mui/material';
+import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
+import { useModalContext } from 'src/hooks/useModal';
+import { useRootStore } from 'src/store/root';
+import { figVars } from 'src/utils/figmaColors';
+import { isFeatureEnabled } from 'src/utils/marketsAndNetworksConfig';
+import { useShallow } from 'zustand/shallow';
+
+export const LOW_HEALTH_FACTOR_THRESHOLD = 1.25;
+
+/**
+ * Nudges users close to liquidation towards "Repay with collateral".
+ * Uses only already-loaded user data: no extra requests.
+ */
+export const LowHealthFactorBanner = () => {
+  const { user } = useAppDataContext();
+  const { openRepay } = useModalContext();
+  const [currentMarket, currentMarketData] = useRootStore(
+    useShallow((store) => [store.currentMarket, store.currentMarketData])
+  );
+
+  if (!user || !currentMarketData.v3 || !isFeatureEnabled.collateralRepay(currentMarketData)) {
+    return null;
+  }
+
+  const healthFactor = Number(user.healthFactor);
+  if (healthFactor <= 0 || healthFactor >= LOW_HEALTH_FACTOR_THRESHOLD) return null;
+
+  // Target the largest debt position
+  const largestDebt = user.userReservesData
+    .filter((r) => r.variableBorrows !== '0' && r.reserve.isActive && !r.reserve.isPaused)
+    .sort((a, b) => Number(b.variableBorrowsUSD) - Number(a.variableBorrowsUSD))[0];
+  if (!largestDebt) return null;
+
+  // Repay with collateral needs a supplied asset different from the debt asset
+  const hasOtherSupply = user.userReservesData.some(
+    (r) =>
+      r.scaledATokenBalance !== '0' && r.underlyingAsset !== largestDebt.reserve.underlyingAsset
+  );
+  if (!hasOtherSupply) return null;
+
+  return (
+    <Container sx={{ pt: { xs: 3, xsm: 4 }, pb: 0 }}>
+      <Alert
+        severity="warning"
+        sx={{
+          // Same card surface as the "Earn into sGHO" banner (SavingsGhoBanner)
+          alignItems: 'center',
+          borderRadius: '0.75rem',
+          border: '1px solid',
+          borderColor: 'border-1',
+          backgroundColor: figVars['table-bg'],
+          boxShadow: `0px 2px 4px 0px ${figVars['shadow-low']}`,
+          color: 'fg-1',
+        }}
+        action={
+          <Button
+            variant="contained"
+            size="small"
+            onClick={() =>
+              openRepay(
+                largestDebt.reserve.underlyingAsset,
+                largestDebt.reserve.isFrozen,
+                currentMarket,
+                largestDebt.reserve.name,
+                'low-hf-banner',
+                true
+              )
+            }
+          >
+            <Trans>Repay with collateral</Trans>
+          </Button>
+        }
+      >
+        <Trans>
+          Your health factor is low. You can use repay with collateral to reduce your debt and lower
+          your liquidation risk.
+        </Trans>
+      </Alert>
+    </Container>
+  );
+};

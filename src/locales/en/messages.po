@@ -147,6 +147,10 @@ msgstr "Select token"
 msgid "Recent Transactions"
 msgstr "Recent Transactions"
 
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "Repay with collateral"
+msgstr "Repay with collateral"
+
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Liquidation risk"
 msgstr "Liquidation risk"
@@ -3019,6 +3023,10 @@ msgstr "Collateral usage"
 #: src/modules/history/HistoryFilterMenu.tsx
 msgid "Liquidation"
 msgstr "Liquidation"
+
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "Your health factor is low. You can use repay with collateral to reduce your debt and lower your liquidation risk."
+msgstr "Your health factor is low. You can use repay with collateral to reduce your debt and lower your liquidation risk."
 
 #: src/modules/reserve-overview/TokenLinkDropdown.tsx
 msgid "Aave debt token"
