@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from 'src/components/icons/ArrowUpRightIcon';
 import { PageHeaderStat } from 'src/components/PageHeader/PageHeaderStat';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
+import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { useRootStore } from 'src/store/root';
 import { GENERAL } from 'src/utils/events';
 import { assetIsBorrowableOnMarket } from 'src/utils/getMaxAmountAvailableToBorrow';
@@ -46,6 +47,31 @@ export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) =
               ? Math.max(Number(poolReserve?.availableLiquidityUSD), 0)
               : 0
           }
+          symbol="USD"
+          variant="h2"
+        />
+      </PageHeaderStat>
+
+      <PageHeaderStat
+        label={
+          <TextWithTooltip
+            text={<Trans>Available liquidity</Trans>}
+            sx={{ lineHeight: '0.875rem', letterSpacing: 0 }}
+          >
+            <Trans>
+              Assets in the pool that are not borrowed and can be used for withdrawals and
+              liquidations.
+            </Trans>
+          </TextWithTooltip>
+        }
+        loading={loading}
+        gap="0.75rem"
+      >
+        <FormattedNumber
+          value={Math.max(
+            Number(poolReserve?.unborrowedLiquidity) * Number(poolReserve?.priceInUSD),
+            0
+          )}
           symbol="USD"
           variant="h2"
         />
