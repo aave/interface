@@ -59,8 +59,8 @@ export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) =
             sx={{ lineHeight: '0.875rem', letterSpacing: 0 }}
           >
             <Trans>
-              Assets held by the pool that are not borrowed. This is the maximum that can be
-              withdrawn right now.
+              Assets in the pool that are not borrowed and can be used for withdrawals and
+              liquidations.
             </Trans>
           </TextWithTooltip>
         }
