@@ -1290,13 +1290,13 @@ msgstr "Utilization rate"
 msgid "Read-only mode. Connect to a wallet to perform transactions."
 msgstr "Read-only mode. Connect to a wallet to perform transactions."
 
-#: src/modules/reserve-overview/ReserveTopDetails.tsx
-msgid "Assets held by the pool that are not borrowed. This is the maximum that can be withdrawn right now, and it accounts for any reserve deficit."
-msgstr "Assets held by the pool that are not borrowed. This is the maximum that can be withdrawn right now, and it accounts for any reserve deficit."
-
 #: src/modules/governance/FormattedProposalTime.tsx
 msgid "ends"
 msgstr "ends"
+
+#: src/modules/reserve-overview/ReserveTopDetails.tsx
+msgid "Assets held by the pool that are not borrowed. This is the maximum that can be withdrawn right now."
+msgstr "Assets held by the pool that are not borrowed. This is the maximum that can be withdrawn right now."
 
 #: src/hooks/useReserveActionState.tsx
 msgid "Borrowing is unavailable because you’ve enabled Efficiency Mode (E-Mode) for {0} category. To manage E-Mode categories visit your <0>Dashboard</0>."
