@@ -39,7 +39,7 @@ export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) =
         />
       </PageHeaderStat>
 
-      <PageHeaderStat label={<Trans>Available liquidity</Trans>} loading={loading} gap="0.75rem">
+      <PageHeaderStat label={<Trans>Available to borrow</Trans>} loading={loading} gap="0.75rem">
         <FormattedNumber
           value={
             poolReserve && assetIsBorrowableOnMarket(poolReserve)

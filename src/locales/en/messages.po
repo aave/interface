@@ -259,10 +259,6 @@ msgstr "More"
 msgid "{selectedCount} transaction types"
 msgstr "{selectedCount} transaction types"
 
-#: src/modules/reserve-overview/ReserveTopDetails.tsx
-msgid "Available liquidity"
-msgstr "Available liquidity"
-
 #: src/components/transactions/Swap/modals/CollateralSwapModal.tsx
 msgid "Please connect your wallet to swap collateral."
 msgstr "Please connect your wallet to swap collateral."
@@ -4180,6 +4176,7 @@ msgstr "{hiddenCount, plural, one {Show # more configuration} other {Show # more
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
 #: src/modules/reserve-overview/ReserveActions.tsx
+#: src/modules/reserve-overview/ReserveTopDetails.tsx
 msgid "Available to borrow"
 msgstr "Available to borrow"
 
