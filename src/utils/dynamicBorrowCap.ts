@@ -9,9 +9,8 @@ import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
  */
 export type DynamicBorrowCap = DynamicCap;
 
-// TODO(AAVEV3-185): point at the dynamic caps guide/blog post once published.
 export const DYNAMIC_BORROW_CAP_LEARN_MORE_URL =
-  'https://docs.aave.com/developers/whats-new/supply-borrow-caps';
+  'https://governance.aave.com/t/arfc-dynamic-caps-oracle-rate-limiter/26219';
 
 /**
  * The reserve's dynamic borrow cap, or null when it has none. Only a subset of
