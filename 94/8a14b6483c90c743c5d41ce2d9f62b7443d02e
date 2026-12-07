@@ -1,0 +1,40 @@
+src/components/PageHeader/pageBandSx.ts
+  h_873f745f99aed2 6-11,22
+src/components/transactions/Repay/RepayModal.tsx
+  h_873f745f99aed2 21,25-26,40-43,45,58
+src/hooks/useModal.tsx
+  h_873f745f99aed2 63,107-108,256-263,265
+src/layouts/LowHealthFactorBanner.tsx
+  h_873f745f99aed2 1-96
+src/layouts/MainLayout.tsx
+  h_873f745f99aed2 10,50
+src/locales/el/messages.js
+  h_873f745f99aed2 1
+src/locales/en/messages.js
+  h_873f745f99aed2 1
+src/locales/en/messages.po
+  h_873f745f99aed2 150-153,3082-3085,4255,4512-4515
+src/locales/es/messages.js
+  h_873f745f99aed2 1
+src/locales/fr/messages.js
+  h_873f745f99aed2 1
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  h_873f745f99aed2 7,43,55-79
+src/modules/reserve-overview/ReserveTopDetailsWrapper.tsx
+  h_873f745f99aed2 96,98-99,101,177,180
+src/ui-config/marketsConfig.tsx
+  h_873f745f99aed2 330
+src/utils/events.ts
+  h_873f745f99aed2 94-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "948a14b6483c90c743c5d41ce2d9f62b7443d02e",
+  "prompts": {},
+  "humans": {
+    "h_873f745f99aed2": {
+      "author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
