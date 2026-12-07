@@ -10,10 +10,14 @@ export type BorrowCapSummaryInput = {
   dynamicCap?: DynamicBorrowCap | null;
 };
 
+/** Which constraint sets the current borrow limit. */
+export type BorrowLimitReason = 'dynamicCap' | 'maxCap' | 'liquidity';
+
 export type BorrowCapSummary = {
   /** What borrowing is currently limited to: min(dynamic cap, max cap, supplied). */
   borrowLimit: BigNumber;
   availableToBorrow: BigNumber;
+  limitedBy: BorrowLimitReason;
   /** Only set when the reserve has a dynamic cap. */
   next?: {
     availableToBorrow: BigNumber;
@@ -32,16 +36,25 @@ export const getBorrowCapSummary = ({
 }: BorrowCapSummaryInput): BorrowCapSummary => {
   const borrowed = valueToBigNumber(totalBorrowed);
   const supplied = valueToBigNumber(totalSupplied);
+  const hasMaxCap = maxCap !== '0';
   const limits = [supplied];
-  if (maxCap !== '0') limits.push(valueToBigNumber(maxCap));
+  if (hasMaxCap) limits.push(valueToBigNumber(maxCap));
+  const staticLimit = BigNumber.min(...limits);
 
-  const borrowLimit = BigNumber.min(
-    ...limits,
-    ...(dynamicCap ? [valueToBigNumber(dynamicCap.currentCap)] : [])
-  );
+  // On a tie, the more permanent constraint wins: a dynamic cap that has reached
+  // the max cap won't rise any further, so it reads as "max cap".
+  const dynamicLimit = dynamicCap ? valueToBigNumber(dynamicCap.currentCap) : undefined;
+  const limitedBy: BorrowLimitReason =
+    dynamicLimit && dynamicLimit.lt(staticLimit)
+      ? 'dynamicCap'
+      : hasMaxCap && valueToBigNumber(maxCap).lte(supplied)
+      ? 'maxCap'
+      : 'liquidity';
+
+  const borrowLimit = dynamicLimit ? BigNumber.min(dynamicLimit, staticLimit) : staticLimit;
   const availableToBorrow = clampZero(borrowLimit.minus(borrowed));
 
-  if (!dynamicCap) return { borrowLimit, availableToBorrow };
+  if (!dynamicCap) return { borrowLimit, availableToBorrow, limitedBy };
 
   // The next cap is set relative to what is borrowed at update time, so the
   // headroom it gives is stable with usage: min(step% of borrowed, max increase),
@@ -56,6 +69,7 @@ export const getBorrowCapSummary = ({
   return {
     borrowLimit,
     availableToBorrow,
+    limitedBy,
     next: {
       availableToBorrow: nextAvailable,
       increase: nextAvailable.minus(availableToBorrow),

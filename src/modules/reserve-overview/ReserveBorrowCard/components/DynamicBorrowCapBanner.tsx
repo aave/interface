@@ -3,14 +3,9 @@ import { Box, Typography } from '@mui/material';
 import { DynamicCapIcon } from 'src/components/icons/DynamicCapIcon';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
-import { DynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
+import { DYNAMIC_BORROW_CAP_LEARN_MORE_URL, DynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
 import { figSurfaceShadow, figVars } from 'src/utils/figmaColors';
-
-import { formatDuration } from '../formatDuration';
-
-// TODO(AAVEV3-185): point at the dynamic caps guide/blog post once published.
-export const DYNAMIC_BORROW_CAP_LEARN_MORE_URL =
-  'https://docs.aave.com/developers/whats-new/supply-borrow-caps';
+import { formatDuration } from 'src/utils/formatDuration';
 
 interface DynamicBorrowCapBannerProps {
   dynamicCap: DynamicBorrowCap;

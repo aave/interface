@@ -12,7 +12,9 @@ import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useCurrentTimestamp } from 'src/hooks/useCurrentTimestamp';
 import { useDynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
 import { useRootStore } from 'src/store/root';
+import { BorrowCapSummary, getBorrowCapSummary } from 'src/utils/borrowCapSummary';
 import { GENERAL } from 'src/utils/events';
+import { formatDuration } from 'src/utils/formatDuration';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
 
 import { BorrowApyGraph } from '../graphs/ApyGraphContainer';
@@ -26,9 +28,7 @@ import { ReserveStat } from '../ReserveStat';
 import { CapTooltipLabel } from '../ReserveStat/components/CapTooltipLabel';
 import { ReserveStatAmount } from '../ReserveStat/components/ReserveStatAmount';
 import { ReserveStatsRow } from '../ReserveStatsRow';
-import { BorrowCapSummary, getBorrowCapSummary } from './borrowCapSummary';
 import { DynamicBorrowCapBanner } from './components/DynamicBorrowCapBanner';
-import { formatDuration } from './formatDuration';
 
 const BORROWABLE_DEFAULT_SORT: ConfigSort = { key: 'supplied', desc: true };
 
