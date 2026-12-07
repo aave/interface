@@ -147,6 +147,10 @@ msgstr "Select token"
 msgid "Recent Transactions"
 msgstr "Recent Transactions"
 
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "Repay with collateral"
+msgstr "Repay with collateral"
+
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Liquidation risk"
 msgstr "Liquidation risk"
@@ -3046,6 +3050,10 @@ msgstr "Collateral usage"
 msgid "Liquidation"
 msgstr "Liquidation"
 
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "Your health factor is low. You can use repay with collateral to reduce your debt and lower your liquidation risk."
+msgstr "Your health factor is low. You can use repay with collateral to reduce your debt and lower your liquidation risk."
+
 #: src/modules/reserve-overview/TokenLinkDropdown.tsx
 msgid "Aave debt token"
 msgstr "Aave debt token"
@@ -4202,6 +4210,7 @@ msgstr "{hiddenCount, plural, one {Show # more configuration} other {Show # more
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
 #: src/modules/reserve-overview/ReserveActions.tsx
+#: src/modules/reserve-overview/ReserveTopDetails.tsx
 msgid "Available to borrow"
 msgstr "Available to borrow"
 
@@ -4457,6 +4466,10 @@ msgstr "Savings GHO"
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 msgid "Rewards APR"
 msgstr "Rewards APR"
+
+#: src/modules/reserve-overview/ReserveTopDetails.tsx
+msgid "Assets in the pool that are not borrowed and can be used for withdrawals and liquidations."
+msgstr "Assets in the pool that are not borrowed and can be used for withdrawals and liquidations."
 
 #: src/modules/reserve-overview/ReserveEModePanel.tsx
 msgid "{label}"
