@@ -110,7 +110,7 @@ const HoverCard = ({
   const timestamp = useCurrentTimestamp(15);
   const now = timestamp ? timestamp * 1000 : Date.now();
   const symbol = reserve.underlyingToken.symbol;
-  const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap) : null;
+  const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap, now) : null;
   const availableNow = (
     <Row
       label={<Trans>Available to borrow now</Trans>}

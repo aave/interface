@@ -50,7 +50,9 @@ export const ReserveBorrowCard = ({
   showCollectorInfo,
 }: ReserveBorrowCardProps) => {
   const currentMarketData = useRootStore((store) => store.currentMarketData);
-  const now = useCurrentTimestamp(15) * 1000;
+  // The hook returns 0 until its first effect runs; fall back to the wall clock.
+  const timestamp = useCurrentTimestamp(15);
+  const now = timestamp ? timestamp * 1000 : Date.now();
   const borrowableRows = useBorrowableConfigRows(reserve);
 
   const symbol = reserve.underlyingToken.symbol;
@@ -88,7 +90,7 @@ export const ReserveBorrowCard = ({
     if (!borrowInfo) return null;
 
     const dynamicCap = borrowInfo.dynamicCap ?? null;
-    const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap) : null;
+    const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap, now) : null;
     const apyValue = Number(borrowInfo.apy.value);
     const summary = getBorrowCapSummary(borrowCapSummaryInput(borrowInfo));
     const toUsdAmount = (amount: BorrowCapSummary['borrowLimit']) => ({

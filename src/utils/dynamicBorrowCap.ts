@@ -21,9 +21,25 @@ export const DYNAMIC_BORROW_CAP_LEARN_MORE_URL =
 export const getDynamicBorrowCap = (reserve: ReserveWithId): DynamicBorrowCap | null =>
   reserve.borrowInfo?.dynamicCap ?? null;
 
-/** Ms timestamp of the next cap raise, or null when no raise is due. */
-export const getNextUpdateAt = (dynamicCap: DynamicBorrowCap): number | null =>
-  dynamicCap.nextUpdateAt ? Date.parse(dynamicCap.nextUpdateAt) : null;
+/**
+ * Ms timestamp of the next cap raise, or null when no raise is due.
+ *
+ * `nextUpdateAt` is when the limiter last scheduled a raise. Once that time has
+ * passed (the raise is overdue, or the data is stale), roll it forward by the
+ * update interval so the countdown keeps tracking the next slot instead of
+ * sticking at its minimum.
+ */
+export const getNextUpdateAt = (dynamicCap: DynamicBorrowCap, now: number): number | null => {
+  if (!dynamicCap.nextUpdateAt) return null;
+  const scheduled = Date.parse(dynamicCap.nextUpdateAt);
+  if (Number.isNaN(scheduled)) return null;
+
+  const intervalMs = (dynamicCap.updateIntervalSeconds ?? 0) * 1000;
+  if (scheduled > now || intervalMs <= 0) return scheduled;
+
+  const elapsedIntervals = Math.floor((now - scheduled) / intervalMs) + 1;
+  return scheduled + elapsedIntervals * intervalMs;
+};
 
 /** Step size as a percentage of total borrowed, e.g. 10 for 10%. */
 export const getStepPercent = (dynamicCap: DynamicBorrowCap): number =>
