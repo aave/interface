@@ -9,7 +9,7 @@ import {
 import { Trans } from '@lingui/macro';
 import { Box, CircularProgress, Typography, useTheme } from '@mui/material';
 import { ParentSize } from '@visx/responsive';
-import { useState } from 'react';
+import { ReactNode, useMemo, useState } from 'react';
 import { pickFigma } from 'src/utils/figmaColors';
 
 import { ApyGraph, FormattedReserveHistoryItem, PlaceholderChart } from './ApyGraph';
@@ -23,6 +23,14 @@ type ApyGraphContainerProps = {
   error: boolean;
   selectedTimeRange: TimeWindow;
   onSelectedTimeRangeChanged: (timeRange: TimeWindow) => void;
+  footer?: ReactNode;
+};
+
+export type ApyGraphFooterContext = {
+  /** Mean APY over the selected window, as a fraction (0.05 = 5%). */
+  average?: number;
+  timeRange: TimeWindow;
+  loading: boolean;
 };
 
 // Transform API data to chart format
@@ -39,6 +47,14 @@ type ApyGraphProps = {
   underlyingToken: string;
   market: string;
 };
+
+type BorrowApyGraphProps = ApyGraphProps & {
+  /** Rendered under the chart, with the average APY for the selected time range. */
+  renderFooter?: (context: ApyGraphFooterContext) => ReactNode;
+};
+
+const averageOf = (data: FormattedReserveHistoryItem[]) =>
+  data.length > 0 ? data.reduce((sum, item) => sum + item.value, 0) / data.length : undefined;
 
 export const SupplyApyGraph = ({ chain, underlyingToken, market }: ApyGraphProps) => {
   const [selectedTimeRange, setSelectedTimeRange] = useState<TimeWindow>(TimeWindow.LastWeek);
@@ -64,7 +80,12 @@ export const SupplyApyGraph = ({ chain, underlyingToken, market }: ApyGraphProps
   );
 };
 
-export const BorrowApyGraph = ({ chain, underlyingToken, market }: ApyGraphProps) => {
+export const BorrowApyGraph = ({
+  chain,
+  underlyingToken,
+  market,
+  renderFooter,
+}: BorrowApyGraphProps) => {
   const [selectedTimeRange, setSelectedTimeRange] = useState<TimeWindow>(TimeWindow.LastWeek);
   const { palette } = useTheme();
 
@@ -74,16 +95,22 @@ export const BorrowApyGraph = ({ chain, underlyingToken, market }: ApyGraphProps
     market: evmAddress(market),
     window: selectedTimeRange,
   });
+  const chartData = useMemo(() => transformApyData(data), [data]);
 
   return (
     <ApyGraphContainer
       label="Borrow APR, variable"
       color={pickFigma(palette.mode)['data-orange']}
-      data={transformApyData(data)}
+      data={chartData}
       loading={loading}
       error={error || false}
       selectedTimeRange={selectedTimeRange}
       onSelectedTimeRangeChanged={setSelectedTimeRange}
+      footer={renderFooter?.({
+        average: error ? undefined : averageOf(chartData),
+        timeRange: selectedTimeRange,
+        loading,
+      })}
     />
   );
 };
@@ -96,6 +123,7 @@ const ApyGraphContainer = ({
   error,
   selectedTimeRange,
   onSelectedTimeRangeChanged,
+  footer,
 }: ApyGraphContainerProps): JSX.Element => {
   const statusSx = {
     height: '100%',
@@ -126,34 +154,37 @@ const ApyGraphContainer = ({
   );
 
   return (
-    <Box sx={{ mt: '2.5rem', height: '15rem', position: 'relative' }}>
-      <Box sx={{ position: 'absolute', top: '0.75rem', right: 0, zIndex: 1 }}>
-        <GraphTimeRangeSelector
-          disabled={loading}
-          timeRange={selectedTimeRange}
-          onTimeRangeChanged={onSelectedTimeRangeChanged}
-        />
+    <>
+      <Box sx={{ mt: '2.5rem', height: '15rem', position: 'relative' }}>
+        <Box sx={{ position: 'absolute', top: '0.75rem', right: 0, zIndex: 1 }}>
+          <GraphTimeRangeSelector
+            disabled={loading}
+            timeRange={selectedTimeRange}
+            onTimeRangeChanged={onSelectedTimeRangeChanged}
+          />
+        </Box>
+        <ParentSize>
+          {({ width, height }) =>
+            loading ? (
+              graphLoading
+            ) : error ? (
+              graphError
+            ) : data.length > 0 ? (
+              <ApyGraph
+                width={width}
+                height={height}
+                data={data}
+                field={{ name: 'value', color, text: label }}
+                selectedTimeRange={selectedTimeRange}
+              />
+            ) : (
+              /* Placeholder chart in the case where there is no rate data available yet */
+              <PlaceholderChart height={height} width={width} />
+            )
+          }
+        </ParentSize>
       </Box>
-      <ParentSize>
-        {({ width, height }) =>
-          loading ? (
-            graphLoading
-          ) : error ? (
-            graphError
-          ) : data.length > 0 ? (
-            <ApyGraph
-              width={width}
-              height={height}
-              data={data}
-              field={{ name: 'value', color, text: label }}
-              selectedTimeRange={selectedTimeRange}
-            />
-          ) : (
-            /* Placeholder chart in the case where there is no rate data available yet */
-            <PlaceholderChart height={height} width={width} />
-          )
-        }
-      </ParentSize>
-    </Box>
+      {footer}
+    </>
   );
 };

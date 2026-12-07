@@ -1,21 +1,18 @@
 import { ProtocolAction } from '@aave/contract-helpers';
-import { valueToBigNumber } from '@aave/math-utils';
 import { Trans } from '@lingui/macro';
 import { Box, Divider } from '@mui/material';
-import { BigNumber } from 'bignumber.js';
 import { ReactNode } from 'react';
-import { CapsCircularStatus } from 'src/components/caps/CapsCircularStatus';
 import { mapAaveProtocolIncentives } from 'src/components/incentives/incentives.helper';
 import { IncentivesCard } from 'src/components/incentives/IncentivesCard';
 import { GhoRateTooltip } from 'src/components/infoTooltips/GhoRateTooltip';
 import { tooltipLabelProps } from 'src/components/infoTooltips/tooltipLabelProps';
 import { VariableAPYTooltip } from 'src/components/infoTooltips/VariableAPYTooltip';
-import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
-import { useAssetCapsSDK } from 'src/hooks/useAssetCapsSDK';
+import { useCurrentTimestamp } from 'src/hooks/useCurrentTimestamp';
+import { useDynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
 import { useRootStore } from 'src/store/root';
 import { GENERAL } from 'src/utils/events';
-import { figVars } from 'src/utils/figmaColors';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
 
 import { BorrowApyGraph } from '../graphs/ApyGraphContainer';
@@ -28,6 +25,10 @@ import { ReserveStat } from '../ReserveStat';
 import { CapTooltipLabel } from '../ReserveStat/components/CapTooltipLabel';
 import { ReserveStatAmount } from '../ReserveStat/components/ReserveStatAmount';
 import { ReserveStatsRow } from '../ReserveStatsRow';
+import { BorrowCapSummary, getBorrowCapSummary } from './borrowCapSummary';
+import { DynamicBorrowCapBanner } from './components/DynamicBorrowCapBanner';
+import { ReserveApyRow } from './components/ReserveApyRow';
+import { formatDuration } from './formatDuration';
 
 const BORROWABLE_DEFAULT_SORT: ConfigSort = { key: 'supplied', desc: true };
 
@@ -45,13 +46,31 @@ export const ReserveBorrowCard = ({
   showCollectorInfo,
 }: ReserveBorrowCardProps) => {
   const currentMarketData = useRootStore((store) => store.currentMarketData);
-  const { borrowCap } = useAssetCapsSDK();
+  const now = useCurrentTimestamp(15) * 1000;
+  const dynamicCap = useDynamicBorrowCap(reserve, now);
   const borrowableRows = useBorrowableConfigRows(reserve);
 
   const symbol = reserve.underlyingToken.symbol;
   const isGho = displayGhoForMintableMarket({ symbol, currentMarket: currentMarketData.market });
   const borrowInfo = reserve.borrowInfo;
   const canBeBorrowed = borrowableRows.length > 0;
+
+  const statTooltip = (label: ReactNode, tooltip: string, content: ReactNode) => (
+    <TextWithTooltip
+      {...tooltipLabelProps}
+      text={label}
+      event={{
+        eventName: GENERAL.TOOL_TIP,
+        eventParams: {
+          tooltip,
+          asset: reserve.underlyingToken.address,
+          assetName: reserve.underlyingToken.name,
+        },
+      }}
+    >
+      <>{content}</>
+    </TextWithTooltip>
+  );
 
   const capTooltip = (label: ReactNode, tooltip: string) => (
     <CapTooltipLabel label={label} tooltip={tooltip} reserve={reserve}>
@@ -67,62 +86,114 @@ export const ReserveBorrowCard = ({
 
     const hasBorrowCap = borrowInfo.borrowCap.amount.value !== '0';
     const apyValue = Number(borrowInfo.apy.value);
-    const maxAvailableToBorrow = BigNumber.max(
-      valueToBigNumber(borrowInfo.borrowCap.amount.value).minus(
-        valueToBigNumber(borrowInfo.total.amount.value)
-      ),
-      0
-    ).toNumber();
-    const maxAvailableToBorrowUSD = BigNumber.max(
-      valueToBigNumber(borrowInfo.borrowCap.usd).minus(valueToBigNumber(borrowInfo.total.usd)),
-      0
-    ).toNumber();
+    const summary = getBorrowCapSummary({
+      totalBorrowed: borrowInfo.total.amount.value,
+      totalSupplied: reserve.supplyInfo.total.value,
+      maxCap: borrowInfo.borrowCap.amount.value,
+      dynamicCap,
+    });
+    const toUsdAmount = (amount: BorrowCapSummary['borrowLimit']) => ({
+      usd: amount.multipliedBy(reserve.usdExchangeRate).toFixed(),
+      amount: { value: amount.toFixed() },
+    });
+    const borrowLimit = toUsdAmount(summary.borrowLimit);
+    const available = toUsdAmount(summary.availableToBorrow);
+
+    const apyLabel = isGho ? (
+      <GhoRateTooltip {...tooltipLabelProps} text={<Trans>APY</Trans>} />
+    ) : (
+      <VariableAPYTooltip
+        {...tooltipLabelProps}
+        text={<Trans>APY</Trans>}
+        event={{
+          eventName: GENERAL.TOOL_TIP,
+          eventParams: {
+            tooltip: 'APY, variable',
+            asset: reserve.underlyingToken.address,
+            assetName: reserve.underlyingToken.name,
+          },
+        }}
+      />
+    );
+    const apyCard = (
+      <IncentivesCard
+        value={Number.isFinite(apyValue) ? apyValue : '-1'}
+        incentives={mapAaveProtocolIncentives(reserve.incentives, 'borrow')}
+        address={reserve.vToken.address}
+        symbol={symbol}
+        variant="h3"
+        market={currentMarketData.market}
+        protocolAction={ProtocolAction.borrow}
+        inlineIncentives
+      />
+    );
 
     return (
       <>
-        <Box sx={{ mt: '1.375rem' }}>
+        {dynamicCap && (
+          <Box sx={{ mt: '2rem' }}>
+            <DynamicBorrowCapBanner dynamicCap={dynamicCap} symbol={symbol} />
+          </Box>
+        )}
+
+        <Box sx={{ mt: dynamicCap ? '2rem' : '1.375rem' }}>
           <ReserveStatsRow>
-            <ReserveStat
-              label={
-                hasBorrowCap ? (
-                  capTooltip(<Trans>Total Borrowed</Trans>, 'Total borrowed')
-                ) : (
-                  <Trans>Total Borrowed</Trans>
-                )
-              }
-              ring={
-                hasBorrowCap ? (
-                  <CapsCircularStatus
-                    compact
-                    value={borrowCap.percentUsed}
-                    color={figVars['data-orange']}
-                    tooltipContent={
-                      <Trans>
-                        Maximum amount available to borrow is{' '}
-                        <FormattedNumber value={maxAvailableToBorrow} variant="subheader2" />{' '}
-                        {reserve.underlyingToken.symbol} (
-                        <FormattedNumber
-                          value={maxAvailableToBorrowUSD}
-                          variant="subheader2"
-                          symbol="USD"
-                        />
-                        ).
-                      </Trans>
-                    }
-                  />
-                ) : undefined
-              }
-            >
+            <ReserveStat label={capTooltip(<Trans>Total Borrowed</Trans>, 'Total borrowed')}>
               <ReserveStatAmount
                 usd={borrowInfo.total.usd}
                 amount={borrowInfo.total.amount.value}
                 symbol={symbol}
-                cap={hasBorrowCap ? borrowInfo.borrowCap : undefined}
+                cap={borrowLimit}
               />
             </ReserveStat>
 
+            <ReserveStat
+              label={statTooltip(
+                <Trans>Available to Borrow</Trans>,
+                'Available to borrow',
+                <Trans>
+                  The amount that can be borrowed right now. Limited by the borrow cap and the
+                  liquidity supplied to the market.
+                </Trans>
+              )}
+            >
+              <ReserveStatAmount
+                usd={available.usd}
+                amount={available.amount.value}
+                symbol={symbol}
+              />
+            </ReserveStat>
+
+            {dynamicCap && summary.next && (
+              <ReserveStat
+                label={statTooltip(
+                  <Trans>
+                    Available to Borrow in{' '}
+                    <Box component="span" sx={{ color: 'fg-1', fontWeight: 500 }}>
+                      {formatDuration(dynamicCap.nextUpdateAt - now)}
+                    </Box>
+                  </Trans>,
+                  'Available to borrow next',
+                  <Trans>
+                    The amount that will be available to borrow once the dynamic cap next rises. The
+                    cap rises by {dynamicCap.stepPercent}% of total borrowed, up to the maximum
+                    increase or the maximum cap limit, whichever is lower.
+                  </Trans>
+                )}
+              >
+                <ReserveStatAmount
+                  usd={toUsdAmount(summary.next.availableToBorrow).usd}
+                  amount={summary.next.availableToBorrow.toFixed()}
+                  symbol={symbol}
+                  increase={
+                    summary.next.increase.gt(0) ? toUsdAmount(summary.next.increase) : undefined
+                  }
+                />
+              </ReserveStat>
+            )}
+
             {hasBorrowCap && (
-              <ReserveStat label={capTooltip(<Trans>Borrow Cap</Trans>, 'Borrow cap')}>
+              <ReserveStat label={capTooltip(<Trans>Maximum Cap Limit</Trans>, 'Borrow cap')}>
                 <ReserveStatAmount
                   usd={borrowInfo.borrowCap.usd}
                   amount={borrowInfo.borrowCap.amount.value}
@@ -130,47 +201,30 @@ export const ReserveBorrowCard = ({
                 />
               </ReserveStat>
             )}
-
-            <ReserveStat
-              label={
-                isGho ? (
-                  <GhoRateTooltip {...tooltipLabelProps} text={<Trans>APY</Trans>} />
-                ) : (
-                  <VariableAPYTooltip
-                    {...tooltipLabelProps}
-                    text={<Trans>APY</Trans>}
-                    event={{
-                      eventName: GENERAL.TOOL_TIP,
-                      eventParams: {
-                        tooltip: 'APY, variable',
-                        asset: reserve.underlyingToken.address,
-                        assetName: reserve.underlyingToken.name,
-                      },
-                    }}
-                  />
-                )
-              }
-            >
-              <IncentivesCard
-                value={Number.isFinite(apyValue) ? apyValue : '-1'}
-                incentives={mapAaveProtocolIncentives(reserve.incentives, 'borrow')}
-                address={reserve.vToken.address}
-                symbol={symbol}
-                variant="h2"
-                market={currentMarketData.market}
-                protocolAction={ProtocolAction.borrow}
-                inlineIncentives
-              />
-            </ReserveStat>
           </ReserveStatsRow>
         </Box>
 
-        {showChart && (
+        {showChart ? (
           <BorrowApyGraph
             chain={currentMarketData.chainId}
             underlyingToken={reserve.underlyingToken.address}
             market={currentMarketData.addresses.LENDING_POOL}
+            renderFooter={({ average, timeRange, loading }) => (
+              <ReserveApyRow
+                apyLabel={apyLabel}
+                apy={apyCard}
+                average={average}
+                timeRange={timeRange}
+                loading={loading}
+                sx={{ mt: '1rem' }}
+              />
+            )}
           />
+        ) : (
+          <>
+            <Divider sx={{ mt: '2rem' }} />
+            <ReserveApyRow apyLabel={apyLabel} apy={apyCard} sx={{ mt: '1.5rem' }} />
+          </>
         )}
 
         {showCollectorInfo && (

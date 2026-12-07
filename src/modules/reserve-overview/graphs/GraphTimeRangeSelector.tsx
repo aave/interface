@@ -2,7 +2,7 @@ import { TimeWindow } from '@aave/react';
 import { Box, ButtonBase } from '@mui/material';
 import { motion } from 'src/utils/motion';
 
-const TIME_RANGES: { value: TimeWindow; label: string }[] = [
+export const TIME_RANGES: { value: TimeWindow; label: string }[] = [
   { value: TimeWindow.LastDay, label: '1D' },
   { value: TimeWindow.LastWeek, label: '1W' },
   { value: TimeWindow.LastMonth, label: '1M' },
