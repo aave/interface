@@ -95,6 +95,9 @@ export const ReserveBorrowCard = ({
     });
     const borrowLimit = toUsdAmount(summary.borrowLimit);
     const available = toUsdAmount(summary.availableToBorrow);
+    // Only show the "next" stat when a raise would actually add borrowing room; when liquidity
+    // is the limit (or the cap is maxed) it would just repeat "Avail. to Borrow".
+    const nextRaise = summary.next?.increase.gt(0) ? summary.next : undefined;
 
     const apyLabel = isGho ? (
       <GhoRateTooltip {...tooltipLabelProps} text={<Trans>APY</Trans>} />
@@ -161,7 +164,7 @@ export const ReserveBorrowCard = ({
               />
             </ReserveStat>
 
-            {dynamicCap && nextUpdateAt !== null && summary.next && (
+            {dynamicCap && nextUpdateAt !== null && nextRaise && (
               <ReserveStat
                 label={statTooltip(
                   <>
@@ -176,12 +179,10 @@ export const ReserveBorrowCard = ({
                 )}
               >
                 <ReserveStatAmount
-                  usd={toUsdAmount(summary.next.availableToBorrow).usd}
-                  amount={summary.next.availableToBorrow.toFixed()}
+                  usd={toUsdAmount(nextRaise.availableToBorrow).usd}
+                  amount={nextRaise.availableToBorrow.toFixed()}
                   symbol={symbol}
-                  increase={
-                    summary.next.increase.gt(0) ? toUsdAmount(summary.next.increase) : undefined
-                  }
+                  increase={toUsdAmount(nextRaise.increase)}
                 />
               </ReserveStat>
             )}

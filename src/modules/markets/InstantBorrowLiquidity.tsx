@@ -128,7 +128,7 @@ const HoverCard = ({
       rows: (
         <>
           {availableNow}
-          {dynamicCap && nextUpdateAt !== null && summary.next && (
+          {dynamicCap && nextUpdateAt !== null && summary.next?.increase.gt(0) && (
             <Row
               label={
                 <>
