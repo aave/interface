@@ -234,10 +234,6 @@ msgstr "Light"
 msgid "Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to help manage risks involved."
 msgstr "Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to help manage risks involved."
 
-#: src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
-msgid "The cap rises automatically as borrowing grows, in steps of {0}%, up to a maximum increase of <0/> {symbol} with a {delay} delay between updates."
-msgstr "The cap rises automatically as borrowing grows, in steps of {0}%, up to a maximum increase of <0/> {symbol} with a {delay} delay between updates."
-
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "Surplus"
 msgstr "Surplus"
@@ -300,6 +296,10 @@ msgstr "Connect your wallet to see your supplies, borrowings, and open positions
 #: src/modules/umbrella/UmbrellaModalContent.tsx
 msgid "I acknowledge the risks involved."
 msgstr "I acknowledge the risks involved."
+
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Liquidity Limited"
+msgstr "Liquidity Limited"
 
 #: src/modules/sGho/SGhoHeader.tsx
 #: src/modules/sGho/SGhoSavingsRate.tsx
@@ -439,10 +439,6 @@ msgstr "High price impact (<0>{0}%</0>)! This route will return {1} due to low l
 #: src/components/infoTooltips/SwapFeeTooltip.tsx
 msgid "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
 msgstr "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
-
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Available in <0>{0}</0>"
-msgstr "Available in <0>{0}</0>"
 
 #: src/components/transactions/SGhoVault/SGhoVaultWithdrawModalContent.tsx
 msgid "Not enough sGHO balance"
@@ -701,6 +697,10 @@ msgstr "withdrew"
 msgid "All proposals"
 msgstr "All proposals"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "The maximum borrow cap has been reached. Additional borrowing capacity will only become available if the maximum cap is increased."
+msgstr "The maximum borrow cap has been reached. Additional borrowing capacity will only become available if the maximum cap is increased."
+
 #: src/components/transactions/FlowCommons/Success.tsx
 msgid "Add to wallet"
 msgstr "Add to wallet"
@@ -756,6 +756,10 @@ msgstr "Borrowable Assets"
 #: src/components/transactions/Supply/CollateralOptionsList/index.tsx
 msgid "penalty"
 msgstr "penalty"
+
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Borrowing is currently limited by available {symbol} liquidity. More liquidity needs to enter the market before additional {symbol} can be borrowed."
+msgstr "Borrowing is currently limited by available {symbol} liquidity. More liquidity needs to enter the market before additional {symbol} can be borrowed."
 
 #: src/modules/markets/Gho/GhoBanner.tsx
 #: src/modules/markets/Gho/GhoBanner.tsx
@@ -1412,6 +1416,10 @@ msgstr "Maximum amount available to supply is limited because protocol supply ca
 msgid "Available to deposit:"
 msgstr "Available to deposit:"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Maximum borrow cap reached"
+msgstr "Maximum borrow cap reached"
+
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 msgid "E-Mode required"
 msgstr "E-Mode required"
@@ -1452,10 +1460,6 @@ msgstr "This asset is planned to be offboarded due to an Aave Protocol Governanc
 msgid "Cooldown period"
 msgstr "Cooldown period"
 
-#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
-msgid "Available to Borrow"
-msgstr "Available to Borrow"
-
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 #: src/modules/migration/HFChange.tsx
 msgid "Liquidation at"
@@ -1473,10 +1477,6 @@ msgstr "Costs & Fees"
 #: src/components/transactions/SGhoVault/SGhoVaultDepositModalContent.tsx
 msgid "deposited"
 msgstr "deposited"
-
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Limited by liquidity"
-msgstr "Limited by liquidity"
 
 #: src/components/transactions/Swap/errors/shared/ZeroLTVBlockingError.tsx
 msgid "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
@@ -1517,10 +1517,6 @@ msgstr "{0}"
 #: src/components/transactions/TxActionsWrapper.tsx
 msgid "Enter amount"
 msgstr "Enter amount"
-
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Limited by maximum cap"
-msgstr "Limited by maximum cap"
 
 #: src/components/transactions/Swap/warnings/postInputs/ZeroLTVDestinationWarning.tsx
 msgid "{0} has a Loan-to-Value of 0, so it will not be enabled as collateral automatically after the swap."
@@ -2167,10 +2163,6 @@ msgstr "stkGHO is now Savings GHO"
 msgid "Enabled"
 msgstr "Enabled"
 
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Borrowing in this market is limited by its maximum borrow cap. Once that is reached, no more can be borrowed until borrowers repay."
-msgstr "Borrowing in this market is limited by its maximum borrow cap. Once that is reached, no more can be borrowed until borrowers repay."
-
 #: src/components/transactions/SGhoVault/SGhoVaultWithdrawModalContent.tsx
 msgid "sGHO balance"
 msgstr "sGHO balance"
@@ -2380,10 +2372,6 @@ msgstr "Asset is not borrowable in isolation mode"
 msgid "Price impact is the spread between the total value of the entry tokens switched and the destination tokens obtained (in USD), which results from the limited liquidity of the trading pair."
 msgstr "Price impact is the spread between the total value of the entry tokens switched and the destination tokens obtained (in USD), which results from the limited liquidity of the trading pair."
 
-#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
-msgid "Maximum Cap Limit"
-msgstr "Maximum Cap Limit"
-
 #: src/modules/governance/proposal/ProposalPayloads.tsx
 msgid "Creator"
 msgstr "Creator"
@@ -2485,6 +2473,10 @@ msgstr "Supply balance after swap"
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 msgid "Claiming all merit rewards only"
 msgstr "Claiming all merit rewards only"
+
+#: src/components/caps/CapUpdateCountdown.tsx
+msgid "<0>soon</0>"
+msgstr "<0>soon</0>"
 
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
@@ -2996,6 +2988,7 @@ msgstr "Forum discussion"
 
 #: src/components/transactions/Withdraw/WithdrawModalContent.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
+#: src/modules/markets/InstantBorrowLiquidity.tsx
 msgid "Available"
 msgstr "Available"
 
@@ -3295,9 +3288,17 @@ msgstr "Activate Cooldown"
 msgid "Net APY"
 msgstr "Net APY"
 
+#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+msgid "Average supply APY over the selected time period, matching the chart below."
+msgstr "Average supply APY over the selected time period, matching the chart below."
+
 #: src/components/transactions/FlowCommons/GasEstimationError.tsx
 msgid "There was some error. Please try changing the parameters or <0>copy the error</0>"
 msgstr "There was some error. Please try changing the parameters or <0>copy the error</0>"
+
+#: src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
+msgid "The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a maximum increase of {maxIncrease} {symbol} with a {delay} delay between updates."
+msgstr "The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a maximum increase of {maxIncrease} {symbol} with a {delay} delay between updates."
 
 #: src/layouts/SupportModal.tsx
 msgid "Submit"
@@ -3521,6 +3522,10 @@ msgstr "Cooldown time left"
 #: src/modules/staking/BuyWithFiatModal.tsx
 msgid "{0} on-ramp service is provided by External Provider and by selecting you agree to Terms of the Provider. Your access to the service might be reliant on the External Provider being operational."
 msgstr "{0} on-ramp service is provided by External Provider and by selecting you agree to Terms of the Provider. Your access to the service might be reliant on the External Provider being operational."
+
+#: src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
+msgid "The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a maximum increase of {maxIncrease} {symbol}."
+msgstr "The cap rises automatically as borrowing grows, in steps of {stepPercent}%, up to a maximum increase of {maxIncrease} {symbol}."
 
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 msgid "In E-Mode some assets are not borrowable. Exit E-Mode to get access to all assets"
@@ -3794,6 +3799,11 @@ msgstr "GHO yield with instant withdraws."
 msgid "Both"
 msgstr "Both"
 
+#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+msgid "Avail. to Borrow"
+msgstr "Avail. to Borrow"
+
 #: src/components/transactions/StkGhoMigrate/StkGhoMigrateModal.tsx
 msgid "Migrate stkGHO to sGHO"
 msgstr "Migrate stkGHO to sGHO"
@@ -4015,10 +4025,6 @@ msgstr "Staked"
 msgid "Supply APY"
 msgstr "Supply APY"
 
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Maximum cap limit"
-msgstr "Maximum cap limit"
-
 #: src/components/transactions/Swap/details/RepayWithCollateralDetails.tsx
 msgid "Collateral balance after repay"
 msgstr "Collateral balance after repay"
@@ -4141,10 +4147,6 @@ msgstr "Asset cannot be migrated because you have isolated collateral in {market
 #: src/modules/umbrella/UmbrellaModalContent.tsx
 msgid "staked"
 msgstr "staked"
-
-#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
-msgid "Available to Borrow in <0>{0}</0>"
-msgstr "Available to Borrow in <0>{0}</0>"
 
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 msgid "Show assets with 0 balance"
@@ -4435,6 +4437,10 @@ msgstr "Payloads queued"
 msgid "Insufficient collateral to cover new borrow position. Wallet must have borrowing power remaining to perform debt switch."
 msgstr "Insufficient collateral to cover new borrow position. Wallet must have borrowing power remaining to perform debt switch."
 
+#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+msgid "Max Cap Limit"
+msgstr "Max Cap Limit"
+
 #: src/components/transactions/Swap/actions/ActionsBlocked.tsx
 #: src/components/transactions/Swap/actions/DebtSwap/DebtSwapActionsViaParaswap.tsx
 #: src/components/transactions/Swap/actions/DebtSwap/DebtSwapActionsViaParaswap.tsx
@@ -4598,10 +4604,6 @@ msgstr "Category {selectedEmodeId}"
 msgid "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
 msgstr "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
 
-#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
-msgid "Average supply APY over the selected time period, matching the chart above."
-msgstr "Average supply APY over the selected time period, matching the chart above."
-
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 #: src/modules/governance/proposal/ProposalTimeline.tsx
@@ -4627,10 +4629,6 @@ msgstr "Your {networkName} wallet is empty. Get free test {0} at"
 #: src/components/transactions/Warnings/AAVEWarning.tsx
 msgid "tokens, please go to the"
 msgstr "tokens, please go to the"
-
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "This is what is left to borrow from {symbol} deposits. It won't increase until more users supply or borrowers repay."
-msgstr "This is what is left to borrow from {symbol} deposits. It won't increase until more users supply or borrowers repay."
 
 #: src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
 msgid "and withdrawn"
@@ -4772,6 +4770,10 @@ msgstr "Supplying {symbol}"
 #: src/ui-config/errorMapping.tsx
 msgid "Action cannot be performed because the reserve is frozen"
 msgstr "Action cannot be performed because the reserve is frozen"
+
+#: src/components/caps/CapUpdateCountdown.tsx
+msgid "in <0>{0}</0>"
+msgstr "in <0>{0}</0>"
 
 #: src/modules/umbrella/StakeAssets/StakeAssetName.tsx
 msgid "Excludes variable supply APY"

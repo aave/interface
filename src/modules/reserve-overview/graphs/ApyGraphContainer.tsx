@@ -23,10 +23,10 @@ type ApyGraphContainerProps = {
   error: boolean;
   selectedTimeRange: TimeWindow;
   onSelectedTimeRangeChanged: (timeRange: TimeWindow) => void;
-  footer?: ReactNode;
+  header?: ReactNode;
 };
 
-export type ApyGraphFooterContext = {
+export type ApyGraphHeaderContext = {
   /** Mean APY over the selected window, as a fraction (0.05 = 5%). */
   average?: number;
   timeRange: TimeWindow;
@@ -49,14 +49,14 @@ type ApyGraphBaseProps = {
 };
 
 type ApyGraphProps = ApyGraphBaseProps & {
-  /** Rendered under the chart, with the average APY for the selected time range. */
-  renderFooter?: (context: ApyGraphFooterContext) => ReactNode;
+  /** Rendered above the chart, beside the time range selector, with the average APY for the selected time range. */
+  renderHeader?: (context: ApyGraphHeaderContext) => ReactNode;
 };
 
 const averageOf = (data: FormattedReserveHistoryItem[]) =>
   data.length > 0 ? data.reduce((sum, item) => sum + item.value, 0) / data.length : undefined;
 
-export const SupplyApyGraph = ({ chain, underlyingToken, market, renderFooter }: ApyGraphProps) => {
+export const SupplyApyGraph = ({ chain, underlyingToken, market, renderHeader }: ApyGraphProps) => {
   const [selectedTimeRange, setSelectedTimeRange] = useState<TimeWindow>(TimeWindow.LastWeek);
   const { palette } = useTheme();
 
@@ -77,7 +77,7 @@ export const SupplyApyGraph = ({ chain, underlyingToken, market, renderFooter }:
       error={error || false}
       selectedTimeRange={selectedTimeRange}
       onSelectedTimeRangeChanged={setSelectedTimeRange}
-      footer={renderFooter?.({
+      header={renderHeader?.({
         average: error ? undefined : averageOf(chartData),
         timeRange: selectedTimeRange,
         loading,
@@ -86,7 +86,7 @@ export const SupplyApyGraph = ({ chain, underlyingToken, market, renderFooter }:
   );
 };
 
-export const BorrowApyGraph = ({ chain, underlyingToken, market, renderFooter }: ApyGraphProps) => {
+export const BorrowApyGraph = ({ chain, underlyingToken, market, renderHeader }: ApyGraphProps) => {
   const [selectedTimeRange, setSelectedTimeRange] = useState<TimeWindow>(TimeWindow.LastWeek);
   const { palette } = useTheme();
 
@@ -107,7 +107,7 @@ export const BorrowApyGraph = ({ chain, underlyingToken, market, renderFooter }:
       error={error || false}
       selectedTimeRange={selectedTimeRange}
       onSelectedTimeRangeChanged={setSelectedTimeRange}
-      footer={renderFooter?.({
+      header={renderHeader?.({
         average: error ? undefined : averageOf(chartData),
         timeRange: selectedTimeRange,
         loading,
@@ -124,7 +124,7 @@ const ApyGraphContainer = ({
   error,
   selectedTimeRange,
   onSelectedTimeRangeChanged,
-  footer,
+  header,
 }: ApyGraphContainerProps): JSX.Element => {
   const statusSx = {
     height: '100%',
@@ -156,14 +156,25 @@ const ApyGraphContainer = ({
 
   return (
     <>
-      <Box sx={{ mt: '2.5rem', height: '15rem', position: 'relative' }}>
-        <Box sx={{ position: 'absolute', top: '0.75rem', right: 0, zIndex: 1 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'flex-start',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '1rem',
+        }}
+      >
+        {header}
+        <Box sx={{ ml: 'auto' }}>
           <GraphTimeRangeSelector
             disabled={loading}
             timeRange={selectedTimeRange}
             onTimeRangeChanged={onSelectedTimeRangeChanged}
           />
         </Box>
+      </Box>
+      <Box sx={{ mt: '1.5rem', height: '18.75rem', position: 'relative' }}>
         <ParentSize>
           {({ width, height }) =>
             loading ? (
@@ -185,7 +196,6 @@ const ApyGraphContainer = ({
           }
         </ParentSize>
       </Box>
-      {footer}
     </>
   );
 };

@@ -1,46 +1,62 @@
 import { Trans } from '@lingui/macro';
 import { Box, Divider, Typography } from '@mui/material';
 import { ReactNode } from 'react';
+import { CapUpdateCountdown } from 'src/components/caps/CapUpdateCountdown';
 import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
 import { NoData } from 'src/components/primitives/NoData';
 import { ReserveSubheader } from 'src/components/ReserveSubheader';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
-import { useCurrentTimestamp } from 'src/hooks/useCurrentTimestamp';
-import { DYNAMIC_BORROW_CAP_LEARN_MORE_URL, DynamicBorrowCap } from 'src/hooks/useDynamicBorrowCap';
-import { BorrowCapSummary, getBorrowCapSummary } from 'src/utils/borrowCapSummary';
-import { formatDuration } from 'src/utils/formatDuration';
+import {
+  BorrowCapSummary,
+  borrowCapSummaryInput,
+  BorrowLimitReason,
+  getBorrowCapSummary,
+} from 'src/utils/borrowCapSummary';
+import {
+  DYNAMIC_BORROW_CAP_LEARN_MORE_URL,
+  DynamicBorrowCap,
+  getNextUpdateAt,
+} from 'src/utils/dynamicBorrowCap';
 
 export type InstantBorrowLiquidityData = {
-  summary: BorrowCapSummary;
+  summary: BorrowCapSummary & { limitedBy: Exclude<BorrowLimitReason, 'unavailable'> };
   dynamicCap: DynamicBorrowCap | null;
 };
 
 /** What can be borrowed right now, or undefined when borrowing is unavailable. */
 export const getInstantBorrowLiquidity = (
-  reserve: ReserveWithId,
-  dynamicCap: DynamicBorrowCap | null
+  reserve: ReserveWithId
 ): InstantBorrowLiquidityData | undefined => {
   const borrowInfo = reserve.borrowInfo;
-  if (
-    !borrowInfo ||
-    borrowInfo.borrowingState === 'DISABLED' ||
-    reserve.isFrozen ||
-    reserve.isPaused
-  ) {
-    return undefined;
-  }
+  if (!borrowInfo) return undefined;
+
+  const summary = getBorrowCapSummary(borrowCapSummaryInput(borrowInfo));
+  // Frozen, paused, inactive or borrowing disabled: nothing can be borrowed.
+  if (summary.limitedBy === 'unavailable') return undefined;
 
   return {
-    dynamicCap,
-    summary: getBorrowCapSummary({
-      totalBorrowed: borrowInfo.total.amount.value,
-      totalSupplied: reserve.supplyInfo.total.value,
-      maxCap: borrowInfo.borrowCap.amount.value,
-      dynamicCap,
-    }),
+    summary: { ...summary, limitedBy: summary.limitedBy },
+    dynamicCap: borrowInfo.dynamicCap ?? null,
   };
+};
+
+type HoverCardVariant = InstantBorrowLiquidityData['summary']['limitedBy'];
+
+/**
+ * Which hover card to show, if any:
+ * - the dynamic cap card while the dynamic cap is the limit, since it will rise;
+ * - the liquidity or max cap card once nothing is left to borrow;
+ * - otherwise the dynamic cap card for reserves with a dynamic cap, and no card for the rest.
+ */
+const getHoverCardVariant = ({
+  summary,
+  dynamicCap,
+}: InstantBorrowLiquidityData): HoverCardVariant | undefined => {
+  if (summary.limitedBy === 'dynamicCap') return 'dynamicCap';
+  if (summary.availableToBorrow.lte(0)) return summary.limitedBy;
+  return dynamicCap ? 'dynamicCap' : undefined;
 };
 
 interface InstantBorrowLiquidityProps {
@@ -74,17 +90,23 @@ const TokenAmount = ({ value, symbol }: { value: string; symbol: string }) => (
   </>
 );
 
+const LearnMore = () => (
+  <Link href={DYNAMIC_BORROW_CAP_LEARN_MORE_URL} sx={{ color: 'fg-1', fontWeight: 500 }}>
+    <Trans>Learn more</Trans>
+  </Link>
+);
+
 const HoverCard = ({
   reserve,
+  variant,
   data: { summary, dynamicCap },
 }: {
   reserve: ReserveWithId;
+  variant: HoverCardVariant;
   data: InstantBorrowLiquidityData;
 }) => {
-  // Only mounted while the card is open, so the countdown ticks only then.
-  const timestamp = useCurrentTimestamp(15);
-  const now = timestamp ? timestamp * 1000 : Date.now();
   const symbol = reserve.underlyingToken.symbol;
+  const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap) : null;
   const availableNow = (
     <Row
       label={<Trans>Available to borrow now</Trans>}
@@ -100,23 +122,18 @@ const HoverCard = ({
           <Trans>
             The {symbol} borrow cap rises automatically as borrowing grows, up to the max cap.
           </Trans>{' '}
-          <Link href={DYNAMIC_BORROW_CAP_LEARN_MORE_URL} sx={{ color: 'fg-1', fontWeight: 500 }}>
-            <Trans>Learn more</Trans>
-          </Link>
+          <LearnMore />
         </>
       ),
       rows: (
         <>
           {availableNow}
-          {dynamicCap && summary.next && (
+          {dynamicCap && nextUpdateAt !== null && summary.next?.increase.gt(0) && (
             <Row
               label={
-                <Trans>
-                  Available in{' '}
-                  <Box component="span" sx={{ color: 'fg-1', fontWeight: 500 }}>
-                    {formatDuration(dynamicCap.nextUpdateAt - now)}
-                  </Box>
-                </Trans>
+                <>
+                  <Trans>Available</Trans> <CapUpdateCountdown dynamicCap={dynamicCap} />
+                </>
               }
               value={
                 <TokenAmount value={summary.next.availableToBorrow.toFixed()} symbol={symbol} />
@@ -127,39 +144,32 @@ const HoverCard = ({
       ),
     },
     liquidity: {
-      title: <Trans>Limited by liquidity</Trans>,
+      title: <Trans>Liquidity Limited</Trans>,
       description: (
-        <Trans>
-          This is what is left to borrow from {symbol} deposits. It won&apos;t increase until more
-          users supply or borrowers repay.
-        </Trans>
+        <>
+          <Trans>
+            Borrowing is currently limited by available {symbol} liquidity. More liquidity needs to
+            enter the market before additional {symbol} can be borrowed.
+          </Trans>{' '}
+          <LearnMore />
+        </>
       ),
       rows: availableNow,
     },
     maxCap: {
-      title: <Trans>Limited by maximum cap</Trans>,
+      title: <Trans>Maximum borrow cap reached</Trans>,
       description: (
-        <Trans>
-          Borrowing in this market is limited by its maximum borrow cap. Once that is reached, no
-          more can be borrowed until borrowers repay.
-        </Trans>
-      ),
-      rows: (
         <>
-          {availableNow}
-          <Row
-            label={<Trans>Maximum cap limit</Trans>}
-            value={
-              <TokenAmount
-                value={reserve.borrowInfo?.borrowCap.amount.value ?? '0'}
-                symbol={symbol}
-              />
-            }
-          />
+          <Trans>
+            The maximum borrow cap has been reached. Additional borrowing capacity will only become
+            available if the maximum cap is increased.
+          </Trans>{' '}
+          <LearnMore />
         </>
       ),
+      rows: availableNow,
     },
-  }[summary.limitedBy];
+  }[variant];
 
   return (
     <Box sx={{ minWidth: '18rem' }}>
@@ -179,28 +189,33 @@ export const InstantBorrowLiquidity = ({ reserve, data }: InstantBorrowLiquidity
   if (!data) return <NoData variant="h5" />;
 
   const amount = data.summary.availableToBorrow;
+  const variant = getHoverCardVariant(data);
 
   return (
     <>
-      <ContentWithTooltip
-        openOnHover
-        withoutHover
-        variant="card"
-        placement="bottom"
-        tooltipContent={<HoverCard reserve={reserve} data={data} />}
-      >
-        <FormattedNumber
-          compact
-          value={amount.toFixed()}
-          variant="h5"
-          sx={{
-            textDecorationLine: 'underline',
-            textDecorationStyle: 'dotted',
-            textDecorationColor: (theme) => theme.palette['fg-5'],
-            textUnderlinePosition: 'from-font',
-          }}
-        />
-      </ContentWithTooltip>
+      {variant ? (
+        <ContentWithTooltip
+          openOnHover
+          withoutHover
+          variant="card"
+          placement="bottom"
+          tooltipContent={<HoverCard reserve={reserve} variant={variant} data={data} />}
+        >
+          <FormattedNumber
+            compact
+            value={amount.toFixed()}
+            variant="h5"
+            sx={{
+              textDecorationLine: 'underline',
+              textDecorationStyle: 'dotted',
+              textDecorationColor: (theme) => theme.palette['fg-5'],
+              textUnderlinePosition: 'from-font',
+            }}
+          />
+        </ContentWithTooltip>
+      ) : (
+        <FormattedNumber compact value={amount.toFixed()} variant="h5" />
+      )}
       <ReserveSubheader value={amount.multipliedBy(reserve.usdExchangeRate).toFixed()} />
     </>
   );

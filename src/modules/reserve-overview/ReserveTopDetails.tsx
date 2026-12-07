@@ -21,7 +21,7 @@ interface ReserveTopDetailsProps {
 }
 
 export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) => {
-  const { reserves, loading } = useAppDataContext();
+  const { reserves, supplyReserves, loading } = useAppDataContext();
   const [trackEvent, currentNetworkConfig] = useRootStore(
     useShallow((store) => [store.trackEvent, store.currentNetworkConfig])
   );
@@ -29,6 +29,12 @@ export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) =
   const poolReserve = reserves.find(
     (reserve) => reserve.underlyingAsset === underlyingAsset
   ) as ComputedReserveData;
+  const sdkReserve = supplyReserves.find(
+    (reserve) => reserve.underlyingToken.address.toLowerCase() === underlyingAsset?.toLowerCase()
+  );
+  // Use the backend's instant borrow liquidity (min of pool liquidity and remaining borrow cap)
+  // so the header matches the borrow card, rather than the raw aToken balance.
+  const instantBorrowLiquidityUSD = sdkReserve?.borrowInfo?.instantBorrowLiquidity.amount.usd;
 
   return (
     <>
@@ -44,7 +50,7 @@ export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) =
         <FormattedNumber
           value={
             poolReserve && assetIsBorrowableOnMarket(poolReserve)
-              ? Math.max(Number(poolReserve?.availableLiquidityUSD), 0)
+              ? Math.max(Number(instantBorrowLiquidityUSD ?? 0), 0)
               : 0
           }
           symbol="USD"
