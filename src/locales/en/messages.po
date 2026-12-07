@@ -1460,10 +1460,6 @@ msgstr "This asset is planned to be offboarded due to an Aave Protocol Governanc
 msgid "Cooldown period"
 msgstr "Cooldown period"
 
-#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
-msgid "Available to Borrow"
-msgstr "Available to Borrow"
-
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 #: src/modules/migration/HFChange.tsx
 msgid "Liquidation at"
@@ -2376,10 +2372,6 @@ msgstr "Asset is not borrowable in isolation mode"
 msgid "Price impact is the spread between the total value of the entry tokens switched and the destination tokens obtained (in USD), which results from the limited liquidity of the trading pair."
 msgstr "Price impact is the spread between the total value of the entry tokens switched and the destination tokens obtained (in USD), which results from the limited liquidity of the trading pair."
 
-#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
-msgid "Maximum Cap Limit"
-msgstr "Maximum Cap Limit"
-
 #: src/modules/governance/proposal/ProposalPayloads.tsx
 msgid "Creator"
 msgstr "Creator"
@@ -2481,6 +2473,10 @@ msgstr "Supply balance after swap"
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 msgid "Claiming all merit rewards only"
 msgstr "Claiming all merit rewards only"
+
+#: src/components/caps/CapUpdateCountdown.tsx
+msgid "<0>soon</0>"
+msgstr "<0>soon</0>"
 
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
@@ -2773,10 +2769,6 @@ msgstr "Liquidation value"
 msgid "enabled"
 msgstr "enabled"
 
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Available in <0><1/></0>"
-msgstr "Available in <0><1/></0>"
-
 #: src/components/transactions/Bridge/BridgeDestinationInput.tsx
 msgid "Enter a valid address"
 msgstr "Enter a valid address"
@@ -2996,6 +2988,7 @@ msgstr "Forum discussion"
 
 #: src/components/transactions/Withdraw/WithdrawModalContent.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
+#: src/modules/markets/InstantBorrowLiquidity.tsx
 msgid "Available"
 msgstr "Available"
 
@@ -3806,6 +3799,11 @@ msgstr "GHO yield with instant withdraws."
 msgid "Both"
 msgstr "Both"
 
+#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+msgid "Avail. to Borrow"
+msgstr "Avail. to Borrow"
+
 #: src/components/transactions/StkGhoMigrate/StkGhoMigrateModal.tsx
 msgid "Migrate stkGHO to sGHO"
 msgstr "Migrate stkGHO to sGHO"
@@ -4439,6 +4437,10 @@ msgstr "Payloads queued"
 msgid "Insufficient collateral to cover new borrow position. Wallet must have borrowing power remaining to perform debt switch."
 msgstr "Insufficient collateral to cover new borrow position. Wallet must have borrowing power remaining to perform debt switch."
 
+#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+msgid "Max Cap Limit"
+msgstr "Max Cap Limit"
+
 #: src/components/transactions/Swap/actions/ActionsBlocked.tsx
 #: src/components/transactions/Swap/actions/DebtSwap/DebtSwapActionsViaParaswap.tsx
 #: src/components/transactions/Swap/actions/DebtSwap/DebtSwapActionsViaParaswap.tsx
@@ -4516,10 +4518,6 @@ msgstr "Rewards APR"
 #: src/modules/reserve-overview/ReserveTopDetails.tsx
 msgid "Assets in the pool that are not borrowed and can be used for withdrawals and liquidations."
 msgstr "Assets in the pool that are not borrowed and can be used for withdrawals and liquidations."
-
-#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
-msgid "Available to Borrow in <0><1/></0>"
-msgstr "Available to Borrow in <0><1/></0>"
 
 #: src/modules/reserve-overview/ReserveEModePanel.tsx
 msgid "{label}"
@@ -4772,6 +4770,10 @@ msgstr "Supplying {symbol}"
 #: src/ui-config/errorMapping.tsx
 msgid "Action cannot be performed because the reserve is frozen"
 msgstr "Action cannot be performed because the reserve is frozen"
+
+#: src/components/caps/CapUpdateCountdown.tsx
+msgid "in <0>{0}</0>"
+msgstr "in <0>{0}</0>"
 
 #: src/modules/umbrella/StakeAssets/StakeAssetName.tsx
 msgid "Excludes variable supply APY"
