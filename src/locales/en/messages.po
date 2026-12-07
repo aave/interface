@@ -436,10 +436,6 @@ msgstr "High price impact (<0>{0}%</0>)! This route will return {1} due to low l
 msgid "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
 msgstr "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
 
-#: src/modules/markets/InstantBorrowLiquidity.tsx
-msgid "Available in <0>{0}</0>"
-msgstr "Available in <0>{0}</0>"
-
 #: src/components/transactions/SGhoVault/SGhoVaultWithdrawModalContent.tsx
 msgid "Not enough sGHO balance"
 msgstr "Not enough sGHO balance"
@@ -2773,6 +2769,10 @@ msgstr "Liquidation value"
 msgid "enabled"
 msgstr "enabled"
 
+#: src/modules/markets/InstantBorrowLiquidity.tsx
+msgid "Available in <0><1/></0>"
+msgstr "Available in <0><1/></0>"
+
 #: src/components/transactions/Bridge/BridgeDestinationInput.tsx
 msgid "Enter a valid address"
 msgstr "Enter a valid address"
@@ -4142,10 +4142,6 @@ msgstr "Asset cannot be migrated because you have isolated collateral in {market
 msgid "staked"
 msgstr "staked"
 
-#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
-msgid "Available to Borrow in <0>{0}</0>"
-msgstr "Available to Borrow in <0>{0}</0>"
-
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 msgid "Show assets with 0 balance"
 msgstr "Show assets with 0 balance"
@@ -4507,6 +4503,10 @@ msgstr "Savings GHO"
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 msgid "Rewards APR"
 msgstr "Rewards APR"
+
+#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+msgid "Available to Borrow in <0><1/></0>"
+msgstr "Available to Borrow in <0><1/></0>"
 
 #: src/modules/reserve-overview/ReserveEModePanel.tsx
 msgid "{label}"

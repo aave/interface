@@ -1,13 +1,13 @@
 import { Trans } from '@lingui/macro';
 import { Box, Divider, Typography } from '@mui/material';
 import { ReactNode } from 'react';
+import { CapUpdateCountdown } from 'src/components/caps/CapUpdateCountdown';
 import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
 import { NoData } from 'src/components/primitives/NoData';
 import { ReserveSubheader } from 'src/components/ReserveSubheader';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
-import { useCurrentTimestamp } from 'src/hooks/useCurrentTimestamp';
 import {
   BorrowCapSummary,
   borrowCapSummaryInput,
@@ -19,7 +19,6 @@ import {
   DynamicBorrowCap,
   getNextUpdateAt,
 } from 'src/utils/dynamicBorrowCap';
-import { formatDuration } from 'src/utils/formatDuration';
 
 export type InstantBorrowLiquidityData = {
   summary: BorrowCapSummary & { limitedBy: Exclude<BorrowLimitReason, 'unavailable'> };
@@ -106,11 +105,8 @@ const HoverCard = ({
   variant: HoverCardVariant;
   data: InstantBorrowLiquidityData;
 }) => {
-  // Only mounted while the card is open, so the countdown ticks only then.
-  const timestamp = useCurrentTimestamp(15);
-  const now = timestamp ? timestamp * 1000 : Date.now();
   const symbol = reserve.underlyingToken.symbol;
-  const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap, now) : null;
+  const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap, Date.now()) : null;
   const availableNow = (
     <Row
       label={<Trans>Available to borrow now</Trans>}
@@ -132,13 +128,13 @@ const HoverCard = ({
       rows: (
         <>
           {availableNow}
-          {nextUpdateAt !== null && summary.next && (
+          {dynamicCap && nextUpdateAt !== null && summary.next && (
             <Row
               label={
                 <Trans>
                   Available in{' '}
                   <Box component="span" sx={{ color: 'fg-1', fontWeight: 500 }}>
-                    {formatDuration(nextUpdateAt - now)}
+                    <CapUpdateCountdown dynamicCap={dynamicCap} />
                   </Box>
                 </Trans>
               }

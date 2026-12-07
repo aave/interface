@@ -2,6 +2,7 @@ import { ProtocolAction } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
 import { Box, Divider } from '@mui/material';
 import { ReactNode } from 'react';
+import { CapUpdateCountdown } from 'src/components/caps/CapUpdateCountdown';
 import { mapAaveProtocolIncentives } from 'src/components/incentives/incentives.helper';
 import { IncentivesCard } from 'src/components/incentives/IncentivesCard';
 import { GhoRateTooltip } from 'src/components/infoTooltips/GhoRateTooltip';
@@ -9,7 +10,6 @@ import { tooltipLabelProps } from 'src/components/infoTooltips/tooltipLabelProps
 import { VariableAPYTooltip } from 'src/components/infoTooltips/VariableAPYTooltip';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
-import { useCurrentTimestamp } from 'src/hooks/useCurrentTimestamp';
 import { useRootStore } from 'src/store/root';
 import {
   BorrowCapSummary,
@@ -18,7 +18,6 @@ import {
 } from 'src/utils/borrowCapSummary';
 import { getNextUpdateAt, getStepPercent } from 'src/utils/dynamicBorrowCap';
 import { GENERAL } from 'src/utils/events';
-import { formatDuration } from 'src/utils/formatDuration';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
 
 import { BorrowApyGraph } from '../graphs/ApyGraphContainer';
@@ -50,9 +49,6 @@ export const ReserveBorrowCard = ({
   showCollectorInfo,
 }: ReserveBorrowCardProps) => {
   const currentMarketData = useRootStore((store) => store.currentMarketData);
-  // The hook returns 0 until its first effect runs; fall back to the wall clock.
-  const timestamp = useCurrentTimestamp(15);
-  const now = timestamp ? timestamp * 1000 : Date.now();
   const borrowableRows = useBorrowableConfigRows(reserve);
 
   const symbol = reserve.underlyingToken.symbol;
@@ -90,7 +86,7 @@ export const ReserveBorrowCard = ({
     if (!borrowInfo) return null;
 
     const dynamicCap = borrowInfo.dynamicCap ?? null;
-    const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap, now) : null;
+    const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap, Date.now()) : null;
     const apyValue = Number(borrowInfo.apy.value);
     const summary = getBorrowCapSummary(borrowCapSummaryInput(borrowInfo));
     const toUsdAmount = (amount: BorrowCapSummary['borrowLimit']) => ({
@@ -171,7 +167,7 @@ export const ReserveBorrowCard = ({
                   <Trans>
                     Available to Borrow in{' '}
                     <Box component="span" sx={{ color: 'fg-1', fontWeight: 500 }}>
-                      {formatDuration(nextUpdateAt - now)}
+                      <CapUpdateCountdown dynamicCap={dynamicCap} />
                     </Box>
                   </Trans>,
                   'Available to borrow next',

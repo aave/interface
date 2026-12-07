@@ -1,9 +1,15 @@
 /**
- * Short, rounded-up duration for cap countdowns, e.g. "13 mins", "1 min", "2h 5m".
+ * Short duration for cap countdowns, e.g. "45 secs", "13 mins", "2h 5m". Seconds
+ * show under a minute; longer values round up to the minute.
  * Pass `adjective` for attributive use ("a 30 min delay").
  */
 export const formatDuration = (ms: number, { adjective = false } = {}): string => {
-  const totalMinutes = Math.max(Math.ceil(ms / 60_000), 1);
+  const totalSeconds = Math.max(Math.ceil(ms / 1000), 1);
+  if (totalSeconds < 60) {
+    return totalSeconds === 1 || adjective ? `${totalSeconds} sec` : `${totalSeconds} secs`;
+  }
+
+  const totalMinutes = Math.ceil(totalSeconds / 60);
   if (totalMinutes < 60) {
     return totalMinutes === 1 || adjective ? `${totalMinutes} min` : `${totalMinutes} mins`;
   }
