@@ -4,6 +4,7 @@ import { pageBandSurfaceSx } from 'src/components/PageHeader/pageBandSx';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useModalContext } from 'src/hooks/useModal';
 import { useRootStore } from 'src/store/root';
+import { LOW_HEALTH_FACTOR_BANNER } from 'src/utils/events';
 import { figVars } from 'src/utils/figmaColors';
 import { isFeatureEnabled } from 'src/utils/marketsAndNetworksConfig';
 import { useShallow } from 'zustand/shallow';
@@ -17,8 +18,8 @@ export const LOW_HEALTH_FACTOR_THRESHOLD = 1.25;
 export const LowHealthFactorBanner = () => {
   const { user } = useAppDataContext();
   const { openRepay } = useModalContext();
-  const [currentMarket, currentMarketData] = useRootStore(
-    useShallow((store) => [store.currentMarket, store.currentMarketData])
+  const [currentMarket, currentMarketData, trackEvent] = useRootStore(
+    useShallow((store) => [store.currentMarket, store.currentMarketData, store.trackEvent])
   );
 
   if (!user || !currentMarketData.v3 || !isFeatureEnabled.collateralRepay(currentMarketData)) {
@@ -63,7 +64,13 @@ export const LowHealthFactorBanner = () => {
             <Button
               variant="contained"
               size="small"
-              onClick={() =>
+              onClick={() => {
+                trackEvent(LOW_HEALTH_FACTOR_BANNER.REPAY_WITH_COLLATERAL_CLICK, {
+                  market: currentMarket,
+                  asset: largestDebt.reserve.underlyingAsset,
+                  assetName: largestDebt.reserve.name,
+                  healthFactor,
+                });
                 openRepay(
                   largestDebt.reserve.underlyingAsset,
                   largestDebt.reserve.isFrozen,
@@ -71,8 +78,8 @@ export const LowHealthFactorBanner = () => {
                   largestDebt.reserve.name,
                   'low-hf-banner',
                   true
-                )
-              }
+                );
+              }}
             >
               <Trans>Repay with collateral</Trans>
             </Button>
