@@ -42,13 +42,13 @@ const transformApyData = (data: APYSample[] | undefined) =>
     }))
     .sort((a, b) => a.date - b.date) || [];
 
-type ApyGraphProps = {
+type ApyGraphBaseProps = {
   chain: number;
   underlyingToken: string;
   market: string;
 };
 
-type BorrowApyGraphProps = ApyGraphProps & {
+type ApyGraphProps = ApyGraphBaseProps & {
   /** Rendered under the chart, with the average APY for the selected time range. */
   renderFooter?: (context: ApyGraphFooterContext) => ReactNode;
 };
@@ -56,7 +56,7 @@ type BorrowApyGraphProps = ApyGraphProps & {
 const averageOf = (data: FormattedReserveHistoryItem[]) =>
   data.length > 0 ? data.reduce((sum, item) => sum + item.value, 0) / data.length : undefined;
 
-export const SupplyApyGraph = ({ chain, underlyingToken, market }: ApyGraphProps) => {
+export const SupplyApyGraph = ({ chain, underlyingToken, market, renderFooter }: ApyGraphProps) => {
   const [selectedTimeRange, setSelectedTimeRange] = useState<TimeWindow>(TimeWindow.LastWeek);
   const { palette } = useTheme();
 
@@ -66,26 +66,27 @@ export const SupplyApyGraph = ({ chain, underlyingToken, market }: ApyGraphProps
     market: evmAddress(market),
     window: selectedTimeRange,
   });
+  const chartData = useMemo(() => transformApyData(data), [data]);
 
   return (
     <ApyGraphContainer
       label="Supply APR"
       color={pickFigma(palette.mode)['purple-2']}
-      data={transformApyData(data)}
+      data={chartData}
       loading={loading}
       error={error || false}
       selectedTimeRange={selectedTimeRange}
       onSelectedTimeRangeChanged={setSelectedTimeRange}
+      footer={renderFooter?.({
+        average: error ? undefined : averageOf(chartData),
+        timeRange: selectedTimeRange,
+        loading,
+      })}
     />
   );
 };
 
-export const BorrowApyGraph = ({
-  chain,
-  underlyingToken,
-  market,
-  renderFooter,
-}: BorrowApyGraphProps) => {
+export const BorrowApyGraph = ({ chain, underlyingToken, market, renderFooter }: ApyGraphProps) => {
   const [selectedTimeRange, setSelectedTimeRange] = useState<TimeWindow>(TimeWindow.LastWeek);
   const { palette } = useTheme();
 

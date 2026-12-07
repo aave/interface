@@ -1095,7 +1095,7 @@ msgstr "Done"
 msgid "Aave total deposits"
 msgstr "Aave total deposits"
 
-#: src/modules/reserve-overview/ReserveBorrowCard/components/ReserveApyRow.tsx
+#: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 msgid "Average variable borrow APY over the selected time period, matching the chart above."
 msgstr "Average variable borrow APY over the selected time period, matching the chart above."
 
@@ -2812,6 +2812,10 @@ msgstr "Cooldown period warning"
 msgid "Available to withdraw"
 msgstr "Available to withdraw"
 
+#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+msgid "Available to Deposit"
+msgstr "Available to Deposit"
+
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 msgid "Cooldown"
 msgstr "Cooldown"
@@ -3003,10 +3007,6 @@ msgstr "Ltv validation failed"
 #: src/modules/history/HistoryWrapper.tsx
 msgid "Transaction history for Plasma is not supported yet, coming soon."
 msgstr "Transaction history for Plasma is not supported yet, coming soon."
-
-#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
-msgid "Maximum amount available to supply is <0/> {0} (<1/>)."
-msgstr "Maximum amount available to supply is <0/> {0} (<1/>)."
 
 #: src/components/NoSearchResults.tsx
 msgid "No search results for"
@@ -4006,7 +4006,7 @@ msgstr "Please connect your wallet to see your supplies, borrowings, and open po
 msgid "Invalid expiration"
 msgstr "Invalid expiration"
 
-#: src/modules/reserve-overview/ReserveBorrowCard/components/ReserveApyRow.tsx
+#: src/modules/reserve-overview/ReserveApyRow/index.tsx
 msgid "{rangeLabel} Average"
 msgstr "{rangeLabel} Average"
 
@@ -4087,6 +4087,7 @@ msgstr "Selected supply assets"
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 #: src/modules/stkGho/StkGhoSavingsRate.tsx
 #: src/modules/umbrella/helpers/ApyTooltip.tsx
 #: src/modules/umbrella/StakingApyItem.tsx
@@ -4111,6 +4112,10 @@ msgstr "Available to Borrow in <0>{0}</0>"
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 msgid "Show assets with 0 balance"
 msgstr "Show assets with 0 balance"
+
+#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+msgid "The amount that can still be supplied before the supply cap is reached."
+msgstr "The amount that can still be supplied before the supply cap is reached."
 
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 #: src/modules/dashboard/DashboardEModeButton.tsx
@@ -4555,6 +4560,10 @@ msgstr "Category {selectedEmodeId}"
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
 msgstr "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
+
+#: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+msgid "Average supply APY over the selected time period, matching the chart above."
+msgstr "Average supply APY over the selected time period, matching the chart above."
 
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 #: src/modules/governance/proposal/ProposalTimeline.tsx
