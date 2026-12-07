@@ -86,7 +86,7 @@ export const ReserveBorrowCard = ({
     if (!borrowInfo) return null;
 
     const dynamicCap = borrowInfo.dynamicCap ?? null;
-    const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap, Date.now()) : null;
+    const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap) : null;
     const apyValue = Number(borrowInfo.apy.value);
     const summary = getBorrowCapSummary(borrowCapSummaryInput(borrowInfo));
     const toUsdAmount = (amount: BorrowCapSummary['borrowLimit']) => ({
@@ -146,7 +146,7 @@ export const ReserveBorrowCard = ({
 
             <ReserveStat
               label={statTooltip(
-                <Trans>Available to Borrow</Trans>,
+                <Trans>Avail. to Borrow</Trans>,
                 'Available to borrow',
                 <Trans>
                   The amount that can be borrowed right now. Limited by the borrow cap and the
@@ -164,12 +164,9 @@ export const ReserveBorrowCard = ({
             {dynamicCap && nextUpdateAt !== null && summary.next && (
               <ReserveStat
                 label={statTooltip(
-                  <Trans>
-                    Available to Borrow in{' '}
-                    <Box component="span" sx={{ color: 'fg-1', fontWeight: 500 }}>
-                      <CapUpdateCountdown dynamicCap={dynamicCap} />
-                    </Box>
-                  </Trans>,
+                  <>
+                    <Trans>Avail. to Borrow</Trans> <CapUpdateCountdown dynamicCap={dynamicCap} />
+                  </>,
                   'Available to borrow next',
                   <Trans>
                     The amount that will be available to borrow once the dynamic cap next rises. The
@@ -190,7 +187,7 @@ export const ReserveBorrowCard = ({
             )}
 
             {dynamicCap && (
-              <ReserveStat label={capTooltip(<Trans>Maximum Cap Limit</Trans>, 'Borrow cap')}>
+              <ReserveStat label={capTooltip(<Trans>Max Cap Limit</Trans>, 'Borrow cap')}>
                 <ReserveStatAmount
                   usd={dynamicCap.maxCap.usd}
                   amount={dynamicCap.maxCap.amount.value}

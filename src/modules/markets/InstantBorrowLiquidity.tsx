@@ -106,7 +106,7 @@ const HoverCard = ({
   data: InstantBorrowLiquidityData;
 }) => {
   const symbol = reserve.underlyingToken.symbol;
-  const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap, Date.now()) : null;
+  const nextUpdateAt = dynamicCap ? getNextUpdateAt(dynamicCap) : null;
   const availableNow = (
     <Row
       label={<Trans>Available to borrow now</Trans>}
@@ -131,12 +131,9 @@ const HoverCard = ({
           {dynamicCap && nextUpdateAt !== null && summary.next && (
             <Row
               label={
-                <Trans>
-                  Available in{' '}
-                  <Box component="span" sx={{ color: 'fg-1', fontWeight: 500 }}>
-                    <CapUpdateCountdown dynamicCap={dynamicCap} />
-                  </Box>
-                </Trans>
+                <>
+                  <Trans>Available</Trans> <CapUpdateCountdown dynamicCap={dynamicCap} />
+                </>
               }
               value={
                 <TokenAmount value={summary.next.availableToBorrow.toFixed()} symbol={symbol} />
