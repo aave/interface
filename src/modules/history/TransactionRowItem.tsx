@@ -2,7 +2,7 @@ import { t, Trans } from '@lingui/macro';
 import { Box, Button, Collapse, IconButton, Typography } from '@mui/material';
 import { Fragment, memo, ReactNode, useState } from 'react';
 import { ExternalLinkButton } from 'src/components/ExternalLinkButton';
-import { ChevronDownIcon } from 'src/components/icons/ChevronDownIcon';
+import { ChevronRightIcon } from 'src/components/icons/ChevronRightIcon';
 import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListItem } from 'src/components/lists/ListItem';
 import { useModalContext } from 'src/hooks/useModal';
@@ -23,6 +23,7 @@ import {
   HISTORY_DETAILS_COLUMN,
   HISTORY_ROW_MIN_HEIGHT,
   HISTORY_ROW_PX,
+  HistoryToggleGutter,
 } from './HistoryListLayout';
 import { getCancellableCowOrder, TransactionHistoryItemUnion } from './types';
 
@@ -35,7 +36,6 @@ interface TransactionRowItemProps {
 }
 
 const LEG_ROW_MIN_HEIGHT = 48;
-const LEG_INDENT = { xs: 6, xsm: 8 };
 
 // One event of a swap's settlement: no time or link, both are the swap row's.
 const LegRow = ({
@@ -53,7 +53,8 @@ const LegRow = ({
 
   if (stacked) {
     return (
-      <ListItem minHeight={LEG_ROW_MIN_HEIGHT} sx={{ pl: LEG_INDENT, pr: HISTORY_ROW_PX, py: 3 }}>
+      <ListItem minHeight={LEG_ROW_MIN_HEIGHT} sx={{ px: HISTORY_ROW_PX, py: 3 }}>
+        <HistoryToggleGutter top />
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, width: '100%', minWidth: 0 }}>
           {title}
           <ActionDetails transaction={transaction} iconSize="20px" />
@@ -63,7 +64,8 @@ const LegRow = ({
   }
 
   return (
-    <ListItem minHeight={LEG_ROW_MIN_HEIGHT} sx={{ pl: LEG_INDENT, pr: HISTORY_ROW_PX }}>
+    <ListItem minHeight={LEG_ROW_MIN_HEIGHT} sx={{ px: HISTORY_ROW_PX }}>
+      <HistoryToggleGutter />
       <ListColumn {...HISTORY_ACTION_COLUMN}>{title}</ListColumn>
       <ListColumn {...HISTORY_DETAILS_COLUMN}>
         <ActionDetails transaction={transaction} iconSize="16px" />
@@ -101,21 +103,22 @@ function TransactionRowItem({ transaction, legs, stacked }: TransactionRowItemPr
   const toggle = hasLegs && (
     <IconButton
       size="small"
+      edge="start"
       aria-expanded={expanded}
       aria-label={expanded ? t`Hide swap steps` : t`Show swap steps`}
       onClick={() => setExpanded((open) => !open)}
     >
-      <ChevronDownIcon
+      <ChevronRightIcon
         sx={{
           fontSize: '1rem',
-          transform: expanded ? 'rotate(180deg)' : 'none',
+          transform: expanded ? 'rotate(90deg)' : 'none',
           transition: 'transform 150ms',
         }}
       />
     </IconButton>
   );
 
-  const actions: ReactNode = (cancellableOrder || explorerLink || toggle) && (
+  const actions: ReactNode = (cancellableOrder || explorerLink) && (
     <>
       {cancellableOrder && (
         <Button
@@ -137,7 +140,6 @@ function TransactionRowItem({ transaction, legs, stacked }: TransactionRowItemPr
           <Trans>View</Trans>
         </ExternalLinkButton>
       )}
-      {toggle}
     </>
   );
 
@@ -157,6 +159,7 @@ function TransactionRowItem({ transaction, legs, stacked }: TransactionRowItemPr
     return (
       <Fragment>
         <ListItem sx={{ px: HISTORY_ROW_PX, py: 4 }}>
+          <HistoryToggleGutter top>{toggle}</HistoryToggleGutter>
           <Box
             sx={{ display: 'flex', flexDirection: 'column', gap: 3, width: '100%', minWidth: 0 }}
           >
@@ -191,6 +194,7 @@ function TransactionRowItem({ transaction, legs, stacked }: TransactionRowItemPr
   return (
     <Fragment>
       <ListItem minHeight={HISTORY_ROW_MIN_HEIGHT} sx={{ px: HISTORY_ROW_PX }}>
+        <HistoryToggleGutter>{toggle}</HistoryToggleGutter>
         <ListColumn {...HISTORY_ACTION_COLUMN}>
           {title}
           {time}
