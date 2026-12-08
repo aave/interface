@@ -24,9 +24,13 @@ const HEADER_BAND_SX = {
 
 interface ReserveTopDetailsProps {
   underlyingAsset: string;
+  onShowOracle?: () => void;
 }
 
-export const ReserveTopDetailsWrapper = ({ underlyingAsset }: ReserveTopDetailsProps) => {
+export const ReserveTopDetailsWrapper = ({
+  underlyingAsset,
+  onShowOracle,
+}: ReserveTopDetailsProps) => {
   const { breakpoints } = useTheme();
   const { supplyReserves, loading } = useAppDataContext();
   const [currentMarket, currentChainId] = useRootStore(
@@ -183,7 +187,11 @@ export const ReserveTopDetailsWrapper = ({ underlyingAsset }: ReserveTopDetailsP
           {isGho ? (
             <GhoReserveTopDetails reserve={poolReserve} />
           ) : (
-            <ReserveTopDetails underlyingAsset={underlyingAsset} />
+            <ReserveTopDetails
+              underlyingAsset={underlyingAsset}
+              reserve={poolReserve}
+              onShowOracle={onShowOracle}
+            />
           )}
         </Box>
       </Box>
