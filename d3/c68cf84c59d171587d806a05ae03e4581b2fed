@@ -1,0 +1,47 @@
+src/modules/reserve-overview/ReserveTopDetailsWrapper.tsx
+  s_9464db96379fa3::t_746bbf4d2dbc99 96,98-99,101,177,180
+src/utils/events.ts
+  s_9464db96379fa3::t_746bbf4d2dbc99 94-97
+src/locales/es/messages.js
+  s_9464db96379fa3::t_45c9949a468fdc 1
+src/locales/en/messages.po
+  s_9464db96379fa3::t_746bbf4d2dbc99 150-153,3053-3056,4213,4470-4472
+  s_9464db96379fa3::t_da1eb6cc8292b1 4473
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  s_9464db96379fa3::t_746bbf4d2dbc99 7,43,55-74
+  s_9464db96379fa3::t_78f6195cf33eda 75-79
+src/layouts/LowHealthFactorBanner.tsx
+  s_9464db96379fa3::t_746bbf4d2dbc99 1-96
+src/layouts/MainLayout.tsx
+  s_9464db96379fa3::t_746bbf4d2dbc99 10,50
+src/components/PageHeader/pageBandSx.ts
+  s_9464db96379fa3::t_746bbf4d2dbc99 6-11,22
+src/components/transactions/Repay/RepayModal.tsx
+  s_9464db96379fa3::t_746bbf4d2dbc99 21,25-26,40-43,45,58
+src/locales/en/messages.js
+  s_9464db96379fa3::t_45c9949a468fdc 1
+src/locales/fr/messages.js
+  s_9464db96379fa3::t_45c9949a468fdc 1
+src/locales/el/messages.js
+  s_9464db96379fa3::t_45c9949a468fdc 1
+src/hooks/useModal.tsx
+  s_9464db96379fa3::t_746bbf4d2dbc99 63,107-108,256-263,265
+src/ui-config/marketsConfig.tsx
+  s_9464db96379fa3::t_746bbf4d2dbc99 330
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d3c68cf84c59d171587d806a05ae03e4581b2fed",
+  "prompts": {},
+  "sessions": {
+    "s_9464db96379fa3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e753707e-e8a7-4fde-95b0-80dc2ca43af8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

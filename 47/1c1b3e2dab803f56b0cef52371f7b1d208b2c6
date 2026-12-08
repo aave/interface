@@ -1,0 +1,19 @@
+src/utils/dynamicBorrowCap.ts
+  s_9464db96379fa3::t_d1f1611bf57296 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "471c1b3e2dab803f56b0cef52371f7b1d208b2c6",
+  "prompts": {},
+  "sessions": {
+    "s_9464db96379fa3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e753707e-e8a7-4fde-95b0-80dc2ca43af8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
