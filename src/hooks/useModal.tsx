@@ -60,6 +60,7 @@ export interface ModalArgsType {
   uStakeToken?: string;
   underlyingTokenAddress?: string;
   isFrozen?: boolean;
+  repayWithCollateral?: boolean;
   representatives?: Array<{ chainId: ChainId; representative: string }>;
   chainId?: number;
   umbrellaAssetName?: string;
@@ -103,7 +104,8 @@ export interface ModalContextType<T extends ModalArgsType> {
     isFrozen: boolean,
     currentMarket: string,
     name: string,
-    funnel: string
+    funnel: string,
+    repayWithCollateral?: boolean
   ) => void;
   openCollateralChange: (
     underlyingAsset: string,
@@ -251,9 +253,16 @@ export const ModalContextProvider: React.FC<PropsWithChildren> = ({ children }) 
             });
           }
         },
-        openRepay: (underlyingAsset, isFrozen, currentMarket, name, funnel) => {
+        openRepay: (
+          underlyingAsset,
+          isFrozen,
+          currentMarket,
+          name,
+          funnel,
+          repayWithCollateral
+        ) => {
           setType(ModalType.Repay);
-          setArgs({ underlyingAsset, isFrozen });
+          setArgs({ underlyingAsset, isFrozen, repayWithCollateral });
 
           trackEvent(GENERAL.OPEN_MODAL, {
             modal: 'Repay',

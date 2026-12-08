@@ -5,7 +5,6 @@ import '/src/styles/variables.css';
 import '/src/ui-config/funkit/funkitPreflight.css';
 import '@funkit/connect/styles.css';
 
-import { staging } from '@aave/client';
 import { AaveClient, AaveProvider } from '@aave/react';
 import { CacheProvider, EmotionCache } from '@emotion/react';
 import { NoSsr } from '@mui/material';
@@ -30,6 +29,7 @@ import { Web3ContextProvider } from 'src/libs/web3-data-provider/Web3Provider';
 import { useRootStore } from 'src/store/root';
 import { SharedDependenciesProvider } from 'src/ui-config/SharedDependenciesProvider';
 import { wagmiConfig } from 'src/ui-config/wagmiConfig';
+import { SDK_ENVIRONMENT } from 'src/utils/sdkEnvironment';
 import { WagmiProvider } from 'wagmi';
 
 import createEmotionCache from '../src/createEmotionCache';
@@ -117,24 +117,7 @@ type NextPageWithLayout = NextPage & {
   getLayout?: (page: React.ReactElement) => React.ReactNode;
 };
 
-// The SDK fetches with credentials: 'omit', so Vercel's login cookie never reached the proxy.
-if (typeof window !== 'undefined') {
-  const browserFetch = window.fetch.bind(window);
-  window.fetch = (input, init) =>
-    String(input).includes('/v3-staging-graphql/')
-      ? browserFetch(input, { ...init, credentials: 'same-origin' })
-      : browserFetch(input, init);
-}
-
-export const client = AaveClient.create({
-  environment: {
-    ...staging,
-    backend:
-      typeof window === 'undefined'
-        ? staging.backend
-        : `${window.location.origin}/v3-staging-graphql/`,
-  },
-});
+export const client = AaveClient.create({ environment: SDK_ENVIRONMENT });
 
 interface MyAppProps extends AppProps {
   emotionCache?: EmotionCache;
