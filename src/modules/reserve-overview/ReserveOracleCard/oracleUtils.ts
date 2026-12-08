@@ -58,12 +58,15 @@ export const getOracleAge = (date: string, now: number): OracleAge => {
   return { count: Math.floor(hours / 24), unit: 'day' };
 };
 
-/** Every decimal the oracle answers with, grouped, at least two: `95,123.4567`, `1.00`. */
+/** Four decimals under $10, so a stablecoin's drift shows, two from $10 up. */
+export const usdPriceDecimals = (value: string | number): number => (Number(value) < 10 ? 4 : 2);
+
 export const formatOraclePrice = (value: string): string => {
-  const [whole, fraction = ''] = value.split('.');
-  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  const decimals = fraction.replace(/0+$/, '').padEnd(2, '0');
-  return `${grouped}.${decimals}`;
+  const decimals = usdPriceDecimals(value);
+  return new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(Number(value));
 };
 
 /**

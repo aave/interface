@@ -24,7 +24,12 @@ import {
   ProviderValue,
 } from './OracleParts';
 import { hasPriceFeedsTable, OraclePriceFeeds } from './OraclePriceFeeds';
-import { formatOraclePrice, getLatestFeedUpdate, getOracleAdministrations } from './oracleUtils';
+import {
+  formatOraclePrice,
+  getLatestFeedUpdate,
+  getOracleAdministrations,
+  usdPriceDecimals,
+} from './oracleUtils';
 
 export const ORACLE_CARD_ID = 'oracle-configuration';
 
@@ -269,6 +274,7 @@ const OracleDetails = ({ oracle, reserve }: { oracle: ReserveOracle; reserve: Re
                 <FormattedNumber
                   value={oracle.marketPrice.price}
                   symbol="USD"
+                  visibleDecimals={usdPriceDecimals(oracle.marketPrice.price)}
                   variant="h3"
                   compact={false}
                   sx={{ '& > .MuiTypography-root': { mr: 0 } }}
