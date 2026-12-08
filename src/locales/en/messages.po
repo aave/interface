@@ -490,6 +490,10 @@ msgstr "Minimum {0} received"
 msgid "Allowance required action"
 msgstr "Allowance required action"
 
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "You have several markets with a critically low health factor, including {markets}."
+msgstr "You have several markets with a critically low health factor, including {markets}."
+
 #: src/modules/dashboard/DashboardTopPanel.tsx
 msgid "Available rewards"
 msgstr "Available rewards"
@@ -893,6 +897,10 @@ msgstr "Protocol borrow cap at 100% for this asset. Further borrowing unavailabl
 #: src/modules/umbrella/helpers/SharesTooltip.tsx
 msgid "Shares"
 msgstr "Shares"
+
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "View {title} Market"
+msgstr "View {title} Market"
 
 #: src/modules/markets/MarketAssetsList.tsx
 #: src/modules/markets/MarketAssetsListMobileItem.tsx
@@ -1653,6 +1661,10 @@ msgstr "Expires"
 msgid "Due to internal stETH mechanics required for rebasing support, it is not possible to perform a collateral switch where stETH is the source token."
 msgstr "Due to internal stETH mechanics required for rebasing support, it is not possible to perform a collateral switch where stETH is the source token."
 
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "Repay now"
+msgstr "Repay now"
+
 #: src/components/transactions/DelegationTxsWrapper.tsx
 #: src/components/transactions/TxActionsWrapper.tsx
 msgid "Wrong Network"
@@ -2259,6 +2271,10 @@ msgstr "Protocol supply cap at 100% for this asset. Further supply unavailable."
 msgid "Can't validate the wallet address. Try again."
 msgstr "Can't validate the wallet address. Try again."
 
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "This market ({name}) has a critically low health factor, along with {others}. Repay your debt now to lower your liquidation risk."
+msgstr "This market ({name}) has a critically low health factor, along with {others}. Repay your debt now to lower your liquidation risk."
+
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "GHO balance"
 msgstr "GHO balance"
@@ -2477,6 +2493,10 @@ msgstr "Claiming all merit rewards only"
 #: src/components/caps/CapUpdateCountdown.tsx
 msgid "<0>soon</0>"
 msgstr "<0>soon</0>"
+
+#: src/layouts/LowHealthFactorBanner.tsx
+msgid "Your {title} Market health factor is critically low. You should reduce your debt, or add additional collateral to lower your liquidation risk."
+msgstr "Your {title} Market health factor is critically low. You should reduce your debt, or add additional collateral to lower your liquidation risk."
 
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
