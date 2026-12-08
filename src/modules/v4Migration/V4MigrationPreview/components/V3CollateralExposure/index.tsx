@@ -22,13 +22,17 @@ export const V3CollateralExposure = ({ market, max }: V3CollateralExposureProps)
     );
   }
 
-  const symbols = (data ?? [])
+  const reserves = (data ?? [])
     .filter((reserve) => reserve.usageAsCollateralEnabled && reserve.baseLTVasCollateral !== '0')
-    .sort((a, b) => Number(b.totalLiquidityUSD) - Number(a.totalLiquidityUSD))
-    .map((reserve) => reserve.iconSymbol);
+    .sort((a, b) => Number(b.totalLiquidityUSD) - Number(a.totalLiquidityUSD));
 
-  return symbols.length ? (
-    <AssetGroup symbols={symbols} max={max} size={20} />
+  return reserves.length ? (
+    <AssetGroup
+      symbols={reserves.map((reserve) => reserve.iconSymbol)}
+      names={reserves.map((reserve) => reserve.symbol)}
+      max={max}
+      size={20}
+    />
   ) : (
     <NoData color="fg-4" />
   );

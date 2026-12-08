@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, Tooltip } from '@mui/material';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { useId } from 'react';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
@@ -6,6 +6,11 @@ import { motion as motionTokens } from 'src/utils/motion';
 
 export type AssetGroupProps = {
   symbols: string[];
+  /**
+   * What to call each of `symbols`, in the same order. Given, hovering the icons lists them, the
+   * ones past `max` included.
+   */
+  names?: string[];
   max?: number;
   size?: number;
   direction?: 'ltr' | 'rtl';
@@ -20,6 +25,7 @@ const TRANSITION = { duration: 0.2, ease: motionTokens.bezier.smooth } as const;
 
 export const AssetGroup = ({
   symbols,
+  names,
   max,
   size = 24,
   direction = 'ltr',
@@ -39,10 +45,17 @@ export const AssetGroup = ({
 
   const icon = (symbol: string) => <TokenIcon symbol={symbol} sx={{ fontSize: size }} />;
 
-  return (
+  // One name per icon drawn, so an asset listed twice is named once.
+  const title = names
+    ? unique.map((symbol) => names[symbols.indexOf(symbol)] ?? symbol).join(', ')
+    : '';
+
+  const group = (
     <Box
       sx={{
         position: 'relative',
+        // Over a parent card's own click area, so the icons take the pointer.
+        ...(names ? { zIndex: 2 } : {}),
         display: 'flex',
         alignItems: 'center',
         gap: '0.375rem',
@@ -123,5 +136,13 @@ export const AssetGroup = ({
         </>
       )}
     </Box>
+  );
+
+  return names ? (
+    <Tooltip title={title} placement="top" arrow enterTouchDelay={0}>
+      {group}
+    </Tooltip>
+  ) : (
+    group
   );
 };

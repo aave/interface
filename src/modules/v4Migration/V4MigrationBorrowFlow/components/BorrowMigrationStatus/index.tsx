@@ -41,7 +41,11 @@ const iconSymbols = (holdings: Holding[]) =>
 
 const amounts = (holdings: Holding[]) =>
   holdings.length > MAX_AMOUNTS ? (
-    <AssetGroup symbols={iconSymbols(holdings)} size={20} />
+    <AssetGroup
+      symbols={iconSymbols(holdings)}
+      names={holdings.map((holding) => holding.currency.symbol)}
+      size={20}
+    />
   ) : (
     <Box component="span" sx={AMOUNTS_SX}>
       {holdings.map((holding) => (

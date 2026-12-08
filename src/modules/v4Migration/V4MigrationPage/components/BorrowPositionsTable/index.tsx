@@ -62,7 +62,11 @@ const COLUMNS: PositionsColumn<BorrowMigrationPosition>[] = [
     title: <Trans>Collateral</Trans>,
     getSortValue: (position) => position.collateralUSD,
     render: (position) => (
-      <AssetGroup symbols={position.collateral.map(getAssetIconSymbol)} animated={false} />
+      <AssetGroup
+        symbols={position.collateral.map(getAssetIconSymbol)}
+        names={position.collateral.map((asset) => asset.symbol)}
+        animated={false}
+      />
     ),
   },
   {
@@ -70,7 +74,11 @@ const COLUMNS: PositionsColumn<BorrowMigrationPosition>[] = [
     title: <Trans>Borrowed</Trans>,
     getSortValue: (position) => position.borrowedUSD,
     render: (position) => (
-      <AssetGroup symbols={position.borrowed.map(getAssetIconSymbol)} animated={false} />
+      <AssetGroup
+        symbols={position.borrowed.map(getAssetIconSymbol)}
+        names={position.borrowed.map((asset) => asset.symbol)}
+        animated={false}
+      />
     ),
   },
   {

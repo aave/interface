@@ -215,6 +215,7 @@ const previewRows = ({
       v4: exposure.length ? (
         <AssetGroup
           symbols={exposure.map(getAssetIconSymbol)}
+          names={exposure.map((asset) => asset.symbol)}
           max={MAX_EXPOSURE_ASSETS}
           size={20}
         />

@@ -62,6 +62,8 @@ const STOPS = [0, 25, 50, 75, 100];
 const iconSymbols = (holdings: Holding[]) =>
   holdings.map((holding) => getAssetIconSymbol(holding.currency));
 
+const names = (holdings: Holding[]) => holdings.map((holding) => holding.currency.symbol);
+
 const sameAsset = (a: { address: string }, b: { address: string }) =>
   a.address.toLowerCase() === b.address.toLowerCase();
 
@@ -119,7 +121,7 @@ const assetsRow = (
 
   if (cells.length === 1) return { ...cells[0], id, ...copy };
 
-  const icons = <AssetGroup symbols={iconSymbols(holdings)} size={20} />;
+  const icons = <AssetGroup symbols={iconSymbols(holdings)} names={names(holdings)} size={20} />;
   return { id, ...copy, v3: icons, v4: icons, details: cells };
 };
 
@@ -444,7 +446,11 @@ export const ReviewBorrowMigration = ({
             labelTooltip={MIGRATE_AMOUNT.collateralMoving.tooltip}
             value={
               <>
-                <AssetGroup symbols={iconSymbols(opportunity.supplies)} size={20} />
+                <AssetGroup
+                  symbols={iconSymbols(opportunity.supplies)}
+                  names={names(opportunity.supplies)}
+                  size={20}
+                />
                 {usd(Number(opportunity.suppliedUsd ?? 0) * share)}
               </>
             }
@@ -454,7 +460,11 @@ export const ReviewBorrowMigration = ({
             labelTooltip={MIGRATE_AMOUNT.borrowMoving.tooltip}
             value={
               <>
-                <AssetGroup symbols={iconSymbols(opportunity.debts)} size={20} />
+                <AssetGroup
+                  symbols={iconSymbols(opportunity.debts)}
+                  names={names(opportunity.debts)}
+                  size={20}
+                />
                 {usd(Number(opportunity.borrowedUsd ?? 0) * share)}
               </>
             }

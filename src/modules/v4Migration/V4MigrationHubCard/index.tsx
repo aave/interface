@@ -222,6 +222,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
           >
             <AssetGroup
               symbols={(props.backingCollateral ?? []).map(getAssetIconSymbol)}
+              names={(props.backingCollateral ?? []).map((asset) => asset.symbol)}
               max={MAX_BACKING_COLLATERAL}
               size={20}
             />
