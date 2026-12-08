@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from 'src/components/icons/ArrowUpRightIcon';
 import { PageHeaderStat } from 'src/components/PageHeader/PageHeaderStat';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
+import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { useReserveOracle } from 'src/hooks/useReserveOracle';
 import { useRootStore } from 'src/store/root';
 import { GENERAL } from 'src/utils/events';
@@ -29,7 +30,7 @@ export const ReserveTopDetails = ({
   reserve,
   onShowOracle,
 }: ReserveTopDetailsProps) => {
-  const { reserves, loading } = useAppDataContext();
+  const { reserves, supplyReserves, loading } = useAppDataContext();
   const [trackEvent, currentNetworkConfig] = useRootStore(
     useShallow((store) => [store.trackEvent, store.currentNetworkConfig])
   );
@@ -38,6 +39,12 @@ export const ReserveTopDetails = ({
   const poolReserve = reserves.find(
     (reserve) => reserve.underlyingAsset === underlyingAsset
   ) as ComputedReserveData;
+  const sdkReserve = supplyReserves.find(
+    (reserve) => reserve.underlyingToken.address.toLowerCase() === underlyingAsset?.toLowerCase()
+  );
+  // Use the backend's instant borrow liquidity (min of pool liquidity and remaining borrow cap)
+  // so the header matches the borrow card, rather than the raw aToken balance.
+  const instantBorrowLiquidityUSD = sdkReserve?.borrowInfo?.instantBorrowLiquidity.amount.usd;
 
   return (
     <>
@@ -49,13 +56,38 @@ export const ReserveTopDetails = ({
         />
       </PageHeaderStat>
 
-      <PageHeaderStat label={<Trans>Available liquidity</Trans>} loading={loading} gap="0.75rem">
+      <PageHeaderStat label={<Trans>Available to borrow</Trans>} loading={loading} gap="0.75rem">
         <FormattedNumber
           value={
             poolReserve && assetIsBorrowableOnMarket(poolReserve)
-              ? Math.max(Number(poolReserve?.availableLiquidityUSD), 0)
+              ? Math.max(Number(instantBorrowLiquidityUSD ?? 0), 0)
               : 0
           }
+          symbol="USD"
+          variant="h2"
+        />
+      </PageHeaderStat>
+
+      <PageHeaderStat
+        label={
+          <TextWithTooltip
+            text={<Trans>Available liquidity</Trans>}
+            sx={{ lineHeight: '0.875rem', letterSpacing: 0 }}
+          >
+            <Trans>
+              Assets in the pool that are not borrowed and can be used for withdrawals and
+              liquidations.
+            </Trans>
+          </TextWithTooltip>
+        }
+        loading={loading}
+        gap="0.75rem"
+      >
+        <FormattedNumber
+          value={Math.max(
+            Number(poolReserve?.unborrowedLiquidity) * Number(poolReserve?.priceInUSD),
+            0
+          )}
           symbol="USD"
           variant="h2"
         />

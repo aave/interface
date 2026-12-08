@@ -18,10 +18,12 @@ export const RepayModal = () => {
     underlyingAsset: string;
     currentRateMode: InterestRate;
     isFrozen: boolean;
+    repayWithCollateral?: boolean;
   }>;
   const { userReserves } = useAppDataContext();
   const currentMarketData = useRootStore((store) => store.currentMarketData);
-  const [repayType, setRepayType] = useState(RepayType.BALANCE);
+  // Only the user's explicit tab choice is state; the default is derived from the modal args
+  const [selectedRepayType, setSelectedRepayType] = useState<RepayType | undefined>();
 
   // repay with collateral is only possible:
   // 1. on chains with paraswap deployed
@@ -35,8 +37,12 @@ export const RepayModal = () => {
         userReserve.underlyingAsset !== args.underlyingAsset
     );
 
+  const defaultRepayType =
+    args.repayWithCollateral && collateralRepayPossible ? RepayType.COLLATERAL : RepayType.BALANCE;
+  const repayType = selectedRepayType ?? defaultRepayType;
+
   const handleClose = () => {
-    setRepayType(RepayType.BALANCE);
+    setSelectedRepayType(undefined);
     close();
   };
 
@@ -49,7 +55,7 @@ export const RepayModal = () => {
               {(user) => (
                 <>
                   {collateralRepayPossible && !mainTxState.txHash && (
-                    <RepayTypeSelector repayType={repayType} setRepayType={setRepayType} />
+                    <RepayTypeSelector repayType={repayType} setRepayType={setSelectedRepayType} />
                   )}
                   {repayType === RepayType.BALANCE && <RepayModalContent {...params} user={user} />}
                   {repayType === RepayType.COLLATERAL && (

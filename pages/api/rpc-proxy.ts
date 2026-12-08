@@ -33,6 +33,10 @@ const NETWORK_CONFIG: Record<number, { network: string; apiKey: string }> = {
   [xLayer.id]: { network: 'xlayer-mainnet', apiKey: process.env.XLAYER_RPC_API_KEY || '' },
   [monad.id]: { network: 'monad-mainnet', apiKey: process.env.MONAD_RPC_API_KEY || '' },
 
+  // TEMPORARY: Arbitrum fork chain for testing dynamic borrow caps (AAVEV3-186). Reads go to
+  // Arbitrum mainnet; the vnet's market data comes from the staging API. Remove before merge.
+  99942161: { network: 'arb-mainnet', apiKey: process.env.ARBITRUM_RPC_API_KEY || '' },
+
   // Testnets
   [ChainId.sepolia]: { network: 'eth-sepolia', apiKey: process.env.MAINNET_RPC_API_KEY || '' },
   [ChainId.fuji]: { network: 'avax-fuji', apiKey: process.env.AVALANCHE_RPC_API_KEY || '' },

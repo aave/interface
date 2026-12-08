@@ -97,12 +97,12 @@ export const ReserveTopDetailsWrapper = ({
       <Box
         sx={{
           display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' },
+          flexDirection: { xs: 'column', xl: 'row' },
           justifyContent: 'space-between',
-          alignItems: { xs: 'flex-start', md: 'flex-end' },
-          // Stacked on mobile, so this is the gap under the title block rather than between two
+          alignItems: { xs: 'flex-start', xl: 'flex-end' },
+          // Stacked below xl, so this is the gap under the title block rather than between two
           // columns; it needs more room there than the 1rem that separates them side by side.
-          gap: { xs: '2.25rem', md: '1rem' },
+          gap: { xs: '2.25rem', xl: '1rem' },
           width: '100%',
         }}
       >
@@ -178,10 +178,10 @@ export const ReserveTopDetailsWrapper = ({
             alignItems: 'flex-start',
             columnGap: '2.75rem',
             rowGap: '2.5rem',
-            flexWrap: { xs: 'wrap', md: 'nowrap' },
+            flexWrap: { xs: 'wrap', xl: 'nowrap' },
             flexShrink: 0,
             position: 'relative',
-            top: { md: '0.125rem' },
+            top: { xl: '0.125rem' },
           }}
         >
           {isGho ? (

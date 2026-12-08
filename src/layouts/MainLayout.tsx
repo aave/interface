@@ -7,6 +7,7 @@ import { FORK_ENABLED, getSupportedChainIds } from 'src/utils/marketsAndNetworks
 
 import { AppFooter } from './AppFooter';
 import { AppHeader } from './AppHeader';
+import { LowHealthFactorBanner } from './LowHealthFactorBanner';
 import TopBarNotify from './TopBarNotify';
 
 // Shown on every supported chain. Bump bannerVersion to re-show it to users who dismissed it.
@@ -46,6 +47,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
       <TopBarNotify campaigns={campaignConfigs} routeCampaigns={routeCampaigns} />
 
       <AppHeader />
+      <LowHealthFactorBanner />
       <Box component="main" sx={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
         {children}
       </Box>
