@@ -1,0 +1,23 @@
+src/modules/v4Migration/utils/previewCells.tsx
+  s_36fe408f2b1273::t_c1595a8cf4984c 35-47,54-59
+src/modules/v4Migration/V4MigrationPage/components/EarnPositionsTable/index.tsx
+  s_36fe408f2b1273::t_c1595a8cf4984c 9,73
+src/modules/v4Migration/V4MigrationEarnFlow/components/EarnMigrationStatus/index.tsx
+  s_36fe408f2b1273::t_c1595a8cf4984c 7,73-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "56e31a6e02385133f6e7ce8cc19fbb7730f887ee",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
