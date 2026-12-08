@@ -40,8 +40,7 @@ export const SelectBorrowMarket = ({ chainId, markets, onSelect }: SelectBorrowM
       hubNames={market.hubs.map((hub) => hub.name)}
       curators={market.hubs.flatMap((hub) => (hub.curator ? [hub.curator] : []))}
       apy={market.apy}
-      apyAverage={market.apyAverage}
-      apyHistory={market.apyHistory}
+      withoutHistory
       bestApy={market.best}
       unavailable={market.unavailable}
       healthFactor={market.healthFactor}
@@ -62,6 +61,7 @@ export const SelectBorrowMarket = ({ chainId, markets, onSelect }: SelectBorrowM
           <V4MigrationHubCard
             key={index}
             loading
+            withoutHistory
             side="borrow"
             chainId={chainId}
             marketName=""

@@ -1,8 +1,5 @@
-import { SparklineDatum } from 'src/components/charts/SparklineChart';
-
 import { MigrationOpportunity } from '../../hooks/useMigrationApi';
 import { findV4Reserve, V4SupplyReserve } from '../../hooks/useV4Reserves';
-import { average, mockApyHistory } from '../../V4MigrationEarnFlow/utils/mocks';
 import { listsPosition } from '../../V4MigrationPage/utils/opportunities';
 
 export interface BorrowMarket {
@@ -16,8 +13,6 @@ export interface BorrowMarket {
   /** The API's pick among the eligible markets. */
   best: boolean;
   unavailable: boolean;
-  apyAverage: number;
-  apyHistory: SparklineDatum[];
   /** The hubs the position's assets sit in on this market. Empty when the V4 API did not answer. */
   hubs: BorrowMarketHub[];
 }
@@ -50,8 +45,8 @@ const toMarketHubs = (
 
 /**
  * The V4 markets that list every asset of a borrow position: the API's pick first, then by net APY. The API
- * returns each market's name, APY, health factor and eligibility; the 7-day figures are mocked
- * for now, and the hubs and their curators are read from the V4 API's `reserves`.
+ * returns each market's name, APY, health factor and eligibility, but no history of that APY, so
+ * a market has no 7-day average or chart. The hubs and their curators are read from the V4 API's `reserves`.
  */
 export const toBorrowMarkets = (
   opportunity: MigrationOpportunity,
@@ -59,9 +54,8 @@ export const toBorrowMarkets = (
 ): BorrowMarket[] =>
   opportunity.targets
     .filter(listsPosition)
-    .map((target, index) => {
+    .map((target) => {
       const apy = Number(target.apy?.value ?? 0);
-      const apyHistory = mockApyHistory(apy, index + 1);
 
       return {
         id: target.spoke.address,
@@ -70,8 +64,6 @@ export const toBorrowMarkets = (
         healthFactor: target.healthFactor ?? undefined,
         best: target.spoke.address === opportunity.bestTarget?.spoke.address,
         unavailable: !target.eligible,
-        apyAverage: average(apyHistory),
-        apyHistory,
         hubs: toMarketHubs(opportunity, target.spoke.address, reserves),
       };
     })

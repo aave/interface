@@ -38,6 +38,8 @@ interface CommonProps {
   loading?: boolean;
   /** The 7-day figures are still on their way; the rest of the card is shown. */
   historyLoading?: boolean;
+  /** There is no APY history to show: the card drops the 7-day average and the chart. */
+  withoutHistory?: boolean;
   href?: string;
   onClick?: () => void;
 }
@@ -75,6 +77,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
     unavailable = false,
     loading,
     historyLoading,
+    withoutHistory,
     href,
     onClick,
   } = props;
@@ -151,7 +154,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
         </>
       }
       apyAverage={
-        loading || historyLoading ? (
+        withoutHistory ? undefined : loading || historyLoading ? (
           <Skeleton
             variant="rectangular"
             width={88}
@@ -169,7 +172,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
       historyLoading={historyLoading}
       historyBaselineLabel={averageLabel}
       historyFadeLeft
-      chartColor={figVars[borrow ? 'data-orange' : 'data-purple']}
+      chartColor={withoutHistory ? undefined : figVars[borrow ? 'data-orange' : 'data-purple']}
     >
       {borrow ? (
         <StatRow
