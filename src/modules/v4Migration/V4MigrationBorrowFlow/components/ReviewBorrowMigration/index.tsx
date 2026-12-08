@@ -30,14 +30,7 @@ import {
   PREVIEW_TITLES,
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
-import {
-  change,
-  healthFactor,
-  healthFactorChange,
-  pct,
-  tokens,
-  usd,
-} from '../../../utils/previewCells';
+import { change, healthFactor, healthFactorChange, tokens, usd } from '../../../utils/previewCells';
 import { getMigrationMarketTitle } from '../../../V4MigrationPage/utils/markets';
 import {
   getAssetIconSymbol,
@@ -153,9 +146,12 @@ const previewRows = ({
   const v3 = <K extends 'netBalanceUsd' | 'yearlyEarningsUsd' | 'suppliedUsd' | 'borrowedUsd'>(
     field: K
   ) => change(source && { current: source.current[field], after: source.after[field] }, 'usd');
-  // The V4 column is the position once the move lands, as the table's title says.
-  const v4Usd = (value: string | null | undefined) =>
-    value === null || value === undefined ? undefined : usd(Number(value));
+  // The V4 side starts from what the wallet already holds on the spoke: nothing, for most.
+  const v4Usd = (variation: { current: string | null; after: string | null } | null | undefined) =>
+    change(
+      variation ? { current: variation.current ?? '0', after: variation.after } : undefined,
+      'usd'
+    );
 
   return [
     {
@@ -174,7 +170,7 @@ const previewRows = ({
       id: 'netBalance',
       ...PREVIEW_ROWS.netBalance,
       v3: v3('netBalanceUsd'),
-      v4: v4Usd(target?.netBalanceUsd?.after),
+      v4: v4Usd(target?.netBalanceUsd),
       loading,
     },
     {
@@ -187,14 +183,22 @@ const previewRows = ({
         },
         'percent'
       ),
-      v4: target?.apy?.after ? pct(Number(target.apy.after.value)) : undefined,
+      v4: change(
+        target?.apy
+          ? {
+              current: target.apy.current?.value ?? '0',
+              after: target.apy.after?.value ?? null,
+            }
+          : undefined,
+        'percent'
+      ),
       loading,
     },
     {
       id: 'earnings',
       ...PREVIEW_ROWS.borrowEarnings,
       v3: v3('yearlyEarningsUsd'),
-      v4: v4Usd(target?.yearlyEarningsUsd?.after),
+      v4: v4Usd(target?.yearlyEarningsUsd),
       loading,
     },
     {
@@ -207,14 +211,14 @@ const previewRows = ({
         },
         'usd'
       ),
-      v4: v4Usd(target?.borrowingPowerUsd?.after),
+      v4: v4Usd(target?.borrowingPowerUsd),
       loading,
     },
     {
       id: 'collateralValue',
       ...PREVIEW_ROWS.collateralValue,
       v3: v3('suppliedUsd'),
-      v4: v4Usd(target?.collateralUsd?.after),
+      v4: v4Usd(target?.collateralUsd),
       loading,
     },
     assetsRow(
@@ -230,7 +234,7 @@ const previewRows = ({
       id: 'borrowedValue',
       ...PREVIEW_ROWS.borrowedValue,
       v3: v3('borrowedUsd'),
-      v4: v4Usd(target?.debtUsd?.after),
+      v4: v4Usd(target?.debtUsd),
       loading,
     },
     assetsRow(
@@ -248,7 +252,10 @@ const previewRows = ({
       v3: healthFactorChange(
         source && { current: source.current.healthFactor, after: source.after.healthFactor }
       ),
-      v4: target?.healthFactor?.after ? healthFactor(target.healthFactor.after) : undefined,
+      // A wallet with no debt on the spoke has no health factor there to start from.
+      v4:
+        healthFactorChange(target?.healthFactor ?? undefined) ??
+        (target?.healthFactor?.after ? healthFactor(target.healthFactor.after) : undefined),
       loading,
     },
   ];
