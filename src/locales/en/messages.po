@@ -4254,7 +4254,6 @@ msgstr "{hiddenCount, plural, one {Show # more configuration} other {Show # more
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
 #: src/modules/reserve-overview/ReserveActions.tsx
-#: src/modules/reserve-overview/ReserveTopDetails.tsx
 msgid "Available to borrow"
 msgstr "Available to borrow"
 

@@ -7,7 +7,6 @@ import { Link } from 'src/components/primitives/Link';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { useRootStore } from 'src/store/root';
 import { GENERAL } from 'src/utils/events';
-import { assetIsBorrowableOnMarket } from 'src/utils/getMaxAmountAvailableToBorrow';
 import { useShallow } from 'zustand/shallow';
 
 import {
@@ -21,7 +20,7 @@ interface ReserveTopDetailsProps {
 }
 
 export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) => {
-  const { reserves, supplyReserves, loading } = useAppDataContext();
+  const { reserves, loading } = useAppDataContext();
   const [trackEvent, currentNetworkConfig] = useRootStore(
     useShallow((store) => [store.trackEvent, store.currentNetworkConfig])
   );
@@ -29,30 +28,12 @@ export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) =
   const poolReserve = reserves.find(
     (reserve) => reserve.underlyingAsset === underlyingAsset
   ) as ComputedReserveData;
-  const sdkReserve = supplyReserves.find(
-    (reserve) => reserve.underlyingToken.address.toLowerCase() === underlyingAsset?.toLowerCase()
-  );
-  // Use the backend's instant borrow liquidity (min of pool liquidity and remaining borrow cap)
-  // so the header matches the borrow card, rather than the raw aToken balance.
-  const instantBorrowLiquidityUSD = sdkReserve?.borrowInfo?.instantBorrowLiquidity.amount.usd;
 
   return (
     <>
       <PageHeaderStat label={<Trans>Reserve size</Trans>} loading={loading} gap="0.75rem">
         <FormattedNumber
           value={Math.max(Number(poolReserve?.totalLiquidityUSD), 0)}
-          symbol="USD"
-          variant="h2"
-        />
-      </PageHeaderStat>
-
-      <PageHeaderStat label={<Trans>Available to borrow</Trans>} loading={loading} gap="0.75rem">
-        <FormattedNumber
-          value={
-            poolReserve && assetIsBorrowableOnMarket(poolReserve)
-              ? Math.max(Number(instantBorrowLiquidityUSD ?? 0), 0)
-              : 0
-          }
           symbol="USD"
           variant="h2"
         />
