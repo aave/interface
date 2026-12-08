@@ -31,6 +31,15 @@ const summarize = (opportunities: MigrationOpportunity[]) => {
   return { markets: markets.size, extraEarningsUSD, eligibleUSD };
 };
 
+/**
+ * The same gap above the banner as below it: 40px on desktop, where the page's own top padding is
+ * 48px and the banner is pulled up by the difference, and the page's 24px on mobile.
+ */
+const BANNER_SX = {
+  mt: { xsm: '-0.5rem' },
+  mb: { xs: '1.5rem', xsm: '2.5rem' },
+} as const;
+
 const usd = (value: number) => <FormattedNumber value={value} symbol="USD" variant="inherit" />;
 
 const ConnectedBanner = ({ user }: { user: string }) => {
@@ -50,7 +59,7 @@ const ConnectedBanner = ({ user }: { user: string }) => {
   ];
 
   return (
-    <Box sx={{ mb: '1.5rem' }}>
+    <Box sx={BANNER_SX}>
       <V4MigrationBanner
         description={MIGRATION_BANNER.eligibleDescription(summary.markets)}
         stats={stats}
