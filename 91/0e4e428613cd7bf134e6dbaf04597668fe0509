@@ -1,0 +1,21 @@
+src/modules/reserve-overview/graphs/ApyGraph.tsx
+  s_79ba07dc5a6825::t_66bb7caf84c49a 2
+  s_79ba07dc5a6825::t_f2ed2144ac6468 160,163
+  s_79ba07dc5a6825::t_9904b2a7887ab7 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "910e4e428613cd7bf134e6dbaf04597668fe0509",
+  "prompts": {},
+  "sessions": {
+    "s_79ba07dc5a6825": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3dc0a23a-43c2-4573-b821-887466c6c5ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

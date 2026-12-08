@@ -1,0 +1,19 @@
+src/utils/marketsAndNetworksConfig.ts
+  s_eb9e500a07dd06::t_b6c50cee8a671f 166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1ede7efc737df6c64426f4769880f50a8349d07f",
+  "prompts": {},
+  "sessions": {
+    "s_eb9e500a07dd06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05b05585-7d6c-4f8d-995e-96326c7d9cb0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mark Grothe <grothem@gmail.com>"
+    }
+  }
+}

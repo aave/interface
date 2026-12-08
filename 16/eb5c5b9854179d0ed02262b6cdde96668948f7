@@ -1,0 +1,21 @@
+src/hooks/useDynamicBorrowCap.ts
+  s_fde6fcb8a703d3::t_17d92502426fe7 5,32-44,71-76,78-80,87-88,91-96
+src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+  s_fde6fcb8a703d3::t_17d92502426fe7 195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "16eb5c5b9854179d0ed02262b6cdde96668948f7",
+  "prompts": {},
+  "sessions": {
+    "s_fde6fcb8a703d3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "046669ef-7547-40ee-9681-4262c4ef612c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

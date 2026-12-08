@@ -1,0 +1,40 @@
+src/components/transactions/Repay/RepayModal.tsx
+  s_ae3045cbc2fcc5::t_c501af0129da0b 21,25-26,40-43,45,58
+src/layouts/LowHealthFactorBanner.tsx
+  s_ae3045cbc2fcc5::t_c501af0129da0b 1-89
+src/hooks/useModal.tsx
+  s_ae3045cbc2fcc5::t_c501af0129da0b 64,108-109,258-265,267
+src/locales/en/messages.po
+  s_ae3045cbc2fcc5::t_c501af0129da0b 154-157,3093-3095
+  s_ae3045cbc2fcc5::t_bcd187e21b5e2b 3096
+src/ui-config/marketsConfig.tsx
+  s_ae3045cbc2fcc5::t_c501af0129da0b 330
+src/layouts/MainLayout.tsx
+  s_ae3045cbc2fcc5::t_c501af0129da0b 10,50
+src/components/PageHeader/pageBandSx.ts
+  s_ae3045cbc2fcc5::t_c501af0129da0b 6-11,22
+src/locales/el/messages.js
+  s_ae3045cbc2fcc5::t_98c6dd130d0cd0 1
+src/locales/en/messages.js
+  s_ae3045cbc2fcc5::t_a5022e71098003 1
+src/locales/es/messages.js
+  s_ae3045cbc2fcc5::t_4d4c0bbbd07bfd 1
+src/locales/fr/messages.js
+  s_ae3045cbc2fcc5::t_d4dff9c927d77e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "72d0c78febf969fe947404eb0eda7308bab1f1a1",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
