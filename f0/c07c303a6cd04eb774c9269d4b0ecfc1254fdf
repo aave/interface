@@ -1,0 +1,23 @@
+src/components/transactions/Swap/inputs/MarketOrderInputs.tsx
+  s_ae3045cbc2fcc5::t_0edcd48a0cdad0 39
+src/components/transactions/Swap/inputs/LeverageInputs.tsx
+  s_ae3045cbc2fcc5::t_cb73732218cf7c 29
+src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
+  s_ae3045cbc2fcc5::t_2c375a0da29ed2 220-221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f0c07c303a6cd04eb774c9269d4b0ecfc1254fdf",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

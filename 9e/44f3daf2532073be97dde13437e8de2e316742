@@ -1,0 +1,19 @@
+src/modules/history/HistoryWrapper.tsx
+  s_3e48bc055335a5::t_70b1af5ee4c674 61,67,70-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9e44f3daf2532073be97dde13437e8de2e316742",
+  "prompts": {},
+  "sessions": {
+    "s_3e48bc055335a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e08e5672-142e-40b9-8f12-71a79a882067",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+src/components/transactions/Supply/SupplyWrappedTokenActions.tsx
+  s_c7ee164e09fbdc::t_b547b1993e8ea3 185
+  s_c7ee164e09fbdc::t_6a508b489f0789 10
+src/components/transactions/CollateralChange/CollateralChangeActions.tsx
+  s_c7ee164e09fbdc::t_940c2987e29043 8
+  s_c7ee164e09fbdc::t_c82f62dfa4ce04 111
+src/modules/umbrella/UnstakeModalActions.tsx
+  s_c7ee164e09fbdc::t_abb0bd597133f0 15
+  s_c7ee164e09fbdc::t_ee82e40db89ae7 183
+src/hooks/app-data-provider/useClaimableRewardsData.ts
+  s_c7ee164e09fbdc::t_1117f6fae82ae3 1-10,12-13,15-17,19
+  s_c7ee164e09fbdc::t_65d0b90b9b8a8f 18
+  s_c7ee164e09fbdc::t_119b9dde99078a 11,14
+src/hooks/app-data-provider/useBackendAppData.ts
+  s_c7ee164e09fbdc::t_0307c856f3705e 65,73
+  s_c7ee164e09fbdc::t_df2a9398ae43c9 101
+  s_c7ee164e09fbdc::t_71410b2a83c09f 1-13,15-16,18-64,66-72,74-75,91-100,102-109
+  s_c7ee164e09fbdc::t_881ada3f314501 14
+  s_c7ee164e09fbdc::t_99af647ed41dab 17
+  s_c7ee164e09fbdc::t_f1962e9f3e40ce 76-90
+src/hooks/useZeroLTVBlockingWithdraw.tsx
+  s_c7ee164e09fbdc::t_0bcb9d8b091f01 62
+src/components/transactions/Repay/RepayActions.tsx
+  s_c7ee164e09fbdc::t_9e69cda53040b8 9
+  s_c7ee164e09fbdc::t_b72bfc6d70de1f 236
+src/components/transactions/Withdraw/WithdrawAndUnwrapActions.tsx
+  s_c7ee164e09fbdc::t_012319e0f5c58f 155
+  s_c7ee164e09fbdc::t_4c589e1fe67f3e 9
+src/components/transactions/ClaimRewards/ClaimRewardsModal.tsx
+  s_c7ee164e09fbdc::t_6ebde53d7163f8 3
+  s_c7ee164e09fbdc::t_fdbfabe05d489b 11
+  s_c7ee164e09fbdc::t_3c97d83aa1b296 15
+src/hooks/app-data-provider/refreshPoolData.ts
+  s_c7ee164e09fbdc::t_6d87b591a151d7 1-5,7,9-53,59-66
+  s_c7ee164e09fbdc::t_1a586b40e76a7c 56
+  s_c7ee164e09fbdc::t_7cd2675ff31120 6
+  s_c7ee164e09fbdc::t_a5b43dedb308e9 57-58
+  s_c7ee164e09fbdc::t_61106e01aee722 8
+  s_c7ee164e09fbdc::t_694e447052ddf4 54-55
+src/modules/dashboard/DashboardTopPanel.tsx
+  s_c7ee164e09fbdc::t_f9065d92390544 45
+  s_c7ee164e09fbdc::t_2117c4aeb8c78f 84-85,87-88
+  s_c7ee164e09fbdc::t_79469e37b34e0b 26
+src/hooks/app-data-provider/useMarketsData.ts
+  s_c7ee164e09fbdc::t_395a62b3277f71 2,5,13-18,22,30,47-67,72-81
+  s_c7ee164e09fbdc::t_a5b43dedb308e9 68-71
+  s_c7ee164e09fbdc::t_d515d5c46ad2e8 82-84
+src/helpers/useParaSwapTransactionHandler.tsx
+  s_c7ee164e09fbdc::t_0c6f300152979b 6
+  s_c7ee164e09fbdc::t_6aeaace37d55cc 127
+src/helpers/useTransactionHandler.tsx
+  s_c7ee164e09fbdc::t_c277c4330202d1 10
+  s_c7ee164e09fbdc::t_f9f12f7e0eb78f 130
+src/modules/umbrella/UmbrellaActions.tsx
+  s_c7ee164e09fbdc::t_869c2419014b90 209
+  s_c7ee164e09fbdc::t_8b03300e954bb4 17
+src/hooks/app-data-provider/useAppDataProvider.tsx
+  s_c7ee164e09fbdc::t_cffade0dc94d13 132-140,144-148,152-178
+  s_c7ee164e09fbdc::t_ec18732af88c87 141-142
+  s_c7ee164e09fbdc::t_cd66371371fe48 190,192
+  s_c7ee164e09fbdc::t_680f7a869a201d 9
+  s_c7ee164e09fbdc::t_54083fa2e6ebbb 14,18,20,22,24-28
+  s_c7ee164e09fbdc::t_bf9e6978530c60 64-65
+  s_c7ee164e09fbdc::t_3db1bd17cc1a83 131
+  s_7d5c899ef6a110::t_c6bb7c9c8cb4dc 143
+src/hooks/pool/useUserYield.ts
+  s_c7ee164e09fbdc::t_b532c530642bdf 28
+src/components/transactions/Supply/SupplyActions.tsx
+  s_c7ee164e09fbdc::t_e5ad50add6e808 286
+  s_c7ee164e09fbdc::t_1e1cce1146fcbb 14
+src/hooks/app-data-provider/useWalletBalances.tsx
+  s_c7ee164e09fbdc::t_939e80acbf4b5a 21-35,37,41-57,68
+  s_c7ee164e09fbdc::t_94c08c020d87ca 10
+  s_c7ee164e09fbdc::t_2038f047e111e3 98-109,111-119,122-123,125
+src/components/transactions/ClaimRewards/ClaimRewardsActions.tsx
+  s_c7ee164e09fbdc::t_8f40a3255f998c 11
+  s_c7ee164e09fbdc::t_4d5101ceb5261a 31
+src/components/transactions/Borrow/BorrowActions.tsx
+  s_c7ee164e09fbdc::t_eef01d026f352e 15
+  s_c7ee164e09fbdc::t_38051604790c87 136
+src/hooks/app-data-provider/sdkLegacyReserves.ts
+  s_c7ee164e09fbdc::t_a5b43dedb308e9 2
+  s_c7ee164e09fbdc::t_0cdf7c7005c21c 148
+  s_c7ee164e09fbdc::t_cff873de3027ed 3,51-60
+  s_c7ee164e09fbdc::t_5efdcec492ae12 47-48,112-115,118-119,121-122,129,132,135-136,138-139,158,160-165,176-179,194
+  s_c7ee164e09fbdc::t_045217e63befa1 1,4-20,28-38,40-46,50,61-111,116-117,120,123-128,130-131,140-141,147,149-157,159,166-175,180-193,195-219
+  s_c7ee164e09fbdc::t_0b8c9fb6bbf128 21-27,39,133-134,137
+  s_c7ee164e09fbdc::t_909fc09ff2e279 49
+  s_c7ee164e09fbdc::t_bc494daa9371c3 142-146
+src/hooks/app-data-provider/sdkLegacyUser.ts
+  s_c7ee164e09fbdc::t_eb4cdfe31d7ce7 73-74,76,80,84,88,90-91,96,99-113
+  s_c7ee164e09fbdc::t_6b6fcd7dbfd895 28-30
+  s_c7ee164e09fbdc::t_552302f67b68ee 8-9,11-13
+  s_c7ee164e09fbdc::t_a3a6aa3a36aa1d 1-7,10,14-27,31-37,39-57,64-69,72,75,77-79,81-82,85-87,89,92-95,97-98
+  s_c7ee164e09fbdc::t_bcf35659d6a40b 38
+  s_c7ee164e09fbdc::t_9b381d09c7fea3 58-63,70-71,83
+src/utils/sdkEnvironment.ts
+  s_c7ee164e09fbdc::t_de8766815148c9 22-25
+src/ui-config/queries.ts
+  s_c7ee164e09fbdc::t_5903d46746d58a 11-12
+.env.example
+  s_c7ee164e09fbdc::t_8b0da49a3385ed 18-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "af18d5e42d0bec03b2ce27001a5566a546f4c1d6",
+  "prompts": {},
+  "sessions": {
+    "s_7d5c899ef6a110": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ba05811-cd61-4d9d-984a-0a13b1f14741",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    },
+    "s_c7ee164e09fbdc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "81bbf747-cfa7-4921-a270-105ddc8e5181",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

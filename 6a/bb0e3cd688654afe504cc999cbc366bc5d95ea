@@ -1,0 +1,19 @@
+src/utils/sdkEnvironment.ts
+  s_50df3067455e24::t_bebb4ffad409d2 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6abb0e3cd688654afe504cc999cbc366bc5d95ea",
+  "prompts": {},
+  "sessions": {
+    "s_50df3067455e24": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "08681295-ebf2-4f56-8006-1bee035c6f66",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+  s_40ef4e5b304c37::t_3b710c4bcd0472 227-246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "73f3d7adf308ad5e8c49b79db060b515da5073b9",
+  "prompts": {},
+  "sessions": {
+    "s_40ef4e5b304c37": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac97cf5a-92ae-4640-bfca-01f33f74093b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+src/modules/history/helpers.ts
+  s_3e48bc055335a5::t_900582409c47eb 251,255-264,266,269-280,282-283
+  s_3e48bc055335a5::t_b18edfbead1a07 284-306,308-329,331-340,342,344-349,351-354,357-368,370-372,374-376,378-382,384-387,390-401,403-405,407,409-418,421-430,433-436,438-441,445,449,451-452,458-466,470,472-536
+src/hooks/useTransactionHistory.tsx
+  s_3e48bc055335a5::t_5f63ca23e9711c 24-29
+  s_3e48bc055335a5::t_cd11b1db13af51 333,343
+  s_3e48bc055335a5::t_9ddb57429db9fa 214-229
+src/modules/history/HistoryWrapper.tsx
+  s_3e48bc055335a5::t_57e6f88b086f26 8
+  s_3e48bc055335a5::t_2cf730e2092ce8 61-64
+src/modules/history/HistoryExportMenu.tsx
+  s_3e48bc055335a5::t_de336e10d780a8 29-30
+  s_3e48bc055335a5::t_2f321c688888e2 8-9,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4b6c69684917ae058f2bb888b00c36c84adc5d0f",
+  "prompts": {},
+  "sessions": {
+    "s_3e48bc055335a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e08e5672-142e-40b9-8f12-71a79a882067",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

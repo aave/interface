@@ -1,0 +1,22 @@
+src/layouts/MobileMenu.tsx
+  h_6dd45743ed61bc 12,18,176
+src/layouts/SettingsMenu.tsx
+  h_6dd45743ed61bc 9,13,82
+src/layouts/components/TestNetModeSwitcher.tsx
+  h_6dd45743ed61bc 1-36
+src/locales/en/messages.po
+  h_6dd45743ed61bc 64
+src/utils/marketsAndNetworksConfig.ts
+  h_6dd45743ed61bc 26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "119feff58c052aecb28d97082a04020baf9f7da4",
+  "prompts": {},
+  "humans": {
+    "h_6dd45743ed61bc": {
+      "author": "Christophe Roberge <robergesoftware@gmail.com>"
+    }
+  }
+}

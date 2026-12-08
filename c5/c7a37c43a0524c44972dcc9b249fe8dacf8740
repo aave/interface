@@ -1,0 +1,21 @@
+src/hooks/app-data-provider/useAppDataProvider.tsx
+  s_c7ee164e09fbdc::t_f3545f9583eddf 88,140
+src/hooks/app-data-provider/useBackendAppData.ts
+  s_c7ee164e09fbdc::t_f3545f9583eddf 109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c5c7a37c43a0524c44972dcc9b249fe8dacf8740",
+  "prompts": {},
+  "sessions": {
+    "s_c7ee164e09fbdc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "81bbf747-cfa7-4921-a270-105ddc8e5181",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

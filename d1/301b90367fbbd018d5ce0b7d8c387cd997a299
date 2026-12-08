@@ -1,0 +1,21 @@
+src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+  s_ae3045cbc2fcc5::t_8475b33d30c2ed 2
+  s_ae3045cbc2fcc5::t_9e58169da77fc6 25-27,30-32,34-45
+  s_ae3045cbc2fcc5::t_28d042877fb456 105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d1301b90367fbbd018d5ce0b7d8c387cd997a299",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+src/locales/en/messages.po
+  s_79ba07dc5a6825::t_39f44295b95b0e 3286-3289
+  s_79ba07dc5a6825::t_9b73bed9e08a41 3294-3297,3521-3523
+  s_79ba07dc5a6825::t_74fa1b87d69266 3524
+src/utils/__tests__/borrowCapSummary.test.ts
+  s_79ba07dc5a6825::t_b1a31d14f8ceec 1,4,6-22,27-28,30,34-40,42,45-52,55-62,68-76,78,81-83,86-93,98,100-102,106-107,110,112-113,116-117,120-133
+  s_79ba07dc5a6825::t_846e8590c168ac 2
+src/locales/en/messages.js
+  s_79ba07dc5a6825::t_39f44295b95b0e 1
+src/locales/fr/messages.js
+  s_79ba07dc5a6825::t_39f44295b95b0e 1
+src/modules/reserve-overview/graphs/GraphTimeRangeSelector.tsx
+  s_79ba07dc5a6825::t_3d171648e3fe71 24,35,38-39
+src/modules/markets/InstantBorrowLiquidity.tsx
+  s_79ba07dc5a6825::t_57a14648874b88 41-42
+  s_79ba07dc5a6825::t_b28013ccdaae46 11-21,25,31,34-38,88,112,118
+src/utils/dynamicBorrowCap.ts
+  s_79ba07dc5a6825::t_6486b08989831d 1,5,7-8,10,17-19,21-22,24-26,28-30
+src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
+  s_79ba07dc5a6825::t_611b14f784e97b 26,29,52-53,59,80,89,110,127,159-169,176
+  s_79ba07dc5a6825::t_3d171648e3fe71 177
+src/modules/reserve-overview/ReserveApyRow/index.tsx
+  s_79ba07dc5a6825::t_ff9c0111c16bdd 26-35
+  s_79ba07dc5a6825::t_611b14f784e97b 25
+  s_79ba07dc5a6825::t_3d171648e3fe71 36,70,72,74
+src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+  s_79ba07dc5a6825::t_8d035649cdfab2 194,197-198
+  s_79ba07dc5a6825::t_3d171648e3fe71 123,133
+  s_79ba07dc5a6825::t_51c7e70729631d 138
+  s_79ba07dc5a6825::t_48aff909f2dd63 14-19,90-91,93,166,172,178
+  s_79ba07dc5a6825::t_611b14f784e97b 206-207,213,231
+  s_79ba07dc5a6825::t_7bb642a292ad34 239,254
+src/utils/borrowCapSummary.ts
+  s_79ba07dc5a6825::t_b0685585617ff8 4,42,44,92-94
+  s_79ba07dc5a6825::t_846e8590c168ac 5
+  s_79ba07dc5a6825::t_aedb00fa2386b5 1,9-14,19,22,26,36-41,43,45-54,57-59,63-64,66-67,69-72,74-77,90-91,95-103
+  s_79ba07dc5a6825::t_57a14648874b88 65
+src/locales/el/messages.js
+  s_79ba07dc5a6825::t_39f44295b95b0e 1
+src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
+  s_79ba07dc5a6825::t_8d035649cdfab2 6-10,20-26,28-33,69-79
+  s_79ba07dc5a6825::t_51c7e70729631d 27
+package.json
+  s_79ba07dc5a6825::t_853ff7eaca7b94 62,64
+src/locales/es/messages.js
+  s_79ba07dc5a6825::t_39f44295b95b0e 1
+src/modules/markets/MarketAssetsList.tsx
+  s_79ba07dc5a6825::t_57a14648874b88 67
+  s_79ba07dc5a6825::t_b28013ccdaae46 68
+src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+  s_79ba07dc5a6825::t_51c7e70729631d 83
+  s_79ba07dc5a6825::t_611b14f784e97b 122-123,129,138
+  s_79ba07dc5a6825::t_3d171648e3fe71 72,145,148
+src/modules/reserve-overview/ReserveStat/index.tsx
+  s_79ba07dc5a6825::t_ff9c0111c16bdd 16-22
+pnpm-lock.yaml
+  s_79ba07dc5a6825::t_7e59331442437a 43-44,49-50,391-392,436-438,448-449,10290,10293,10349,10351,10360,10362,10376,10378-10379
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f018911bcac5d32005853c1522f41a79a200bc3a",
+  "prompts": {},
+  "sessions": {
+    "s_79ba07dc5a6825": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3dc0a23a-43c2-4573-b821-887466c6c5ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

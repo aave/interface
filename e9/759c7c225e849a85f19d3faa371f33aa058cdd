@@ -1,0 +1,21 @@
+package.json
+  s_f94ed4278efa30::t_799c7b4456ada1 62,64
+pnpm-lock.yaml
+  s_f94ed4278efa30::t_8e0233d6eaf6b0 43-44,49-50,391-392,439-440,448-449,2616,10290,10293,10360,10376,10378-10379
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e9759c7c225e849a85f19d3faa371f33aa058cdd",
+  "prompts": {},
+  "sessions": {
+    "s_f94ed4278efa30": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e7adc5d1-0200-4c82-8fa3-b8394034b9eb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mark Grothe <grothem@gmail.com>"
+    }
+  }
+}

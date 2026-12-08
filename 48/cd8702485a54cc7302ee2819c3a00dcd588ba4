@@ -1,0 +1,34 @@
+src/hooks/useTransactionHistory.tsx
+  s_7dc6c1464bb543::t_cd641783f581f2 234
+  s_7dc6c1464bb543::t_0667be565e3ea1 44,46,49,51-52,66-126
+  s_7dc6c1464bb543::t_d1ce519fd756ce 259
+  s_7dc6c1464bb543::t_8c5185f7502128 8
+  s_7dc6c1464bb543::t_62fb85d052c995 260-262
+  s_7dc6c1464bb543::t_f02540e5007f5b 304,318
+  s_7dc6c1464bb543::t_a8b4e872f827bb 649,651,653,656
+  s_7dc6c1464bb543::t_7998701c584e4c 216
+  s_7dc6c1464bb543::t_35232ef644d248 11,127
+src/modules/history/types.ts
+  s_7dc6c1464bb543::t_867eeaf6a89012 7
+  s_7dc6c1464bb543::t_7480e53107bc02 14-16
+  s_7dc6c1464bb543::t_35782bc652fa0f 2
+src/utils/swapAdapterHistory.ts
+  s_7dc6c1464bb543::t_d2e251fc21c450 1-9
+  s_7dc6c1464bb543::t_d341d4e714654d 70-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "48cd8702485a54cc7302ee2819c3a00dcd588ba4",
+  "prompts": {},
+  "sessions": {
+    "s_7dc6c1464bb543": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc46cfc5-5dab-4065-bed2-fe981aa233e4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

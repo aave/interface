@@ -1,0 +1,30 @@
+src/components/transactions/Swap/details/SwapDetails.tsx
+  s_ae3045cbc2fcc5::t_b6903f283efae0 42
+src/components/transactions/Swap/details/DebtSwapDetails.tsx
+  s_ae3045cbc2fcc5::t_86b863b4d54595 190-192
+src/components/transactions/Swap/details/WithdrawAndSwapDetails.tsx
+  s_ae3045cbc2fcc5::t_7488fc28b7e5be 69
+  s_ae3045cbc2fcc5::t_223760ce6c8909 9-10
+src/components/transactions/Swap/details/CollateralSwapDetails.tsx
+  s_ae3045cbc2fcc5::t_ca9a6df2597ad0 312-314
+src/components/transactions/Swap/details/RepayWithCollateralDetails.tsx
+  s_ae3045cbc2fcc5::t_2eecf9ddc2858e 98-99
+src/components/transactions/Swap/inputs/LeverageInputs.tsx
+  s_ae3045cbc2fcc5::t_58b1358631d115 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "25980ef562125528dabab88c1221be6bd49f74f8",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+  s_fde6fcb8a703d3::t_95abaa5ecd9736 19,219-224
+src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+  s_fde6fcb8a703d3::t_f26ba031f57f92 51-54,59-62,104-110
+  s_fde6fcb8a703d3::t_a400c037a4b161 5-6,17,34,42-49,55-58,63-77,88,102-103,111-118,122,127-141,143-147
+  s_fde6fcb8a703d3::t_40ab3859e946e7 50
+src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
+  s_fde6fcb8a703d3::t_95abaa5ecd9736 45,51,69,75,80-84
+  s_fde6fcb8a703d3::t_a400c037a4b161 59,89
+src/modules/reserve-overview/ReserveApyRow/index.tsx
+  s_fde6fcb8a703d3::t_95abaa5ecd9736 1-71
+src/locales/el/messages.js
+  s_fde6fcb8a703d3::t_3b1129f66e90ff 1
+src/locales/en/messages.js
+  s_fde6fcb8a703d3::t_8681447f44a427 1
+src/locales/en/messages.po
+  s_fde6fcb8a703d3::t_af0297b2cdaec1 1094,2811-2814,4001,4082,4108-4111,4551-4554
+src/locales/es/messages.js
+  s_fde6fcb8a703d3::t_8038b406a27190 1
+src/locales/fr/messages.js
+  s_fde6fcb8a703d3::t_ccacb6f766975e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "58b923253200aa73da552606b779405d0dc9d4b9",
+  "prompts": {},
+  "sessions": {
+    "s_fde6fcb8a703d3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "046669ef-7547-40ee-9681-4262c4ef612c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

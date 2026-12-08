@@ -1,0 +1,27 @@
+src/modules/markets/InstantBorrowLiquidity.tsx
+  s_9464db96379fa3::t_6e81e661a3b460 113
+src/components/infoTooltips/tooltipLabelProps.ts
+  s_9464db96379fa3::t_6e81e661a3b460 3-6,8
+src/utils/dynamicBorrowCap.ts
+  s_9464db96379fa3::t_6e81e661a3b460 24-42
+src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+  s_9464db96379fa3::t_6e81e661a3b460 53-55,93
+src/utils/__tests__/dynamicBorrowCap.test.ts
+  s_9464db96379fa3::t_0a642b33f7994b 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e10e750892e8c93df0f78735e707bea4e55f4bcc",
+  "prompts": {},
+  "sessions": {
+    "s_9464db96379fa3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e753707e-e8a7-4fde-95b0-80dc2ca43af8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

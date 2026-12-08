@@ -1,0 +1,33 @@
+src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+  s_40ef4e5b304c37::t_2f2e0c3c325c28 158
+  s_40ef4e5b304c37::t_c9b20976451ac7 38-43,47-48,55,62
+  s_40ef4e5b304c37::t_22e4c725ccff4f 7
+  s_40ef4e5b304c37::t_eb1e12d48c7cbc 149
+  s_40ef4e5b304c37::t_1a8078e38d13dc 31
+src/locales/fr/messages.js
+  s_40ef4e5b304c37::t_f95f289b0422cf 1
+src/locales/es/messages.js
+  s_40ef4e5b304c37::t_f95f289b0422cf 1
+src/locales/el/messages.js
+  s_40ef4e5b304c37::t_f95f289b0422cf 1
+src/locales/en/messages.js
+  s_40ef4e5b304c37::t_f95f289b0422cf 1
+src/locales/en/messages.po
+  s_40ef4e5b304c37::t_f95f289b0422cf 2121-2124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "562394d7c58b7b2819d3b35371f8d5cc353883a0",
+  "prompts": {},
+  "sessions": {
+    "s_40ef4e5b304c37": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac97cf5a-92ae-4640-bfca-01f33f74093b",
+        "model": "unknown"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
