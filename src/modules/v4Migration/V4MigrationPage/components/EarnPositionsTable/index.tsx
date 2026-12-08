@@ -6,6 +6,7 @@ import { NoData } from 'src/components/primitives/NoData';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
 
+import { tokenDecimals } from '../../../utils/previewCells';
 import { EarnMigrationPosition } from '../../utils/types';
 import { PositionsColumn, PositionsTable } from '../PositionsTable';
 import { NumberChange } from '../ValueChange';
@@ -69,6 +70,7 @@ const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
         <FormattedNumber
           value={position.supplied.amount}
           symbol={position.asset.symbol}
+          visibleDecimals={tokenDecimals(position.supplied.amount)}
           variant="h5"
           color="fg-1"
         />

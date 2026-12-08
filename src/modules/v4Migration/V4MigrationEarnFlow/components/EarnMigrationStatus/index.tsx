@@ -4,6 +4,7 @@ import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link, ROUTES } from 'src/components/primitives/Link';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { TransactionCard, TransactionCardRow, TxStatus } from 'src/components/TransactionCard';
+import { tokenDecimals } from 'src/modules/v4Migration/utils/previewCells';
 import { endIconSizeSx } from 'src/utils/buttonStyles';
 import { getNetworkConfig } from 'src/utils/marketsAndNetworksConfig';
 import { formatUnits } from 'viem';
@@ -69,7 +70,12 @@ export const EarnMigrationStatus = ({
       value: (
         <Box component="span" sx={TOKENS_SX}>
           <TokenIcon symbol={iconSymbol} sx={{ fontSize: '1.25rem' }} />
-          <FormattedNumber value={amount} symbol={symbol} variant="inherit" />
+          <FormattedNumber
+            value={amount}
+            symbol={symbol}
+            visibleDecimals={tokenDecimals(amount)}
+            variant="inherit"
+          />
         </Box>
       ),
     },
