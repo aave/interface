@@ -1,0 +1,21 @@
+src/modules/reserve-overview/ReserveApyRow/index.tsx
+  s_7cea02d945ad1d::t_fbb88d4414c4a5 25
+src/modules/reserve-overview/ReserveStat/index.tsx
+  s_7cea02d945ad1d::t_2b57ea2dd48514 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c6e93e936d390cdba6e3f27789599cb006524ffa",
+  "prompts": {},
+  "sessions": {
+    "s_7cea02d945ad1d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6384b629-71c3-4e57-8edd-ae687b6d76e9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
