@@ -64,19 +64,16 @@ const DISABLED_SWITCH_SX = {
   '& .MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track': { opacity: 1 },
 } as const;
 
-const COLLATERAL_STATE_SX = { display: 'flex', alignItems: 'center', gap: '0.875rem' } as const;
+const COLLATERAL_STATE_SX = { display: 'flex', fontSize: 20, color: 'fg-1' } as const;
 
-const stateIconSx = (active: boolean) => ({ fontSize: 20, color: active ? 'fg-1' : 'fg-4' });
-
-/** Whether the supply is collateral on V3: the cross or the tick, whichever applies, stands out. */
+/** Whether the supply is collateral on V3: a tick when it is, a cross when it is not. */
 const V3CollateralState = ({ isCollateral }: { isCollateral: boolean }) => (
   <Box
     role="img"
     aria-label={PREVIEW_ROWS.useAsCollateral.v3State(isCollateral)}
     sx={COLLATERAL_STATE_SX}
   >
-    <CloseIcon sx={stateIconSx(!isCollateral)} />
-    <CheckIcon sx={stateIconSx(isCollateral)} />
+    {isCollateral ? <CheckIcon fontSize="inherit" /> : <CloseIcon fontSize="inherit" />}
   </Box>
 );
 
