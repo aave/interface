@@ -59,7 +59,6 @@ export const listsPosition = (target: Target) =>
  */
 const CRITERIA_ORDER: IneligibleReason[] = [
   'ASSET_SUPPORTED',
-  'ASSET_ALLOWED',
   'LIQUIDITY_CAP',
   'RATE_IMPACT',
   'NET_APY',
@@ -74,8 +73,8 @@ const stageOf = (target: Target) => {
 
 /**
  * The one reason shown for a position with no spoke to move to. Every spoke has its own, so this
- * takes the spoke that came closest: a position one spoke turned down on rates alone is "no better
- * rate", even if other spokes do not list its asset at all.
+ * takes the spoke that came closest: a position one spoke turned down on rates alone is "rate too
+ * low", even if other spokes do not list its asset at all.
  */
 const toIneligibleReason = (opportunity: MigrationOpportunity): IneligibleReason | undefined => {
   if (opportunity.bestTarget) return undefined;

@@ -82,7 +82,11 @@ const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
     getSortValue: (position) =>
       position.supplyApy?.after ?? position.supplyApy?.current ?? -Infinity,
     render: (position) =>
-      position.supplyApy ? <NumberChange value={position.supplyApy} percent /> : <NoData />,
+      position.supplyApy ? (
+        <NumberChange value={position.supplyApy} percent better="higher" />
+      ) : (
+        <NoData />
+      ),
   },
   {
     key: 'projectedEarnings',
@@ -92,7 +96,7 @@ const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
       position.projectedEarningsUSD?.after ?? position.projectedEarningsUSD?.current ?? -Infinity,
     render: (position) =>
       position.projectedEarningsUSD ? (
-        <NumberChange value={position.projectedEarningsUSD} symbol="USD" />
+        <NumberChange value={position.projectedEarningsUSD} symbol="USD" better="higher" />
       ) : (
         <NoData />
       ),

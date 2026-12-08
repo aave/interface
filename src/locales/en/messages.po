@@ -1251,10 +1251,6 @@ msgstr "Borrowed Value"
 msgid "Disabled"
 msgstr "Disabled"
 
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "No Better Rate"
-msgstr "No Better Rate"
-
 #: src/components/infoTooltips/GhoRateTooltip.tsx
 msgid "Estimated compounding interest rate, that is determined by Aave Governance. This rate may be changed over time depending on the need for the GHO supply to contract/expand."
 msgstr "Estimated compounding interest rate, that is determined by Aave Governance. This rate may be changed over time depending on the need for the GHO supply to contract/expand."
@@ -1393,10 +1389,6 @@ msgstr "debt"
 #: src/components/MarketSwitcher.tsx
 msgid "L2 Networks"
 msgstr "L2 Networks"
-
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "Asset Not Supported"
-msgstr "Asset Not Supported"
 
 #: src/modules/governance/RepresentativesInfoPanel.tsx
 msgid "Linked addresses"
@@ -2654,10 +2646,6 @@ msgstr "Asset is not borrowable in isolation mode"
 #: src/components/infoTooltips/PriceImpactTooltip.tsx
 msgid "Price impact is the spread between the total value of the entry tokens switched and the destination tokens obtained (in USD), which results from the limited liquidity of the trading pair."
 msgstr "Price impact is the spread between the total value of the entry tokens switched and the destination tokens obtained (in USD), which results from the limited liquidity of the trading pair."
-
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "This position holds an asset that can't be migrated to Aave V4."
-msgstr "This position holds an asset that can't be migrated to Aave V4."
 
 #: src/modules/governance/proposal/ProposalPayloads.tsx
 msgid "Creator"
@@ -4222,10 +4210,6 @@ msgstr "Use as collateral"
 msgid "Markets this position can't be migrated to"
 msgstr "Markets this position can't be migrated to"
 
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "This position wouldn't get a better rate on Aave V4 right now."
-msgstr "This position wouldn't get a better rate on Aave V4 right now."
-
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 msgid "Borrow Cap"
 msgstr "Borrow Cap"
@@ -4396,6 +4380,10 @@ msgstr "Target liquidity"
 #: src/modules/staking/StakingPanel.tsx
 msgid "The current incentives period, decided on by the Aave community, has ended. Governance is in the process on renewing, check for updates. <0>Learn more</0>."
 msgstr "The current incentives period, decided on by the Aave community, has ended. Governance is in the process on renewing, check for updates. <0>Learn more</0>."
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "The rate this position would get on Aave V4 right now is too far below its V3 rate."
+msgstr "The rate this position would get on Aave V4 right now is too far below its V3 rate."
 
 #: src/components/caps/CapsHint.tsx
 #: src/components/transactions/Supply/SupplyModalContent.tsx
@@ -5180,6 +5168,10 @@ msgstr "Category {selectedEmodeId}"
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
 msgstr "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Rate Too Low"
+msgstr "Rate Too Low"
 
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 #: src/modules/governance/proposal/ProposalTimeline.tsx

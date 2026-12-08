@@ -10,7 +10,6 @@ export interface Variation<T> {
  */
 export type IneligibleReason =
   | 'ASSET_SUPPORTED'
-  | 'ASSET_ALLOWED'
   | 'LIQUIDITY_CAP'
   | 'RATE_IMPACT'
   | 'NET_APY'

@@ -79,7 +79,11 @@ const COLUMNS: PositionsColumn<BorrowMigrationPosition>[] = [
     getSortValue: (position) =>
       position.borrowApy?.after ?? position.borrowApy?.current ?? -Infinity,
     render: (position) =>
-      position.borrowApy ? <NumberChange value={position.borrowApy} percent /> : <NoData />,
+      position.borrowApy ? (
+        <NumberChange value={position.borrowApy} percent better="lower" />
+      ) : (
+        <NoData />
+      ),
   },
   {
     key: 'healthFactor',

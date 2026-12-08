@@ -327,16 +327,12 @@ export const INELIGIBLE_POSITIONS = {
  * `IneligibleReason`; it is spelled out here so this file stays free of the page's types.
  */
 export const INELIGIBLE_REASONS: Record<
-  'ASSET_SUPPORTED' | 'ASSET_ALLOWED' | 'LIQUIDITY_CAP' | 'RATE_IMPACT' | 'NET_APY' | 'UNAVAILABLE',
+  'ASSET_SUPPORTED' | 'LIQUIDITY_CAP' | 'RATE_IMPACT' | 'NET_APY' | 'UNAVAILABLE',
   { label: ReactNode; tooltip: ReactNode }
 > = {
   ASSET_SUPPORTED: {
     label: <Trans>Asset Not Listed</Trans>,
     tooltip: <Trans>No Aave V4 market lists every asset of this position yet.</Trans>,
-  },
-  ASSET_ALLOWED: {
-    label: <Trans>Asset Not Supported</Trans>,
-    tooltip: <Trans>This position holds an asset that can&apos;t be migrated to Aave V4.</Trans>,
   },
   LIQUIDITY_CAP: {
     label: <Trans>Market Capacity Reached</Trans>,
@@ -351,8 +347,12 @@ export const INELIGIBLE_REASONS: Record<
     ),
   },
   NET_APY: {
-    label: <Trans>No Better Rate</Trans>,
-    tooltip: <Trans>This position wouldn&apos;t get a better rate on Aave V4 right now.</Trans>,
+    label: <Trans>Rate Too Low</Trans>,
+    tooltip: (
+      <Trans>
+        The rate this position would get on Aave V4 right now is too far below its V3 rate.
+      </Trans>
+    ),
   },
   UNAVAILABLE: {
     label: <Trans>Not Available</Trans>,
