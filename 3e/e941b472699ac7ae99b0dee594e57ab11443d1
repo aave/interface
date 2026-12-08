@@ -1,0 +1,45 @@
+src/locales/fr/messages.js
+  s_36fe408f2b1273::t_27d856fac6f2e0 1
+src/locales/el/messages.js
+  s_36fe408f2b1273::t_27d856fac6f2e0 1
+src/locales/en/messages.js
+  s_36fe408f2b1273::t_27d856fac6f2e0 1
+src/modules/v4Migration/hooks/useV4Reserves.ts
+  s_36fe408f2b1273::t_9be49b7f35920f 332-383
+src/modules/v4Migration/V4MigrationPositionSummary/index.tsx
+  s_36fe408f2b1273::t_60b0bd6fb874a3 20-23,96,143-163
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_36fe408f2b1273::t_7f04fa0c021f03 64
+  s_36fe408f2b1273::t_4c86d7683ababb 108-110,135-146,159-169,182
+  s_36fe408f2b1273::t_9be49b7f35920f 2,26,361-362,364,366,370,428-444
+  s_36fe408f2b1273::t_e01b51f84d7d8e 4,10-11,67-82,85,90,94,99,115-121,134,232,235-236,243,246,253-262,271,324,327,427,445,496,506,509
+  s_36fe408f2b1273::t_2fccba609a288f 62-63,65-66
+  s_36fe408f2b1273::t_b6f60b5446ff19 40
+  s_36fe408f2b1273::t_857d06964cc27d 363,365,367-368
+src/locales/en/messages.po
+  s_36fe408f2b1273::t_27d856fac6f2e0 578-581,1607-1610,2890,3626,3659-3662,4217-4219
+  s_36fe408f2b1273::t_971ad0c3ef4442 4220
+src/modules/v4Migration/utils/copy.tsx
+  s_36fe408f2b1273::t_9be49b7f35920f 87-93
+  s_36fe408f2b1273::t_e01b51f84d7d8e 80-86,94-97
+src/modules/v4Migration/V4MigrationEarnFlow/index.tsx
+  s_36fe408f2b1273::t_60b0bd6fb874a3 16,18,142-156
+src/locales/es/messages.js
+  s_36fe408f2b1273::t_27d856fac6f2e0 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3ee941b472699ac7ae99b0dee594e57ab11443d1",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}

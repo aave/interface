@@ -1,0 +1,21 @@
+package.json
+  s_9464db96379fa3::t_d9273f324505b8 62,64
+pnpm-lock.yaml
+  s_9464db96379fa3::t_809b23f8820c0c 43-44,49-50,391-392,439-441,448-449,10290,10293,10349,10351,10360,10362,10376,10378-10379
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "265bcaf51cf8a538be1d163c6afb7862ea3ed76d",
+  "prompts": {},
+  "sessions": {
+    "s_9464db96379fa3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e753707e-e8a7-4fde-95b0-80dc2ca43af8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

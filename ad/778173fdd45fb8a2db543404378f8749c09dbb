@@ -1,0 +1,28 @@
+next.config.js
+  s_79ba07dc5a6825::t_162a25bd1b1b5f 60-70
+  s_79ba07dc5a6825::t_39f44295b95b0e 55-59
+pages/dev/dynamic-borrow-cap.dev.tsx
+  s_79ba07dc5a6825::t_39f44295b95b0e 1-30
+pages/_app.page.tsx
+  s_79ba07dc5a6825::t_39f44295b95b0e 120-125,127-136,138-142
+  s_79ba07dc5a6825::t_02b0a235d67815 126
+  s_79ba07dc5a6825::t_f708958c370041 8,119,137,143
+src/layouts/AppHeader.tsx
+  s_79ba07dc5a6825::t_39f44295b95b0e 184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ad778173fdd45fb8a2db543404378f8749c09dbb",
+  "prompts": {},
+  "sessions": {
+    "s_79ba07dc5a6825": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3dc0a23a-43c2-4573-b821-887466c6c5ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

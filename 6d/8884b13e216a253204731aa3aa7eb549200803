@@ -1,0 +1,29 @@
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  s_b9060119cfbd17::t_db545ba72fdac3 42
+src/locales/en/messages.js
+  s_b9060119cfbd17::t_db545ba72fdac3 1
+src/locales/en/messages.po
+  s_b9060119cfbd17::t_db545ba72fdac3 4179
+src/locales/el/messages.js
+  s_b9060119cfbd17::t_db545ba72fdac3 1
+src/locales/es/messages.js
+  s_b9060119cfbd17::t_db545ba72fdac3 1
+src/locales/fr/messages.js
+  s_b9060119cfbd17::t_db545ba72fdac3 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6d8884b13e216a253204731aa3aa7eb549200803",
+  "prompts": {},
+  "sessions": {
+    "s_b9060119cfbd17": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "21cebed7-c0ec-40e5-82d7-4cd41bcd4b06",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

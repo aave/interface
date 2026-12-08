@@ -1,0 +1,90 @@
+src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+  s_fde6fcb8a703d3::t_a10581db27c1a7 29,95
+  s_fde6fcb8a703d3::t_d13f2bed0b74c8 151-153,158,178-180
+  s_fde6fcb8a703d3::t_164b2f29b9c436 185-186
+  s_fde6fcb8a703d3::t_eaa8b5f580426f 10,12-13,30,31,49-50,58-74,89-94,96-129,133-139,141,146-150,154-157,159-163,167-177,181-184,187-194,196,207,212-218,225-227,229-233
+  s_fde6fcb8a703d3::t_95abaa5ecd9736 19,219-224
+src/modules/reserve-overview/ReserveStat/components/ReserveStatAmount/index.tsx
+  s_fde6fcb8a703d3::t_d13f2bed0b74c8 16-22,36-43
+  s_fde6fcb8a703d3::t_c3fe519c0756e4 5-6,11-13,34-35,44-45,61-72
+src/modules/reserve-overview/ReserveBorrowCard/formatDuration.ts
+  s_fde6fcb8a703d3::t_076aba4daa42a8 6,10-14
+  s_fde6fcb8a703d3::t_97ce361ff91b06 1-5,7-9
+src/hooks/useDynamicBorrowCap.ts
+  s_fde6fcb8a703d3::t_80bae06daa7cd7 34
+  s_fde6fcb8a703d3::t_78987e05549852 1,2-21,25,27,29-30,36,39
+  s_fde6fcb8a703d3::t_fb12bb9df20d24 39-40
+  s_fde6fcb8a703d3::t_1fa256e21b2310 22-25
+  s_fde6fcb8a703d3::t_17d92502426fe7 27,31
+src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
+  s_fde6fcb8a703d3::t_de386ad5e97df0 12,26-33,52-58,99,105,110-114,127,158,189
+  s_fde6fcb8a703d3::t_d13f2bed0b74c8 159-186,188
+  s_fde6fcb8a703d3::t_95abaa5ecd9736 45,51,69,75,80-84
+  s_fde6fcb8a703d3::t_a400c037a4b161 59,89
+src/modules/reserve-overview/ReserveBorrowCard/borrowCapSummary.ts
+  s_fde6fcb8a703d3::t_b1afa0c59f5d4c 1-64
+  s_fde6fcb8a703d3::t_ab5fd23d85d5ab 1-12,13-16,17-34,35,37,42-43,45-58,59-64
+src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
+  s_fde6fcb8a703d3::t_e002d4b8038667 55
+  s_fde6fcb8a703d3::t_19fb64492461c8 1-20,24-54,56-86
+  s_fde6fcb8a703d3::t_97ce361ff91b06 21-23
+src/locales/fr/messages.po
+  s_fde6fcb8a703d3::t_6bf1886f14d689 106-107,1425,2608-2609,2696-2697,2995-2996,3902-3903
+src/locales/es/messages.po
+  s_fde6fcb8a703d3::t_6bf1886f14d689 106-107,1425,2608-2609,2995-2996,3902-3903
+src/modules/reserve-overview/ReserveBorrowCard/__tests__/borrowCapSummary.test.ts
+  s_fde6fcb8a703d3::t_65feec3a6e8b04 1-90
+  s_fde6fcb8a703d3::t_ab5fd23d85d5ab 1-89,90
+src/components/icons/DynamicCapIcon.tsx
+  s_fde6fcb8a703d3::t_f62865f7d49973 1-22
+src/locales/en/messages.po
+  s_fde6fcb8a703d3::t_6bf1886f14d689 233-236,282-285,973-976,1095-1097,1225-1228,1442-1445,2354-2357,4002-4004,4100-4103,4791
+  s_fde6fcb8a703d3::t_af0297b2cdaec1 1094,2811-2814,4001,4082,4108-4111,4551-4554
+src/components/incentives/IncentivesCard.tsx
+  s_fde6fcb8a703d3::t_cd522ff905ef2e 27
+src/utils/figmaColors.ts
+  s_fde6fcb8a703d3::t_713ba285ca05f7 91-93,226-228
+src/modules/reserve-overview/ReserveApyRow/index.tsx
+  s_fde6fcb8a703d3::t_80168666cf2e9b 1-9,11-17,20-35,37-55,57-71
+  s_fde6fcb8a703d3::t_95abaa5ecd9736 1-71
+src/modules/reserve-overview/graphs/GraphTimeRangeSelector.tsx
+  s_fde6fcb8a703d3::t_de386ad5e97df0 5
+src/locales/el/messages.po
+  s_fde6fcb8a703d3::t_6bf1886f14d689 106-107,389-390,402-403,1009-1012,1426,2608-2609,2696-2697,2866-2867,2896-2897,2995-2996,3699-3700,3703-3704,3904-3905
+src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+  s_fde6fcb8a703d3::t_f26ba031f57f92 51-54,59-62,104-110
+  s_fde6fcb8a703d3::t_a400c037a4b161 5-6,17,34,42-49,55-58,63-77,88,102-103,111-118,122,127-141,143-147
+  s_fde6fcb8a703d3::t_40ab3859e946e7 50
+src/locales/el/messages.js
+  s_fde6fcb8a703d3::t_3b1129f66e90ff 1
+src/locales/en/messages.js
+  s_fde6fcb8a703d3::t_8681447f44a427 1
+src/locales/es/messages.js
+  s_fde6fcb8a703d3::t_8038b406a27190 1
+src/locales/fr/messages.js
+  s_fde6fcb8a703d3::t_ccacb6f766975e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "942c047798a06e9bc94a79954b6d452add435364",
+  "prompts": {},
+  "sessions": {
+    "s_79ba07dc5a6825": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3dc0a23a-43c2-4573-b821-887466c6c5ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    },
+    "s_fde6fcb8a703d3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "046669ef-7547-40ee-9681-4262c4ef612c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
