@@ -85,10 +85,12 @@ describe('getOracleAge', () => {
 });
 
 describe('formatOraclePrice', () => {
-  it('keeps every decimal the oracle answers with, grouped, at least two', () => {
-    expect(formatOraclePrice('0.99974673')).toBe('0.99974673');
-    expect(formatOraclePrice('95123.45670000')).toBe('95,123.4567');
-    expect(formatOraclePrice('1.00000000')).toBe('1.00');
+  it('shows four decimals under $10 and two from $10 up, rounded and grouped', () => {
+    expect(formatOraclePrice('0.99974673')).toBe('0.9997');
+    expect(formatOraclePrice('1.00000000')).toBe('1.0000');
+    expect(formatOraclePrice('9.99')).toBe('9.9900');
+    expect(formatOraclePrice('10')).toBe('10.00');
+    expect(formatOraclePrice('95123.45670000')).toBe('95,123.46');
     expect(formatOraclePrice('1234567')).toBe('1,234,567.00');
   });
 });
