@@ -91,6 +91,12 @@ export const DASHBOARD = {
   SELECT_V3_ETH_MARKET: 'Clicks a V3 ETH market from dashboard', // done
 };
 
+export const LOW_HEALTH_FACTOR_BANNER = {
+  REPAY_WITH_COLLATERAL_CLICK: 'Low health factor banner repay with collateral click',
+  REPAY_NOW_CLICK: 'Low health factor banner repay now click',
+  VIEW_MARKET_CLICK: 'Low health factor banner view market click',
+} as const;
+
 export const MARKETS = {
   DETAILS_NAVIGATION: 'View reserve details markets',
   SEARCH_ASSET: 'Search asset markets', // how to handle
