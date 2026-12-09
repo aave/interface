@@ -66,6 +66,8 @@ export type CowSwapSubset = SwapSubset & {
   // orderId is a backend order id: status, explorer link and cancel come from the backend.
   viaBackend?: boolean;
   explorerUrl?: string;
+  // Not `txHash`: that key marks a row as ParaSwap (`isParaswapSubset`).
+  settlementTxHash?: string;
 };
 
 export type SwapActionFields = {
