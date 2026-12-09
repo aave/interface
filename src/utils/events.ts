@@ -93,6 +93,8 @@ export const DASHBOARD = {
 
 export const LOW_HEALTH_FACTOR_BANNER = {
   REPAY_WITH_COLLATERAL_CLICK: 'Low health factor banner repay with collateral click',
+  REPAY_NOW_CLICK: 'Low health factor banner repay now click',
+  VIEW_MARKET_CLICK: 'Low health factor banner view market click',
 } as const;
 
 export const MARKETS = {
