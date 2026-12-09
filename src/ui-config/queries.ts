@@ -17,6 +17,12 @@ export const queryKeysFactory = {
     marketData.market,
   ],
   user: (user: string) => [user],
+  reserveOracle: (chainId: number, market: string, underlyingToken: string) => [
+    'reserveOracle',
+    chainId,
+    market,
+    underlyingToken,
+  ],
   powers: (user: string, chainId: number, blockHash?: string) => [
     ...queryKeysFactory.governance,
     ...queryKeysFactory.user(user),
