@@ -44,6 +44,8 @@ export type TokensSwapParams = {
   forcedOutputToken?: SwappableToken;
   /** Suggested default input token if none is forced. */
   suggestedDefaultInputToken?: SwappableToken;
+  /** Asset the modal was opened from: beats a pair saved before it opened, still changeable. */
+  selectedInputToken?: SwappableToken;
   /** Suggested default output token if none is forced. */
   suggestedDefaultOutputToken?: SwappableToken;
   /** Whether to show destination balance by default. */

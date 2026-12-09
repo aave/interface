@@ -1,7 +1,7 @@
 import { BigNumberValue, normalize, normalizeBN, valueToBigNumber } from '@aave/math-utils';
 import { WRAPPED_NATIVE_CURRENCIES } from '@cowprotocol/cow-sdk';
 import { useQueryClient } from '@tanstack/react-query';
-import { Dispatch, useEffect, useMemo } from 'react';
+import { Dispatch, useEffect, useMemo, useRef } from 'react';
 import { useModalContext } from 'src/hooks/useModal';
 import { useRootStore } from 'src/store/root';
 import { queryKeysFactory } from 'src/ui-config/queries';
@@ -481,6 +481,9 @@ export const SwapInputs = ({
     );
   };
 
+  // A pair saved before this modal opened yields to the asset it was opened from.
+  const openedAt = useRef(Date.now());
+
   // Update selected tokens when defaults change (e.g., after network change)
   useEffect(() => {
     // Guard: do not auto-adjust tokens after user interaction (amounts entered or Max selected)
@@ -490,9 +493,13 @@ export const SwapInputs = ({
     let inputToken: SwappableToken | undefined;
     let outputToken: SwappableToken | undefined;
 
-    // Determine input token first (prioritize forced, then saved if valid, else fallback)
+    // Determine input token first (prioritize forced, then the asset the modal was opened from
+    // unless the user picked another one since, then saved if valid, else fallback)
+    const pickedSinceOpen = (saved?.timestamp ?? 0) > openedAt.current;
     if (params.forcedInputToken) {
       inputToken = params.forcedInputToken;
+    } else if (params.selectedInputToken && !pickedSinceOpen) {
+      inputToken = params.selectedInputToken;
     } else if (saved?.inputToken) {
       // Only use saved input token if it doesn't match the intended output
       const intendedOutput = params.forcedOutputToken || saved.outputToken || fallbackOutputToken;
