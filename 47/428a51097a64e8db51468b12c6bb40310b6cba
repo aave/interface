@@ -1,0 +1,19 @@
+src/modules/v4Migration/V4MigrationBanner/index.tsx
+  s_36fe408f2b1273::t_942a44cbd2bc8f 149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "47428a51097a64e8db51468b12c6bb40310b6cba",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}

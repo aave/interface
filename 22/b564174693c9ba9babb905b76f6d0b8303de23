@@ -1,0 +1,37 @@
+src/modules/v4Migration/V4MigrationPage/components/EarnPositionsTable/index.tsx
+  s_36fe408f2b1273::t_4ba62cd9c84b7f 85-89,99
+src/modules/v4Migration/V4MigrationPage/components/BorrowPositionsTable/index.tsx
+  s_36fe408f2b1273::t_4ba62cd9c84b7f 82-86
+src/modules/v4Migration/utils/copy.tsx
+  s_36fe408f2b1273::t_44165f52c4f203 330,350-355
+src/modules/v4Migration/V4MigrationPage/components/ValueChange/index.tsx
+  s_36fe408f2b1273::t_4ba62cd9c84b7f 13-14,21,29-34,42-44,49,54-55,58-64
+src/modules/v4Migration/V4MigrationPage/utils/opportunities.ts
+  s_36fe408f2b1273::t_44165f52c4f203 76-77
+src/locales/el/messages.js
+  s_36fe408f2b1273::t_5ef9c4c89f396c 1
+src/locales/en/messages.js
+  s_36fe408f2b1273::t_653f376a293789 1
+src/locales/en/messages.po
+  s_36fe408f2b1273::t_b652471ccb8878 4384-4387,5172-5175
+src/locales/es/messages.js
+  s_36fe408f2b1273::t_ecf154f77a782e 1
+src/locales/fr/messages.js
+  s_36fe408f2b1273::t_f5cce0578515e1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "22b564174693c9ba9babb905b76f6d0b8303de23",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
