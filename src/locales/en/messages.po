@@ -3327,6 +3327,10 @@ msgstr "There was some error. Please try changing the parameters or <0>copy the 
 msgid "Submit"
 msgstr "Submit"
 
+#: src/modules/history/TransactionRowItem.tsx
+msgid "Hide swap steps"
+msgstr "Hide swap steps"
+
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 msgid "Debt Swap"
@@ -4681,6 +4685,10 @@ msgstr "Collateral usage is limited because of isolation mode."
 #: src/components/infoTooltips/MigrationDisabledTooltip.tsx
 msgid "Flashloan is disabled for this asset, hence this position cannot be migrated."
 msgstr "Flashloan is disabled for this asset, hence this position cannot be migrated."
+
+#: src/modules/history/TransactionRowItem.tsx
+msgid "Show swap steps"
+msgstr "Show swap steps"
 
 #: src/components/transactions/MigrateV3/MigrateV3Actions.tsx
 #: src/components/transactions/StakingMigrate/StakingMigrateActions.tsx

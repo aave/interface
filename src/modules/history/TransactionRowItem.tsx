@@ -1,7 +1,8 @@
-import { Trans } from '@lingui/macro';
-import { Box, Button, Typography } from '@mui/material';
-import { memo, ReactNode } from 'react';
+import { t, Trans } from '@lingui/macro';
+import { Box, Button, Collapse, IconButton, Typography } from '@mui/material';
+import { Fragment, memo, ReactNode, useState } from 'react';
 import { ExternalLinkButton } from 'src/components/ExternalLinkButton';
+import { ChevronRightIcon } from 'src/components/icons/ChevronRightIcon';
 import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListItem } from 'src/components/lists/ListItem';
 import { useModalContext } from 'src/hooks/useModal';
@@ -10,32 +11,82 @@ import { GENERAL } from 'src/utils/events';
 import { useShallow } from 'zustand/shallow';
 
 import { ActionDetails, ActionTextMap } from './actions/ActionDetails';
-import { getExplorerLink, getTransactionAction, unixTimestampToFormattedTime } from './helpers';
+import {
+  getExplorerLink,
+  getTransactionAction,
+  getTransactionId,
+  unixTimestampToFormattedTime,
+} from './helpers';
 import {
   HISTORY_ACTION_COLUMN,
   HISTORY_ACTIONS_COLUMN,
   HISTORY_DETAILS_COLUMN,
   HISTORY_ROW_MIN_HEIGHT,
   HISTORY_ROW_PX,
+  HistoryToggleGutter,
 } from './HistoryListLayout';
 import { getCancellableCowOrder, TransactionHistoryItemUnion } from './types';
 
 interface TransactionRowItemProps {
   transaction: TransactionHistoryItemUnion;
+  /** Rows emitted by this swap's settlement; when present the row expands to show them. */
+  legs?: TransactionHistoryItemUnion[];
   /** Below `HISTORY_CARDS_BELOW` the three columns stack into one. */
   stacked?: boolean;
 }
 
-function TransactionRowItem({ transaction, stacked }: TransactionRowItemProps) {
+const LEG_ROW_MIN_HEIGHT = 48;
+
+// One event of a swap's settlement: no time or link, both are the swap row's.
+const LegRow = ({
+  transaction,
+  stacked,
+}: {
+  transaction: TransactionHistoryItemUnion;
+  stacked?: boolean;
+}) => {
+  const title = (
+    <Typography variant="description" color="fg-2">
+      <ActionTextMap action={getTransactionAction(transaction)} />
+    </Typography>
+  );
+
+  if (stacked) {
+    return (
+      <ListItem minHeight={LEG_ROW_MIN_HEIGHT} sx={{ px: HISTORY_ROW_PX, py: 3 }}>
+        <HistoryToggleGutter top />
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, width: '100%', minWidth: 0 }}>
+          {title}
+          <ActionDetails transaction={transaction} iconSize="20px" />
+        </Box>
+      </ListItem>
+    );
+  }
+
+  return (
+    <ListItem minHeight={LEG_ROW_MIN_HEIGHT} sx={{ px: HISTORY_ROW_PX }}>
+      <HistoryToggleGutter />
+      <ListColumn {...HISTORY_ACTION_COLUMN}>{title}</ListColumn>
+      <ListColumn {...HISTORY_DETAILS_COLUMN}>
+        <ActionDetails transaction={transaction} iconSize="16px" />
+      </ListColumn>
+      <ListColumn {...HISTORY_ACTIONS_COLUMN} />
+    </ListItem>
+  );
+};
+
+function TransactionRowItem({ transaction, legs, stacked }: TransactionRowItemProps) {
   const [currentNetworkConfig, trackEvent] = useRootStore(
     useShallow((state) => [state.currentNetworkConfig, state.trackEvent])
   );
   const { openCancelCowOrder } = useModalContext();
+  const [expanded, setExpanded] = useState(false);
 
   const explorerLink = getExplorerLink(transaction, currentNetworkConfig);
   const action = getTransactionAction(transaction);
   const timestamp = Date.parse(transaction.timestamp);
   const cancellableOrder = getCancellableCowOrder(transaction);
+  const hasLegs = !!legs && legs.length > 0;
 
   const title = (
     <Typography variant="subheader1" color="fg-1">
@@ -47,6 +98,24 @@ function TransactionRowItem({ transaction, stacked }: TransactionRowItemProps) {
     <Typography variant="caption" color="fg-3">
       {unixTimestampToFormattedTime({ unixTimestamp: timestamp })}
     </Typography>
+  );
+
+  const toggle = hasLegs && (
+    <IconButton
+      size="small"
+      edge="start"
+      aria-expanded={expanded}
+      aria-label={expanded ? t`Hide swap steps` : t`Show swap steps`}
+      onClick={() => setExpanded((open) => !open)}
+    >
+      <ChevronRightIcon
+        sx={{
+          fontSize: '1rem',
+          transform: expanded ? 'rotate(90deg)' : 'none',
+          transition: 'transform 150ms',
+        }}
+      />
+    </IconButton>
   );
 
   const actions: ReactNode = (cancellableOrder || explorerLink) && (
@@ -74,42 +143,73 @@ function TransactionRowItem({ transaction, stacked }: TransactionRowItemProps) {
     </>
   );
 
+  const legRows = hasLegs && (
+    <Collapse
+      in={expanded}
+      unmountOnExit
+      sx={{ '&:not(:last-child)': { borderBottom: '1px solid', borderColor: 'border-0' } }}
+    >
+      {legs.map((leg) => (
+        <LegRow key={getTransactionId(leg)} transaction={leg} stacked={stacked} />
+      ))}
+    </Collapse>
+  );
+
   if (stacked) {
     return (
-      <ListItem sx={{ px: HISTORY_ROW_PX, py: 4 }}>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, width: '100%', minWidth: 0 }}>
+      <Fragment>
+        <ListItem sx={{ px: HISTORY_ROW_PX, py: 4 }}>
+          <HistoryToggleGutter top>{toggle}</HistoryToggleGutter>
           <Box
-            sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}
+            sx={{ display: 'flex', flexDirection: 'column', gap: 3, width: '100%', minWidth: 0 }}
           >
-            {title}
-            {time}
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 2,
+              }}
+            >
+              {title}
+              {time}
+            </Box>
+
+            <ActionDetails transaction={transaction} iconSize="24px" />
+
+            {actions && (
+              <Box
+                sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 2 }}
+              >
+                {actions}
+              </Box>
+            )}
           </Box>
-
-          <ActionDetails transaction={transaction} iconSize="24px" />
-
-          {actions && (
-            <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>{actions}</Box>
-          )}
-        </Box>
-      </ListItem>
+        </ListItem>
+        {legRows}
+      </Fragment>
     );
   }
 
   return (
-    <ListItem minHeight={HISTORY_ROW_MIN_HEIGHT} sx={{ px: HISTORY_ROW_PX }}>
-      <ListColumn {...HISTORY_ACTION_COLUMN}>
-        {title}
-        {time}
-      </ListColumn>
+    <Fragment>
+      <ListItem minHeight={HISTORY_ROW_MIN_HEIGHT} sx={{ px: HISTORY_ROW_PX }}>
+        <HistoryToggleGutter>{toggle}</HistoryToggleGutter>
+        <ListColumn {...HISTORY_ACTION_COLUMN}>
+          {title}
+          {time}
+        </ListColumn>
 
-      <ListColumn {...HISTORY_DETAILS_COLUMN}>
-        <ActionDetails transaction={transaction} iconSize="20px" />
-      </ListColumn>
+        <ListColumn {...HISTORY_DETAILS_COLUMN}>
+          <ActionDetails transaction={transaction} iconSize="20px" />
+        </ListColumn>
 
-      <ListColumn {...HISTORY_ACTIONS_COLUMN}>
-        <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>{actions}</Box>
-      </ListColumn>
-    </ListItem>
+        <ListColumn {...HISTORY_ACTIONS_COLUMN}>
+          <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>{actions}</Box>
+        </ListColumn>
+      </ListItem>
+      {legRows}
+    </Fragment>
   );
 }
 
