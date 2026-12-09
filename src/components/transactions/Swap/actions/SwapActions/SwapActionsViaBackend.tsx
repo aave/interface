@@ -32,7 +32,11 @@ import { TypedData, TypedDataDomain, WalletClient } from 'viem';
 import { useWalletClient } from 'wagmi';
 
 import { TrackAnalyticsHandlers } from '../../analytics/useTrackAnalytics';
-import { isBackendValidationError, isStaleQuoteError } from '../../errors/shared/ProviderError';
+import {
+  isBackendGraphQLError,
+  isBackendValidationError,
+  isStaleQuoteError,
+} from '../../errors/shared/ProviderError';
 import { isNativeToken } from '../../helpers/cow';
 import { useSwapGasEstimation } from '../../hooks/useSwapGasEstimation';
 import {
@@ -110,7 +114,7 @@ export const useBackendOrderErrorHandler = (setState: Dispatch<Partial<SwapState
       queryClient.invalidateQueries({ predicate: (query) => query.queryKey.includes('swapQuote') });
       return;
     }
-    if (isBackendValidationError(error)) {
+    if (isBackendValidationError(error) || isBackendGraphQLError(error)) {
       // A refusal such as amount too small: shown inline, the user can change the inputs and retry.
       setState({
         actionsLoading: false,

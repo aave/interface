@@ -24,6 +24,10 @@ const validationCause = (error: unknown): string | undefined => {
 
 export const isBackendValidationError = (error: unknown) => validationCause(error) !== undefined;
 
+// Untyped backend refusals reach the SDK as "Expected a value, got: [GraphQL] <message>".
+export const isBackendGraphQLError = (error: unknown) =>
+  error instanceof Error && error.message.includes('[GraphQL]');
+
 /** The quote moved or expired before the order was placed: a fresh quote fixes it. */
 export const isStaleQuoteError = (error: unknown) =>
   validationCause(error) === 'QuoteExpiredError' ||
@@ -51,6 +55,20 @@ const convertBackendOrderError = ({ rawError, message }: SwapError): ReactNode |
     return (
       <Trans>
         This asset cannot become collateral for your position after the swap. Choose another asset.
+      </Trans>
+    );
+  }
+  if (/native token cannot be sold/i.test(message)) {
+    return (
+      <Trans>
+        Swapping from the native token is not available on this network. Choose another asset.
+      </Trans>
+    );
+  }
+  if (/native token cannot be bought|withdraw swap buys an ERC-20/i.test(message)) {
+    return (
+      <Trans>
+        Swapping to the native token is not available here. Choose its wrapped version instead.
       </Trans>
     );
   }
