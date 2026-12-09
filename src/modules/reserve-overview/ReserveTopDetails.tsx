@@ -18,6 +18,7 @@ import {
 } from '../../hooks/app-data-provider/useAppDataProvider';
 import { ReserveHeaderIconButton } from './ReserveHeaderIconButton';
 import { ORACLE_CARD_ID } from './ReserveOracleCard';
+import { usdPriceDecimals } from './ReserveOracleCard/oracleUtils';
 
 interface ReserveTopDetailsProps {
   underlyingAsset: string;
@@ -99,7 +100,13 @@ export const ReserveTopDetails = ({
 
       <PageHeaderStat label={<Trans>Oracle price</Trans>} loading={loading} gap="0.75rem">
         <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-          <FormattedNumber value={poolReserve?.priceInUSD} symbol="USD" variant="h2" />
+          <FormattedNumber
+            value={poolReserve?.priceInUSD}
+            symbol="USD"
+            visibleDecimals={usdPriceDecimals(poolReserve?.priceInUSD ?? 0)}
+            compact={false}
+            variant="h2"
+          />
           <ReserveHeaderIconButton
             tooltipText={oracle ? 'View oracle configuration' : 'View oracle contract'}
             size="1.25rem"
