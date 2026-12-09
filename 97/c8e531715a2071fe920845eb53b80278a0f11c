@@ -1,0 +1,24 @@
+src/ui-config/merklConfig.ts
+  s_e9fc10e0f06478::t_0f8617a387824e 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "97c8e531715a2071fe920845eb53b80278a0f11c",
+  "prompts": {},
+  "humans": {
+    "h_dd1a1ee57491bb": {
+      "author": "AGMASO <agmguindo@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_e9fc10e0f06478": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0775725-b81a-4679-8c7c-976788186e7a",
+        "model": "unknown"
+      },
+      "human_author": "AGMASO <agmguindo@gmail.com>"
+    }
+  }
+}
