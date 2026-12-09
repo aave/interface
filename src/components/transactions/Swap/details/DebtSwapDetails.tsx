@@ -22,9 +22,12 @@ export const DebtSwapDetails = ({
   params: ProtocolSwapParams;
   state: ProtocolSwapState;
 }) => {
-  const sourceAmountAfterSwap = valueToBigNumber(state.sourceReserve.variableBorrows).minus(
-    valueToBigNumber(state.buyAmountFormatted ?? '0')
-  );
+  // The bought amount can pass the debt by its interest buffer; the debt stops at zero.
+  const currentDebt = valueToBigNumber(state.sourceReserve.variableBorrows);
+  const repaidAmount = valueToBigNumber(state.buyAmountFormatted ?? '0');
+  const sourceAmountAfterSwap = repaidAmount.gt(currentDebt)
+    ? valueToBigNumber(0)
+    : currentDebt.minus(repaidAmount);
   const targetAmountAfterSwap = valueToBigNumber(state.destinationReserve.variableBorrows).plus(
     valueToBigNumber(state.sellAmountFormatted ?? '0')
   );
