@@ -1,0 +1,21 @@
+src/components/transactions/Swap/errors/shared/InsufficientBalanceGuard.tsx
+  s_ae3045cbc2fcc5::t_f2fb96c3b8e52e 11-20
+src/components/transactions/Swap/details/DebtSwapDetails.tsx
+  s_ae3045cbc2fcc5::t_14c8b820040e8a 25-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "830ec1c2af8e26235545f86ba87339dc18cbc007",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
