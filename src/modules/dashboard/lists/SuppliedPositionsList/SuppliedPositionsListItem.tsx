@@ -64,6 +64,8 @@ export const SuppliedPositionsListItem = ({
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const extraActionsOpen = Boolean(anchorEl);
+  const extraButtonId = `supplied-extra-button-${underlyingAsset}`;
+  const extraMenuId = `supplied-item-extra-menu-${underlyingAsset}`;
   const disableWithdraw = !isActive || isPaused;
   const disableSupply = !isActive || isFrozen || isPaused;
 
@@ -153,72 +155,85 @@ export const SuppliedPositionsListItem = ({
             <Trans>Supply</Trans>
           </Button>
         )}
-        <Button
-          id="supplied-extra-button"
-          sx={iconButtonSx}
-          size="small"
-          variant="tertiary"
-          onClick={(event) => setAnchorEl(event.currentTarget)}
-          aria-controls={extraActionsOpen ? 'supplied-item-extra-menu' : undefined}
-          aria-haspopup="true"
-          aria-expanded={extraActionsOpen ? 'true' : undefined}
-          data-cy="suppliedExtraActionsButton"
-        >
-          <DotsHorizontalIcon sx={{ fontSize: 20, color: 'fg-3' }} />
-        </Button>
-        <Menu
-          id="supplied-item-extra-menu"
-          anchorEl={anchorEl}
-          open={extraActionsOpen}
-          MenuListProps={{
-            'aria-labelledby': 'supplied-extra-button',
-            sx: { py: 0 },
-          }}
-          onClose={() => setAnchorEl(null)}
-          keepMounted={true}
-          PaperProps={{ sx: { minWidth: '120px', py: 0 } }}
-        >
-          <MenuItem
-            sx={{ gap: 2 }}
+        {!showLeverageButton ? (
+          <Button
+            size="small"
             disabled={disableWithdraw}
+            variant="tertiary"
             onClick={() => {
-              setAnchorEl(null);
               openWithdraw(underlyingAsset, currentMarket, reserve.name, 'dashboard');
             }}
-            data-cy="withdrawButton"
           >
-            <SvgIcon fontSize="small">
-              <ArrowCircleDownIcon />
-            </SvgIcon>
-            <ListItemText>
-              <Trans>Withdraw</Trans>
-            </ListItemText>
-          </MenuItem>
-          {showLeverageButton && (
-            <MenuItem
-              sx={{ gap: 2 }}
-              disabled={disableSwap}
-              onClick={() => {
-                setAnchorEl(null);
-                trackEvent(GENERAL.OPEN_MODAL, {
-                  modal: 'Leverage',
-                  market: currentMarket,
-                  assetName: reserve.name,
-                  asset: underlyingAsset,
-                });
-                openLeverage(underlyingAsset);
-              }}
-              data-cy="leverageButton"
+            <Trans>Withdraw</Trans>
+          </Button>
+        ) : (
+          <>
+            <Button
+              id={extraButtonId}
+              sx={iconButtonSx}
+              size="small"
+              variant="tertiary"
+              onClick={(event) => setAnchorEl(event.currentTarget)}
+              aria-controls={extraActionsOpen ? extraMenuId : undefined}
+              aria-haspopup="true"
+              aria-expanded={extraActionsOpen ? 'true' : undefined}
+              data-cy="suppliedExtraActionsButton"
             >
-              <SvgIcon fontSize="small">
-                <TrendingUpIcon />
-              </SvgIcon>
-              <ListItemText>
-                <Trans>Leverage</Trans>
-              </ListItemText>
-            </MenuItem>
-          )}
-        </Menu>
+              <DotsHorizontalIcon sx={{ fontSize: 20, color: 'fg-3' }} />
+            </Button>
+            <Menu
+              id={extraMenuId}
+              anchorEl={anchorEl}
+              open={extraActionsOpen}
+              MenuListProps={{
+                'aria-labelledby': extraButtonId,
+                sx: { py: 0 },
+              }}
+              onClose={() => setAnchorEl(null)}
+              keepMounted={true}
+              PaperProps={{ sx: { minWidth: '120px', py: 0 } }}
+            >
+              <MenuItem
+                sx={{ gap: 2 }}
+                disabled={disableWithdraw}
+                onClick={() => {
+                  setAnchorEl(null);
+                  openWithdraw(underlyingAsset, currentMarket, reserve.name, 'dashboard');
+                }}
+                data-cy="withdrawButton"
+              >
+                <SvgIcon fontSize="small">
+                  <ArrowCircleDownIcon />
+                </SvgIcon>
+                <ListItemText>
+                  <Trans>Withdraw</Trans>
+                </ListItemText>
+              </MenuItem>
+              <MenuItem
+                sx={{ gap: 2 }}
+                disabled={disableSwap}
+                onClick={() => {
+                  setAnchorEl(null);
+                  trackEvent(GENERAL.OPEN_MODAL, {
+                    modal: 'Leverage',
+                    market: currentMarket,
+                    assetName: reserve.name,
+                    asset: underlyingAsset,
+                  });
+                  openLeverage(underlyingAsset);
+                }}
+                data-cy="leverageButton"
+              >
+                <SvgIcon fontSize="small">
+                  <TrendingUpIcon />
+                </SvgIcon>
+                <ListItemText>
+                  <Trans>Leverage</Trans>
+                </ListItemText>
+              </MenuItem>
+            </Menu>
+          </>
+        )}
       </ListButtonsColumn>
     </ListItemWrapper>
   );
