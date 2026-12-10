@@ -18,6 +18,7 @@ const RESERVES_QUERY = gql`
         name
       }
       canSupply
+      canBorrow
       canUseAsCollateral
       settings {
         collateral
@@ -116,6 +117,7 @@ interface ReservesResponse {
     onChainId: string;
     spoke: { address: string; name: string };
     canSupply: boolean;
+    canBorrow: boolean;
     canUseAsCollateral: boolean;
     settings: { collateral: boolean; collateralFactor: Value };
     summary: {
@@ -142,10 +144,13 @@ interface SupplyApyHistoryResponse {
   supplyApyHistory: Array<{ date: string; avgRate: Value }>;
 }
 
-export interface V4ExposureAsset {
+export interface V4Asset {
   symbol: string;
   name: string;
   address: string;
+}
+
+export interface V4ExposureAsset extends V4Asset {
   /** This asset's part of what the hub's collateral assets hold, 0 to 1. */
   share: number;
 }
@@ -177,6 +182,8 @@ export interface V4SupplyReserve {
   suppliedUSD: number;
   /** The assets that can back debt on the reserve's hub, the most supplied first. */
   exposure: V4ExposureAsset[];
+  /** The assets that can be borrowed on the reserve's spoke. */
+  borrowable: V4Asset[];
 }
 
 /**
@@ -215,9 +222,27 @@ const toHubExposures = (reserves: ReserveResponse[]) => {
   return exposures;
 };
 
-/** Every reserve, each with its hub's collateral assets. */
+/** What each spoke lends, by the spoke's address. */
+const toSpokeBorrowables = (reserves: ReserveResponse[]) => {
+  const assetsBySpoke = new Map<string, Map<string, V4Asset>>();
+  for (const { spoke, canBorrow, asset } of reserves) {
+    if (!canBorrow) continue;
+    const key = spoke.address.toLowerCase();
+    const assets = assetsBySpoke.get(key) ?? new Map<string, V4Asset>();
+    assets.set(asset.underlying.address.toLowerCase(), {
+      symbol: asset.underlying.info.symbol,
+      name: asset.underlying.info.name,
+      address: asset.underlying.address,
+    });
+    assetsBySpoke.set(key, assets);
+  }
+  return assetsBySpoke;
+};
+
+/** Every reserve, each with its hub's collateral assets and what its spoke lends. */
 const toReserves = ({ reserves }: ReservesResponse): V4SupplyReserve[] => {
   const exposures = toHubExposures(reserves);
+  const borrowables = toSpokeBorrowables(reserves);
   const now = Date.now();
 
   return reserves.map(
@@ -238,6 +263,7 @@ const toReserves = ({ reserves }: ReservesResponse): V4SupplyReserve[] => {
       hasIncentives: summary.rewards.some((reward) => isActiveSupplyReward(reward, now)),
       suppliedUSD: Number(summary.supplied.exchange.value),
       exposure: exposures.get(asset.hub.id) ?? [],
+      borrowable: Array.from(borrowables.get(spoke.address.toLowerCase())?.values() ?? []),
     })
   );
 };
@@ -380,4 +406,60 @@ export const useV4UserSupplies = (
     enabled: chainId !== undefined && !!spokeAddress && !!user,
     staleTime: 60_000,
     select: toUserSupplies,
+  });
+
+const USER_POSITIONS_QUERY = gql`
+  query V4UserPositions($request: UserPositionsRequest!) {
+    userPositions(request: $request) {
+      spoke {
+        address
+      }
+      healthFactor {
+        current
+      }
+      netBalance {
+        current {
+          value
+        }
+      }
+    }
+  }
+`;
+
+interface UserPositionsResponse {
+  userPositions: Array<{
+    spoke: { address: string };
+    healthFactor: { current: string | null };
+    netBalance: { current: Value };
+  }>;
+}
+
+export interface V4UserPosition {
+  spokeAddress: string;
+  /** Missing while the position owes nothing. */
+  healthFactor?: string;
+  netBalanceUSD: number;
+}
+
+const toUserPositions = ({ userPositions }: UserPositionsResponse): V4UserPosition[] =>
+  userPositions.map(({ spoke, healthFactor, netBalance }) => ({
+    spokeAddress: spoke.address,
+    healthFactor: healthFactor.current ?? undefined,
+    netBalanceUSD: Number(netBalance.current.value),
+  }));
+
+/** The positions `user` holds on the V4 spokes of `chainId`, one per spoke. */
+export const useV4UserPositions = (chainId: number | undefined, user: string | undefined) =>
+  useQuery({
+    queryKey: ['v4', 'userPositions', chainId, user?.toLowerCase()],
+    queryFn: ({ signal }) =>
+      request<UserPositionsResponse>({
+        url: V4_API_URL,
+        document: USER_POSITIONS_QUERY,
+        variables: { request: { user, filter: { chainIds: [chainId] } } },
+        signal,
+      }),
+    enabled: chainId !== undefined && !!user,
+    staleTime: 60_000,
+    select: toUserPositions,
   });

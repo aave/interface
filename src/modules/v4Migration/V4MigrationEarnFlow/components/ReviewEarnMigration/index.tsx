@@ -7,6 +7,7 @@ import { CuratorNames } from 'src/components/CuratorBy';
 import { DynamicCard } from 'src/components/DynamicCard';
 import { DescriptionItem } from 'src/components/DynamicCard/DescriptionItem';
 import { EmptyStatePaper } from 'src/components/EmptyStatePaper';
+import { HealthFactorNumber } from 'src/components/HealthFactorNumber';
 import { CheckIcon } from 'src/components/icons/CheckIcon';
 import { CloseIcon } from 'src/components/icons/CloseIcon';
 import { getAaveProEarnUrl, getAaveProPositionUrl } from 'src/components/MarketSwitcher';
@@ -23,11 +24,12 @@ import {
   useMigrationEarnPreview,
 } from '../../../hooks/useMigrationApi';
 import { useSignsWithOwnKey } from '../../../hooks/useSignsWithOwnKey';
-import { useV4UserSupplies } from '../../../hooks/useV4Reserves';
+import { useV4UserPositions, useV4UserSupplies } from '../../../hooks/useV4Reserves';
 import {
   collateralExposureRow,
   HUB_PICKER,
   hubTitle,
+  MARKET_PICKER,
   marketTitle,
   MIGRATE_AMOUNT,
   MIGRATE_FLOW,
@@ -42,11 +44,15 @@ import {
   getMigrationMarketData,
   getMigrationMarketTitle,
 } from '../../../V4MigrationPage/utils/markets';
-import { getAssetIconSymbol, getHubDisplayName } from '../../../V4MigrationPage/utils/positions';
+import {
+  getAssetIconSymbol,
+  getHubDisplayName,
+  getMarketDisplayName,
+} from '../../../V4MigrationPage/utils/positions';
 import { V4MigrationPreview, V4MigrationPreviewRow } from '../../../V4MigrationPreview';
 import { PositionName } from '../../../V4MigrationPreview/components/PositionName';
 import { V3CollateralExposure } from '../../../V4MigrationPreview/components/V3CollateralExposure';
-import { EarnHub } from '../../utils/hubs';
+import { EarnHub, EarnMarket } from '../../utils/hubs';
 import { EarnMigrationStatus } from '../EarnMigrationStatus';
 
 type Supply = MigrationOpportunity['supplies'][number];
@@ -120,7 +126,15 @@ const previewRows = ({
       id: 'market',
       ...PREVIEW_ROWS.market,
       v3: marketTitle(getMigrationMarketTitle(opportunity.market)),
-      v4: <PositionName hubName={hub.name} onClick={onChangeHub} />,
+      // As collateral the supply joins a market's position, so the market is what is named and
+      // what is changed.
+      v4: (
+        <PositionName
+          hubName={hub.name}
+          marketName={useAsCollateral ? hub.spokeName : undefined}
+          onClick={onChangeHub}
+        />
+      ),
     },
     {
       id: 'curator',
@@ -232,7 +246,7 @@ interface PreviewProps {
   useAsCollateral: boolean;
   /** The switch that sets `useAsCollateral`, shown on the V4 side of its row. */
   collateralSwitch: ReactNode;
-  /** Opens the list of hubs. Missing when there is no other hub to move to. */
+  /** Opens the list of hubs, or of markets as collateral. Missing when there is no other one. */
   onChangeHub?: () => void;
 }
 
@@ -337,6 +351,8 @@ interface ReviewEarnMigrationProps {
   hub: EarnHub;
   /** Every hub the position's asset is listed on, the picked one included. */
   hubs: EarnHub[];
+  /** Every market that takes the position's asset as collateral. */
+  markets: EarnMarket[];
   onChangeHub: (hub: EarnHub) => void;
 }
 
@@ -347,6 +363,7 @@ export const ReviewEarnMigration = ({
   supply,
   hub,
   hubs,
+  markets,
   onChangeHub,
 }: ReviewEarnMigrationProps) => {
   const { currency } = supply;
@@ -360,13 +377,15 @@ export const ReviewEarnMigration = ({
   // where this supply lands, the supply becomes collateral whatever is chosen here, so the switch
   // shows that and cannot be turned off.
   const v4Supplies = useV4UserSupplies(opportunity.market.chain.chainId, hub.id, user);
-  const landingReserveId = hub.reserve?.id;
+  const v4Positions = useV4UserPositions(opportunity.market.chain.chainId, user);
+  const landingReserveId = (markets.find((market) => market.id === hub.id) ?? hub).reserve?.id;
   const alreadyCollateral =
     !!landingReserveId &&
     !!v4Supplies.data?.some((held) => held.isCollateral && held.reserveId === landingReserveId);
-  // The choice is kept across hubs, and only applies on one that takes the asset as collateral.
+  // Collateral is chosen with its market, and only applies on one that takes the asset as such.
   const useAsCollateral = (wantsCollateral || alreadyCollateral) && hub.canUseAsCollateral;
   const [hubPickerOpen, setHubPickerOpen] = useState(false);
+  const [marketPickerOpen, setMarketPickerOpen] = useState(false);
   // Permits authorise the move, and a contract wallet cannot sign them.
   const contractWallet = useSignsWithOwnKey(user, opportunity.market.chain.chainId).data === false;
 
@@ -389,10 +408,10 @@ export const ReviewEarnMigration = ({
       <EarnMigrationStatus
         status={run.status}
         chainId={opportunity.market.chain.chainId}
-        // An earn position is managed on its hub's earn page. Without the V4 API's hub, fall back
-        // to the wallet's position on the spoke.
+        // An earn position is managed on its hub's earn page. As collateral, or without the V4
+        // API's hub, it is the wallet's position on the spoke.
         positionUrl={
-          hub.reserve
+          hub.reserve && !useAsCollateral
             ? getAaveProEarnUrl(
                 opportunity.market.chain.chainId,
                 hub.reserve.hubId,
@@ -422,6 +441,52 @@ export const ReviewEarnMigration = ({
     hub: item,
   }));
   const openHubPicker = hubs.length > 1 && !signing ? () => setHubPickerOpen(true) : undefined;
+
+  const marketOptions = markets.map((item) => {
+    const position = v4Positions.data?.find(
+      (held) => held.spokeAddress.toLowerCase() === item.id.toLowerCase() && held.netBalanceUSD > 0
+    );
+    const hubName = getHubDisplayName(item.name);
+    const marketName = getMarketDisplayName(item.spokeName);
+    const collateralFactor = MARKET_PICKER.collateralFactor(item.reserve.collateralFactor);
+    const borrowable = (
+      <AssetGroup symbols={item.reserve.borrowable.map(getAssetIconSymbol)} size={20} max={4} />
+    );
+
+    return {
+      id: item.id,
+      kind: 'market' as const,
+      name: marketTitle(marketName),
+      subtitle: position?.healthFactor
+        ? [
+            hubName,
+            <HealthFactorNumber key="hf" value={position.healthFactor} variant="h5" withHeart />,
+            collateralFactor,
+            borrowable,
+          ]
+        : [
+            hubName,
+            collateralFactor,
+            <>
+              {MARKET_PICKER.borrowable}
+              {borrowable}
+            </>,
+          ],
+      apy: item.apy,
+      balanceUSD: position?.netBalanceUSD,
+      disabled: item.unavailable,
+      market: item,
+    };
+  });
+  const availableMarkets = marketOptions.filter((option) => !option.disabled);
+  // With a single market, and the position already headed there, there is nothing to choose.
+  const marketIsGiven = markets.length === 1 && markets[0].id === hub.id;
+  const openMarketPicker = !marketIsGiven && !signing ? () => setMarketPickerOpen(true) : undefined;
+  const toggleCollateral = (checked: boolean) => {
+    if (!checked) setWantsCollateral(false);
+    else if (openMarketPicker) openMarketPicker();
+    else setWantsCollateral(true);
+  };
   const collateralSwitch = (
     <Tooltip
       title={
@@ -433,8 +498,8 @@ export const ReviewEarnMigration = ({
       <Box component="span" sx={{ display: 'inline-flex' }}>
         <Switch
           checked={useAsCollateral || alreadyCollateral}
-          onChange={(_, checked) => setWantsCollateral(checked)}
-          disabled={alreadyCollateral || !hub.canUseAsCollateral || signing}
+          onChange={(_, checked) => toggleCollateral(checked)}
+          disabled={alreadyCollateral || availableMarkets.length === 0 || signing}
           inputProps={{ 'aria-label': MIGRATE_AMOUNT.useAsCollateral.ariaLabel() }}
           sx={DISABLED_SWITCH_SX}
         />
@@ -458,6 +523,33 @@ export const ReviewEarnMigration = ({
         onSelect={(option) => {
           setHubPickerOpen(false);
           if (option.id !== hub.id) onChangeHub(option.hub);
+        }}
+      />
+      <SelectTargetModal
+        open={marketPickerOpen}
+        setOpen={setMarketPickerOpen}
+        title={MARKET_PICKER.title}
+        groups={[
+          {
+            label: MARKET_PICKER.existingPositions,
+            tooltip: MARKET_PICKER.existingPositionsTooltip(currency.symbol),
+            options: availableMarkets.filter((option) => option.balanceUSD !== undefined),
+          },
+          {
+            label: MARKET_PICKER.opportunities,
+            tooltip: MARKET_PICKER.opportunitiesTooltip(currency.symbol),
+            options: availableMarkets.filter((option) => option.balanceUSD === undefined),
+          },
+          {
+            label: MARKET_PICKER.unavailableMarkets,
+            tooltip: MARKET_PICKER.unavailableMarketsTooltip,
+            options: marketOptions.filter((option) => option.disabled),
+          },
+        ]}
+        onSelect={(option) => {
+          setMarketPickerOpen(false);
+          setWantsCollateral(true);
+          if (option.id !== hub.id) onChangeHub(option.market);
         }}
       />
       <DynamicCard>
@@ -492,7 +584,7 @@ export const ReviewEarnMigration = ({
           hub={hub}
           useAsCollateral={useAsCollateral}
           collateralSwitch={collateralSwitch}
-          onChangeHub={openHubPicker}
+          onChangeHub={useAsCollateral ? openMarketPicker : openHubPicker}
           user={user}
           supply={supply}
           amount={previewAmount}
@@ -505,7 +597,7 @@ export const ReviewEarnMigration = ({
           hub={hub}
           useAsCollateral={useAsCollateral}
           collateralSwitch={collateralSwitch}
-          onChangeHub={openHubPicker}
+          onChangeHub={useAsCollateral ? openMarketPicker : openHubPicker}
         />
       )}
 

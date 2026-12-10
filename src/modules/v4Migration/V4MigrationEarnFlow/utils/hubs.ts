@@ -7,6 +7,8 @@ export interface EarnHub {
   id: string;
   /** The hub's name; the spoke's when the V4 API could not tell which hub it belongs to. */
   name: string;
+  /** The spoke's own name, which is its market's. */
+  spokeName: string;
   apy: number;
   bestApy: boolean;
   unavailable: boolean;
@@ -45,6 +47,7 @@ export const toEarnHubs = (
     hubs.set(key, {
       id: target.spoke.address,
       name: reserve?.hubName ?? target.spoke.name,
+      spokeName: target.spoke.name,
       apy: Number(target.apy?.value ?? 0),
       bestApy,
       unavailable: !target.eligible,
@@ -60,4 +63,41 @@ export const toEarnHubs = (
   }
 
   return Array.from(hubs.values()).sort((a, b) => b.apy - a.apy);
+};
+
+/** A market the position can move to as collateral, with the reserve it lands in there. */
+export type EarnMarket = EarnHub & { reserve: V4SupplyReserve };
+
+/**
+ * The V4 markets that take an earn position's asset as collateral, highest APY first. Unlike
+ * `toEarnHubs` this lists every spoke: as collateral the position joins the wallet's position on
+ * one market, so two markets of the same hub are different places to be.
+ */
+export const toEarnMarkets = (
+  opportunity: MigrationOpportunity,
+  reserves?: V4SupplyReserve[]
+): EarnMarket[] => {
+  const collateralReserves = reserves?.filter((reserve) => reserve.canUseAsCollateral);
+
+  return opportunity.targets
+    .filter(listsPosition)
+    .flatMap((target) => {
+      // The lowest reserve that takes the asset as collateral, as the migration API picks it.
+      const reserve = findV4Reserve(collateralReserves, target.spoke.address);
+      if (!reserve) return [];
+
+      return [
+        {
+          id: target.spoke.address,
+          name: reserve.hubName,
+          spokeName: target.spoke.name,
+          apy: Number(target.apy?.value ?? 0),
+          bestApy: false,
+          unavailable: !target.eligible,
+          canUseAsCollateral: true,
+          reserve,
+        },
+      ];
+    })
+    .sort((a, b) => b.apy - a.apy);
 };

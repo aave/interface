@@ -18,7 +18,7 @@ import { findEarnOpportunity, parsePositionId } from '../V4MigrationPage/utils/o
 import { V4MigrationPositionSummary } from '../V4MigrationPositionSummary';
 import { ReviewEarnMigration } from './components/ReviewEarnMigration';
 import { SelectEarnHub } from './components/SelectEarnHub';
-import { toEarnHubs } from './utils/hubs';
+import { toEarnHubs, toEarnMarkets } from './utils/hubs';
 
 const queryParam = (value: string | string[] | undefined) =>
   typeof value === 'string' ? value : undefined;
@@ -108,6 +108,11 @@ const EarnFlowSteps = ({
     [opportunity, reserves.isLoading, reserves.data]
   );
 
+  const markets = useMemo(
+    () => (opportunity && !reserves.isLoading ? toEarnMarkets(opportunity, reserves.data) : []),
+    [opportunity, reserves.isLoading, reserves.data]
+  );
+
   if (error) {
     return (
       <EmptyStatePaper
@@ -119,10 +124,11 @@ const EarnFlowSteps = ({
 
   if (!loading && !opportunity) return <PositionNotFound />;
 
-  // A hub that is not in the list, or that cannot take the position, falls back to the list.
-  const hub = hubId
-    ? hubs?.find((item) => item.id.toLowerCase() === hubId.toLowerCase() && !item.unavailable)
-    : undefined;
+  // A spoke that is in neither list, or that cannot take the position, falls back to the hubs. A
+  // hub is listed through one of its spokes only, so a market picked as collateral may not be one.
+  const picked = (item: { id: string; unavailable: boolean }) =>
+    item.id.toLowerCase() === hubId?.toLowerCase() && !item.unavailable;
+  const hub = hubId ? hubs?.find(picked) ?? markets.find(picked) : undefined;
 
   if (opportunity && supply && hub && hubs) {
     return (
@@ -132,6 +138,7 @@ const EarnFlowSteps = ({
         supply={supply}
         hub={hub}
         hubs={hubs}
+        markets={markets}
         // Replaced, so that going back still leads to the list of hubs.
         onChangeHub={(picked) => router.replace(ROUTES.migrationEarnV4(positionId, picked.id))}
       />
