@@ -1,0 +1,27 @@
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_36fe408f2b1273::t_5de7a4b086361b 10,27,32,47-51,55,129-137,249,354-355,366,380-381,385,388,411-412,414,444-489,501-502,528-554,587,600
+src/modules/v4Migration/hooks/useV4Reserves.ts
+  s_36fe408f2b1273::t_5de7a4b086361b 21,120,147,151-153,185-186,225-242,245,266,410-464
+  s_36fe408f2b1273::t_fff4fc22f48521 465
+src/modules/v4Migration/V4MigrationEarnFlow/utils/hubs.ts
+  s_36fe408f2b1273::t_5de7a4b086361b 10-11,50,67-102
+  s_36fe408f2b1273::t_263253278bc39d 103
+src/modules/v4Migration/V4MigrationEarnFlow/index.tsx
+  s_36fe408f2b1273::t_5de7a4b086361b 21,111-115,127-131,141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f6c926766e4ac2581ac68fa95fe2ba93a3207d08",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
