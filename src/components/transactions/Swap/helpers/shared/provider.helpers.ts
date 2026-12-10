@@ -8,8 +8,7 @@ import { SwapProvider, SwapType } from '../../types';
 /**
  * Returns whether CoW Protocol can handle the given pair/swapType on the chain.
  * Checks chain support and a per-flow unsupported assets list.
- * The backend runs every collateral swap on the flash-loan adapter, so the flow never changes
- * which list applies.
+ * A collateral swap takes its own list on either route, since the backend picks the route.
  */
 export const isSwapSupportedByCowProtocol = (
   chainId: number,

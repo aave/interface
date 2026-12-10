@@ -134,12 +134,11 @@ export const healthFactorSensibleSwapFlowSelector = ({
     }
   })();
 
-  // The backend runs every CoW collateral swap on the flash-loan adapter too.
+  // A collateral swap takes the flash-loan adapter only when the sale alone drops the HF under 1.05.
   const forceFlashloanFlow =
     state.provider === SwapProvider.COW_PROTOCOL &&
     (state.swapType === SwapType.RepayWithCollateral ||
       state.swapType === SwapType.DebtSwap ||
-      state.swapType === SwapType.CollateralSwap ||
       state.swapType === SwapType.Leverage);
   const useFlashloan =
     forceFlashloanFlow ||
