@@ -1,0 +1,40 @@
+src/locales/es/messages.js
+  s_ae3045cbc2fcc5::t_8be133149b825e 1
+src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+  s_ae3045cbc2fcc5::t_e71b1536f36ff2 27,29,32,34-35,38-39
+  s_ae3045cbc2fcc5::t_46caebb0e4d9bf 2
+  s_ae3045cbc2fcc5::t_3fa629fb2fcde7 11-12
+src/components/transactions/Swap/shared/SwapClosedTooltip.tsx
+  s_ae3045cbc2fcc5::t_01ced88fc83300 26-27,29
+  s_ae3045cbc2fcc5::t_80ceaa62389250 28
+src/locales/el/messages.js
+  s_ae3045cbc2fcc5::t_8be133149b825e 1
+src/components/transactions/Swap/hooks/useSwapEligibility.ts
+  s_ae3045cbc2fcc5::t_b66cbac2e1e02a 141-142
+  s_ae3045cbc2fcc5::t_f4da55e76b8093 64
+  s_ae3045cbc2fcc5::t_32195281899a47 63
+  s_ae3045cbc2fcc5::t_aa324a0b384f2f 143
+src/locales/en/messages.js
+  s_ae3045cbc2fcc5::t_8be133149b825e 1
+src/locales/en/messages.po
+  s_ae3045cbc2fcc5::t_8be133149b825e 3466-3468
+  s_ae3045cbc2fcc5::t_ee092a0aafa038 3469
+src/locales/fr/messages.js
+  s_ae3045cbc2fcc5::t_8be133149b825e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "581371cec25b9733d78afaa80a39449d82fcc3bf",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

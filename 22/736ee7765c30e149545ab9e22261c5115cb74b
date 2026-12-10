@@ -1,0 +1,22 @@
+package.json
+  s_ae3045cbc2fcc5::t_5913e6f9ca1aaa 62
+  s_ae3045cbc2fcc5::t_92b921c68dbbcf 64
+pnpm-lock.yaml
+  s_ae3045cbc2fcc5::t_8a6dab0fe83697 43-44,49-50,391-392,430-431,436-437,448-449,467-468,10291,10293-10295,10338,10340,10350,10352,10377,10379-10381,10396
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "22736ee7765c30e149545ab9e22261c5115cb74b",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
