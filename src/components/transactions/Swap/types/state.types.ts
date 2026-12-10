@@ -158,6 +158,8 @@ export type TokensSwapState = {
   isHFLow: boolean;
   /** Predicted health factor after swap, if computable. */
   hfAfterSwap: number;
+  /** A backend quote's health factor preview hasn't arrived yet. */
+  hfPreviewLoading: boolean;
   /** Gas limit hint computed from estimation or provider. */
   gasLimit: string;
   /** Whether the flow requires using flashloan (protocol flows/HF). */
@@ -300,6 +302,7 @@ export const swapDefaultState: SwapState = {
   isLiquidatable: false,
   isHFLow: false,
   hfAfterSwap: 0,
+  hfPreviewLoading: false,
   safeSlippage: 0.005,
   swapRate: undefined,
 

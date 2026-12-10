@@ -35,7 +35,12 @@ export const BaseSwapActions = ({
   setState: Dispatch<Partial<SwapState>>;
   trackingHandlers: TrackAnalyticsHandlers;
 }) => {
-  if (state.ratesLoading || state.actionsLoading || !state.isSwapFlowSelected) {
+  if (
+    state.ratesLoading ||
+    state.actionsLoading ||
+    state.hfPreviewLoading ||
+    !state.isSwapFlowSelected
+  ) {
     return React.createElement(ActionsLoading, { state });
   }
 

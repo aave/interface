@@ -9,7 +9,7 @@ import {
   DetailsNumberLineWithSub,
   TxModalDetails,
 } from '../../FlowCommons/TxModalDetails';
-import { ProtocolSwapParams, ProtocolSwapState, SwapProvider } from '../types';
+import { isBackendRates, ProtocolSwapParams, ProtocolSwapState, SwapProvider } from '../types';
 import { CowCostsDetails } from './CowCostsDetails';
 import { ParaswapCostsDetails } from './ParaswapCostsDetails';
 
@@ -47,15 +47,18 @@ export const RepayWithCollateralDetails = ({
     return null;
   }
 
-  const { hfAfterSwap } = calculateHFAfterRepay({
-    amountToReceiveAfterSwap: state.buyAmountFormatted,
-    amountToSwap: state.sellAmountFormatted ?? '0',
-    fromAssetData: state.destinationReserve.reserve, // used as collateral
-    user,
-    toAssetData: state.sourceReserve.reserve,
-    repayWithUserReserve: state.destinationReserve,
-    debt: currentDebt,
-  });
+  // A backend quote's HF is the backend's preview; ParaSwap's is computed here.
+  const hfAfterSwap = isBackendRates(state.swapRate)
+    ? state.hfAfterSwap.toString()
+    : calculateHFAfterRepay({
+        amountToReceiveAfterSwap: state.buyAmountFormatted,
+        amountToSwap: state.sellAmountFormatted ?? '0',
+        fromAssetData: state.destinationReserve.reserve, // used as collateral
+        user,
+        toAssetData: state.sourceReserve.reserve,
+        repayWithUserReserve: state.destinationReserve,
+        debt: currentDebt,
+      }).hfAfterSwap.toString(10);
 
   const displayAmountAfterRepayInUsd = debtAmountAfterRepay.multipliedBy(
     state.sourceReserve.reserve.priceInUSD
@@ -75,7 +78,8 @@ export const RepayWithCollateralDetails = ({
       <DetailsHFLine
         visibleHfChange={!!state.sellAmountFormatted}
         healthFactor={user?.healthFactor}
-        futureHealthFactor={hfAfterSwap.toString(10)}
+        futureHealthFactor={hfAfterSwap}
+        loading={state.hfPreviewLoading}
       />
       <DetailsNumberLineWithSub
         description={<Trans>Borrow balance after repay</Trans>}

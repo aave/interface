@@ -160,6 +160,11 @@ export const queryKeysFactory = {
     side,
     'swapQuote',
   ],
+  swapHealthFactorPreview: (user: string, inputs: unknown[]) => [
+    ...queryKeysFactory.user(user),
+    ...inputs,
+    'swapHealthFactorPreview',
+  ],
   gasPrices: (chainId: number) => [chainId, 'gasPrices'],
   poolReservesIncentiveDataHumanized: (marketData: MarketDataType) => [
     ...queryKeysFactory.pool,

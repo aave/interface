@@ -150,7 +150,7 @@ export const LeverageDetails = ({
           healthFactor={user.healthFactor}
           futureHealthFactor={state.hfAfterSwap?.toString() ?? user.healthFactor}
           visibleHfChange={!!state.buyAmountFormatted}
-          loading={state.ratesLoading}
+          loading={state.ratesLoading || state.hfPreviewLoading}
         />
       )}
 

@@ -6,7 +6,7 @@ import { calculateHFAfterWithdraw } from 'src/utils/hfUtils';
 import { useShallow } from 'zustand/shallow';
 
 import { DetailsHFLine, DetailsNumberLine, TxModalDetails } from '../../FlowCommons/TxModalDetails';
-import { ProtocolSwapParams, ProtocolSwapState, SwapProvider } from '../types';
+import { isBackendRates, ProtocolSwapParams, ProtocolSwapState, SwapProvider } from '../types';
 import { CowCostsDetails } from './CowCostsDetails';
 import { SwapModalTxDetails } from './SwapDetails';
 
@@ -34,12 +34,15 @@ export const WithdrawAndSwapDetails = ({
     !state.sellAmountUSD
   )
     return null;
-  const healthFactorAfterWithdraw = calculateHFAfterWithdraw({
-    user,
-    userReserve: state.sourceReserve,
-    poolReserve,
-    withdrawAmount,
-  });
+  // A backend quote's HF is the backend's preview; ParaSwap's is computed here.
+  const healthFactorAfterWithdraw = isBackendRates(state.swapRate)
+    ? state.hfAfterSwap.toString()
+    : calculateHFAfterWithdraw({
+        user,
+        userReserve: state.sourceReserve,
+        poolReserve,
+        withdrawAmount,
+      }).toString(10);
 
   return (
     <TxModalDetails gasLimit={state.gasLimit} showGasStation={state.showGasStation}>
@@ -64,7 +67,8 @@ export const WithdrawAndSwapDetails = ({
       <DetailsHFLine
         visibleHfChange={!!state.inputAmount}
         healthFactor={user ? user.healthFactor : '-1'}
-        futureHealthFactor={healthFactorAfterWithdraw.toString(10)}
+        futureHealthFactor={healthFactorAfterWithdraw}
+        loading={state.hfPreviewLoading}
       />
       {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
     </TxModalDetails>
