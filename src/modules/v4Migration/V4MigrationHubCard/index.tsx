@@ -8,9 +8,9 @@ import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
 import { Curator } from 'src/components/CuratorBy';
 import { HealthFactorNumber } from 'src/components/HealthFactorNumber';
 import { HubMarketIcon } from 'src/components/HubMarketIcon';
-import { IncentivesIcon } from 'src/components/icons/IncentivesIcon';
 import { OpportunityCard } from 'src/components/OpportunityCard';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { RewardsBreakdown } from 'src/components/RewardsBreakdownCard';
 import { StatRow } from 'src/components/StatRow';
 import { dottedUnderlineSx, figVars } from 'src/utils/figmaColors';
 
@@ -22,6 +22,7 @@ import {
   getHubDisplayName,
   getMarketDisplayName,
 } from '../V4MigrationPage/utils/positions';
+import { V4MigrationRewards } from '../V4MigrationRewards';
 
 const MAX_BACKING_COLLATERAL = 4;
 
@@ -33,7 +34,8 @@ interface CommonProps {
   apyTooltip?: ReactNode;
   apyAverage?: number;
   apyHistory?: SparklineDatum[];
-  hasIncentives?: boolean;
+  /** Given when reward campaigns add to the rate: the card marks it and breaks it down on hover. */
+  rewards?: RewardsBreakdown;
   bestApy?: boolean;
   unavailable?: boolean;
   loading?: boolean;
@@ -75,7 +77,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
     apyTooltip,
     apyAverage,
     apyHistory,
-    hasIncentives = false,
+    rewards,
     bestApy = false,
     unavailable = false,
     loading,
@@ -153,7 +155,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
           ) : (
             apyText
           )}
-          {hasIncentives && <IncentivesIcon />}
+          {rewards && <V4MigrationRewards {...rewards} />}
         </>
       }
       apyAverage={

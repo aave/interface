@@ -41,6 +41,7 @@ import {
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
 import { change, pct } from '../../../utils/previewCells';
+import { toRewardsBreakdown } from '../../../utils/rewards';
 import { V4MigrationExposure } from '../../../V4MigrationExposure';
 import {
   getMigrationMarketData,
@@ -54,6 +55,7 @@ import {
 import { V4MigrationPreview, V4MigrationPreviewRow } from '../../../V4MigrationPreview';
 import { PositionName } from '../../../V4MigrationPreview/components/PositionName';
 import { V3CollateralExposure } from '../../../V4MigrationPreview/components/V3CollateralExposure';
+import { V4MigrationRewards } from '../../../V4MigrationRewards';
 import { EarnHub, EarnMarket } from '../../utils/hubs';
 import { EarnMigrationStatus } from '../EarnMigrationStatus';
 
@@ -439,6 +441,8 @@ export const ReviewEarnMigration = ({
     );
   }
 
+  const rewards = hub.reserve && toRewardsBreakdown(hub.reserve);
+
   const hubOptions = hubs.map((item) => ({
     id: item.id,
     kind: 'hub' as const,
@@ -580,7 +584,16 @@ export const ReviewEarnMigration = ({
           <DescriptionItem
             label={MIGRATE_AMOUNT.earnApy.label}
             labelTooltip={MIGRATE_AMOUNT.earnApy.tooltip}
-            value={pct(hub.apy)}
+            value={
+              rewards ? (
+                <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
+                  {pct(hub.apy)}
+                  <V4MigrationRewards {...rewards} />
+                </Box>
+              ) : (
+                pct(hub.apy)
+              )
+            }
           />
         </DynamicCard.Inner>
       </DynamicCard>

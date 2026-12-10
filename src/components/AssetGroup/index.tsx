@@ -1,11 +1,7 @@
 import { Box, Tooltip } from '@mui/material';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ReactNode, useId } from 'react';
-import {
-  ASSET_BREAKDOWN_OFFSET,
-  ASSET_BREAKDOWN_POPPER_SX,
-} from 'src/components/AssetBreakdownCard';
-import { CARD_CLASS, PopperComponent } from 'src/components/ContentWithTooltip';
+import { HoverCard } from 'src/components/HoverCard';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { motion as motionTokens } from 'src/utils/motion';
 
@@ -150,23 +146,7 @@ export const AssetGroup = ({
   );
 
   if (card !== undefined) {
-    return (
-      <Tooltip
-        title={card ?? ''}
-        placement="bottom-start"
-        enterTouchDelay={0}
-        PopperComponent={PopperComponent}
-        componentsProps={{
-          popper: {
-            className: CARD_CLASS,
-            sx: ASSET_BREAKDOWN_POPPER_SX,
-            modifiers: [{ name: 'offset', options: { offset: ASSET_BREAKDOWN_OFFSET } }],
-          },
-        }}
-      >
-        {group}
-      </Tooltip>
-    );
+    return <HoverCard card={card}>{group}</HoverCard>;
   }
 
   return names ? (

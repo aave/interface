@@ -39,15 +39,47 @@ const RESERVES_QUERY = gql`
         trailingSupplyApy(window: LAST_WEEK, includeRewards: true) {
           value
         }
+        underlyingApy {
+          value
+        }
         rewards {
           __typename
           ... on MerklSupplyReward {
+            id
             startDate
             endDate
+            extraApy {
+              value
+            }
+            payoutToken {
+              address
+              info {
+                symbol
+                name
+              }
+            }
+            criteria {
+              ... on MerklGenericCriteria {
+                id
+                text
+              }
+            }
           }
           ... on SupplyPointsReward {
+            id
             startDate
             endDate
+            name
+            multiplier
+            program {
+              iconUrl
+            }
+            criteria {
+              ... on PointsGenericCriteria {
+                id
+                text
+              }
+            }
           }
         }
       }
@@ -95,11 +127,18 @@ interface Value {
   value: string;
 }
 
-/** The dates are only asked for on the supply side, the one an earn position is paid on. */
+/** The details are only asked for on the supply side, the one an earn position is paid on. */
 interface RewardResponse {
   __typename: string;
+  id?: string;
   startDate?: string;
   endDate?: string | null;
+  extraApy?: Value;
+  payoutToken?: { address: string; info: { symbol: string; name: string } };
+  name?: string | null;
+  multiplier?: number | string;
+  program?: { iconUrl: string | null } | null;
+  criteria?: Array<{ id?: string; text?: string }> | null;
 }
 
 const SUPPLY_REWARDS = ['MerklSupplyReward', 'SupplyPointsReward'];
@@ -109,6 +148,44 @@ const isActiveSupplyReward = ({ __typename, startDate, endDate }: RewardResponse
   SUPPLY_REWARDS.includes(__typename) &&
   (!startDate || Date.parse(startDate) <= now) &&
   (!endDate || Date.parse(endDate) >= now);
+
+/** A campaign paying the suppliers of a reserve right now. */
+export interface V4SupplyReward {
+  id: string;
+  /** What the campaign pays in, when it pays a rate. A points campaign has none. */
+  token?: V4Asset;
+  /** The campaign's own name, for one that pays points. */
+  name: string;
+  /** A points campaign's own image. */
+  iconUrl?: string;
+  /** What it adds to the supply APY; 0.05 is 5%. Missing for a points campaign. */
+  apy?: number;
+  /** Missing for a campaign with no end. */
+  endDate?: Date;
+  /** What a wallet has to do to be paid. */
+  criteria: string[];
+}
+
+const toSupplyReward = (reward: RewardResponse, index: number): V4SupplyReward => {
+  const token = reward.payoutToken && {
+    symbol: reward.payoutToken.info.symbol,
+    name: reward.payoutToken.info.name,
+    address: reward.payoutToken.address,
+  };
+  const points = `${Number(reward.multiplier ?? 0).toFixed(0)}X ${
+    reward.name || 'Points campaign'
+  }`;
+
+  return {
+    id: reward.id ?? String(index),
+    token,
+    name: token ? token.symbol : points,
+    iconUrl: reward.program?.iconUrl ?? undefined,
+    apy: reward.extraApy ? Number(reward.extraApy.value) : undefined,
+    endDate: reward.endDate ? new Date(reward.endDate) : undefined,
+    criteria: (reward.criteria ?? []).flatMap(({ text }) => (text ? [text] : [])),
+  };
+};
 
 type ReserveResponse = ReservesResponse['reserves'][number];
 
@@ -125,6 +202,8 @@ interface ReservesResponse {
       supplied: { exchange: Value };
       supplyApy: Value;
       trailingSupplyApy: Value;
+      // Left out for an asset whose own yield is not known.
+      underlyingApy: Value | null;
       rewards: RewardResponse[];
     };
     asset: {
@@ -180,8 +259,10 @@ export interface V4SupplyReserve {
   supplyApy: number;
   /** Average supply APY over the last 7 days, with the rewards paid to suppliers, as Aave Pro shows it. */
   supplyApyAverage: number;
-  /** A campaign is paying suppliers of this reserve right now. */
-  hasIncentives: boolean;
+  /** What the asset earns by itself, outside the pool rate. Zero when it earns none or it is not known. */
+  underlyingApy: number;
+  /** The campaigns paying suppliers of this reserve right now. */
+  rewards: V4SupplyReward[];
   /** Supplied to this reserve alone. */
   suppliedUSD: number;
   /** The collateral behind what the hub lends of this asset, the largest first. */
@@ -302,7 +383,10 @@ const toReserves = (
       collateralFactor: Number(settings.collateralFactor.value),
       supplyApy: Number(summary.supplyApy.value),
       supplyApyAverage: Number(summary.trailingSupplyApy.value),
-      hasIncentives: summary.rewards.some((reward) => isActiveSupplyReward(reward, now)),
+      underlyingApy: Number(summary.underlyingApy?.value ?? 0),
+      rewards: summary.rewards
+        .filter((reward) => isActiveSupplyReward(reward, now))
+        .map(toSupplyReward),
       suppliedUSD: Number(summary.supplied.exchange.value),
       exposure: exposures.get(asset.id) ?? [],
       borrowable: Array.from(borrowables.get(spoke.address.toLowerCase())?.values() ?? []),

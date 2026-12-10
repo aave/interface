@@ -27,33 +27,6 @@ interface AssetBreakdownCardProps {
 
 const MAX_ASSETS = 10;
 
-/**
- * The tooltip surface the card sits on: a thin frame around the panel of rows. Goes on the popper,
- * since the popper's own rule for the tooltip outranks anything set on the tooltip itself.
- */
-export const ASSET_BREAKDOWN_POPPER_SX = {
-  // Doubled so these outrank the popper's own card rules, colour included.
-  '&&': {
-    '--tooltip-surface': (theme: { vars: { palette: Record<string, string> } }) =>
-      theme.vars.palette['bg-1'],
-    ...darkScheme({
-      '--tooltip-surface': (theme: { vars: { palette: Record<string, string> } }) =>
-        theme.vars.palette['bg-3'],
-    }),
-  },
-  '&& .MuiTooltip-tooltip': {
-    // The gap to the icons is a margin inside the popper, so the pointer can cross it to reach
-    // the card without leaving the tooltip.
-    m: '12px 0 !important',
-    p: '5px',
-    maxWidth: 'none',
-    borderRadius: '0.75rem',
-  },
-} as const;
-
-/** Where the card sits against the icons: pulled a little to the left. */
-export const ASSET_BREAKDOWN_OFFSET: [number, number] = [-24, 0];
-
 const CARD_SX = { display: 'flex', flexDirection: 'column', width: '16.75rem' } as const;
 
 const HEAD_SX = {
@@ -114,7 +87,7 @@ const MORE_SX = {
 } as const;
 
 /** Two arrows pulling apart: there is more to open. */
-const ExpandIcon = () => (
+export const ExpandIcon = () => (
   <Box
     component="svg"
     width={20}
@@ -143,7 +116,7 @@ const ExpandIcon = () => (
 
 /**
  * What a stack of asset icons stands for, spelled out: each asset with its share and value.
- * Made for a tooltip on `ASSET_BREAKDOWN_SURFACE_SX`.
+ * Made for a `HoverCard`.
  */
 export const AssetBreakdownCard = ({
   title,

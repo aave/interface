@@ -1,6 +1,7 @@
 import { ChainId } from '@aave/contract-helpers';
 import { Box } from '@mui/material';
 import { SparklineDatum } from 'src/components/charts/SparklineChart';
+import { RewardsBreakdown } from 'src/components/RewardsBreakdownCard';
 import { V4ExposureAsset } from 'src/modules/v4Migration/hooks/useV4Reserves';
 import {
   V4MigrationHubCard,
@@ -123,6 +124,20 @@ const BORROW_DESIGN: Options = {
   incentives: false,
 };
 
+const REWARDS: RewardsBreakdown = {
+  baseApy: 0.0348,
+  rewards: [
+    {
+      id: 'usdc',
+      name: 'USDC',
+      iconSymbol: 'USDC',
+      apy: 0.006,
+      endDate: new Date('2026-12-17T14:00:00Z'),
+      criteria: ['Supply USDC to the Core Hub'],
+    },
+  ],
+};
+
 const EARN_AVERAGE = average(EARN_HISTORY);
 const BORROW_AVERAGE = average(BORROW_HISTORY);
 
@@ -134,7 +149,7 @@ const propsFor = (options: Options): V4MigrationHubCardProps => {
   };
   const rate = {
     apyTooltip: options.apyTooltip ? RATE_TOOLTIP : undefined,
-    hasIncentives: options.incentives,
+    rewards: options.incentives ? REWARDS : undefined,
   };
   const flags = {
     bestApy: options.bestApy,
@@ -291,10 +306,10 @@ const PROPS: PropRow[] = [
       'Sparkline data; its mean draws the dashed line. Purple on earn, orange on borrow.',
   },
   {
-    name: 'hasIncentives',
-    type: 'boolean',
+    name: 'rewards',
+    type: 'RewardsBreakdown',
     scope: 'both',
-    description: 'Incentives icon after the APY.',
+    description: 'Incentives icon after the APY, with the rate broken down on hover.',
   },
   {
     name: 'bestApy',

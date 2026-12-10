@@ -8,6 +8,7 @@ import { SearchInput } from 'src/components/SearchInput';
 
 import { useV4SupplyApyHistory } from '../../../hooks/useV4Reserves';
 import { HUB_PICKER, searchEarnHubsPlaceholder } from '../../../utils/copy';
+import { toRewardsBreakdown } from '../../../utils/rewards';
 import { V4MigrationHubCard } from '../../../V4MigrationHubCard';
 import { EarnHub } from '../../utils/hubs';
 
@@ -36,7 +37,7 @@ const EarnHubCard = ({
       apyAverage={reserve?.supplyApyAverage}
       apyHistory={history.data}
       historyLoading={history.isLoading}
-      hasIncentives={reserve?.hasIncentives}
+      rewards={reserve && toRewardsBreakdown(reserve)}
       bestApy={hub.bestApy}
       unavailable={hub.unavailable}
       totalDepositsUSD={reserve?.suppliedUSD}
