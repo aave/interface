@@ -109,6 +109,39 @@ const convertBackendOrderError = ({ rawError, message }: SwapError): ReactNode |
   if (/leverage needs .* to count as collateral/i.test(message)) {
     return <Trans>The asset you lever into must count as collateral for this position.</Trans>;
   }
+  if (/less than this swap sells/i.test(message)) {
+    return <Trans>Your balance is lower than the selected amount.</Trans>;
+  }
+  if (/the order repays .* but the account owes/i.test(message)) {
+    return <Trans>This amount is more than your debt. Reduce the amount.</Trans>;
+  }
+  if (/health factor would fall below/i.test(message)) {
+    return (
+      <Trans>
+        Your health factor after this swap will be critically low and may result in liquidation.
+        Please choose a different asset or reduce the swap amount to stay safe.
+      </Trans>
+    );
+  }
+  if (/zero LTV/i.test(message)) {
+    return (
+      <Trans>
+        You have assets with zero LTV that are blocking this operation. Please withdraw them or
+        disable them as collateral first.
+      </Trans>
+    );
+  }
+  if (/does not flash-loan/i.test(message)) {
+    return <Trans>Position swaps are disabled for this asset due to security reasons.</Trans>;
+  }
+  if (/borrow cap reached|not enough supply left to borrow/i.test(message)) {
+    return (
+      <Trans>There is not enough liquidity to complete this swap. Try lowering the amount.</Trans>
+    );
+  }
+  if (/ is (frozen|paused|not active) on market|is not enabled for/i.test(message)) {
+    return <Trans>This asset cannot be swapped right now. Choose another asset.</Trans>;
+  }
   return undefined;
 };
 

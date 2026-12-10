@@ -1,9 +1,10 @@
+import type { ReserveUserState } from '@aave/graphql';
 import { useMemo } from 'react';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useRootStore } from 'src/store/root';
 
 import { isSwapSupportedByCowProtocol } from '../helpers/shared/provider.helpers';
-import { SwappableToken, SwapType } from '../types';
+import { SwappableToken, SwapType, TokenType } from '../types';
 
 type SwapFlagField =
   | 'canSwapSupplyFrom'
@@ -16,7 +17,7 @@ type SwapFlagField =
   | 'canLeverage'
   | 'canLeverageWith';
 
-type SwapFlags = Partial<Record<SwapFlagField, boolean>>;
+type SwapFlags = Pick<ReserveUserState, SwapFlagField>;
 
 type SwapSide = { flag: SwapFlagField; isSupply: boolean };
 
@@ -76,11 +77,14 @@ export const useSwapEligibility = (swapType: SwapType) => {
     );
 
   const destinations = (tokens: SwappableToken[], source: SwappableToken | undefined) =>
-    tokens.filter(
-      (token) =>
-        !viaBackend(source?.addressToSwap ?? '', token.addressToSwap) ||
-        allowed(sides?.destination, token.underlyingAddress)
-    );
+    tokens.filter((token) => {
+      if (!viaBackend(source?.addressToSwap ?? '', token.addressToSwap)) return true;
+      // The backend's withdraw swap buys an ERC-20, never the native token.
+      if (swapType === SwapType.WithdrawAndSwap && token.tokenType === TokenType.NATIVE) {
+        return false;
+      }
+      return allowed(sides?.destination, token.underlyingAddress);
+    });
 
   /** Whether the swap opened from this position has a source and at least one destination. */
   const canOpen = (underlyingAsset: string) => {
@@ -92,7 +96,8 @@ export const useSwapEligibility = (swapType: SwapType) => {
     const addressToSwap = (reserve: typeof source, side: SwapSide) =>
       side.isSupply ? reserve.aTokenAddress : reserve.underlyingAsset;
     const sourceAddress = addressToSwap(source, sides.source);
-    if (!viaBackend(sourceAddress, '')) return true;
+    // Leverage has no ParaSwap route to fall back on.
+    if (!viaBackend(sourceAddress, '')) return swapType !== SwapType.Leverage;
     if (!allowed(sides.source, key)) return false;
 
     const destinationSide = sides.destination;

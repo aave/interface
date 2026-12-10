@@ -1089,6 +1089,7 @@ msgid "Claim {symbol}"
 msgstr "Claim {symbol}"
 
 #: src/components/transactions/Swap/errors/shared/FlashLoanDisabledBlockingError.tsx
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
 msgid "Position swaps are disabled for this asset due to security reasons."
 msgstr "Position swaps are disabled for this asset due to security reasons."
 
@@ -1447,6 +1448,7 @@ msgstr "Insufficient liquidity for this swap."
 msgid "Back to App"
 msgstr "Back to App"
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
 #: src/components/transactions/Swap/warnings/postInputs/LiquidationCriticalWarning.tsx
 msgid "Your health factor after this swap will be critically low and may result in liquidation. Please choose a different asset or reduce the swap amount to stay safe."
 msgstr "Your health factor after this swap will be critically low and may result in liquidation. Please choose a different asset or reduce the swap amount to stay safe."
@@ -1603,6 +1605,7 @@ msgstr "Costs & Fees"
 msgid "deposited"
 msgstr "deposited"
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
 #: src/components/transactions/Swap/errors/shared/ZeroLTVBlockingError.tsx
 msgid "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
 msgstr "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
@@ -1710,6 +1713,10 @@ msgstr "Get GHO"
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "Send"
 msgstr "Send"
+
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "This asset cannot be swapped right now. Choose another asset."
+msgstr "This asset cannot be swapped right now. Choose another asset."
 
 #: src/components/transactions/Repay/RepayModalContent.tsx
 #: src/components/transactions/Repay/RepayTypeSelector.tsx
@@ -1867,6 +1874,10 @@ msgstr "Claimable AAVE"
 #: src/ui-config/errorMapping.tsx
 msgid "Borrow and repay in same block is not allowed"
 msgstr "Borrow and repay in same block is not allowed"
+
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "This amount is more than your debt. Reduce the amount."
+msgstr "This amount is more than your debt. Reduce the amount."
 
 #: src/modules/reserve-overview/ReserveOracleCard/index.tsx
 msgid "Oracle Contract"
@@ -2745,6 +2756,10 @@ msgstr "tokens"
 msgid "restaked"
 msgstr "restaked"
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "There is not enough liquidity to complete this swap. Try lowering the amount."
+msgstr "There is not enough liquidity to complete this swap. Try lowering the amount."
+
 #: src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
 msgid "Withdrawn"
 msgstr "Withdrawn"
@@ -3041,6 +3056,10 @@ msgstr "Array parameters that should be equal length are not"
 #: src/components/transactions/Swap/actions/RepayWithCollateral/RepayWithCollateralActionsViaParaswap.tsx
 msgid "Repaying {0}"
 msgstr "Repaying {0}"
+
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "Your balance is lower than the selected amount."
+msgstr "Your balance is lower than the selected amount."
 
 #: src/components/incentives/MeritIncentivesTooltipContent.tsx
 #: src/components/incentives/MeritIncentivesTooltipContent.tsx
