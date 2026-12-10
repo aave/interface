@@ -75,16 +75,18 @@ export const WithdrawAndSwapModalContent = ({ underlyingAsset }: { underlyingAss
   const defaultInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
   );
-  const destinationTokens =
-    swappableTokens && eligibility.destinations(swappableTokens, defaultInputToken);
-  const defaultOutputToken = getDefaultOutputToken(destinationTokens ?? [], underlyingAsset);
+  // The swap inputs filter this list again whenever the user picks another source.
+  const defaultOutputToken = getDefaultOutputToken(
+    eligibility.destinations(swappableTokens ?? [], defaultInputToken),
+    underlyingAsset
+  );
 
   const params: Partial<SwapParams> = {
     swapType: SwapType.WithdrawAndSwap,
     allowLimitOrders: true,
     invalidateAppState,
     sourceTokens: tokensFrom,
-    destinationTokens,
+    destinationTokens: swappableTokens,
     chainId,
     suggestedDefaultOutputToken: defaultOutputToken,
     suggestedDefaultInputToken: defaultInputToken,

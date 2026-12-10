@@ -8,6 +8,7 @@ import { queryKeysFactory } from 'src/ui-config/queries';
 import { SwapInputChanges } from '../analytics/constants';
 import { TrackAnalyticsHandlers } from '../analytics/useTrackAnalytics';
 import { getWrappedNativeAddress, SESSION_STORAGE_EXPIRY_MS } from '../constants/shared.constants';
+import { useSwapEligibility } from '../hooks/useSwapEligibility';
 import {
   OrderType,
   SwappableToken,
@@ -57,6 +58,7 @@ export const SwapInputs = ({
   trackingHandlers: TrackAnalyticsHandlers;
 }) => {
   const { setApprovalTxState, approvalTxState } = useModalContext();
+  const eligibility = useSwapEligibility(params.swapType);
 
   // Shave 1 wei from aToken max balances — the SDK's underlyingBalance rounds up vs aToken.balanceOf (two half-up rayMuls vs one), which makes "max" sellAmounts exceed the actually-transferable balance.
   const getMaxBalanceForToken = (token: SwappableToken): string => {
@@ -517,8 +519,11 @@ export const SwapInputs = ({
     if (params.forcedOutputToken) {
       outputToken = params.forcedOutputToken;
     } else if (saved?.outputToken) {
-      // Only use saved output token if it doesn't match the input token
-      if (!areTokensEqual(saved.outputToken, inputToken)) {
+      // Only use saved output token if it doesn't match the input token and the input can reach it
+      if (
+        !areTokensEqual(saved.outputToken, inputToken) &&
+        eligibility.destinations([saved.outputToken], inputToken).length > 0
+      ) {
         outputToken = saved.outputToken;
       } else {
         outputToken = fallbackOutputToken;
@@ -649,30 +654,35 @@ export const SwapInputs = ({
     ]
   );
 
-  const filterOutputAssets = (allowOwn = false) =>
-    state.destinationTokens.filter(
-      (token) =>
-        (allowOwn ||
-          // Filter out tokens that match the source token by addressToSwap OR underlyingAddress
-          // This prevents the same asset from appearing in both lists (e.g., USDT in CollateralSwap)
-          (token.addressToSwap.toLowerCase() !== state.sourceToken.addressToSwap.toLowerCase() &&
-            token.underlyingAddress.toLowerCase() !==
-              state.sourceToken.underlyingAddress.toLowerCase())) &&
-        // Avoid wrapping
-        !(
-          state.sourceToken.tokenType === TokenType.NATIVE &&
-          typeof state.chainId === 'number' &&
-          token.addressToSwap.toLowerCase() === getWrappedNativeAddress(state.chainId)
-        ) &&
-        !(
-          state.sourceToken.addressToSwap.toLowerCase() ===
-            getWrappedNativeAddress(state.chainId) && token.tokenType === TokenType.NATIVE
-        )
+  // Whether the backend can take a destination depends on the source picked now.
+  const filterOutputAssets = (allowOwn = false, source: SwappableToken = state.sourceToken) =>
+    eligibility.destinations(
+      state.destinationTokens.filter(
+        (token) =>
+          (allowOwn ||
+            // Filter out tokens that match the source token by addressToSwap OR underlyingAddress
+            // This prevents the same asset from appearing in both lists (e.g., USDT in CollateralSwap)
+            (token.addressToSwap.toLowerCase() !== state.sourceToken.addressToSwap.toLowerCase() &&
+              token.underlyingAddress.toLowerCase() !==
+                state.sourceToken.underlyingAddress.toLowerCase())) &&
+          // Avoid wrapping
+          !(
+            state.sourceToken.tokenType === TokenType.NATIVE &&
+            typeof state.chainId === 'number' &&
+            token.addressToSwap.toLowerCase() === getWrappedNativeAddress(state.chainId)
+          ) &&
+          !(
+            state.sourceToken.addressToSwap.toLowerCase() ===
+              getWrappedNativeAddress(state.chainId) && token.tokenType === TokenType.NATIVE
+          )
+      ),
+      source
     );
 
   const outputAssets = useMemo(
     () => filterOutputAssets(false),
     [
+      eligibility.destinations,
       state.destinationTokens,
       state.sourceToken.addressToSwap,
       state.sourceToken.underlyingAddress,
@@ -689,12 +699,12 @@ export const SwapInputs = ({
     const newInputAssetExists = filterInputAssets(true, state.orderType).find(
       (token) => token.addressToSwap.toLowerCase() === newInputAsset.addressToSwap.toLowerCase()
     );
-    const newOutputAssetExists = filterOutputAssets(true).find(
+    const newOutputAssetExists = filterOutputAssets(true, newInputAsset).find(
       (token) => token.addressToSwap.toLowerCase() === newOutputAsset.addressToSwap.toLowerCase()
     );
 
     return !!newInputAssetExists && !!newOutputAssetExists;
-  }, [state.sourceToken, state.destinationToken, state.orderType]);
+  }, [state.sourceToken, state.destinationToken, state.orderType, eligibility.destinations]);
 
   // Hook to disable limits order based on specific assets conditions
   useEffect(() => {

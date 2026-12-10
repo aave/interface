@@ -1,5 +1,5 @@
 import type { ReserveUserState } from '@aave/graphql';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import {
   isBlockedByZeroLTV,
@@ -80,14 +80,16 @@ export const useSwapEligibility = (swapType: SwapType) => {
     return flags;
   }, [supplyReserves, borrowReserves]);
 
-  const allowed = (
-    side: SwapSide | undefined,
-    underlying: string,
-    scope: 'account' | 'reserve' = 'account'
-  ) => !side || flagsByUnderlying.get(underlying.toLowerCase())?.[scope][side.flag] !== false;
+  const allowed = useCallback(
+    (side: SwapSide | undefined, underlying: string, scope: 'account' | 'reserve' = 'account') =>
+      !side || flagsByUnderlying.get(underlying.toLowerCase())?.[scope][side.flag] !== false,
+    [flagsByUnderlying]
+  );
 
-  const viaBackend = (from: string, to: string) =>
-    isSwapSupportedByCowProtocol(chainId, from, to, swapType);
+  const viaBackend = useCallback(
+    (from: string, to: string) => isSwapSupportedByCowProtocol(chainId, from, to, swapType),
+    [chainId, swapType]
+  );
 
   const sources = (tokens: SwappableToken[]) =>
     tokens.filter(
@@ -95,15 +97,19 @@ export const useSwapEligibility = (swapType: SwapType) => {
         !viaBackend(token.addressToSwap, '') || allowed(sides?.source, token.underlyingAddress)
     );
 
-  const destinations = (tokens: SwappableToken[], source: SwappableToken | undefined) =>
-    tokens.filter((token) => {
-      if (!viaBackend(source?.addressToSwap ?? '', token.addressToSwap)) return true;
-      // The backend's withdraw swap buys an ERC-20, never the native token.
-      if (swapType === SwapType.WithdrawAndSwap && token.tokenType === TokenType.NATIVE) {
-        return false;
-      }
-      return allowed(sides?.destination, token.underlyingAddress);
-    });
+  // Stable across renders so the swap inputs can refilter when the source changes.
+  const destinations = useCallback(
+    (tokens: SwappableToken[], source: SwappableToken | undefined) =>
+      tokens.filter((token) => {
+        if (!viaBackend(source?.addressToSwap ?? '', token.addressToSwap)) return true;
+        // The backend's withdraw swap buys an ERC-20, never the native token.
+        if (swapType === SwapType.WithdrawAndSwap && token.tokenType === TokenType.NATIVE) {
+          return false;
+        }
+        return allowed(sides?.destination, token.underlyingAddress);
+      }),
+    [viaBackend, allowed, swapType, sides]
+  );
 
   /** Why the swap opened from this position can't start, or undefined when it can. */
   const closedReason = (underlyingAsset: string): SwapClosedReason | undefined => {

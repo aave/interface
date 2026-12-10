@@ -50,13 +50,11 @@ export const RepayWithCollateralModalContent = ({
   const defaultInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
   );
-  const tokensTo = eligibility.destinations(
-    getTokensTo(user, baseTokens, currentNetworkConfig.wagmiChain.id),
-    defaultInputToken
-  );
+  // The swap inputs filter this list again whenever the user picks another source.
+  const tokensTo = getTokensTo(user, baseTokens, currentNetworkConfig.wagmiChain.id);
 
   // Collateral with highest balance, excluding the input token
-  const tokensWithoutInputToken = tokensTo.filter(
+  const tokensWithoutInputToken = eligibility.destinations(tokensTo, defaultInputToken).filter(
     (token) =>
       // Filter out tokens that match by addressToSwap OR underlyingAddress
       // This prevents the same asset from appearing in both lists

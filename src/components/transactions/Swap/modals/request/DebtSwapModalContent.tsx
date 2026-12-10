@@ -38,17 +38,18 @@ export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset: str
     getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig)
   );
   const defaultInputToken = getDefaultInputToken(tokensFrom, underlyingAsset);
-  const tokensTo = eligibility.destinations(
-    getTokensTo(
-      user,
-      reserves,
-      currentNetworkConfig.wagmiChain.id,
-      currentMarket,
-      currentNetworkConfig
-    ),
+  // The swap inputs filter this list again whenever the user picks another source.
+  const tokensTo = getTokensTo(
+    user,
+    reserves,
+    currentNetworkConfig.wagmiChain.id,
+    currentMarket,
+    currentNetworkConfig
+  );
+  const defaultOutputToken = getDefaultOutputToken(
+    eligibility.destinations(tokensTo, defaultInputToken),
     defaultInputToken
   );
-  const defaultOutputToken = getDefaultOutputToken(tokensTo, defaultInputToken);
   const queryClient = useQueryClient();
   const invalidateAppState = () => {
     invalidateAppStateForSwap({

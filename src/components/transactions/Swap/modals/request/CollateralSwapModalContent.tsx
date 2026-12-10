@@ -48,12 +48,21 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
   const defaultInputToken =
     userSelectedInputToken ?? (tokensFrom.length > 0 ? tokensFrom[0] : undefined);
 
-  const tokensTo = eligibility.destinations(
-    getTokensTo(user, reserves, eModes, baseTokens, currentMarketName, chainId, defaultInputToken),
+  // The swap inputs filter this list again whenever the user picks another source.
+  const tokensTo = getTokensTo(
+    user,
+    reserves,
+    eModes,
+    baseTokens,
+    currentMarketName,
+    chainId,
     defaultInputToken
   );
 
-  const defaultOutputToken = getDefaultOutputToken(tokensTo, defaultInputToken);
+  const defaultOutputToken = getDefaultOutputToken(
+    eligibility.destinations(tokensTo, defaultInputToken),
+    defaultInputToken
+  );
 
   const invalidateAppState = () => {
     invalidateAppStateForSwap({
