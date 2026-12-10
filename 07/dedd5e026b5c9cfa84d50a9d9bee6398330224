@@ -1,0 +1,52 @@
+src/components/transactions/Repay/RepayModal.tsx
+  s_ae3045cbc2fcc5::t_641e7b298867ba 12,14
+  s_ae3045cbc2fcc5::t_80c02ef1d5c098 34,41-42
+src/components/transactions/Withdraw/WithdrawModal.tsx
+  s_ae3045cbc2fcc5::t_8fcb41406a11c5 10,12
+  s_ae3045cbc2fcc5::t_ddc75d55e714dc 24-27
+src/components/transactions/Swap/modals/request/RepayWithCollateralModalContent.tsx
+  s_ae3045cbc2fcc5::t_3cc5e8601e9a86 18
+  s_ae3045cbc2fcc5::t_6763e110d4c94d 46-49,53-56
+src/components/transactions/Swap/modals/request/CollateralSwapModalContent.tsx
+  s_ae3045cbc2fcc5::t_78dfbc715d5617 42-43
+  s_ae3045cbc2fcc5::t_a56e35a2602cd5 51-52
+  s_ae3045cbc2fcc5::t_30026efa976659 20
+src/components/transactions/Swap/hooks/useSwapEligibility.ts
+  s_ae3045cbc2fcc5::t_b363d58a66c673 1-118
+src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
+  s_ae3045cbc2fcc5::t_33f03bf20d0486 14
+  s_ae3045cbc2fcc5::t_e9279a0814016c 32-33
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+  s_ae3045cbc2fcc5::t_a99359280a9266 65-69
+  s_ae3045cbc2fcc5::t_2c818351e0112b 176
+  s_ae3045cbc2fcc5::t_8224aee8b2ce12 5-6
+src/components/transactions/Swap/modals/request/DebtSwapModalContent.tsx
+  s_ae3045cbc2fcc5::t_bef9a7481b9ab9 25
+  s_ae3045cbc2fcc5::t_beccc6927c64e0 36-38,41-50
+src/components/transactions/Swap/modals/request/LeverageModalContent.tsx
+  s_ae3045cbc2fcc5::t_b72c2cb1f46417 9
+  s_ae3045cbc2fcc5::t_7b29e696a19c7f 36,38-41,44-47
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
+  s_ae3045cbc2fcc5::t_f632e8f0119226 60-64
+  s_ae3045cbc2fcc5::t_23199aa7609a0b 220
+  s_ae3045cbc2fcc5::t_f50077c48dcc57 8-9
+src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
+  s_ae3045cbc2fcc5::t_0f40b16a9aa1a4 8-9
+  s_ae3045cbc2fcc5::t_b4f00fc2237e56 53,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "07dedd5e026b5c9cfa84d50a9d9bee6398330224",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
