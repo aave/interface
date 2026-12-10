@@ -1,0 +1,35 @@
+src/locales/en/messages.po
+  s_36fe408f2b1273::t_708db1332f2591 4612-4615
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_36fe408f2b1273::t_ffc62193e370ae 504-508
+src/locales/fr/messages.js
+  s_36fe408f2b1273::t_708db1332f2591 1
+src/locales/en/messages.js
+  s_36fe408f2b1273::t_708db1332f2591 1
+src/modules/v4Migration/V4MigrationEarnFlow/utils/earnMarkets.ts
+  s_36fe408f2b1273::t_86e903f095e182 1-73
+src/locales/el/messages.js
+  s_36fe408f2b1273::t_708db1332f2591 1
+src/locales/es/messages.js
+  s_36fe408f2b1273::t_708db1332f2591 1
+src/modules/v4Migration/V4MigrationEarnFlow/utils/hubs.ts
+  s_36fe408f2b1273::t_86e903f095e182 4,24-26,28-30,37,45,47,56
+src/modules/v4Migration/utils/copy.tsx
+  s_36fe408f2b1273::t_ffc62193e370ae 94-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c6e96fd37e63dd93964da699bbbd776add8cac4c",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
