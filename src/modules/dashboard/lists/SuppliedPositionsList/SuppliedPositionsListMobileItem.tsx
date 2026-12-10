@@ -3,6 +3,7 @@ import { Trans } from '@lingui/macro';
 import { Box, Button } from '@mui/material';
 import { isChainIdSupportedByCoWProtocol } from 'src/components/transactions/Swap/constants/cow.constants';
 import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
+import { SwapClosedTooltip } from 'src/components/transactions/Swap/shared/SwapClosedTooltip';
 import { SwapType } from 'src/components/transactions/Swap/types';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
@@ -65,8 +66,10 @@ export const SuppliedPositionsListMobileItem = ({
   const collateralSwap = useSwapEligibility(SwapType.CollateralSwap);
   const leverage = useSwapEligibility(SwapType.Leverage);
   const swapBlocked = !isActive || isPaused || reserve.symbol == 'stETH';
-  const disableSwap = swapBlocked || !collateralSwap.canOpen(underlyingAsset);
-  const disableLeverage = swapBlocked || !leverage.canOpen(underlyingAsset);
+  const swapClosedReason = swapBlocked ? undefined : collateralSwap.closedReason(underlyingAsset);
+  const leverageClosedReason = swapBlocked ? undefined : leverage.closedReason(underlyingAsset);
+  const disableSwap = swapBlocked || !!swapClosedReason;
+  const disableLeverage = swapBlocked || !!leverageClosedReason;
   const disableWithdraw = !isActive || isPaused;
   const disableSupply = !isActive || isFrozen || isPaused;
 
@@ -139,16 +142,25 @@ export const SuppliedPositionsListMobileItem = ({
         />
       </Row>
 
-      <Box sx={mobileCardActionsSx}>
+      <Box
+        sx={{
+          ...mobileCardActionsSx,
+          display: 'grid',
+          gridAutoFlow: 'column',
+          gridAutoColumns: '1fr',
+        }}
+      >
         {isSwapButton ? (
-          <Button
-            disabled={disableSwap}
-            variant="contained"
-            onClick={() => openCollateralSwap(underlyingAsset)}
-            fullWidth
-          >
-            <Trans>Swap</Trans>
-          </Button>
+          <SwapClosedTooltip reason={swapClosedReason} symbol={symbol} fullWidth>
+            <Button
+              disabled={disableSwap}
+              variant="contained"
+              onClick={() => openCollateralSwap(underlyingAsset)}
+              fullWidth
+            >
+              <Trans>Swap</Trans>
+            </Button>
+          </SwapClosedTooltip>
         ) : (
           <Button
             disabled={disableSupply}
@@ -172,15 +184,17 @@ export const SuppliedPositionsListMobileItem = ({
       {isSwapButton &&
         usageAsCollateralEnabledOnUser &&
         isChainIdSupportedByCoWProtocol(currentMarketData.chainId) && (
-          <Button
-            disabled={disableLeverage}
-            variant="outlined"
-            onClick={() => openLeverage(underlyingAsset)}
-            sx={{ mt: 1.5 }}
-            fullWidth
-          >
-            <Trans>Leverage</Trans>
-          </Button>
+          <SwapClosedTooltip reason={leverageClosedReason} symbol={symbol} fullWidth>
+            <Button
+              disabled={disableLeverage}
+              variant="outlined"
+              onClick={() => openLeverage(underlyingAsset)}
+              sx={{ mt: 1.5 }}
+              fullWidth
+            >
+              <Trans>Leverage</Trans>
+            </Button>
+          </SwapClosedTooltip>
         )}
     </ListMobileItemWrapper>
   );

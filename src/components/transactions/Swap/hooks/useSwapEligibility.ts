@@ -1,6 +1,10 @@
 import type { ReserveUserState } from '@aave/graphql';
 import { useMemo } from 'react';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
+import {
+  isBlockedByZeroLTV,
+  useZeroLTVBlockingWithdraw,
+} from 'src/hooks/useZeroLTVBlockingWithdraw';
 import { useRootStore } from 'src/store/root';
 
 import { isSwapSupportedByCowProtocol } from '../helpers/shared/provider.helpers';
@@ -50,22 +54,37 @@ const SIDES: Partial<Record<SwapType, { source: SwapSide; destination?: SwapSide
  * flag is false only when no amount can pass, so a missing one keeps the reserve. Pairs that run
  * on ParaSwap never reach the backend and keep their reserves too.
  */
+export enum SwapClosedReason {
+  /** The reserve's own flag is off: curation, frozen, paused or no flash loan. */
+  AssetOff = 'assetOff',
+  /** Zero-LTV collateral blocks removing any other collateral while the account has debt. */
+  ZeroLtvHold = 'zeroLtvHold',
+  NoBorrowingPower = 'noBorrowingPower',
+  NothingToSwap = 'nothingToSwap',
+}
+
 export const useSwapEligibility = (swapType: SwapType) => {
-  const { supplyReserves, borrowReserves, reserves, userReserves } = useAppDataContext();
+  const { supplyReserves, borrowReserves, reserves, userReserves, user } = useAppDataContext();
+  const zeroLtvBlocking = useZeroLTVBlockingWithdraw();
   const chainId = useRootStore((store) => store.currentMarketData.chainId);
   const sides = SIDES[swapType];
 
   const flagsByUnderlying = useMemo(() => {
-    const flags = new Map<string, SwapFlags>();
+    const flags = new Map<string, { account: SwapFlags; reserve: SwapFlags }>();
     for (const reserve of [...supplyReserves, ...borrowReserves]) {
-      const reserveFlags: SwapFlags = reserve.userState ?? reserve;
-      flags.set(reserve.underlyingToken.address.toLowerCase(), reserveFlags);
+      flags.set(reserve.underlyingToken.address.toLowerCase(), {
+        account: reserve.userState ?? reserve,
+        reserve,
+      });
     }
     return flags;
   }, [supplyReserves, borrowReserves]);
 
-  const allowed = (side: SwapSide | undefined, underlying: string) =>
-    !side || flagsByUnderlying.get(underlying.toLowerCase())?.[side.flag] !== false;
+  const allowed = (
+    side: SwapSide | undefined,
+    underlying: string,
+    scope: 'account' | 'reserve' = 'account'
+  ) => !side || flagsByUnderlying.get(underlying.toLowerCase())?.[scope][side.flag] !== false;
 
   const viaBackend = (from: string, to: string) =>
     isSwapSupportedByCowProtocol(chainId, from, to, swapType);
@@ -86,22 +105,34 @@ export const useSwapEligibility = (swapType: SwapType) => {
       return allowed(sides?.destination, token.underlyingAddress);
     });
 
-  /** Whether the swap opened from this position has a source and at least one destination. */
-  const canOpen = (underlyingAsset: string) => {
-    if (!sides) return true;
+  /** Why the swap opened from this position can't start, or undefined when it can. */
+  const closedReason = (underlyingAsset: string): SwapClosedReason | undefined => {
+    if (!sides) return undefined;
     const key = underlyingAsset.toLowerCase();
     const source = reserves.find((reserve) => reserve.underlyingAsset.toLowerCase() === key);
-    if (!source) return true;
+    if (!source) return undefined;
 
     const addressToSwap = (reserve: typeof source, side: SwapSide) =>
       side.isSupply ? reserve.aTokenAddress : reserve.underlyingAsset;
     const sourceAddress = addressToSwap(source, sides.source);
-    // Leverage has no ParaSwap route to fall back on.
-    if (!viaBackend(sourceAddress, '')) return swapType !== SwapType.Leverage;
-    if (!allowed(sides.source, key)) return false;
+    if (!viaBackend(sourceAddress, '')) {
+      // Leverage has no ParaSwap route to fall back on.
+      return swapType === SwapType.Leverage ? SwapClosedReason.NothingToSwap : undefined;
+    }
+    if (!allowed(sides.source, key, 'reserve')) return SwapClosedReason.AssetOff;
+    if (!allowed(sides.source, key)) {
+      const userReserve = userReserves.find(
+        (userReserve) => userReserve.underlyingAsset.toLowerCase() === key
+      );
+      return sides.source.isSupply &&
+        userReserve &&
+        isBlockedByZeroLTV(zeroLtvBlocking, userReserve)
+        ? SwapClosedReason.ZeroLtvHold
+        : SwapClosedReason.NothingToSwap;
+    }
 
     const destinationSide = sides.destination;
-    if (!destinationSide) return true;
+    if (!destinationSide) return undefined;
     // Repaying with collateral withdraws a supply the account already holds.
     const held =
       swapType === SwapType.RepayWithCollateral
@@ -111,7 +142,7 @@ export const useSwapEligibility = (swapType: SwapType) => {
               .map((userReserve) => userReserve.underlyingAsset.toLowerCase())
           )
         : undefined;
-    return reserves.some((reserve) => {
+    const hasDestination = reserves.some((reserve) => {
       const underlying = reserve.underlyingAsset.toLowerCase();
       if (underlying === key) return false;
       if (held && !held.has(underlying)) return false;
@@ -120,7 +151,14 @@ export const useSwapEligibility = (swapType: SwapType) => {
         !viaBackend(sourceAddress, addressToSwap(reserve, destinationSide))
       );
     });
+    if (hasDestination) return undefined;
+    return swapType === SwapType.DebtSwap && user && Number(user.availableBorrowsUSD) === 0
+      ? SwapClosedReason.NoBorrowingPower
+      : SwapClosedReason.NothingToSwap;
   };
 
-  return { sources, destinations, canOpen };
+  /** Whether the swap opened from this position has a source and at least one destination. */
+  const canOpen = (underlyingAsset: string) => closedReason(underlyingAsset) === undefined;
+
+  return { sources, destinations, canOpen, closedReason };
 };

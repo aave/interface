@@ -363,6 +363,10 @@ msgstr "{0} Balance{1}"
 msgid "Supply {symbol}"
 msgstr "Supply {symbol}"
 
+#: src/components/transactions/Swap/shared/SwapClosedTooltip.tsx
+msgid "No asset can be swapped with this position right now."
+msgstr "No asset can be swapped with this position right now."
+
 #: src/components/transactions/Swap/details/LeverageDetails.tsx
 msgid "Borrowing"
 msgstr "Borrowing"
@@ -1607,6 +1611,7 @@ msgstr "deposited"
 
 #: src/components/transactions/Swap/errors/shared/ProviderError.tsx
 #: src/components/transactions/Swap/errors/shared/ZeroLTVBlockingError.tsx
+#: src/components/transactions/Swap/shared/SwapClosedTooltip.tsx
 msgid "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
 msgstr "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
 
@@ -3899,6 +3904,10 @@ msgstr "Allowance"
 msgid "You can not stake this amount because it will cause collateral call"
 msgstr "You can not stake this amount because it will cause collateral call"
 
+#: src/components/transactions/Swap/shared/SwapClosedTooltip.tsx
+msgid "Swaps are not available for {symbol} on this market."
+msgstr "Swaps are not available for {symbol} on this market."
+
 #: src/components/transactions/SavingsGho/SavingsGhoDepositActions.tsx
 #: src/components/transactions/SGhoVault/SGhoVaultDepositActions.tsx
 #: src/modules/reserve-overview/Gho/SavingsGho.tsx
@@ -4796,6 +4805,7 @@ msgid "Payloads queued"
 msgstr "Payloads queued"
 
 #: src/components/transactions/Swap/errors/shared/InsufficientBorrowPowerBlockingError.tsx
+#: src/components/transactions/Swap/shared/SwapClosedTooltip.tsx
 msgid "Insufficient collateral to cover new borrow position. Wallet must have borrowing power remaining to perform debt switch."
 msgstr "Insufficient collateral to cover new borrow position. Wallet must have borrowing power remaining to perform debt switch."
 

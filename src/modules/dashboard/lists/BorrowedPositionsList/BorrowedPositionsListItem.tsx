@@ -5,7 +5,11 @@ import { Box, Button, useMediaQuery, useTheme } from '@mui/material';
 import { IncentivesCard } from 'src/components/incentives/IncentivesCard';
 import { LIST_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { Row } from 'src/components/primitives/Row';
-import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
+import {
+  SwapClosedReason,
+  useSwapEligibility,
+} from 'src/components/transactions/Swap/hooks/useSwapEligibility';
+import { SwapClosedTooltip } from 'src/components/transactions/Swap/shared/SwapClosedTooltip';
 import { SwapType } from 'src/components/transactions/Swap/types';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
@@ -52,8 +56,7 @@ export const BorrowedPositionsListItem = ({
 
   const debtSwap = useSwapEligibility(SwapType.DebtSwap);
   const showSwitchButton = !!isFeatureEnabled.debtSwitch(currentMarketData);
-  const disableSwitch =
-    !debtSwap.canOpen(reserve.underlyingAsset) ||
+  const switchBlocked =
     // NOTE: Disabled on v2 because borrowing is not possible
     currentMarket === 'proto_mainnet' ||
     currentMarket === 'proto_polygon' ||
@@ -61,11 +64,16 @@ export const BorrowedPositionsListItem = ({
     !reserve.isActive ||
     reserve.symbol == 'stETH' ||
     disableEModeSwitch;
+  const switchClosedReason = switchBlocked
+    ? undefined
+    : debtSwap.closedReason(reserve.underlyingAsset);
+  const disableSwitch = switchBlocked || !!switchClosedReason;
 
   const props: BorrowedPositionsListItemProps = {
     ...item,
     disableBorrow,
     disableSwitch,
+    switchClosedReason,
     disableRepay,
     showSwitchButton,
     totalBorrows: item.variableBorrows,
@@ -100,6 +108,7 @@ export const BorrowedPositionsListItem = ({
 interface BorrowedPositionsListItemProps extends DashboardReserve {
   disableBorrow: boolean;
   disableSwitch: boolean;
+  switchClosedReason: SwapClosedReason | undefined;
   disableRepay: boolean;
   showSwitchButton: boolean;
   borrowAPY: number;
@@ -113,6 +122,7 @@ const BorrowedPositionsListItemDesktop = ({
   reserve,
   disableBorrow,
   disableSwitch,
+  switchClosedReason,
   disableRepay,
   showSwitchButton,
   totalBorrows,
@@ -173,15 +183,17 @@ const BorrowedPositionsListItemDesktop = ({
 
       <ListButtonsColumn>
         {showSwitchButton ? (
-          <Button
-            size="small"
-            disabled={disableSwitch}
-            variant="contained"
-            onClick={onDetbSwitchClick}
-            data-cy={`swapButton`}
-          >
-            <Trans>Swap</Trans>
-          </Button>
+          <SwapClosedTooltip reason={switchClosedReason} symbol={reserve.symbol}>
+            <Button
+              size="small"
+              disabled={disableSwitch}
+              variant="contained"
+              onClick={onDetbSwitchClick}
+              data-cy={`swapButton`}
+            >
+              <Trans>Swap</Trans>
+            </Button>
+          </SwapClosedTooltip>
         ) : (
           <Button disabled={disableBorrow} variant="contained" onClick={onOpenBorrow} size="small">
             <Trans>Borrow</Trans>
@@ -202,6 +214,7 @@ const BorrowedPositionsListItemMobile = ({
   disableBorrow,
   showSwitchButton,
   disableSwitch,
+  switchClosedReason,
   borrowAPY,
   incentives,
   variableDebtTokenAddress,
@@ -249,17 +262,26 @@ const BorrowedPositionsListItemMobile = ({
         />
       </Row>
 
-      <Box sx={mobileCardActionsSx}>
+      <Box
+        sx={{
+          ...mobileCardActionsSx,
+          display: 'grid',
+          gridAutoFlow: 'column',
+          gridAutoColumns: '1fr',
+        }}
+      >
         {showSwitchButton ? (
-          <Button
-            disabled={disableSwitch}
-            variant="contained"
-            fullWidth
-            onClick={onDetbSwitchClick}
-            data-cy={`swapButton`}
-          >
-            <Trans>Swap</Trans>
-          </Button>
+          <SwapClosedTooltip reason={switchClosedReason} symbol={symbol} fullWidth>
+            <Button
+              disabled={disableSwitch}
+              variant="contained"
+              fullWidth
+              onClick={onDetbSwitchClick}
+              data-cy={`swapButton`}
+            >
+              <Trans>Swap</Trans>
+            </Button>
+          </SwapClosedTooltip>
         ) : (
           <Button disabled={disableBorrow} variant="contained" onClick={onOpenBorrow} fullWidth>
             <Trans>Borrow</Trans>

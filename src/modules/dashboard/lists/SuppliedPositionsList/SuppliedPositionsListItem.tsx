@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { DotsHorizontalIcon } from 'src/components/icons/DotsHorizontalIcon';
 import { isChainIdSupportedByCoWProtocol } from 'src/components/transactions/Swap/constants/cow.constants';
 import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
+import { SwapClosedTooltip } from 'src/components/transactions/Swap/shared/SwapClosedTooltip';
 import { SwapType } from 'src/components/transactions/Swap/types';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
@@ -60,8 +61,10 @@ export const SuppliedPositionsListItem = ({
   const collateralSwap = useSwapEligibility(SwapType.CollateralSwap);
   const leverage = useSwapEligibility(SwapType.Leverage);
   const swapBlocked = !isActive || isPaused || reserve.symbol == 'stETH';
-  const disableSwap = swapBlocked || !collateralSwap.canOpen(underlyingAsset);
-  const disableLeverage = swapBlocked || !leverage.canOpen(underlyingAsset);
+  const swapClosedReason = swapBlocked ? undefined : collateralSwap.closedReason(underlyingAsset);
+  const leverageClosedReason = swapBlocked ? undefined : leverage.closedReason(underlyingAsset);
+  const disableSwap = swapBlocked || !!swapClosedReason;
+  const disableLeverage = swapBlocked || !!leverageClosedReason;
   // The backend only leverages a position that already counts as collateral, and only through CoW.
   const showLeverageButton =
     showSwitchButton &&
@@ -132,25 +135,27 @@ export const SuppliedPositionsListItem = ({
 
       <ListButtonsColumn>
         {showSwitchButton ? (
-          <Button
-            size="small"
-            disabled={disableSwap}
-            variant="contained"
-            onClick={() => {
-              // track
+          <SwapClosedTooltip reason={swapClosedReason} symbol={reserve.symbol}>
+            <Button
+              size="small"
+              disabled={disableSwap}
+              variant="contained"
+              onClick={() => {
+                // track
 
-              trackEvent(GENERAL.OPEN_MODAL, {
-                modal: 'Swap Collateral',
-                market: currentMarket,
-                assetName: reserve.name,
-                asset: underlyingAsset,
-              });
-              openCollateralSwap(underlyingAsset);
-            }}
-            data-cy={`swapButton`}
-          >
-            <Trans>Swap</Trans>
-          </Button>
+                trackEvent(GENERAL.OPEN_MODAL, {
+                  modal: 'Swap Collateral',
+                  market: currentMarket,
+                  assetName: reserve.name,
+                  asset: underlyingAsset,
+                });
+                openCollateralSwap(underlyingAsset);
+              }}
+              data-cy={`swapButton`}
+            >
+              <Trans>Swap</Trans>
+            </Button>
+          </SwapClosedTooltip>
         ) : (
           <Button
             size="small"
@@ -215,28 +220,30 @@ export const SuppliedPositionsListItem = ({
                   <Trans>Withdraw</Trans>
                 </ListItemText>
               </MenuItem>
-              <MenuItem
-                sx={{ gap: 2 }}
-                disabled={disableLeverage}
-                onClick={() => {
-                  setAnchorEl(null);
-                  trackEvent(GENERAL.OPEN_MODAL, {
-                    modal: 'Leverage',
-                    market: currentMarket,
-                    assetName: reserve.name,
-                    asset: underlyingAsset,
-                  });
-                  openLeverage(underlyingAsset);
-                }}
-                data-cy="leverageButton"
-              >
-                <SvgIcon fontSize="small">
-                  <TrendingUpIcon />
-                </SvgIcon>
-                <ListItemText>
-                  <Trans>Leverage</Trans>
-                </ListItemText>
-              </MenuItem>
+              <SwapClosedTooltip reason={leverageClosedReason} symbol={reserve.symbol} fullWidth>
+                <MenuItem
+                  sx={{ gap: 2 }}
+                  disabled={disableLeverage}
+                  onClick={() => {
+                    setAnchorEl(null);
+                    trackEvent(GENERAL.OPEN_MODAL, {
+                      modal: 'Leverage',
+                      market: currentMarket,
+                      assetName: reserve.name,
+                      asset: underlyingAsset,
+                    });
+                    openLeverage(underlyingAsset);
+                  }}
+                  data-cy="leverageButton"
+                >
+                  <SvgIcon fontSize="small">
+                    <TrendingUpIcon />
+                  </SvgIcon>
+                  <ListItemText>
+                    <Trans>Leverage</Trans>
+                  </ListItemText>
+                </MenuItem>
+              </SwapClosedTooltip>
             </Menu>
           </>
         )}
