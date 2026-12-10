@@ -418,6 +418,8 @@ export const useSwapQuote = ({
   setState: Dispatch<Partial<SwapState>>;
   trackingHandlers?: TrackAnalyticsHandlers;
 }) => {
+  const currentMarketData = useRootStore((store) => store.currentMarketData);
+
   // Once transaction succeeds, lock the provider to prevent recalculation
   // (useFlashloan or other dependencies might change after invalidateAppState)
   const provider = useMemo(() => {
@@ -428,6 +430,7 @@ export const useSwapQuote = ({
     // Otherwise, calculate provider based on current state
     return getSwitchProvider({
       chainId: state.chainId,
+      pool: getSwapMarketPool(state.chainId, currentMarketData),
       assetFrom: state.sourceToken.addressToSwap,
       assetTo: state.destinationToken.addressToSwap,
       swapType: params.swapType,
@@ -436,6 +439,7 @@ export const useSwapQuote = ({
     state.mainTxState.success,
     state.provider,
     state.chainId,
+    currentMarketData,
     state.sourceToken.addressToSwap,
     state.destinationToken.addressToSwap,
     params.swapType,

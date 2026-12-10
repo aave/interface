@@ -1,3 +1,4 @@
+import { AaveV3Ethereum } from '@aave-dao/aave-address-book';
 import { SupportedChainId } from '@cowprotocol/cow-sdk';
 import { CustomMarket } from 'src/ui-config/marketsConfig';
 import { marketsData } from 'src/utils/marketsAndNetworksConfig';
@@ -18,6 +19,11 @@ export const ADAPTER_FACTORY: Record<SupportedChainId, string> = {
   [SupportedChainId.SEPOLIA]: '',
   [SupportedChainId.INK]: '',
   [SupportedChainId.SOLANA]: '',
+};
+
+/** The pool each chain's CoW flash-loan adapters are bound to, on chains with several markets. */
+export const COW_ADAPTER_POOL: Partial<Record<SupportedChainId, string>> = {
+  [SupportedChainId.MAINNET]: AaveV3Ethereum.POOL,
 };
 
 export const COW_UNSUPPORTED_ASSETS: Partial<

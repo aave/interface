@@ -1,22 +1,36 @@
 import {
+  COW_ADAPTER_POOL,
   COW_UNSUPPORTED_ASSETS,
   isChainIdSupportedByCoWProtocol,
 } from '../../constants/cow.constants';
 import { ParaswapSupportedNetworks } from '../../constants/paraswap.constants';
 import { SwapProvider, SwapType } from '../../types';
 
+/** Flows that always settle through a CoW flash-loan adapter. */
+const COW_ADAPTER_FLOWS = [SwapType.DebtSwap, SwapType.RepayWithCollateral, SwapType.Leverage];
+
 /**
- * Returns whether CoW Protocol can handle the given pair/swapType on the chain.
- * Checks chain support and a per-flow unsupported assets list.
+ * Returns whether CoW Protocol can handle the given pair/swapType on the chain and market.
+ * Checks chain support, the pool an adapter flow is bound to, and a per-flow unsupported assets list.
  * A collateral swap takes its own list on either route, since the backend picks the route.
  */
 export const isSwapSupportedByCowProtocol = (
   chainId: number,
+  pool: string | undefined,
   assetFrom: string,
   assetTo: string,
   swapType: SwapType
 ) => {
   if (!isChainIdSupportedByCoWProtocol(chainId)) return false;
+
+  const adapterPool = COW_ADAPTER_POOL[chainId];
+  if (
+    adapterPool &&
+    COW_ADAPTER_FLOWS.includes(swapType) &&
+    pool?.toLowerCase() !== adapterPool.toLowerCase()
+  ) {
+    return false;
+  }
 
   // Helper to normalize values that can be string[] or 'ALL' to always be an array
   const normalizeToArray = (value: string[] | 'ALL' | undefined): string[] => {
@@ -44,23 +58,26 @@ export const isSwapSupportedByCowProtocol = (
 };
 
 /**
- * Picks the provider for the current swap based on chain, assets and flow.
+ * Picks the provider for the current swap based on chain, market, assets and flow.
  *
  * Notes:
  * - CoW is preferred when supported; fallback to ParaSwap if supported on chain
  */
 export const getSwitchProvider = ({
   chainId,
+  pool,
   assetFrom,
   assetTo,
   swapType,
 }: {
   chainId: number;
+  /** The swapping market's pool; undefined when the app lists no market on the chain. */
+  pool: string | undefined;
   assetFrom: string;
   assetTo: string;
   swapType: SwapType;
 }): SwapProvider | undefined => {
-  if (isSwapSupportedByCowProtocol(chainId, assetFrom, assetTo, swapType)) {
+  if (isSwapSupportedByCowProtocol(chainId, pool, assetFrom, assetTo, swapType)) {
     return SwapProvider.COW_PROTOCOL;
   }
 

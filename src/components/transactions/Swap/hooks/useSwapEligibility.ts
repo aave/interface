@@ -69,6 +69,7 @@ export const useSwapEligibility = (swapType: SwapType) => {
   const { supplyReserves, borrowReserves, reserves, userReserves, user } = useAppDataContext();
   const zeroLtvBlocking = useZeroLTVBlockingWithdraw();
   const chainId = useRootStore((store) => store.currentMarketData.chainId);
+  const pool = useRootStore((store) => store.currentMarketData.addresses.LENDING_POOL);
   const sides = SIDES[swapType];
 
   const flagsByUnderlying = useMemo(() => {
@@ -89,8 +90,8 @@ export const useSwapEligibility = (swapType: SwapType) => {
   );
 
   const viaBackend = useCallback(
-    (from: string, to: string) => isSwapSupportedByCowProtocol(chainId, from, to, swapType),
-    [chainId, swapType]
+    (from: string, to: string) => isSwapSupportedByCowProtocol(chainId, pool, from, to, swapType),
+    [chainId, pool, swapType]
   );
 
   const sources = (tokens: SwappableToken[]) =>
