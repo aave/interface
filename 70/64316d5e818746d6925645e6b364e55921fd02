@@ -1,0 +1,51 @@
+package.json
+  s_35bb73886dbeef::t_a9fbe5d7f4a03d 62,64
+pages/reserve-overview.page.tsx
+  s_35bb73886dbeef::t_63eb67b937c379 95-98
+pnpm-lock.yaml
+  s_35bb73886dbeef::t_50a3031c0c06d0 43-44,49-50,391-392,439-440,448-449,5050,10291,10294,10361,10377,10379-10380
+src/components/ContentWithTooltip.tsx
+  s_35bb73886dbeef::t_7442936d7f6f5e 10
+src/hooks/useReserveOracle.ts
+  s_35bb73886dbeef::t_3abdb0103feb84 1-40
+src/locales/en/messages.po
+  s_35bb73886dbeef::t_bd569cd0b798ae 154-157,493-496,554-557,609-612,696-703,896-903,925-928,1038-1041,1102-1105,1142-1145,1183-1186,1326-1329,1334-1337,1355-1358,1478-1481,1520-1523,1634-1637,1753-1756,1817-1820,1850-1853,1894-1897,2019-2022,2149-2152,2177-2180,2196-2201,2207-2210,2292-2295,2364-2367,2591-2594,2607-2610,2743-2748,2975-2979,2993-2996,3303-3306,3315-3318,3719-3722,3802-3805,3909-3912,3992-3995,4125-4128,4145-4148,4253-4256,4356-4359,4504,4695-4698
+src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
+  s_35bb73886dbeef::t_cddaa875075704 9,55
+src/modules/reserve-overview/ReserveConfiguration.tsx
+  s_35bb73886dbeef::t_797280389767a0 6,42
+src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+  s_35bb73886dbeef::t_112aa1c7a0b804 1-258
+src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+  s_35bb73886dbeef::t_cdf50db466ca04 1-228
+src/modules/reserve-overview/ReserveOracleCard/__tests__/oracleUtils.test.ts
+  s_35bb73886dbeef::t_6a76e1f57f9325 1-126
+src/modules/reserve-overview/ReserveOracleCard/index.tsx
+  s_35bb73886dbeef::t_926556bfc21dfa 1-363
+src/modules/reserve-overview/ReserveOracleCard/oracleUtils.ts
+  s_35bb73886dbeef::t_67ec656a6c5ccd 1-90
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  s_35bb73886dbeef::t_b1f7bdf81b896d 8,16,20-21,25-26,29-33,38,103-114,116-141
+src/modules/reserve-overview/ReserveTopDetailsWrapper.tsx
+  s_35bb73886dbeef::t_8ea15a358f8c17 27,30-33,190-194
+src/ui-config/merklConfig.ts
+  s_35bb73886dbeef::t_f4748e38f56a13 54
+src/ui-config/queries.ts
+  s_35bb73886dbeef::t_7f2b06477f844e 20-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7064316d5e818746d6925645e6b364e55921fd02",
+  "prompts": {},
+  "sessions": {
+    "s_35bb73886dbeef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "649c69c7-2015-435f-90db-456e559f8442",
+        "model": "unknown"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
