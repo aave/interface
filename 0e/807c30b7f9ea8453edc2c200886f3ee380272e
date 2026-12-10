@@ -1,0 +1,53 @@
+src/modules/v4Migration/V4MigrationRewards/index.tsx
+  s_36fe408f2b1273::t_424172897a7143 1-51
+src/modules/v4Migration/utils/rewards.ts
+  s_36fe408f2b1273::t_424172897a7143 1-25
+src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
+  s_36fe408f2b1273::t_424172897a7143 11,40
+src/modules/dev/ComponentShowcase/components/MigrationHubCardsSection/index.tsx
+  s_36fe408f2b1273::t_56e8e6dbbf321f 4,127-140,152,309-310,312
+src/modules/v4Migration/hooks/useV4Reserves.ts
+  s_36fe408f2b1273::t_ab89d280e0ee64 42-44,48,51-66,69,72-82,130,133,136-141,152-189,205-206,262-265,386-389
+src/modules/v4Migration/V4MigrationHubCard/index.tsx
+  s_36fe408f2b1273::t_424172897a7143 13,25,37-38,80,158
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_36fe408f2b1273::t_7d34a7c52a5c64 44,58,444-445,587-596
+src/components/AssetGroup/index.tsx
+  s_36fe408f2b1273::t_c3900e69bb6f2e 4,149
+src/components/AssetBreakdownCard/index.tsx
+  s_36fe408f2b1273::t_c3900e69bb6f2e 90,119
+src/components/HoverCard/index.tsx
+  s_36fe408f2b1273::t_c3900e69bb6f2e 1-59
+src/components/RewardsBreakdownCard/index.tsx
+  s_36fe408f2b1273::t_424172897a7143 1-81,88-286
+  s_36fe408f2b1273::t_56e8e6dbbf321f 82-87
+src/components/RewardsBreakdownModal/index.tsx
+  s_36fe408f2b1273::t_56e8e6dbbf321f 206-212
+  s_36fe408f2b1273::t_424172897a7143 1-205,213-227
+src/locales/el/messages.js
+  s_36fe408f2b1273::t_02687060a0deb2 1
+src/locales/en/messages.js
+  s_36fe408f2b1273::t_5cf643b7fefa9f 1
+src/locales/en/messages.po
+  s_36fe408f2b1273::t_5053f87641dd1d 446-450,583-587,680-684,1049-1052,1704-1707,1813-1817,2687-2690,3648-3652,3934-3937,5063-5066
+src/locales/es/messages.js
+  s_36fe408f2b1273::t_aa5ae8e31f1439 1
+src/locales/fr/messages.js
+  s_36fe408f2b1273::t_e1c15d2bd21cb0 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0e807c30b7f9ea8453edc2c200886f3ee380272e",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
