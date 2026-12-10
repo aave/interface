@@ -909,6 +909,10 @@ msgstr "Check errors"
 msgid "(Capped)"
 msgstr "(Capped)"
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "Supply collateral before adding leverage."
+msgstr "Supply collateral before adding leverage."
+
 #: src/modules/reserve-overview/ReserveOracleCard/index.tsx
 msgid "The price is set by the oracle administrator or governance."
 msgstr "The price is set by the oracle administrator or governance."
@@ -3061,6 +3065,10 @@ msgstr "Oracle Creation"
 msgid "Available to withdraw"
 msgstr "Available to withdraw"
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "This position is already at its maximum safe leverage."
+msgstr "This position is already at its maximum safe leverage."
+
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 msgid "Available to Deposit"
 msgstr "Available to Deposit"
@@ -3319,6 +3327,10 @@ msgstr "Aave debt token"
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "This transaction will enable E-Mode ({0}). Borrowing will be restricted to assets within this category."
 msgstr "This transaction will enable E-Mode ({0}). Borrowing will be restricted to assets within this category."
+
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "This leverage would put the position at risk of liquidation. Choose a lower multiplier."
+msgstr "This leverage would put the position at risk of liquidation. Choose a lower multiplier."
 
 #: src/modules/governance/proposal/VotersListContainer.tsx
 msgid "Top 10 addresses"

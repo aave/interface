@@ -72,6 +72,19 @@ const convertBackendOrderError = ({ rawError, message }: SwapError): ReactNode |
       </Trans>
     );
   }
+  if (/no safe leverage headroom/i.test(message)) {
+    return <Trans>This position is already at its maximum safe leverage.</Trans>;
+  }
+  if (/exceeds the safe maximum|at or below liquidation/i.test(message)) {
+    return (
+      <Trans>
+        This leverage would put the position at risk of liquidation. Choose a lower multiplier.
+      </Trans>
+    );
+  }
+  if (/leverage needs equity/i.test(message)) {
+    return <Trans>Supply collateral before adding leverage.</Trans>;
+  }
   return undefined;
 };
 
