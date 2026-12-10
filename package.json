@@ -5,7 +5,7 @@
   "license": "BSD-3-Clause",
   "packageManager": "pnpm@10.18.0",
   "engines": {
-    "node": "24.x"
+    "node": ">=24.24.0 <25"
   },
   "pnpm": {
     "overrides": {
