@@ -25,6 +25,7 @@ export const WithdrawModal = () => {
   const isWithdrawAndSwapPossible =
     isFeatureEnabled.withdrawAndSwitch(currentMarketData) &&
     withdrawSwap.canOpen(args.underlyingAsset ?? '');
+  const currentWithdrawType = isWithdrawAndSwapPossible ? withdrawType : WithdrawType.WITHDRAW;
 
   const handleClose = () => {
     setWithdrawType(WithdrawType.WITHDRAW);
@@ -44,11 +45,11 @@ export const WithdrawModal = () => {
               <>
                 {isWithdrawAndSwapPossible && !mainTxState.txHash && (
                   <WithdrawTypeSelector
-                    withdrawType={withdrawType}
+                    withdrawType={currentWithdrawType}
                     setWithdrawType={setWithdrawType}
                   />
                 )}
-                {withdrawType === WithdrawType.WITHDRAW && (
+                {currentWithdrawType === WithdrawType.WITHDRAW && (
                   <WithdrawModalContent
                     {...params}
                     unwrap={withdrawUnWrapped}
@@ -56,7 +57,7 @@ export const WithdrawModal = () => {
                     user={user}
                   />
                 )}
-                {withdrawType === WithdrawType.WITHDRAW_AND_SWAP && (
+                {currentWithdrawType === WithdrawType.WITHDRAW_AND_SWAP && (
                   <>
                     <WithdrawAndSwapModalContent underlyingAsset={args.underlyingAsset} />
                   </>

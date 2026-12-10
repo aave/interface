@@ -43,7 +43,9 @@ export const RepayModal = () => {
 
   const defaultRepayType =
     args.repayWithCollateral && collateralRepayPossible ? RepayType.COLLATERAL : RepayType.BALANCE;
-  const repayType = selectedRepayType ?? defaultRepayType;
+  const repayType = collateralRepayPossible
+    ? selectedRepayType ?? defaultRepayType
+    : RepayType.BALANCE;
 
   const handleClose = () => {
     setSelectedRepayType(undefined);

@@ -98,18 +98,21 @@ export const useSwapEligibility = (swapType: SwapType) => {
     const destinationSide = sides.destination;
     if (!destinationSide) return true;
     // Repaying with collateral withdraws a supply the account already holds.
-    const held = new Set(
-      userReserves
-        .filter((userReserve) => userReserve.scaledATokenBalance !== '0')
-        .map((userReserve) => userReserve.underlyingAsset.toLowerCase())
-    );
+    const held =
+      swapType === SwapType.RepayWithCollateral
+        ? new Set(
+            userReserves
+              .filter((userReserve) => userReserve.scaledATokenBalance !== '0')
+              .map((userReserve) => userReserve.underlyingAsset.toLowerCase())
+          )
+        : undefined;
     return reserves.some((reserve) => {
       const underlying = reserve.underlyingAsset.toLowerCase();
       if (underlying === key) return false;
-      if (swapType === SwapType.RepayWithCollateral && !held.has(underlying)) return false;
+      if (held && !held.has(underlying)) return false;
       return (
-        !viaBackend(sourceAddress, addressToSwap(reserve, destinationSide)) ||
-        allowed(destinationSide, underlying)
+        allowed(destinationSide, underlying) ||
+        !viaBackend(sourceAddress, addressToSwap(reserve, destinationSide))
       );
     });
   };
