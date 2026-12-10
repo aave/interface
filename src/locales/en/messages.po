@@ -1068,7 +1068,6 @@ msgstr "Market price"
 
 #: src/components/transactions/AmountBalanceRow/index.tsx
 #: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
-#: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
 msgid "Max"
 msgstr "Max"
 
@@ -3463,6 +3462,10 @@ msgstr "Received"
 #: src/components/transactions/StakeRewardClaimRestake/StakeRewardClaimRestakeModalContent.tsx
 msgid "Restaked Successfully"
 msgstr "Restaked Successfully"
+
+#: src/components/transactions/Swap/shared/SwapClosedTooltip.tsx
+msgid "This position has no borrowing power left, so it cannot take more leverage."
+msgstr "This position has no borrowing power left, so it cannot take more leverage."
 
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
 msgid "Your current loan to value based on your collateral supplied."

@@ -23,6 +23,10 @@ const ReasonText = ({ reason, symbol }: { reason: SwapClosedReason; symbol: stri
           remaining to perform debt switch.
         </Trans>
       );
+    case SwapClosedReason.NoLeverageRoom:
+      return (
+        <Trans>This position has no borrowing power left, so it cannot take more leverage.</Trans>
+      );
     case SwapClosedReason.NothingToSwap:
       return <Trans>No asset can be swapped with this position right now.</Trans>;
   }

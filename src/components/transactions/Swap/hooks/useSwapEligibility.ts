@@ -60,6 +60,8 @@ export enum SwapClosedReason {
   /** Zero-LTV collateral blocks removing any other collateral while the account has debt. */
   ZeroLtvHold = 'zeroLtvHold',
   NoBorrowingPower = 'noBorrowingPower',
+  /** Leverage borrows more, which the pool checks against LTV, not the health factor. */
+  NoLeverageRoom = 'noLeverageRoom',
   NothingToSwap = 'nothingToSwap',
 }
 
@@ -135,6 +137,9 @@ export const useSwapEligibility = (swapType: SwapType) => {
         isBlockedByZeroLTV(zeroLtvBlocking, userReserve)
         ? SwapClosedReason.ZeroLtvHold
         : SwapClosedReason.NothingToSwap;
+    }
+    if (swapType === SwapType.Leverage && user && Number(user.availableBorrowsUSD) === 0) {
+      return SwapClosedReason.NoLeverageRoom;
     }
 
     const destinationSide = sides.destination;

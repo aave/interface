@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/macro';
-import { Alert, Box, Button, Slider, Typography } from '@mui/material';
+import { Alert, Box, Button, Skeleton, Slider, Typography } from '@mui/material';
 import { Dispatch, useEffect } from 'react';
 
 import { isBackendRates, SwapState } from '../../types';
@@ -8,6 +8,8 @@ const PRESET_MULTIPLIERS = [1.5, 2, 3];
 // The quote's maxSafeMultiplier is the liquidation edge; the selector stops short of it.
 const SAFETY_BUFFER = 0.9;
 const DEBOUNCE_MS = 400;
+// A small outlined button's height.
+const BUTTON_HEIGHT = 30;
 
 // Two decimals, so the next stop up clears the unrounded value the backend checks against.
 const usableMin = (minMultiplier: number) => Math.round(minMultiplier * 100) / 100;
@@ -22,24 +24,20 @@ const SelectorTitle = () => (
   </Typography>
 );
 
-// The selector itself, disabled until the first quote brings the range.
+// The selector's shape until the first quote brings the range, so nothing shifts when it does.
 const PendingSelector = () => (
-  <Box sx={{ mb: 4 }} data-cy="leverageMultiplierPending">
+  <Box sx={{ mb: 4 }} aria-busy="true" data-cy="leverageMultiplierPending">
     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
       <SelectorTitle />
+      <Skeleton width={48} />
     </Box>
-    <Box sx={{ px: 2 }}>
-      <Slider value={1} min={1} max={2} disabled aria-busy="true" />
+    <Box sx={{ px: 2, py: '13px' }}>
+      <Skeleton variant="rounded" height={4} />
     </Box>
     <Box sx={{ display: 'flex', gap: 1.5 }}>
-      {PRESET_MULTIPLIERS.map((preset) => (
-        <Button key={preset} size="small" fullWidth variant="outlined" disabled>
-          {formatMultiplier(preset)}
-        </Button>
+      {[...PRESET_MULTIPLIERS, 'max'].map((key) => (
+        <Skeleton key={key} variant="rounded" height={BUTTON_HEIGHT} sx={{ flex: 1 }} />
       ))}
-      <Button size="small" fullWidth variant="outlined" disabled>
-        <Trans>Max</Trans>
-      </Button>
     </Box>
   </Box>
 );
