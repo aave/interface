@@ -4609,6 +4609,10 @@ msgstr "copy the error"
 msgid "{market} Market"
 msgstr "{market} Market"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "{symbol} can't be used as collateral on Aave V4 right now."
+msgstr "{symbol} can't be used as collateral on Aave V4 right now."
+
 #: src/components/ConnectWalletPaperStaking.tsx
 msgid "Please connect your wallet to see your supplies, borrowings, and open positions."
 msgstr "Please connect your wallet to see your supplies, borrowings, and open positions."

@@ -91,6 +91,10 @@ export const PREVIEW_ROWS = {
         collateral too.
       </Trans>
     ),
+    /** On the switch when no V4 market the position can move to takes the asset as collateral. */
+    notAccepted: (symbol: string) => (
+      <Trans>{symbol} can&apos;t be used as collateral on Aave V4 right now.</Trans>
+    ),
     /** Read out for the V3 side's mark, which is an icon alone. */
     v3State: (isCollateral: boolean) =>
       isCollateral ? t`Used as collateral` : t`Not used as collateral`,

@@ -501,7 +501,11 @@ export const ReviewEarnMigration = ({
   const collateralSwitch = (
     <Tooltip
       title={
-        alreadyCollateral ? PREVIEW_ROWS.useAsCollateral.alreadyCollateral(currency.symbol) : ''
+        alreadyCollateral
+          ? PREVIEW_ROWS.useAsCollateral.alreadyCollateral(currency.symbol)
+          : availableMarkets.length === 0
+          ? PREVIEW_ROWS.useAsCollateral.notAccepted(currency.symbol)
+          : ''
       }
       placement="top"
     >

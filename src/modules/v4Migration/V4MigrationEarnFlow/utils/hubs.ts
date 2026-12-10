@@ -1,6 +1,7 @@
 import { MigrationOpportunity } from '../../hooks/useMigrationApi';
 import { findV4Reserve, V4SupplyReserve } from '../../hooks/useV4Reserves';
 import { listsPosition } from '../../V4MigrationPage/utils/opportunities';
+import { toEarnEntrySpokes } from './earnMarkets';
 
 export interface EarnHub {
   /** The address of the V4 spoke the position moves through. */
@@ -20,18 +21,20 @@ export interface EarnHub {
 
 /**
  * The V4 hubs an earn position can move to, highest APY first. The migration API returns one
- * target per spoke, and several spokes can lead to the same hub at the same APY, so a hub is shown
- * once: through the first of its spokes in the API's order, which puts eligible spokes first.
+ * target per spoke, and several spokes can lead to the same hub, so a hub is shown once: through
+ * the spoke Aave Pro deposits into that hub by (`toEarnEntrySpokes`), so the position lands where
+ * a deposit made there would.
  *
- * TODO: product has to say which spoke a hub is entered through; between spokes that tie, the API's
- * order is by address. `reserves`, from the V4 API, say which hub a spoke belongs to; without them
- * every spoke is listed on its own.
+ * When the API has no target for that spoke, or Aave Pro names none, the hub is entered through
+ * the first of its spokes in the API's order, which puts eligible spokes first. `reserves`, from
+ * the V4 API, say which hub a spoke belongs to; without them every spoke is listed on its own.
  */
 export const toEarnHubs = (
   opportunity: MigrationOpportunity,
   reserves?: V4SupplyReserve[]
 ): EarnHub[] => {
   const best = opportunity.bestTarget?.spoke.address;
+  const entries = toEarnEntrySpokes(opportunity.market.chain.chainId, reserves ?? []);
   const hubs = new Map<string, EarnHub>();
 
   for (const target of opportunity.targets.filter(listsPosition)) {
@@ -39,8 +42,9 @@ export const toEarnHubs = (
     const key = reserve?.hubId ?? target.spoke.address;
     const bestApy = target.spoke.address === best;
     const shown = hubs.get(key);
+    const isEntry = entries.get(key) === target.spoke.address.toLowerCase();
 
-    if (shown) {
+    if (shown && !isEntry) {
       shown.bestApy ||= bestApy;
       continue;
     }
@@ -49,7 +53,7 @@ export const toEarnHubs = (
       name: reserve?.hubName ?? target.spoke.name,
       spokeName: target.spoke.name,
       apy: Number(target.apy?.value ?? 0),
-      bestApy,
+      bestApy: bestApy || !!shown?.bestApy,
       unavailable: !target.eligible,
       // As collateral the position lands in the spoke's lowest reserve that takes it as such, which
       // need not be `reserve`.
