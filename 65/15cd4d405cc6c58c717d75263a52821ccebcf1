@@ -1,0 +1,82 @@
+src/modules/v4Migration/V4MigrationHubCard/index.tsx
+  s_36fe408f2b1273::t_0e942f78a05c64 53-54,237
+  s_36fe408f2b1273::t_3bc2cabb539efc 52,229-236
+  s_36fe408f2b1273::t_3df74d21575683 17-19
+src/modules/v4Migration/hooks/useV4Reserves.ts
+  s_36fe408f2b1273::t_3df74d21575683 343-346
+  s_36fe408f2b1273::t_3bc2cabb539efc 25,123,155,157-158,187,193-199,201-204,206-220,224-230,232-238,241-251,254,281-285,307,313-330,332-342,347-356,358-366,368-369,371-372,384-408
+  s_36fe408f2b1273::t_6ed97d3a7c0a50 357
+  s_36fe408f2b1273::t_0e942f78a05c64 168,294,331
+  s_36fe408f2b1273::t_3841107348ba61 231,239-240,257
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_36fe408f2b1273::t_0e942f78a05c64 237
+  s_36fe408f2b1273::t_3df74d21575683 44
+  s_36fe408f2b1273::t_3bc2cabb539efc 30,229-236
+src/components/ContentWithTooltip.tsx
+  s_36fe408f2b1273::t_3bc2cabb539efc 20
+src/modules/v4Migration/V4MigrationExposure/index.tsx
+  s_36fe408f2b1273::t_3bc2cabb539efc 3,5-18,23-27
+  s_36fe408f2b1273::t_c44532fb2459e7 1-2,4,19-22,28-59
+src/modules/dev/ComponentShowcase/components/MigrationHubCardsSection/index.tsx
+  s_36fe408f2b1273::t_d3f2ea3aa66a06 4,19,24-25,31-32,38-39,313
+  s_36fe408f2b1273::t_0e942f78a05c64 167
+src/components/AssetBreakdownModal/index.tsx
+  s_36fe408f2b1273::t_c44532fb2459e7 1-114
+src/components/AssetBreakdownCard/index.tsx
+  s_36fe408f2b1273::t_c44532fb2459e7 3,10,22,24-25,153,171,195,199,203-206
+  s_36fe408f2b1273::t_a74d1535bfb8fd 57,59-66,68-77,97,104-105,109,111,165,174
+  s_36fe408f2b1273::t_0e942f78a05c64 2,6,29,37,52,67,82-83,85-96,98-100,103,106-108,110,158-160,196-198,200-202,207
+  s_36fe408f2b1273::t_3bc2cabb539efc 1,4-5,7-9,11-21,23,26-28,56,58,78-81,84,114,144,147-152,154-157,164,166-169,172-173,175-176,192-194,208-211
+  s_36fe408f2b1273::t_53709ce1acecca 45-47,54-55
+  s_36fe408f2b1273::t_c6a2a707673fef 101-102,112-113,116-143
+  s_36fe408f2b1273::t_3841107348ba61 145-146,161-163,177-191
+  s_36fe408f2b1273::t_5345fd93c33abf 30-34,44,48-51,53
+  s_36fe408f2b1273::t_88d147f97f19a3 35-36,38-43
+  s_36fe408f2b1273::t_60d6d3dd4caebf 170
+  s_36fe408f2b1273::t_b92144ef93e18c 115
+src/components/AssetGroup/index.tsx
+  s_36fe408f2b1273::t_3bc2cabb539efc 3,8,23,39,153-154,157-158,166-170
+  s_36fe408f2b1273::t_0e942f78a05c64 156,159,165
+  s_36fe408f2b1273::t_8f3911dc27e724 4-7
+  s_36fe408f2b1273::t_c44532fb2459e7 19-22,69,152,155
+  s_36fe408f2b1273::t_5345fd93c33abf 160-164
+  s_36fe408f2b1273::t_2749e1f3cfd7ff 171
+src/components/AssetListItem/index.tsx
+  s_36fe408f2b1273::t_c44532fb2459e7 130-131,134-138
+src/modules/v4Migration/V4MigrationPreview/components/V3CollateralExposure/index.tsx
+  s_36fe408f2b1273::t_3df74d21575683 44
+  s_36fe408f2b1273::t_3bc2cabb539efc 6-8,33-34,36-43
+  s_36fe408f2b1273::t_8a0d51a3f293d1 15-18,30
+src/modules/v4Migration/utils/copy.tsx
+  s_36fe408f2b1273::t_3bc2cabb539efc 181-183,189-194
+  s_36fe408f2b1273::t_0e942f78a05c64 185-188
+  s_36fe408f2b1273::t_e8f65b3cd00d4c 184
+src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
+  s_36fe408f2b1273::t_0e942f78a05c64 44
+src/locales/el/messages.js
+  s_36fe408f2b1273::t_a36176942cba12 1
+src/locales/en/messages.js
+  s_36fe408f2b1273::t_2b9610146a6d53 1
+src/locales/en/messages.po
+  s_36fe408f2b1273::t_eaaf738bacc13c 648,1623-1626,3087-3090,3644-3647,3864-3867,5433
+src/locales/es/messages.js
+  s_36fe408f2b1273::t_945b09904840e2 1
+src/locales/fr/messages.js
+  s_36fe408f2b1273::t_6fd266d8d7cfd4 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6515cd4d405cc6c58c717d75263a52821ccebcf1",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
