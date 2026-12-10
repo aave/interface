@@ -127,10 +127,15 @@ export const AssetListItem = ({
   icon: ReactNode;
   left: ReactNode;
   right?: ReactNode;
-  onClick: () => void;
+  /** Left out, the row is something to read rather than to press. */
+  onClick?: () => void;
   disabled?: boolean;
 }) => (
-  <ButtonBase onClick={onClick} disabled={disabled} sx={rowSx}>
+  <ButtonBase
+    {...(onClick ? { onClick } : { component: 'div', disableRipple: true, tabIndex: -1 })}
+    disabled={disabled}
+    sx={onClick ? rowSx : [rowSx, { cursor: 'default' }]}
+  >
     {icon}
     <Box sx={CONTENT_SX}>
       <Box sx={LEFT_SX}>{left}</Box>

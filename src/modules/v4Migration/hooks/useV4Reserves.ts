@@ -22,6 +22,7 @@ const RESERVES_QUERY = gql`
       canUseAsCollateral
       settings {
         collateral
+        borrowable
         collateralFactor {
           value
         }
@@ -119,7 +120,7 @@ interface ReservesResponse {
     canSupply: boolean;
     canBorrow: boolean;
     canUseAsCollateral: boolean;
-    settings: { collateral: boolean; collateralFactor: Value };
+    settings: { collateral: boolean; borrowable: boolean; collateralFactor: Value };
     summary: {
       supplied: { exchange: Value };
       supplyApy: Value;
@@ -151,8 +152,10 @@ export interface V4Asset {
 }
 
 export interface V4ExposureAsset extends V4Asset {
-  /** This asset's part of what the hub's collateral assets hold, 0 to 1. */
+  /** This asset's part of the collateral behind the reserve's loans, 0 to 1. */
   share: number;
+  /** What it is worth. Zero for collateral that is accepted but backs nothing yet. */
+  usd: number;
 }
 
 export interface V4SupplyReserve {
@@ -162,6 +165,7 @@ export interface V4SupplyReserve {
   onChainId: number;
   /** The underlying token's address. */
   token: string;
+  symbol: string;
   spokeAddress: string;
   spokeName: string;
   hubId: string;
@@ -180,43 +184,77 @@ export interface V4SupplyReserve {
   hasIncentives: boolean;
   /** Supplied to this reserve alone. */
   suppliedUSD: number;
-  /** The assets that can back debt on the reserve's hub, the most supplied first. */
+  /** The collateral behind what the hub lends of this asset, the largest first. */
   exposure: V4ExposureAsset[];
   /** The assets that can be borrowed on the reserve's spoke. */
   borrowable: V4Asset[];
 }
 
+/** One collateral asset behind a hub asset's loans, as the V4 API reports it. */
+interface BackingAsset extends V4Asset {
+  /** The collateral's own hub asset id. */
+  id: string;
+  usd: number;
+}
+
 /**
- * Each hub's collateral assets, as Aave Pro lists them: an asset counts when at least one of the
- * hub's reserves takes it as collateral, and weighs what the hub holds of it. The API's own
- * `Hub.exposure` is not used, as it also counts assets that are flagged but can back no debt.
+ * The collateral behind each hub asset's loans, as Aave Pro shows it, by the hub asset's id.
+ * `backing` is what the V4 API measured: the collateral of the positions that borrow the asset.
+ * Collateral that the markets lending the asset accept, but that backs nothing yet, is listed at
+ * zero, so an asset nobody borrows still says what it would be exposed to.
  */
-const toHubExposures = (reserves: ReserveResponse[]) => {
-  const assetsByHub = new Map<string, Map<string, ReserveResponse['asset']>>();
-  for (const { asset, settings } of reserves) {
-    if (!settings.collateral || !asset.summary.supplied.exchange) continue;
-    const assets = assetsByHub.get(asset.hub.id) ?? new Map<string, ReserveResponse['asset']>();
-    assets.set(asset.id, asset);
-    assetsByHub.set(asset.hub.id, assets);
+const toAssetExposures = (
+  reserves: ReserveResponse[],
+  backing: Map<string, BackingAsset[]> | undefined
+) => {
+  const reservesByAsset = new Map<string, ReserveResponse[]>();
+  const collateralBySpoke = new Map<string, ReserveResponse[]>();
+  for (const reserve of reserves) {
+    reservesByAsset.set(reserve.asset.id, [
+      ...(reservesByAsset.get(reserve.asset.id) ?? []),
+      reserve,
+    ]);
+    if (reserve.settings.collateral) {
+      const spoke = reserve.spoke.address.toLowerCase();
+      collateralBySpoke.set(spoke, [...(collateralBySpoke.get(spoke) ?? []), reserve]);
+    }
   }
 
   const exposures = new Map<string, V4ExposureAsset[]>();
-  for (const [hubId, assets] of assetsByHub) {
-    const held = Array.from(assets.values(), (asset) => ({
-      asset,
-      usd: Number(asset.summary.supplied.exchange?.value ?? 0),
-    }));
+  for (const [assetId, listings] of reservesByAsset) {
+    const measured = backing?.get(assetId) ?? [];
+    const counted = new Set(measured.map((asset) => asset.id));
+    const accepted = listings
+      .filter((reserve) => reserve.settings.borrowable)
+      .flatMap((reserve) => collateralBySpoke.get(reserve.spoke.address.toLowerCase()) ?? [])
+      .filter((reserve) => !counted.has(reserve.asset.id))
+      .map(({ asset }) => ({
+        symbol: asset.underlying.info.symbol,
+        name: asset.underlying.info.name,
+        address: asset.underlying.address,
+        usd: 0,
+      }));
+
+    // A token can reach the hub through more than one hub asset, and is then listed once.
+    const byToken = new Map<string, V4Asset & { usd: number }>();
+    for (const asset of [...measured, ...accepted]) {
+      const key = asset.address.toLowerCase();
+      const held = byToken.get(key);
+      byToken.set(key, {
+        symbol: asset.symbol,
+        name: asset.name,
+        address: asset.address,
+        usd: (held?.usd ?? 0) + asset.usd,
+      });
+    }
+
+    const held = Array.from(byToken.values());
     const total = held.reduce((sum, { usd }) => sum + usd, 0);
     exposures.set(
-      hubId,
+      assetId,
       held
         .sort((a, b) => b.usd - a.usd)
-        .map(({ asset, usd }) => ({
-          symbol: asset.underlying.info.symbol,
-          name: asset.underlying.info.name,
-          address: asset.underlying.address,
-          share: total > 0 ? usd / total : 0,
-        }))
+        .map((asset) => ({ ...asset, share: total > 0 ? asset.usd / total : 0 }))
     );
   }
   return exposures;
@@ -240,8 +278,11 @@ const toSpokeBorrowables = (reserves: ReserveResponse[]) => {
 };
 
 /** Every reserve, each with its hub's collateral assets and what its spoke lends. */
-const toReserves = ({ reserves }: ReservesResponse): V4SupplyReserve[] => {
-  const exposures = toHubExposures(reserves);
+const toReserves = (
+  { reserves }: ReservesResponse,
+  backing: Map<string, BackingAsset[]> | undefined
+): V4SupplyReserve[] => {
+  const exposures = toAssetExposures(reserves, backing);
   const borrowables = toSpokeBorrowables(reserves);
   const now = Date.now();
 
@@ -250,6 +291,7 @@ const toReserves = ({ reserves }: ReservesResponse): V4SupplyReserve[] => {
       id,
       onChainId: Number(onChainId),
       token: asset.underlying.address,
+      symbol: asset.underlying.info.symbol,
       spokeAddress: spoke.address,
       spokeName: spoke.name,
       hubId: asset.hub.id,
@@ -262,18 +304,72 @@ const toReserves = ({ reserves }: ReservesResponse): V4SupplyReserve[] => {
       supplyApyAverage: Number(summary.trailingSupplyApy.value),
       hasIncentives: summary.rewards.some((reward) => isActiveSupplyReward(reward, now)),
       suppliedUSD: Number(summary.supplied.exchange.value),
-      exposure: exposures.get(asset.hub.id) ?? [],
+      exposure: exposures.get(asset.id) ?? [],
       borrowable: Array.from(borrowables.get(spoke.address.toLowerCase())?.values() ?? []),
     })
   );
 };
 
+const EXPOSURES_QUERY = gql`
+  query V4CollateralExposures($request: HubAssetsRequest!) {
+    hubAssets(request: $request) {
+      id
+      collateralExposure {
+        byAsset {
+          asset {
+            id
+            underlying {
+              address
+              info {
+                symbol
+                name
+              }
+            }
+          }
+          value(currency: USD) {
+            value
+          }
+        }
+      }
+    }
+  }
+`;
+
+interface ExposuresResponse {
+  hubAssets: Array<{
+    id: string;
+    collateralExposure: {
+      byAsset: Array<{
+        asset: {
+          id: string;
+          underlying: { address: string; info: { symbol: string; name: string } };
+        };
+        value: Value;
+      }>;
+    };
+  }>;
+}
+
+const toBacking = ({ hubAssets }: ExposuresResponse) =>
+  new Map<string, BackingAsset[]>(
+    hubAssets.map(({ id, collateralExposure }) => [
+      id,
+      collateralExposure.byAsset.map(({ asset, value }) => ({
+        id: asset.id,
+        symbol: asset.underlying.info.symbol,
+        name: asset.underlying.info.name,
+        address: asset.underlying.address,
+        usd: Number(value.value),
+      })),
+    ])
+  );
+
 /**
- * Every V4 reserve on `chainId`, fetched once for all tokens: a hub's collateral assets can only
- * be told from all of its reserves.
+ * Every V4 reserve on `chainId`, fetched once for all tokens. The collateral behind each is asked
+ * for alongside; if that fails the reserves still come, with the collateral they accept at zero.
  */
-export const useV4Reserves = (chainId: number | undefined) =>
-  useQuery({
+export const useV4Reserves = (chainId: number | undefined) => {
+  const reserves = useQuery({
     queryKey: ['v4', 'reserves', chainId],
     queryFn: ({ signal }) =>
       request<ReservesResponse>({
@@ -284,8 +380,32 @@ export const useV4Reserves = (chainId: number | undefined) =>
       }),
     enabled: chainId !== undefined,
     staleTime: 60_000,
-    select: toReserves,
   });
+  const backing = useQuery({
+    queryKey: ['v4', 'collateralExposures', chainId],
+    queryFn: ({ signal }) =>
+      request<ExposuresResponse>({
+        url: V4_API_URL,
+        document: EXPOSURES_QUERY,
+        variables: { request: { query: { chainIds: [chainId] } } },
+        signal,
+      }),
+    enabled: chainId !== undefined,
+    staleTime: 60_000,
+    select: toBacking,
+  });
+
+  const data = useMemo(
+    () => (reserves.data ? toReserves(reserves.data, backing.data) : undefined),
+    [reserves.data, backing.data]
+  );
+
+  return {
+    data: backing.isLoading ? undefined : data,
+    isLoading: reserves.isLoading || backing.isLoading,
+    isError: reserves.isError,
+  };
+};
 
 const sameAddress = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 

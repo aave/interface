@@ -27,6 +27,7 @@ import { useSignsWithOwnKey } from '../../../hooks/useSignsWithOwnKey';
 import { useV4UserPositions, useV4UserSupplies } from '../../../hooks/useV4Reserves';
 import {
   collateralExposureRow,
+  EXPOSURE_CARD,
   HUB_PICKER,
   hubTitle,
   MARKET_PICKER,
@@ -40,6 +41,7 @@ import {
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
 import { change, pct } from '../../../utils/previewCells';
+import { V4MigrationExposure } from '../../../V4MigrationExposure';
 import {
   getMigrationMarketData,
   getMigrationMarketTitle,
@@ -224,11 +226,16 @@ const previewRows = ({
         <V3CollateralExposure market={v3Market} max={MAX_EXPOSURE_ASSETS} />
       ) : undefined,
       v4: exposure.length ? (
-        <AssetGroup
-          symbols={exposure.map(getAssetIconSymbol)}
-          names={exposure.map((asset) => asset.symbol)}
+        <V4MigrationExposure
+          assets={exposure.map((asset) => ({
+            symbol: asset.symbol,
+            name: asset.name,
+            iconSymbol: getAssetIconSymbol(asset),
+            share: asset.share,
+            usd: asset.usd,
+          }))}
+          description={EXPOSURE_CARD.hub(supply.currency.symbol, getHubDisplayName(hub.name))}
           max={MAX_EXPOSURE_ASSETS}
-          size={20}
         />
       ) : undefined,
     },

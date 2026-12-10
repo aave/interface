@@ -41,6 +41,7 @@ const EarnHubCard = ({
       unavailable={hub.unavailable}
       totalDepositsUSD={reserve?.suppliedUSD}
       backingCollateral={reserve?.exposure}
+      assetSymbol={reserve?.symbol}
       onClick={hub.unavailable ? undefined : () => onSelect(hub)}
     />
   );

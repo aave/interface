@@ -1,11 +1,11 @@
 import { ChainId } from '@aave/contract-helpers';
 import { Box } from '@mui/material';
 import { SparklineDatum } from 'src/components/charts/SparklineChart';
+import { V4ExposureAsset } from 'src/modules/v4Migration/hooks/useV4Reserves';
 import {
   V4MigrationHubCard,
   V4MigrationHubCardProps,
 } from 'src/modules/v4Migration/V4MigrationHubCard';
-import { MigrationAsset } from 'src/modules/v4Migration/V4MigrationPage/utils/types';
 
 import { SENTORA, Side, SIDES } from '../../utils/migrationMocks';
 import { PlaygroundLayout, usePlaygroundOptions } from '../PlaygroundLayout';
@@ -16,21 +16,27 @@ import { Specimen } from '../Specimen';
 
 const CARD_WIDTH = '33.5rem';
 
-const BACKING_COLLATERAL: MigrationAsset[] = [
+const BACKING_COLLATERAL: V4ExposureAsset[] = [
   {
     symbol: 'wstETH',
     name: 'Wrapped liquid staked Ether 2.0',
     address: '0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0',
+    share: 0.4,
+    usd: 72000000,
   },
   {
     symbol: 'weETH',
     name: 'Wrapped eETH',
     address: '0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee',
+    share: 0.25,
+    usd: 45000000,
   },
   {
     symbol: 'WETH',
     name: 'Wrapped Ether',
     address: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2',
+    share: 0.15,
+    usd: 27000000,
   },
 ];
 
@@ -158,6 +164,7 @@ const propsFor = (options: Options): V4MigrationHubCardProps => {
         apyHistory: EARN_HISTORY,
         totalDepositsUSD: 45_620_000,
         backingCollateral: BACKING_COLLATERAL,
+        assetSymbol: 'USDC',
         ...flags,
       };
 };
@@ -303,7 +310,7 @@ const PROPS: PropRow[] = [
   },
   {
     name: 'backingCollateral',
-    type: 'MigrationAsset[]',
+    type: 'V4ExposureAsset[]',
     scope: 'earn',
     description: 'New Backing Collateral row, as overlapping asset icons.',
   },

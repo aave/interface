@@ -2,7 +2,6 @@ import { ChainId } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
 import { Box, Skeleton, Typography } from '@mui/material';
 import { ReactNode } from 'react';
-import { AssetGroup } from 'src/components/AssetGroup';
 import { ChainBadge } from 'src/components/ChainBadge';
 import { SparklineDatum } from 'src/components/charts/SparklineChart';
 import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
@@ -15,12 +14,14 @@ import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { StatRow } from 'src/components/StatRow';
 import { dottedUnderlineSx, figVars } from 'src/utils/figmaColors';
 
+import { V4ExposureAsset } from '../hooks/useV4Reserves';
+import { EXPOSURE_CARD } from '../utils/copy';
+import { V4MigrationExposure } from '../V4MigrationExposure';
 import {
   getAssetIconSymbol,
   getHubDisplayName,
   getMarketDisplayName,
 } from '../V4MigrationPage/utils/positions';
-import { MigrationAsset } from '../V4MigrationPage/utils/types';
 
 const MAX_BACKING_COLLATERAL = 4;
 
@@ -48,7 +49,9 @@ interface CommonProps {
 interface EarnProps extends CommonProps {
   side?: 'earn';
   totalDepositsUSD?: number;
-  backingCollateral?: MigrationAsset[];
+  backingCollateral?: V4ExposureAsset[];
+  /** The asset the hub lends, whose loans `backingCollateral` is behind. */
+  assetSymbol?: string;
 }
 
 /** `hubName` may be empty here: the market is the title, and the hub line is then left out. */
@@ -223,11 +226,16 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
             loading={loading}
             empty={!props.backingCollateral?.length}
           >
-            <AssetGroup
-              symbols={(props.backingCollateral ?? []).map(getAssetIconSymbol)}
-              names={(props.backingCollateral ?? []).map((asset) => asset.symbol)}
+            <V4MigrationExposure
+              assets={(props.backingCollateral ?? []).map((asset) => ({
+                symbol: asset.symbol,
+                name: asset.name,
+                iconSymbol: getAssetIconSymbol(asset),
+                share: asset.share,
+                usd: asset.usd,
+              }))}
+              description={EXPOSURE_CARD.hub(props.assetSymbol ?? '', name)}
               max={MAX_BACKING_COLLATERAL}
-              size={20}
             />
           </StatRow>
         </>

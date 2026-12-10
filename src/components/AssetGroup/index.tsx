@@ -1,6 +1,11 @@
 import { Box, Tooltip } from '@mui/material';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { useId } from 'react';
+import { ReactNode, useId } from 'react';
+import {
+  ASSET_BREAKDOWN_OFFSET,
+  ASSET_BREAKDOWN_POPPER_SX,
+} from 'src/components/AssetBreakdownCard';
+import { CARD_CLASS, PopperComponent } from 'src/components/ContentWithTooltip';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { motion as motionTokens } from 'src/utils/motion';
 
@@ -11,6 +16,11 @@ export type AssetGroupProps = {
    * ones past `max` included.
    */
   names?: string[];
+  /**
+   * A panel describing the assets, shown on hover in place of the list of `names`. `null` keeps
+   * the panel's place but shows nothing for now.
+   */
+  card?: ReactNode;
   max?: number;
   size?: number;
   direction?: 'ltr' | 'rtl';
@@ -26,6 +36,7 @@ const TRANSITION = { duration: 0.2, ease: motionTokens.bezier.smooth } as const;
 export const AssetGroup = ({
   symbols,
   names,
+  card,
   max,
   size = 24,
   direction = 'ltr',
@@ -55,7 +66,7 @@ export const AssetGroup = ({
       sx={{
         position: 'relative',
         // Over a parent card's own click area, so the icons take the pointer.
-        ...(names ? { zIndex: 2 } : {}),
+        ...(names || card !== undefined ? { zIndex: 2 } : {}),
         display: 'flex',
         alignItems: 'center',
         gap: '0.375rem',
@@ -137,6 +148,26 @@ export const AssetGroup = ({
       )}
     </Box>
   );
+
+  if (card !== undefined) {
+    return (
+      <Tooltip
+        title={card ?? ''}
+        placement="bottom-start"
+        enterTouchDelay={0}
+        PopperComponent={PopperComponent}
+        componentsProps={{
+          popper: {
+            className: CARD_CLASS,
+            sx: ASSET_BREAKDOWN_POPPER_SX,
+            modifiers: [{ name: 'offset', options: { offset: ASSET_BREAKDOWN_OFFSET } }],
+          },
+        }}
+      >
+        {group}
+      </Tooltip>
+    );
+  }
 
   return names ? (
     <Tooltip title={title} placement="top" arrow enterTouchDelay={0}>

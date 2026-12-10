@@ -178,6 +178,20 @@ export const collateralExposureRow = (hubName: string) => ({
   tooltip: <Trans>Assets that share liquidity and risk within the {hubName} Hub</Trans>,
 });
 
+/** The card that opens over a row of collateral icons. */
+export const EXPOSURE_CARD = {
+  title: <Trans>Collateral Exposure</Trans>,
+  assets: <Trans>Supported Collateral</Trans>,
+  hub: (symbol: string, hubName: string) => (
+    <Trans>
+      Collateral backing {symbol} borrows from the {hubName} Hub
+    </Trans>
+  ),
+  market: (marketName: string) => (
+    <Trans>Collateral assets that share liquidity and risk within the {marketName} Market</Trans>
+  ),
+};
+
 export const hubTitle = (hub: string) => <Trans>{hub} Hub</Trans>;
 
 export const marketTitle = (market: string) => <Trans>{market} Market</Trans>;

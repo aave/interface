@@ -645,6 +645,7 @@ msgid "Switch Network"
 msgstr "Switch Network"
 
 #: src/components/BalanceAssets/index.tsx
+#: src/modules/v4Migration/V4MigrationExposure/index.tsx
 msgid "Search assets"
 msgstr "Search assets"
 
@@ -1618,6 +1619,10 @@ msgstr "This asset is planned to be offboarded due to an Aave Protocol Governanc
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
 msgid "Cooldown period"
 msgstr "Cooldown period"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Collateral backing {symbol} borrows from the {hubName} Hub"
+msgstr "Collateral backing {symbol} borrows from the {hubName} Hub"
 
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 #: src/modules/migration/HFChange.tsx
@@ -3079,6 +3084,10 @@ msgstr "Before supplying"
 msgid "Liquidation value"
 msgstr "Liquidation value"
 
+#: src/components/AssetBreakdownCard/index.tsx
+msgid "Show {hidden} more"
+msgstr "Show {hidden} more"
+
 #: src/modules/history/actions/ActionDetails.tsx
 msgid "enabled"
 msgstr "enabled"
@@ -3632,6 +3641,10 @@ msgstr "Please connect your wallet to get free testnet assets."
 msgid "Approve Confirmed"
 msgstr "Approve Confirmed"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Collateral assets that share liquidity and risk within the {marketName} Market"
+msgstr "Collateral assets that share liquidity and risk within the {marketName} Market"
+
 #: src/components/transactions/Swap/warnings/postInputs/ShieldSwapWarning.tsx
 msgid "This swap has a price impact of {0}%, which exceeds the 25% safety threshold. To proceed, disable Aave Shield in the settings menu."
 msgstr "This swap has a price impact of {0}%, which exceeds the 25% safety threshold. To proceed, disable Aave Shield in the settings menu."
@@ -3847,6 +3860,10 @@ msgstr "Borrow balance after swap"
 #: src/modules/governance/VotingPowerInfoPanel.tsx
 msgid "Use it to vote for or against active proposals."
 msgstr "Use it to vote for or against active proposals."
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Supported Collateral"
+msgstr "Supported Collateral"
 
 #: src/modules/umbrella/UnstakeModalContent.tsx
 msgid "Amount received"
@@ -5413,6 +5430,7 @@ msgstr "Show legacy markets"
 msgid "Submission did not work, please try again later or contact wecare@avara.xyz"
 msgstr "Submission did not work, please try again later or contact wecare@avara.xyz"
 
+#: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Collateral Exposure"
 msgstr "Collateral Exposure"
