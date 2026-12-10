@@ -5,6 +5,8 @@ import { Box, Button, useMediaQuery, useTheme } from '@mui/material';
 import { IncentivesCard } from 'src/components/incentives/IncentivesCard';
 import { LIST_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { Row } from 'src/components/primitives/Row';
+import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
+import { SwapType } from 'src/components/transactions/Swap/types';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
 import { useModalContext } from 'src/hooks/useModal';
@@ -48,8 +50,10 @@ export const BorrowedPositionsListItem = ({
 
   const disableRepay = !reserve.isActive || reserve.isPaused;
 
+  const debtSwap = useSwapEligibility(SwapType.DebtSwap);
   const showSwitchButton = !!isFeatureEnabled.debtSwitch(currentMarketData);
   const disableSwitch =
+    !debtSwap.canOpen(reserve.underlyingAsset) ||
     // NOTE: Disabled on v2 because borrowing is not possible
     currentMarket === 'proto_mainnet' ||
     currentMarket === 'proto_polygon' ||

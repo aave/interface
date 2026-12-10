@@ -5,6 +5,8 @@ import { Button, ListItemText, Menu, MenuItem, SvgIcon } from '@mui/material';
 import { useState } from 'react';
 import { DotsHorizontalIcon } from 'src/components/icons/DotsHorizontalIcon';
 import { isChainIdSupportedByCoWProtocol } from 'src/components/transactions/Swap/constants/cow.constants';
+import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
+import { SwapType } from 'src/components/transactions/Swap/types';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
 import { useModalContext } from 'src/hooks/useModal';
@@ -55,7 +57,11 @@ export const SuppliedPositionsListItem = ({
         (reserve.isIsolated && user.totalCollateralMarketReferenceCurrency === '0'))
     : false;
 
-  const disableSwap = !isActive || isPaused || reserve.symbol == 'stETH';
+  const collateralSwap = useSwapEligibility(SwapType.CollateralSwap);
+  const leverage = useSwapEligibility(SwapType.Leverage);
+  const swapBlocked = !isActive || isPaused || reserve.symbol == 'stETH';
+  const disableSwap = swapBlocked || !collateralSwap.canOpen(underlyingAsset);
+  const disableLeverage = swapBlocked || !leverage.canOpen(underlyingAsset);
   // The backend only leverages a position that already counts as collateral, and only through CoW.
   const showLeverageButton =
     showSwitchButton &&
@@ -211,7 +217,7 @@ export const SuppliedPositionsListItem = ({
               </MenuItem>
               <MenuItem
                 sx={{ gap: 2 }}
-                disabled={disableSwap}
+                disabled={disableLeverage}
                 onClick={() => {
                   setAnchorEl(null);
                   trackEvent(GENERAL.OPEN_MODAL, {

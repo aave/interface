@@ -15,6 +15,7 @@ import { useShallow } from 'zustand/shallow';
 
 import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwappableToken, SwapParams, SwapType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
@@ -42,10 +43,16 @@ export const RepayWithCollateralModalContent = ({
     };
   });
 
-  const tokensFrom = getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig);
-  const tokensTo = getTokensTo(user, baseTokens, currentNetworkConfig.wagmiChain.id);
+  const eligibility = useSwapEligibility(SwapType.RepayWithCollateral);
+  const tokensFrom = eligibility.sources(
+    getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig)
+  );
   const defaultInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
+  );
+  const tokensTo = eligibility.destinations(
+    getTokensTo(user, baseTokens, currentNetworkConfig.wagmiChain.id),
+    defaultInputToken
   );
 
   // Collateral with highest balance, excluding the input token

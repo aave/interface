@@ -6,6 +6,7 @@ import { TokenInfo } from 'src/ui-config/TokenList';
 import { useShallow } from 'zustand/shallow';
 
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwapParams, SwapType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 import { getTokensFrom as getSuppliedTokens } from './CollateralSwapModalContent';
@@ -32,19 +33,18 @@ export const LeverageModalContent = ({ underlyingAsset }: { underlyingAsset: str
     name: reserve.name,
     decimals: reserve.decimals,
   }));
+  const eligibility = useSwapEligibility(SwapType.Leverage);
   // Only the position the user opened the flow from is leveraged.
-  const collateralTokens = getSuppliedTokens(user, baseTokens, chainId).filter(
-    (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
+  const collateralTokens = eligibility.sources(
+    getSuppliedTokens(user, baseTokens, chainId).filter(
+      (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
+    )
   );
-  const borrowableTokens = getBorrowableTokens(
-    user,
-    reserves,
-    chainIdForTokens,
-    currentMarket,
-    currentNetworkConfig
-  );
-
   const collateralToken = collateralTokens[0];
+  const borrowableTokens = eligibility.destinations(
+    getBorrowableTokens(user, reserves, chainIdForTokens, currentMarket, currentNetworkConfig),
+    collateralToken
+  );
   const defaultDebtToken = borrowableTokens.find(
     (token) =>
       token.underlyingAddress.toLowerCase() !== collateralToken?.underlyingAddress.toLowerCase()

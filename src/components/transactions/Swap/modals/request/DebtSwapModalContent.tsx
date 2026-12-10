@@ -22,6 +22,7 @@ import { useShallow } from 'zustand/shallow';
 
 import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwappableToken, SwapParams, SwapType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
@@ -32,15 +33,21 @@ export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset: str
     useShallow((store) => [store.account, store.currentChainId, store.currentMarket])
   );
 
-  const tokensFrom = getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig);
-  const tokensTo = getTokensTo(
-    user,
-    reserves,
-    currentNetworkConfig.wagmiChain.id,
-    currentMarket,
-    currentNetworkConfig
+  const eligibility = useSwapEligibility(SwapType.DebtSwap);
+  const tokensFrom = eligibility.sources(
+    getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig)
   );
   const defaultInputToken = getDefaultInputToken(tokensFrom, underlyingAsset);
+  const tokensTo = eligibility.destinations(
+    getTokensTo(
+      user,
+      reserves,
+      currentNetworkConfig.wagmiChain.id,
+      currentMarket,
+      currentNetworkConfig
+    ),
+    defaultInputToken
+  );
   const defaultOutputToken = getDefaultOutputToken(tokensTo, defaultInputToken);
   const queryClient = useQueryClient();
   const invalidateAppState = () => {

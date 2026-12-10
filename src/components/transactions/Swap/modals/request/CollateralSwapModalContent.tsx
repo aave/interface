@@ -17,6 +17,7 @@ import { useShallow } from 'zustand/shallow';
 import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
 import { isSwapSupportedByCowProtocol } from '../../helpers/shared/provider.helpers';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwappableToken, SwapParams, SwapType, TokenType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
@@ -38,7 +39,8 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
     };
   });
 
-  const tokensFrom = getTokensFrom(user, baseTokens, chainId);
+  const eligibility = useSwapEligibility(SwapType.CollateralSwap);
+  const tokensFrom = eligibility.sources(getTokensFrom(user, baseTokens, chainId));
 
   const userSelectedInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
@@ -46,13 +48,8 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
   const defaultInputToken =
     userSelectedInputToken ?? (tokensFrom.length > 0 ? tokensFrom[0] : undefined);
 
-  const tokensTo = getTokensTo(
-    user,
-    reserves,
-    eModes,
-    baseTokens,
-    currentMarketName,
-    chainId,
+  const tokensTo = eligibility.destinations(
+    getTokensTo(user, reserves, eModes, baseTokens, currentMarketName, chainId, defaultInputToken),
     defaultInputToken
   );
 

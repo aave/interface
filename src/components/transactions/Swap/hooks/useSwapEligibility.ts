@@ -1,0 +1,118 @@
+import { useMemo } from 'react';
+import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
+import { useRootStore } from 'src/store/root';
+
+import { isSwapSupportedByCowProtocol } from '../helpers/shared/provider.helpers';
+import { SwappableToken, SwapType } from '../types';
+
+type SwapFlagField =
+  | 'canSwapSupplyFrom'
+  | 'canSwapSupplyTo'
+  | 'canSwapWithdrawFrom'
+  | 'canSwapBorrowFrom'
+  | 'canSwapBorrowTo'
+  | 'canRepayWithSupply'
+  | 'canRepayWithThisSupply'
+  | 'canLeverage'
+  | 'canLeverageWith';
+
+type SwapFlags = Partial<Record<SwapFlagField, boolean>>;
+
+type SwapSide = { flag: SwapFlagField; isSupply: boolean };
+
+// The modal's first list, then its second. Leverage lists the collateral bought before the debt
+// drawn, the reverse of the order's own sides. A withdraw swap buys any wallet token.
+const SIDES: Partial<Record<SwapType, { source: SwapSide; destination?: SwapSide }>> = {
+  [SwapType.CollateralSwap]: {
+    source: { flag: 'canSwapSupplyFrom', isSupply: true },
+    destination: { flag: 'canSwapSupplyTo', isSupply: true },
+  },
+  [SwapType.DebtSwap]: {
+    source: { flag: 'canSwapBorrowFrom', isSupply: false },
+    destination: { flag: 'canSwapBorrowTo', isSupply: false },
+  },
+  [SwapType.RepayWithCollateral]: {
+    source: { flag: 'canRepayWithSupply', isSupply: false },
+    destination: { flag: 'canRepayWithThisSupply', isSupply: true },
+  },
+  [SwapType.Leverage]: {
+    source: { flag: 'canLeverageWith', isSupply: true },
+    destination: { flag: 'canLeverage', isSupply: false },
+  },
+  [SwapType.WithdrawAndSwap]: {
+    source: { flag: 'canSwapWithdrawFrom', isSupply: true },
+  },
+};
+
+/**
+ * The backend's answer to whether a reserve can be each side of a swap, for the open account. A
+ * flag is false only when no amount can pass, so a missing one keeps the reserve. Pairs that run
+ * on ParaSwap never reach the backend and keep their reserves too.
+ */
+export const useSwapEligibility = (swapType: SwapType) => {
+  const { supplyReserves, borrowReserves, reserves, userReserves } = useAppDataContext();
+  const chainId = useRootStore((store) => store.currentMarketData.chainId);
+  const sides = SIDES[swapType];
+
+  const flagsByUnderlying = useMemo(() => {
+    const flags = new Map<string, SwapFlags>();
+    for (const reserve of [...supplyReserves, ...borrowReserves]) {
+      const reserveFlags: SwapFlags = reserve.userState ?? reserve;
+      flags.set(reserve.underlyingToken.address.toLowerCase(), reserveFlags);
+    }
+    return flags;
+  }, [supplyReserves, borrowReserves]);
+
+  const allowed = (side: SwapSide | undefined, underlying: string) =>
+    !side || flagsByUnderlying.get(underlying.toLowerCase())?.[side.flag] !== false;
+
+  const viaBackend = (from: string, to: string) =>
+    isSwapSupportedByCowProtocol(chainId, from, to, swapType);
+
+  const sources = (tokens: SwappableToken[]) =>
+    tokens.filter(
+      (token) =>
+        !viaBackend(token.addressToSwap, '') || allowed(sides?.source, token.underlyingAddress)
+    );
+
+  const destinations = (tokens: SwappableToken[], source: SwappableToken | undefined) =>
+    tokens.filter(
+      (token) =>
+        !viaBackend(source?.addressToSwap ?? '', token.addressToSwap) ||
+        allowed(sides?.destination, token.underlyingAddress)
+    );
+
+  /** Whether the swap opened from this position has a source and at least one destination. */
+  const canOpen = (underlyingAsset: string) => {
+    if (!sides) return true;
+    const key = underlyingAsset.toLowerCase();
+    const source = reserves.find((reserve) => reserve.underlyingAsset.toLowerCase() === key);
+    if (!source) return true;
+
+    const addressToSwap = (reserve: typeof source, side: SwapSide) =>
+      side.isSupply ? reserve.aTokenAddress : reserve.underlyingAsset;
+    const sourceAddress = addressToSwap(source, sides.source);
+    if (!viaBackend(sourceAddress, '')) return true;
+    if (!allowed(sides.source, key)) return false;
+
+    const destinationSide = sides.destination;
+    if (!destinationSide) return true;
+    // Repaying with collateral withdraws a supply the account already holds.
+    const held = new Set(
+      userReserves
+        .filter((userReserve) => userReserve.scaledATokenBalance !== '0')
+        .map((userReserve) => userReserve.underlyingAsset.toLowerCase())
+    );
+    return reserves.some((reserve) => {
+      const underlying = reserve.underlyingAsset.toLowerCase();
+      if (underlying === key) return false;
+      if (swapType === SwapType.RepayWithCollateral && !held.has(underlying)) return false;
+      return (
+        !viaBackend(sourceAddress, addressToSwap(reserve, destinationSide)) ||
+        allowed(destinationSide, underlying)
+      );
+    });
+  };
+
+  return { sources, destinations, canOpen };
+};

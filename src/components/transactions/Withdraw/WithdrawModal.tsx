@@ -7,7 +7,9 @@ import { isFeatureEnabled } from 'src/utils/marketsAndNetworksConfig';
 
 import { BasicModal } from '../../primitives/BasicModal';
 import { ModalWrapper } from '../FlowCommons/ModalWrapper';
+import { useSwapEligibility } from '../Swap/hooks/useSwapEligibility';
 import { WithdrawAndSwapModalContent } from '../Swap/modals/request/WithdrawAndSwapModalContent';
+import { SwapType } from '../Swap/types';
 import { WithdrawModalContent } from './WithdrawModalContent';
 import { WithdrawType, WithdrawTypeSelector } from './WithdrawTypeSelector';
 
@@ -19,7 +21,10 @@ export const WithdrawModal = () => {
   const [withdrawType, setWithdrawType] = useState(WithdrawType.WITHDRAW);
   const currentMarketData = useRootStore((store) => store.currentMarketData);
 
-  const isWithdrawAndSwapPossible = isFeatureEnabled.withdrawAndSwitch(currentMarketData);
+  const withdrawSwap = useSwapEligibility(SwapType.WithdrawAndSwap);
+  const isWithdrawAndSwapPossible =
+    isFeatureEnabled.withdrawAndSwitch(currentMarketData) &&
+    withdrawSwap.canOpen(args.underlyingAsset ?? '');
 
   const handleClose = () => {
     setWithdrawType(WithdrawType.WITHDRAW);

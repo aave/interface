@@ -9,7 +9,9 @@ import { isFeatureEnabled } from 'src/utils/marketsAndNetworksConfig';
 
 import { BasicModal } from '../../primitives/BasicModal';
 import { ModalWrapper } from '../FlowCommons/ModalWrapper';
+import { useSwapEligibility } from '../Swap/hooks/useSwapEligibility';
 import { RepayWithCollateralModalContent } from '../Swap/modals/request/RepayWithCollateralModalContent';
+import { SwapType } from '../Swap/types';
 import { RepayModalContent } from './RepayModalContent';
 import { RepayType, RepayTypeSelector } from './RepayTypeSelector';
 
@@ -29,13 +31,15 @@ export const RepayModal = () => {
   // 1. on chains with paraswap deployed
   // 2. when you have a different supplied(not necessarily collateral) asset then the one your debt is in
   // For repaying your debt with the same assets aToken you can use repayWithAToken on aave protocol v3
+  const repayWithCollateral = useSwapEligibility(SwapType.RepayWithCollateral);
   const collateralRepayPossible =
     isFeatureEnabled.collateralRepay(currentMarketData) &&
     userReserves.some(
       (userReserve) =>
         userReserve.scaledATokenBalance !== '0' &&
         userReserve.underlyingAsset !== args.underlyingAsset
-    );
+    ) &&
+    repayWithCollateral.canOpen(args.underlyingAsset ?? '');
 
   const defaultRepayType =
     args.repayWithCollateral && collateralRepayPossible ? RepayType.COLLATERAL : RepayType.BALANCE;

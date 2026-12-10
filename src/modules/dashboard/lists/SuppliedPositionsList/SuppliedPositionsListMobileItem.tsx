@@ -2,6 +2,8 @@ import { ProtocolAction } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
 import { Box, Button } from '@mui/material';
 import { isChainIdSupportedByCoWProtocol } from 'src/components/transactions/Swap/constants/cow.constants';
+import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
+import { SwapType } from 'src/components/transactions/Swap/types';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
 import { useRootStore } from 'src/store/root';
@@ -60,7 +62,11 @@ export const SuppliedPositionsListMobileItem = ({
         (reserve.isIsolated && user.totalCollateralMarketReferenceCurrency === '0'))
     : false;
 
-  const disableSwap = !isActive || isPaused || reserve.symbol == 'stETH';
+  const collateralSwap = useSwapEligibility(SwapType.CollateralSwap);
+  const leverage = useSwapEligibility(SwapType.Leverage);
+  const swapBlocked = !isActive || isPaused || reserve.symbol == 'stETH';
+  const disableSwap = swapBlocked || !collateralSwap.canOpen(underlyingAsset);
+  const disableLeverage = swapBlocked || !leverage.canOpen(underlyingAsset);
   const disableWithdraw = !isActive || isPaused;
   const disableSupply = !isActive || isFrozen || isPaused;
 
@@ -167,7 +173,7 @@ export const SuppliedPositionsListMobileItem = ({
         usageAsCollateralEnabledOnUser &&
         isChainIdSupportedByCoWProtocol(currentMarketData.chainId) && (
           <Button
-            disabled={disableSwap}
+            disabled={disableLeverage}
             variant="outlined"
             onClick={() => openLeverage(underlyingAsset)}
             sx={{ mt: 1.5 }}

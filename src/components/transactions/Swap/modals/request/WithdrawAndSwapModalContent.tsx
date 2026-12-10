@@ -11,6 +11,7 @@ import { useShallow } from 'zustand/shallow';
 
 import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwappableToken, SwapParams, SwapType, TokenType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 import { getDefaultOutputToken, getFilteredTokensForSwitch } from './SwapModalContent';
@@ -28,7 +29,8 @@ export const WithdrawAndSwapModalContent = ({ underlyingAsset }: { underlyingAss
 
   const initialDefaultTokens = useMemo(() => getFilteredTokensForSwitch(chainId), [chainId]);
 
-  const tokensFrom = getTokensFrom(user, initialDefaultTokens, chainId);
+  const eligibility = useSwapEligibility(SwapType.WithdrawAndSwap);
+  const tokensFrom = eligibility.sources(getTokensFrom(user, initialDefaultTokens, chainId));
 
   const reserves = useAppDataContext().reserves;
   const { data: initialTokens, isFetching: tokensLoading } = useTokensBalance(
