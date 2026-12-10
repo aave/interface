@@ -72,18 +72,42 @@ const convertBackendOrderError = ({ rawError, message }: SwapError): ReactNode |
       </Trans>
     );
   }
+  if (/collateral's LTV does not cover borrowing/i.test(message)) {
+    return (
+      <Trans>
+        Your collateral does not cover the new borrow. Swap a smaller amount or supply more
+        collateral.
+      </Trans>
+    );
+  }
+  if (/siloed/i.test(message)) {
+    return <Trans>A siloed asset can only be borrowed on its own. Choose another asset.</Trans>;
+  }
+  if (/supply cap leaves room/i.test(message)) {
+    return <Trans>This amount is more than the supply cap of this asset has room for.</Trans>;
+  }
   if (/no safe leverage headroom/i.test(message)) {
     return <Trans>This position is already at its maximum safe leverage.</Trans>;
   }
-  if (/exceeds the safe maximum|at or below liquidation/i.test(message)) {
+  // The leverage service names the highest multiplier the position can take.
+  if (/the most this position can take|more debt than any collateral factor/i.test(message)) {
     return (
       <Trans>
         This leverage would put the position at risk of liquidation. Choose a lower multiplier.
       </Trans>
     );
   }
+  if (/must be above the position's current|too close to the position's current/i.test(message)) {
+    return <Trans>Choose a multiplier above the current leverage of this position.</Trans>;
+  }
+  if (/leave the position without equity/i.test(message)) {
+    return <Trans>The costs of this order are larger than this position can absorb.</Trans>;
+  }
   if (/leverage needs equity/i.test(message)) {
     return <Trans>Supply collateral before adding leverage.</Trans>;
+  }
+  if (/leverage needs .* to count as collateral/i.test(message)) {
+    return <Trans>The asset you lever into must count as collateral for this position.</Trans>;
   }
   return undefined;
 };

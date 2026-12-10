@@ -143,6 +143,10 @@ msgstr "Rate change"
 msgid "Your supplies, borrows and swaps on this market will show up here."
 msgstr "Your supplies, borrows and swaps on this market will show up here."
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "Choose a multiplier above the current leverage of this position."
+msgstr "Choose a multiplier above the current leverage of this position."
+
 #: src/components/transactions/Swap/inputs/primitives/SwapAssetInput.tsx
 msgid "Select token"
 msgstr "Select token"
@@ -447,6 +451,10 @@ msgstr "For swapping safety module assets please unstake your position <0>here</
 #: src/components/transactions/Swap/warnings/postInputs/HighPriceImpactWarning.tsx
 msgid "High price impact (<0>{0}%</0>)! This route will return {1} due to low liquidity or small order size."
 msgstr "High price impact (<0>{0}%</0>)! This route will return {1} due to low liquidity or small order size."
+
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "The costs of this order are larger than this position can absorb."
+msgstr "The costs of this order are larger than this position can absorb."
 
 #: src/components/infoTooltips/SwapFeeTooltip.tsx
 msgid "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
@@ -2352,6 +2360,10 @@ msgstr "sGHO balance"
 msgid "{exactAmount} {symbol} — covers interest accruing before the transaction lands"
 msgstr "{exactAmount} {symbol} — covers interest accruing before the transaction lands"
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "Your collateral does not cover the new borrow. Swap a smaller amount or supply more collateral."
+msgstr "Your collateral does not cover the new borrow. Swap a smaller amount or supply more collateral."
+
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 msgid "{0} collateral would have 0% LTV in this category. Disable {1} as collateral to use this option."
@@ -3415,6 +3427,10 @@ msgstr "Get ABP Token"
 msgid "Show more"
 msgstr "Show more"
 
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "A siloed asset can only be borrowed on its own. Choose another asset."
+msgstr "A siloed asset can only be borrowed on its own. Choose another asset."
+
 #: src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "Received"
@@ -3530,6 +3546,10 @@ msgstr "Borrowing is only available in E-Mode"
 #: src/modules/governance/RepresentativesInfoPanel.tsx
 msgid "Representing smart contract wallet (ie. Safe) addresses on other chains."
 msgstr "Representing smart contract wallet (ie. Safe) addresses on other chains."
+
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "This amount is more than the supply cap of this asset has room for."
+msgstr "This amount is more than the supply cap of this asset has room for."
 
 #: src/components/infoTooltips/NetworkCostTooltip.tsx
 msgid "This is the cost of settling your order on-chain, including gas and any LP fees."
@@ -4969,6 +4989,10 @@ msgstr "and withdrawn"
 #: src/modules/markets/ProtocolTotalsStats.tsx
 msgid "Across every Aave version and network"
 msgstr "Across every Aave version and network"
+
+#: src/components/transactions/Swap/errors/shared/ProviderError.tsx
+msgid "The asset you lever into must count as collateral for this position."
+msgstr "The asset you lever into must count as collateral for this position."
 
 #: src/components/transactions/Repay/RepayTypeSelector.tsx
 msgid "Repay with"
