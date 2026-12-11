@@ -9,13 +9,15 @@ export interface AssetBreakdownItem {
   symbol: string;
   name?: string;
   iconSymbol: string;
-  /** This asset's part of the whole, 0 to 1. */
-  share: number;
+  /** This asset's part of the whole, 0 to 1. Left out, the row shows the value alone. */
+  share?: number;
   usd: number;
 }
 
 interface AssetBreakdownCardProps {
   title: ReactNode;
+  /** What the assets add up to, across from the title. */
+  total?: number;
   description?: ReactNode;
   /** Largest first. */
   assets: AssetBreakdownItem[];
@@ -36,6 +38,13 @@ const HEAD_SX = {
   py: '0.625rem',
   pl: '0.5rem',
   pr: '0.325rem',
+} as const;
+
+const TITLE_ROW_SX = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: '1rem',
 } as const;
 
 const DESCRIPTION_SX = {
@@ -120,6 +129,7 @@ export const ExpandIcon = () => (
  */
 export const AssetBreakdownCard = ({
   title,
+  total,
   description,
   assets,
   max = MAX_ASSETS,
@@ -131,9 +141,14 @@ export const AssetBreakdownCard = ({
     // The card can sit over a clickable parent, which a click in it should not reach.
     <Box sx={CARD_SX} onClick={(event) => event.stopPropagation()}>
       <Box sx={HEAD_SX}>
-        <Typography variant="h5" color="fg-1">
-          {title}
-        </Typography>
+        <Box sx={TITLE_ROW_SX}>
+          <Typography variant="h5" color="fg-1">
+            {title}
+          </Typography>
+          {total !== undefined ? (
+            <FormattedNumber value={total} symbol="USD" compact variant="h5" color="fg-1" />
+          ) : null}
+        </Box>
         {description ? (
           <Typography variant="base" color="fg-3" sx={DESCRIPTION_SX}>
             {description}
@@ -147,13 +162,15 @@ export const AssetBreakdownCard = ({
             <Typography variant="base" color="fg-1" noWrap sx={{ lineHeight: 'inherit' }}>
               {asset.symbol}
             </Typography>
-            <FormattedNumber
-              value={asset.share}
-              percent
-              variant="base"
-              color="fg-3"
-              sx={{ flexShrink: 0 }}
-            />
+            {asset.share !== undefined ? (
+              <FormattedNumber
+                value={asset.share}
+                percent
+                variant="base"
+                color="fg-3"
+                sx={{ flexShrink: 0 }}
+              />
+            ) : null}
             <FormattedNumber
               value={asset.usd}
               symbol="USD"

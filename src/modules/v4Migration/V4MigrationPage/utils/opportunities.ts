@@ -130,7 +130,10 @@ const toBorrowPosition = (opportunity: MigrationOpportunity): BorrowMigrationPos
     chainId: opportunity.market.chain.chainId,
     marketName: getMigrationMarketTitle(opportunity.market),
     netBalanceUSD: toNumber(opportunity.netBalanceUsd),
-    collateral: opportunity.supplies.map((supply) => toAsset(supply.currency)),
+    collateral: opportunity.supplies.map((supply) => ({
+      ...toAsset(supply.currency),
+      usd: toNumber(supply.amount.usd) ?? 0,
+    })),
     collateralUSD: toNumber(opportunity.suppliedUsd) ?? 0,
     borrowed: opportunity.debts.map((debt) => toAsset(debt.currency)),
     borrowedUSD: toNumber(opportunity.borrowedUsd) ?? 0,

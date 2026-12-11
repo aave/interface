@@ -7,10 +7,23 @@ import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { NoData } from 'src/components/primitives/NoData';
 import { getNetworkConfig } from 'src/utils/marketsAndNetworksConfig';
 
+import { V4MigrationExposure } from '../../../V4MigrationExposure';
 import { getAssetIconSymbol } from '../../utils/positions';
-import { BorrowMigrationPosition } from '../../utils/types';
+import { BorrowMigrationPosition, MigrationHolding } from '../../utils/types';
 import { PositionsColumn, PositionsTable } from '../PositionsTable';
 import { NumberChange, ValueChange } from '../ValueChange';
+
+const COLLATERAL = <Trans>Collateral</Trans>;
+
+const toBreakdown = (holdings: MigrationHolding[]) =>
+  holdings
+    .map((holding) => ({
+      symbol: holding.symbol,
+      name: holding.name,
+      iconSymbol: getAssetIconSymbol(holding),
+      usd: holding.usd,
+    }))
+    .sort((a, b) => b.usd - a.usd);
 
 const COLUMNS: PositionsColumn<BorrowMigrationPosition>[] = [
   {
@@ -59,12 +72,15 @@ const COLUMNS: PositionsColumn<BorrowMigrationPosition>[] = [
   },
   {
     key: 'collateral',
-    title: <Trans>Collateral</Trans>,
+    title: COLLATERAL,
     getSortValue: (position) => position.collateralUSD,
     render: (position) => (
-      <AssetGroup
-        symbols={position.collateral.map(getAssetIconSymbol)}
-        names={position.collateral.map((asset) => asset.symbol)}
+      <V4MigrationExposure
+        title={COLLATERAL}
+        total={position.collateralUSD}
+        label={COLLATERAL}
+        assets={toBreakdown(position.collateral)}
+        size={24}
         animated={false}
       />
     ),

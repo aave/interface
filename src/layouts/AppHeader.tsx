@@ -325,8 +325,6 @@ export function AppHeader() {
 
           <Box sx={{ flexGrow: 1 }} />
 
-          <NoSsr>{!mobile && <V4MigrationNavButton collapsed={collapsed} />}</NoSsr>
-
           <NoSsr>
             {!mobile && (
               <Button
@@ -349,6 +347,8 @@ export function AppHeader() {
               </Button>
             )}
           </NoSsr>
+
+          <NoSsr>{!mobile && <V4MigrationNavButton collapsed={collapsed} />}</NoSsr>
 
           <NoSsr>
             <StyledBadge

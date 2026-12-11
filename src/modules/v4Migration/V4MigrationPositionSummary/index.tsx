@@ -104,10 +104,7 @@ export const V4MigrationPositionSummary = ({
         <ChainBadge chainId={chainId} size={24}>
           <HubMarketIcon kind="market" size={24} />
         </ChainBadge>
-        <TitleWithSubtitle
-          title={<Trans>V3 Protocol</Trans>}
-          subtitle={<Trans>{market} Market</Trans>}
-        />
+        <TitleWithSubtitle title={<Trans>V3 Protocol</Trans>} subtitle={market} />
       </Box>
       <Box
         sx={{

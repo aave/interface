@@ -9,11 +9,18 @@ import { EXPOSURE_CARD } from '../utils/copy';
 interface V4MigrationExposureProps {
   /** Largest first. */
   assets: AssetBreakdownItem[];
+  /** Heads the card and the modal. Defaults to "Collateral Exposure". */
+  title?: ReactNode;
+  /** What the assets add up to, across from the title. */
+  total?: number;
   /** Says whose collateral this is, under the card's title. */
-  description: ReactNode;
+  description?: ReactNode;
+  /** Heads the modal's list. Defaults to "Supported Collateral". */
+  label?: ReactNode;
   /** How many icons are drawn before the rest are counted. */
   max?: number;
   size?: number;
+  animated?: boolean;
 }
 
 /**
@@ -22,9 +29,13 @@ interface V4MigrationExposureProps {
  */
 export const V4MigrationExposure = ({
   assets,
+  title = EXPOSURE_CARD.title,
+  total,
   description,
+  label = EXPOSURE_CARD.assets,
   max,
   size = 20,
+  animated,
 }: V4MigrationExposureProps) => {
   const [showAll, setShowAll] = useState(false);
 
@@ -36,7 +47,8 @@ export const V4MigrationExposure = ({
         card={
           showAll ? null : (
             <AssetBreakdownCard
-              title={EXPOSURE_CARD.title}
+              title={title}
+              total={total}
               description={description}
               assets={assets}
               onShowAll={() => setShowAll(true)}
@@ -45,12 +57,13 @@ export const V4MigrationExposure = ({
         }
         max={max}
         size={size}
+        animated={animated}
       />
       <AssetBreakdownModal
         open={showAll}
         setOpen={setShowAll}
-        title={EXPOSURE_CARD.title}
-        label={EXPOSURE_CARD.assets}
+        title={title}
+        label={label}
         assets={assets}
         searchPlaceholder={t`Search assets`}
       />

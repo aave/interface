@@ -655,6 +655,7 @@ msgid "Switch Network"
 msgstr "Switch Network"
 
 #: src/components/BalanceAssets/index.tsx
+#: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/V4MigrationExposure/index.tsx
 msgid "Search assets"
 msgstr "Search assets"
@@ -1604,6 +1605,7 @@ msgid "The total amount of your assets denominated in USD that can be used as co
 msgstr "The total amount of your assets denominated in USD that can be used as collateral for borrowing assets."
 
 #: src/modules/history/HistoryWrapper.tsx
+#: src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
 msgid "Reset filters"
 msgstr "Reset filters"
 
@@ -3148,6 +3150,7 @@ msgid "Available to Migrate"
 msgstr "Available to Migrate"
 
 #: src/components/BalanceAssets/index.tsx
+#: src/modules/v4Migration/utils/copy.tsx
 msgid "No assets found"
 msgstr "No assets found"
 
@@ -4025,6 +4028,7 @@ msgstr "<0>Attention:</0> Parameter changes via governance can alter your accoun
 #: src/modules/v4Migration/V4MigrationBanner/index.tsx
 #: src/modules/v4Migration/V4MigrationBanner/index.tsx
 #: src/modules/v4Migration/V4MigrationNavButton/index.tsx
+#: src/modules/v4Migration/V4MigrationNavButton/index.tsx
 msgid "Migrate to V4"
 msgstr "Migrate to V4"
 
@@ -4605,13 +4609,16 @@ msgstr "copy the error"
 
 #: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/V4MigrationHubCard/index.tsx
-#: src/modules/v4Migration/V4MigrationPositionSummary/index.tsx
 msgid "{market} Market"
 msgstr "{market} Market"
 
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "{symbol} can't be used as collateral on Aave V4 right now."
 msgstr "{symbol} can't be used as collateral on Aave V4 right now."
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Try adjusting your search or filters."
+msgstr "Try adjusting your search or filters."
 
 #: src/components/ConnectWalletPaperStaking.tsx
 msgid "Please connect your wallet to see your supplies, borrowings, and open positions."
@@ -4927,6 +4934,10 @@ msgstr "Cancel order"
 #: src/components/ConnectWalletPaperStaking.tsx
 msgid "Please, connect your wallet"
 msgstr "Please, connect your wallet"
+
+#: src/components/FilterDropdown/index.tsx
+msgid "Clear {label} filter"
+msgstr "Clear {label} filter"
 
 #: src/components/incentives/MeritIncentivesTooltipContent.tsx
 msgid "Merit Program rewards can be claimed"
@@ -5265,6 +5276,10 @@ msgstr "Your {networkName} wallet is empty. Get free test {0} at"
 msgid "tokens, please go to the"
 msgstr "tokens, please go to the"
 
+#: src/components/FilterDropdown/index.tsx
+msgid "Clear"
+msgstr "Clear"
+
 #: src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
 msgid "and withdrawn"
 msgstr "and withdrawn"
@@ -5479,6 +5494,7 @@ msgstr "Show legacy markets"
 msgid "Submission did not work, please try again later or contact wecare@avara.xyz"
 msgstr "Submission did not work, please try again later or contact wecare@avara.xyz"
 
+#: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Collateral Exposure"

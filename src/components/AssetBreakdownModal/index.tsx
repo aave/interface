@@ -47,7 +47,7 @@ const Assets = ({
         onSearchTermChange={setQuery}
         wrapperSx={SEARCH_SX}
       />
-      <AssetList>
+      <AssetList scrollEdges>
         {visible.length ? (
           <AssetListGroup label={label}>
             {visible.map((asset) => (
@@ -76,13 +76,15 @@ const Assets = ({
                       variant="base"
                       color="fg-1"
                     />
-                    <FormattedNumber
-                      component="span"
-                      value={asset.share}
-                      percent
-                      variant="base"
-                      color="fg-3"
-                    />
+                    {asset.share !== undefined ? (
+                      <FormattedNumber
+                        component="span"
+                        value={asset.share}
+                        percent
+                        variant="base"
+                        color="fg-3"
+                      />
+                    ) : null}
                   </Box>
                 }
               />

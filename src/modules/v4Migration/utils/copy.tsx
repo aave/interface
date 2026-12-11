@@ -207,6 +207,12 @@ export const HUB_PICKER = {
   unavailableHubs: <Trans>Unavailable Hubs</Trans>,
 };
 
+export const COLLATERAL_EXPOSURE_FILTER = {
+  label: () => t`Collateral Exposure`,
+  search: () => ({ placeholder: t`Search assets`, emptyMessage: t`No assets found` }),
+  empty: <Trans>Try adjusting your search or filters.</Trans>,
+};
+
 const COLLATERAL_FACTOR_SX = { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' } as const;
 
 export const MARKET_PICKER = {
@@ -336,8 +342,8 @@ export const MIGRATION_BANNER = {
 };
 
 export const INELIGIBLE_POSITIONS = {
-  show: <Trans>Show ineligible positions</Trans>,
-  hide: <Trans>Hide ineligible positions</Trans>,
+  show: () => t`Show ineligible positions`,
+  hide: () => t`Hide ineligible positions`,
 };
 
 /**

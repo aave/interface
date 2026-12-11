@@ -63,6 +63,8 @@ type Supply = MigrationOpportunity['supplies'][number];
 
 const STACK_SX = { display: 'flex', flexDirection: 'column', gap: '1.5rem' } as const;
 
+const PREVIEW_SX = { mt: '0.25rem' } as const;
+
 const BUTTON_ROW_SX = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' } as const;
 
 const PREVIEW_DEBOUNCE_MS = 400;
@@ -602,28 +604,30 @@ export const ReviewEarnMigration = ({
         </DynamicCard.Inner>
       </DynamicCard>
 
-      {previewAmount ? (
-        <LivePreview
-          opportunity={opportunity}
-          hub={hub}
-          useAsCollateral={useAsCollateral}
-          collateralSwitch={collateralSwitch}
-          onChangeHub={useAsCollateral ? openMarketPicker : openHubPicker}
-          user={user}
-          supply={supply}
-          amount={previewAmount}
-          onPreviewed={setPreviewedKey}
-        />
-      ) : (
-        <Preview
-          opportunity={opportunity}
-          supply={supply}
-          hub={hub}
-          useAsCollateral={useAsCollateral}
-          collateralSwitch={collateralSwitch}
-          onChangeHub={useAsCollateral ? openMarketPicker : openHubPicker}
-        />
-      )}
+      <Box sx={PREVIEW_SX}>
+        {previewAmount ? (
+          <LivePreview
+            opportunity={opportunity}
+            hub={hub}
+            useAsCollateral={useAsCollateral}
+            collateralSwitch={collateralSwitch}
+            onChangeHub={useAsCollateral ? openMarketPicker : openHubPicker}
+            user={user}
+            supply={supply}
+            amount={previewAmount}
+            onPreviewed={setPreviewedKey}
+          />
+        ) : (
+          <Preview
+            opportunity={opportunity}
+            supply={supply}
+            hub={hub}
+            useAsCollateral={useAsCollateral}
+            collateralSwitch={collateralSwitch}
+            onChangeHub={useAsCollateral ? openMarketPicker : openHubPicker}
+          />
+        )}
+      </Box>
 
       <DynamicCard>
         <DynamicCard.Inner>

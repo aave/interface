@@ -4,18 +4,47 @@ import { SystemStyleObject } from '@mui/system';
 import { ReactNode } from 'react';
 import { InfoCircleIcon } from 'src/components/icons/InfoCircleIcon';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
+import { edgeLine, scrollEdgeVisibility } from 'src/utils/edges';
 import { figVars } from 'src/utils/figmaColors';
 import { insetHighlightActive, insetHighlightBase } from 'src/utils/insetHighlight';
+
+const LIST_PAD_Y = '0.25rem';
+const LIST_PAD_X = '0.625rem';
+const LIST_GAP = '1rem';
 
 const LIST_SX = {
   display: 'flex',
   flexDirection: 'column',
-  gap: '1rem',
+  gap: LIST_GAP,
   flex: 1,
   minHeight: 0,
   overflowY: 'auto',
-  m: '-0.25rem -0.625rem',
-  p: '0.25rem 0.625rem',
+  m: `-${LIST_PAD_Y} -${LIST_PAD_X}`,
+  p: `${LIST_PAD_Y} ${LIST_PAD_X}`,
+} as const;
+
+const EDGE_SX = {
+  ...edgeLine,
+  display: 'block',
+  flex: 'none',
+  position: 'sticky',
+  zIndex: 5,
+  mx: `-${LIST_PAD_X}`,
+} as const;
+
+const SCROLL_EDGES_SX = {
+  '&::before': {
+    ...EDGE_SX,
+    top: `-${LIST_PAD_Y}`,
+    mb: `calc(-1px - ${LIST_GAP})`,
+    ...scrollEdgeVisibility('top'),
+  },
+  '&::after': {
+    ...EDGE_SX,
+    bottom: `-${LIST_PAD_Y}`,
+    mt: `calc(-1px - ${LIST_GAP})`,
+    ...scrollEdgeVisibility('bottom'),
+  },
 } as const;
 
 const GROUP_HEADING_SX = {
@@ -35,7 +64,12 @@ const GROUP_TOOLTIP_WRAPPER = {
 const INFO_ICON = <InfoCircleIcon />;
 
 const rowSx = (theme: Theme): SystemStyleObject<Theme> => ({
-  ...insetHighlightBase({ theme, radius: '0.5rem', left: '-0.625rem', right: '-0.625rem' }),
+  ...insetHighlightBase({
+    theme,
+    radius: '0.5rem',
+    left: `-${LIST_PAD_X}`,
+    right: `-${LIST_PAD_X}`,
+  }),
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'flex-start',
@@ -80,9 +114,13 @@ const EMPTY_SX = {
   textAlign: 'center',
 } as const;
 
-export const AssetList = ({ children }: { children: ReactNode }) => (
-  <Box sx={LIST_SX}>{children}</Box>
-);
+export const AssetList = ({
+  children,
+  scrollEdges,
+}: {
+  children: ReactNode;
+  scrollEdges?: boolean;
+}) => <Box sx={[LIST_SX, !!scrollEdges && SCROLL_EDGES_SX]}>{children}</Box>;
 
 export const AssetListGroup = ({
   label,

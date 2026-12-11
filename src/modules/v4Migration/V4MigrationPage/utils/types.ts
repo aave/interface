@@ -21,6 +21,11 @@ export interface MigrationAsset {
   address: string;
 }
 
+/** An asset with what the position holds of it. */
+export interface MigrationHolding extends MigrationAsset {
+  usd: number;
+}
+
 export interface EarnMigrationPosition {
   id: string;
   /** False when no V4 spoke is eligible for the position. Defaults to migratable. */
@@ -43,7 +48,7 @@ export interface BorrowMigrationPosition {
   chainId: number;
   marketName: string;
   netBalanceUSD?: number;
-  collateral: MigrationAsset[];
+  collateral: MigrationHolding[];
   collateralUSD: number;
   borrowed: MigrationAsset[];
   borrowedUSD: number;

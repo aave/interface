@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import { ReactNode, useState } from 'react';
 import { InfoCircleIcon } from 'src/components/icons/InfoCircleIcon';
-import { MinusIcon } from 'src/components/icons/MinusIcon';
+import { PlusMinusIcon } from 'src/components/icons/PlusMinusIcon';
 import { TABLE_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
@@ -20,7 +20,8 @@ import { ListItem } from 'src/components/lists/ListItem';
 import { ListMobileItem } from 'src/components/lists/ListMobileItem';
 import { Row } from 'src/components/primitives/Row';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
-import { cardHeaderBandSx } from 'src/utils/cardStyles';
+import { cardHeaderBandSx, cardHeaderTitleSx } from 'src/utils/cardStyles';
+import { TextMorph } from 'torph/react';
 
 import { INELIGIBLE_POSITIONS, INELIGIBLE_REASONS } from '../../../utils/copy';
 import { sortPositions, SortValue } from '../../utils/positions';
@@ -90,28 +91,17 @@ const TOGGLE_SX = {
   pr: '1rem',
   color: 'fg-1',
   '&:hover, &.Mui-focusVisible': { bgcolor: 'table-item-hover-2' },
+  '&:last-child': { borderBottomLeftRadius: 'inherit', borderBottomRightRadius: 'inherit' },
 } as const;
 
 /** Opens the positions that cannot be migrated, listed under the ones that can. */
 const IneligibleToggle = ({ open, onToggle }: { open: boolean; onToggle: () => void }) => (
   <ButtonBase onClick={onToggle} aria-expanded={open} sx={TOGGLE_SX}>
     <Typography variant="h5" color="inherit">
-      {open ? INELIGIBLE_POSITIONS.hide : INELIGIBLE_POSITIONS.show}
+      <TextMorph>{open ? INELIGIBLE_POSITIONS.hide() : INELIGIBLE_POSITIONS.show()}</TextMorph>
     </Typography>
-    {/* − when open; a rotated copy fades in to form a + when closed, as on the dashboard lists. */}
-    <Box sx={{ position: 'relative', display: 'inline-flex', mx: '0.4375rem', color: 'fg-3' }}>
-      <MinusIcon sx={{ fontSize: 20 }} />
-      <MinusIcon
-        sx={{
-          fontSize: 20,
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          transform: 'rotate(90deg)',
-          opacity: open ? 0 : 1,
-          transition: 'opacity 0.2s ease',
-        }}
-      />
+    <Box sx={{ display: 'inline-flex', mx: '0.4375rem', color: 'fg-3' }}>
+      <PlusMinusIcon open={open} sx={{ fontSize: 20 }} />
     </Box>
   </ButtonBase>
 );
@@ -228,13 +218,13 @@ export const PositionsTable = <T extends MigratablePosition>({
           borderTopRightRadius: 'inherit',
         }}
       >
-        <Typography variant="h5" component="h3" color="fg-1">
+        <Typography variant="h5" component="h3" sx={cardHeaderTitleSx}>
           {title}
         </Typography>
       </Box>
 
       {showCards ? (
-        <Box>
+        <Box sx={{ borderRadius: 'inherit' }}>
           {eligiblePositions.map(renderCard)}
           {toggle}
           <Collapse in={ineligibleOpen} unmountOnExit>
