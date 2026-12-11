@@ -1,23 +1,25 @@
 import { BigNumberValue, normalize, normalizeBN, valueToBigNumber } from '@aave/math-utils';
-import { WRAPPED_NATIVE_CURRENCIES } from '@cowprotocol/cow-sdk';
 import { useQueryClient } from '@tanstack/react-query';
-import { Dispatch, useEffect, useMemo } from 'react';
+import { Dispatch, useEffect, useMemo, useRef } from 'react';
 import { useModalContext } from 'src/hooks/useModal';
 import { useRootStore } from 'src/store/root';
 import { queryKeysFactory } from 'src/ui-config/queries';
 
 import { SwapInputChanges } from '../analytics/constants';
 import { TrackAnalyticsHandlers } from '../analytics/useTrackAnalytics';
-import { SESSION_STORAGE_EXPIRY_MS } from '../constants/shared.constants';
+import { getWrappedNativeAddress, SESSION_STORAGE_EXPIRY_MS } from '../constants/shared.constants';
+import { useSwapEligibility } from '../hooks/useSwapEligibility';
 import {
   OrderType,
   SwappableToken,
   swappableTokenToTokenInfo,
   SwapParams,
+  SwapProvider,
   SwapState,
   SwapType,
   TokenType,
 } from '../types';
+import { LeverageInputs } from './LeverageInputs';
 import { LimitOrderInputs } from './LimitOrderInputs';
 import { MarketOrderInputs } from './MarketOrderInputs';
 
@@ -56,6 +58,7 @@ export const SwapInputs = ({
   trackingHandlers: TrackAnalyticsHandlers;
 }) => {
   const { setApprovalTxState, approvalTxState } = useModalContext();
+  const eligibility = useSwapEligibility(params.swapType);
 
   // Shave 1 wei from aToken max balances — the SDK's underlyingBalance rounds up vs aToken.balanceOf (two half-up rayMuls vs one), which makes "max" sellAmounts exceed the actually-transferable balance.
   const getMaxBalanceForToken = (token: SwappableToken): string => {
@@ -481,6 +484,9 @@ export const SwapInputs = ({
     );
   };
 
+  // A pair saved before this modal opened yields to the asset it was opened from.
+  const openedAt = useRef(Date.now());
+
   // Update selected tokens when defaults change (e.g., after network change)
   useEffect(() => {
     // Guard: do not auto-adjust tokens after user interaction (amounts entered or Max selected)
@@ -490,9 +496,13 @@ export const SwapInputs = ({
     let inputToken: SwappableToken | undefined;
     let outputToken: SwappableToken | undefined;
 
-    // Determine input token first (prioritize forced, then saved if valid, else fallback)
+    // Determine input token first (prioritize forced, then the asset the modal was opened from
+    // unless the user picked another one since, then saved if valid, else fallback)
+    const pickedSinceOpen = (saved?.timestamp ?? 0) > openedAt.current;
     if (params.forcedInputToken) {
       inputToken = params.forcedInputToken;
+    } else if (params.selectedInputToken && !pickedSinceOpen) {
+      inputToken = params.selectedInputToken;
     } else if (saved?.inputToken) {
       // Only use saved input token if it doesn't match the intended output
       const intendedOutput = params.forcedOutputToken || saved.outputToken || fallbackOutputToken;
@@ -509,8 +519,11 @@ export const SwapInputs = ({
     if (params.forcedOutputToken) {
       outputToken = params.forcedOutputToken;
     } else if (saved?.outputToken) {
-      // Only use saved output token if it doesn't match the input token
-      if (!areTokensEqual(saved.outputToken, inputToken)) {
+      // Only use saved output token if it doesn't match the input token and the input can reach it
+      if (
+        !areTokensEqual(saved.outputToken, inputToken) &&
+        eligibility.destinations([saved.outputToken], inputToken).length > 0
+      ) {
         outputToken = saved.outputToken;
       } else {
         outputToken = fallbackOutputToken;
@@ -565,7 +578,10 @@ export const SwapInputs = ({
 
   const setSlippage = (value: string) => {
     setState({ slippage: value });
-    if (state.slippage !== state.autoSlippage) {
+    if (state.provider === SwapProvider.COW_PROTOCOL) {
+      // Backend market quotes carry the slippage, so every change needs a matching quote id.
+      if (state.orderType === OrderType.MARKET) setState({ quoteRefreshPaused: false });
+    } else if (state.slippage !== state.autoSlippage) {
       // Pause automatic quote refresh only in market orders when slippage is edited by user
       setState({ quoteRefreshPaused: true });
     }
@@ -616,16 +632,11 @@ export const SwapInputs = ({
         !(
           state.destinationToken.tokenType === TokenType.NATIVE &&
           typeof state.chainId === 'number' &&
-          token.addressToSwap.toLowerCase() ===
-            WRAPPED_NATIVE_CURRENCIES[
-              state.chainId as keyof typeof WRAPPED_NATIVE_CURRENCIES
-            ]?.address.toLowerCase()
+          token.addressToSwap.toLowerCase() === getWrappedNativeAddress(state.chainId)
         ) &&
         !(
           state.destinationToken.addressToSwap.toLowerCase() ===
-            WRAPPED_NATIVE_CURRENCIES[
-              state.chainId as keyof typeof WRAPPED_NATIVE_CURRENCIES
-            ]?.address.toLowerCase() && token.tokenType === TokenType.NATIVE
+            getWrappedNativeAddress(state.chainId) && token.tokenType === TokenType.NATIVE
         )
     );
 
@@ -643,35 +654,35 @@ export const SwapInputs = ({
     ]
   );
 
-  const filterOutputAssets = (allowOwn = false) =>
-    state.destinationTokens.filter(
-      (token) =>
-        (allowOwn ||
-          // Filter out tokens that match the source token by addressToSwap OR underlyingAddress
-          // This prevents the same asset from appearing in both lists (e.g., USDT in CollateralSwap)
-          (token.addressToSwap.toLowerCase() !== state.sourceToken.addressToSwap.toLowerCase() &&
-            token.underlyingAddress.toLowerCase() !==
-              state.sourceToken.underlyingAddress.toLowerCase())) &&
-        // Avoid wrapping
-        !(
-          state.sourceToken.tokenType === TokenType.NATIVE &&
-          typeof state.chainId === 'number' &&
-          token.addressToSwap.toLowerCase() ===
-            WRAPPED_NATIVE_CURRENCIES[
-              state.chainId as keyof typeof WRAPPED_NATIVE_CURRENCIES
-            ]?.address.toLowerCase()
-        ) &&
-        !(
-          state.sourceToken.addressToSwap.toLowerCase() ===
-            WRAPPED_NATIVE_CURRENCIES[
-              state.chainId as keyof typeof WRAPPED_NATIVE_CURRENCIES
-            ]?.address.toLowerCase() && token.tokenType === TokenType.NATIVE
-        )
+  // Whether the backend can take a destination depends on the source picked now.
+  const filterOutputAssets = (allowOwn = false, source: SwappableToken = state.sourceToken) =>
+    eligibility.destinations(
+      state.destinationTokens.filter(
+        (token) =>
+          (allowOwn ||
+            // Filter out tokens that match the source token by addressToSwap OR underlyingAddress
+            // This prevents the same asset from appearing in both lists (e.g., USDT in CollateralSwap)
+            (token.addressToSwap.toLowerCase() !== state.sourceToken.addressToSwap.toLowerCase() &&
+              token.underlyingAddress.toLowerCase() !==
+                state.sourceToken.underlyingAddress.toLowerCase())) &&
+          // Avoid wrapping
+          !(
+            state.sourceToken.tokenType === TokenType.NATIVE &&
+            typeof state.chainId === 'number' &&
+            token.addressToSwap.toLowerCase() === getWrappedNativeAddress(state.chainId)
+          ) &&
+          !(
+            state.sourceToken.addressToSwap.toLowerCase() ===
+              getWrappedNativeAddress(state.chainId) && token.tokenType === TokenType.NATIVE
+          )
+      ),
+      source
     );
 
   const outputAssets = useMemo(
     () => filterOutputAssets(false),
     [
+      eligibility.destinations,
       state.destinationTokens,
       state.sourceToken.addressToSwap,
       state.sourceToken.underlyingAddress,
@@ -688,12 +699,12 @@ export const SwapInputs = ({
     const newInputAssetExists = filterInputAssets(true, state.orderType).find(
       (token) => token.addressToSwap.toLowerCase() === newInputAsset.addressToSwap.toLowerCase()
     );
-    const newOutputAssetExists = filterOutputAssets(true).find(
+    const newOutputAssetExists = filterOutputAssets(true, newInputAsset).find(
       (token) => token.addressToSwap.toLowerCase() === newOutputAsset.addressToSwap.toLowerCase()
     );
 
     return !!newInputAssetExists && !!newOutputAssetExists;
-  }, [state.sourceToken, state.destinationToken, state.orderType]);
+  }, [state.sourceToken, state.destinationToken, state.orderType, eligibility.destinations]);
 
   // Hook to disable limits order based on specific assets conditions
   useEffect(() => {
@@ -728,7 +739,11 @@ export const SwapInputs = ({
     onSwitchReserves,
   };
 
-  if (state.orderType === OrderType.MARKET) {
+  if (params.swapType === SwapType.Leverage) {
+    return (
+      <LeverageInputs params={params} state={state} swapState={swapState} setState={setState} />
+    );
+  } else if (state.orderType === OrderType.MARKET) {
     return (
       <MarketOrderInputs
         params={params}

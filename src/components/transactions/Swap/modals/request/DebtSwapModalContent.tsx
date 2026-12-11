@@ -1,5 +1,4 @@
 import { API_ETH_MOCK_ADDRESS, InterestRate } from '@aave/contract-helpers';
-import { SupportedChainId, WRAPPED_NATIVE_CURRENCIES } from '@cowprotocol/cow-sdk';
 import { Trans } from '@lingui/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -21,7 +20,9 @@ import {
 } from 'src/utils/getMaxAmountAvailableToBorrow';
 import { useShallow } from 'zustand/shallow';
 
+import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwappableToken, SwapParams, SwapType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
@@ -32,7 +33,12 @@ export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset: str
     useShallow((store) => [store.account, store.currentChainId, store.currentMarket])
   );
 
-  const tokensFrom = getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig);
+  const eligibility = useSwapEligibility(SwapType.DebtSwap);
+  const tokensFrom = eligibility.sources(
+    getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig)
+  );
+  const defaultInputToken = getDefaultInputToken(tokensFrom, underlyingAsset);
+  // The swap inputs filter this list again whenever the user picks another source.
   const tokensTo = getTokensTo(
     user,
     reserves,
@@ -40,8 +46,10 @@ export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset: str
     currentMarket,
     currentNetworkConfig
   );
-  const defaultInputToken = getDefaultInputToken(tokensFrom, underlyingAsset);
-  const defaultOutputToken = getDefaultOutputToken(tokensTo, defaultInputToken);
+  const defaultOutputToken = getDefaultOutputToken(
+    eligibility.destinations(tokensTo, defaultInputToken),
+    defaultInputToken
+  );
   const queryClient = useQueryClient();
   const invalidateAppState = () => {
     invalidateAppStateForSwap({
@@ -118,8 +126,7 @@ const getTokensFrom = (
 
       // Prefer showing native symbol if it matches and available
       const isWrappedNative =
-        WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase() ===
-        borrowPosition.reserve.underlyingAsset.toLowerCase();
+        getWrappedNativeAddress(chainId) === borrowPosition.reserve.underlyingAsset.toLowerCase();
       const nativeToken = isWrappedNative
         ? TOKEN_LIST.tokens.find(
             (t) => (t as TokenInfoWithBalance).extensions?.isNative && t.chainId === chainId
@@ -159,7 +166,7 @@ const getTokensFrom = (
 };
 
 // Tokens to are all potential borrow assets
-const getTokensTo = (
+export const getTokensTo = (
   user: ExtendedFormattedUser | undefined,
   reserves: ComputedReserveData[],
   chainId: number,
@@ -181,8 +188,7 @@ const getTokensTo = (
       );
 
       const isWrappedNative =
-        WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase() ===
-        reserve.underlyingAsset.toLowerCase();
+        getWrappedNativeAddress(chainId) === reserve.underlyingAsset.toLowerCase();
       const nativeToken = isWrappedNative
         ? TOKEN_LIST.tokens.find(
             (t) => (t as TokenInfoWithBalance).extensions?.isNative && t.chainId === chainId

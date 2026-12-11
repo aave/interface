@@ -21,6 +21,13 @@ export const invalidateAppStateForSwap = ({
     return;
   }
 
+  if (swapType !== SwapType.Swap) {
+    // The market's reserves carry the account's swap flags, which this order changed.
+    queryClient.invalidateQueries({
+      queryKey: [...queryKeysFactory.pool, ...queryKeysFactory.market(marketDataType)],
+    });
+  }
+
   switch (swapType) {
     case SwapType.Swap:
       invalidateUserBalances({ account, queryClient, marketDataType });
@@ -35,6 +42,7 @@ export const invalidateAppStateForSwap = ({
       invalidateTransactionHistory({ account, queryClient, marketDataType });
       break;
     case SwapType.RepayWithCollateral:
+    case SwapType.Leverage:
       invalidateUserPoolBalances({ account, queryClient, marketDataType });
       invalidateTransactionHistory({ account, queryClient, marketDataType });
       break;

@@ -140,7 +140,11 @@ export const queryKeysFactory = {
     srcToken: string,
     destToken: string,
     user: string,
-    market?: string
+    market?: string,
+    selectedSlippage?: string,
+    leverageMultiplier?: string,
+    swapType?: string,
+    side?: string
   ) => [
     ...queryKeysFactory.user(user),
     chainId,
@@ -150,7 +154,16 @@ export const queryKeysFactory = {
     srcToken,
     destToken,
     market,
+    selectedSlippage,
+    leverageMultiplier,
+    swapType,
+    side,
     'swapQuote',
+  ],
+  swapHealthFactorPreview: (user: string, inputs: unknown[]) => [
+    ...queryKeysFactory.user(user),
+    ...inputs,
+    'swapHealthFactorPreview',
   ],
   gasPrices: (chainId: number) => [chainId, 'gasPrices'],
   poolReservesIncentiveDataHumanized: (marketData: MarketDataType) => [

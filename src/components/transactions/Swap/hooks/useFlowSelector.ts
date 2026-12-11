@@ -6,7 +6,11 @@ import {
   ExtendedFormattedUser,
   useAppDataContext,
 } from 'src/hooks/app-data-provider/useAppDataProvider';
-import { calculateHFAfterSwap, CalculateHFAfterSwapProps } from 'src/utils/hfUtils';
+import {
+  calculateHFAfterLeverage,
+  calculateHFAfterSwap,
+  CalculateHFAfterSwapProps,
+} from 'src/utils/hfUtils';
 
 import {
   LIQUIDATION_DANGER_THRESHOLD,
@@ -21,6 +25,7 @@ import {
   SwapState,
   SwapType,
 } from '../types';
+import { SwapHealthFactorPreview, useSwapHealthFactorPreview } from './useSwapHealthFactorPreview';
 
 /**
  * React hook that decides the execution flow (simple vs flashloan) and
@@ -40,6 +45,7 @@ export const useFlowSelector = ({
 }) => {
   const { user: extendedUser, reserves, eModes } = useAppDataContext();
   const requiresInvertedQuote = state.isInvertedSwap;
+  const preview = useSwapHealthFactorPreview(state);
 
   useEffect(() => {
     if (params.swapType === SwapType.Swap) {
@@ -54,9 +60,13 @@ export const useFlowSelector = ({
         reserves,
         eModes,
         requiresInvertedQuote,
+        preview,
       });
     }
   }, [
+    preview?.after,
+    preview?.pending,
+    preview?.failed,
     params.swapType,
     state.sourceToken,
     state.destinationToken,
@@ -79,6 +89,7 @@ export const healthFactorSensibleSwapFlowSelector = ({
   setState,
   extendedUser,
   eModes,
+  preview,
 }: {
   params: SwapParams;
   state: SwapState;
@@ -87,6 +98,7 @@ export const healthFactorSensibleSwapFlowSelector = ({
   reserves: ComputedReserveData[];
   eModes: Record<number, EmodeCategory>;
   requiresInvertedQuote: boolean;
+  preview?: SwapHealthFactorPreview;
 }) => {
   const fromAssetUserReserve = extendedUser?.userReservesData.find(
     (ur) => ur.underlyingAsset.toLowerCase() === state.sourceToken?.underlyingAddress.toLowerCase()
@@ -103,8 +115,11 @@ export const healthFactorSensibleSwapFlowSelector = ({
     !state.swapRate ||
     !state.sellAmountFormatted ||
     !state.buyAmountFormatted
-  )
+  ) {
+    // The quote went away mid-preview; don't leave the actions on a skeleton.
+    if (state.hfPreviewLoading) setState({ hfPreviewLoading: false });
     return;
+  }
 
   if (!isProtocolSwapState(state)) {
     return;
@@ -130,9 +145,12 @@ export const healthFactorSensibleSwapFlowSelector = ({
     }
   })();
 
+  // A collateral swap takes the flash-loan adapter only when the sale alone drops the HF under 1.05.
   const forceFlashloanFlow =
     state.provider === SwapProvider.COW_PROTOCOL &&
-    (state.swapType === SwapType.RepayWithCollateral || state.swapType === SwapType.DebtSwap);
+    (state.swapType === SwapType.RepayWithCollateral ||
+      state.swapType === SwapType.DebtSwap ||
+      state.swapType === SwapType.Leverage);
   const useFlashloan =
     forceFlashloanFlow ||
     (extendedUser?.healthFactor !== '-1' &&
@@ -142,8 +160,18 @@ export const healthFactorSensibleSwapFlowSelector = ({
 
   // HF after swap for the flow that will actually run: whether a newly bought collateral counts
   // depends on how it is received (supply vs aToken transfer).
-  const hfAfterSwap = (() => {
+  const localHfAfterSwap = (() => {
     try {
+      if (state.swapType === SwapType.Leverage) {
+        return calculateHFAfterLeverage({
+          collateralAmount: state.buyAmountFormatted,
+          collateralAssetData: state.sourceReserve.reserve,
+          collateralUserData: fromAssetUserReserve,
+          debtAmount: state.sellAmountFormatted,
+          debtAssetData: state.destinationReserve.reserve,
+          user: extendedUser,
+        }).toString();
+      }
       if (!hfParams) return undefined;
       return calculateHFAfterSwap({
         ...hfParams,
@@ -153,6 +181,9 @@ export const healthFactorSensibleSwapFlowSelector = ({
       return undefined;
     }
   })();
+
+  // The backend builds a backend-quoted swap, so its preview is the HF; local math only if it fails.
+  const hfAfterSwap = preview && !preview.failed ? preview.after : localHfAfterSwap;
 
   const isHFLow = () => {
     if (!hfAfterSwap) return false;
@@ -169,17 +200,23 @@ export const healthFactorSensibleSwapFlowSelector = ({
       ? valueToBigNumber(hfAfterSwap).lt(LIQUIDATION_DANGER_THRESHOLD)
       : false;
 
-  if (!state.ratesLoading && !!state.provider) {
+  if (!state.ratesLoading && !!state.provider && preview?.pending) {
+    // Keep the last HF flags until the new preview lands, so the low-HF warning doesn't blink.
+    setState({ hfPreviewLoading: true, useFlashloan, isSwapFlowSelected: true });
+  } else if (!state.ratesLoading && !!state.provider) {
     setState({
       isHFLow: isHFLow(),
       isLiquidatable,
       hfAfterSwap: Number(hfAfterSwap || '0'),
+      hfPreviewLoading: false,
       useFlashloan,
       isSwapFlowSelected: true,
       actionsBlocked: {
         [ActionsBlockedReason.IS_LIQUIDATABLE]: isLiquidatable ? true : undefined,
       },
     });
+  } else if (state.hfPreviewLoading && !preview?.pending) {
+    setState({ hfPreviewLoading: false });
   }
 };
 

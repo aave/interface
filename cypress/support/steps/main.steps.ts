@@ -5,6 +5,19 @@ type SkipType = {
   get: () => boolean;
 };
 
+// A row that offers Leverage keeps Withdraw in its "…" menu; other rows show the button.
+const openSuppliedWithdraw = (shortName: string, isCollateral?: boolean) => {
+  cy.getDashBoardSuppliedRow(shortName, isCollateral).then(($row) => {
+    const extraActions = $row.find('[data-cy=suppliedExtraActionsButton]');
+    if (extraActions.length) {
+      cy.wrap(extraActions).click();
+      cy.get('[data-cy=withdrawButton]:visible').click();
+    } else {
+      cy.wrap($row).find('button:contains("Withdraw")').click();
+    }
+  });
+};
+
 /**
  * This skip all test steps if previous one was failed
  */
@@ -307,9 +320,7 @@ export const withdraw = (
     skipSetup({ skip, updateSkipStatus });
     it(`Open ${_shortName} Withdraw popup view`, () => {
       cy.doSwitchToDashboardSupplyView();
-      cy.getDashBoardSuppliedRow(_shortName, isCollateral)
-        .find(`button:contains("Withdraw")`)
-        .click();
+      openSuppliedWithdraw(_shortName, isCollateral);
       cy.get(`[data-cy=Modal] h2:contains("Withdraw ${_shortName}")`).should('be.visible');
     });
     it(`Choose ${forWrapped ? 'usual token' : 'wrapped token'}`, () => {
@@ -389,9 +400,7 @@ export const withdrawAndSwitch = (
     skipSetup({ skip, updateSkipStatus });
     it(`Open Withdraw and Switch modal for ${_shortNameFrom}`, () => {
       cy.doSwitchToDashboardSupplyView();
-      cy.getDashBoardSuppliedRow(_shortNameFrom, isCollateralFromAsset)
-        .find(`button:contains("Withdraw")`)
-        .click();
+      openSuppliedWithdraw(_shortNameFrom, isCollateralFromAsset);
 
       cy.get(`[data-cy=Modal] h2:contains("Withdraw ${_shortNameFrom}")`).should('be.visible');
 

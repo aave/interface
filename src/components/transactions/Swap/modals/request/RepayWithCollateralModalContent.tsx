@@ -1,5 +1,4 @@
 import { API_ETH_MOCK_ADDRESS, InterestRate } from '@aave/contract-helpers';
-import { SupportedChainId, WRAPPED_NATIVE_CURRENCIES } from '@cowprotocol/cow-sdk';
 import { Trans } from '@lingui/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -14,7 +13,9 @@ import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
 import { TOKEN_LIST, TokenInfo } from 'src/ui-config/TokenList';
 import { useShallow } from 'zustand/shallow';
 
+import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwappableToken, SwapParams, SwapType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
@@ -42,14 +43,18 @@ export const RepayWithCollateralModalContent = ({
     };
   });
 
-  const tokensFrom = getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig);
-  const tokensTo = getTokensTo(user, baseTokens, currentNetworkConfig.wagmiChain.id);
+  const eligibility = useSwapEligibility(SwapType.RepayWithCollateral);
+  const tokensFrom = eligibility.sources(
+    getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig)
+  );
   const defaultInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
   );
+  // The swap inputs filter this list again whenever the user picks another source.
+  const tokensTo = getTokensTo(user, baseTokens, currentNetworkConfig.wagmiChain.id);
 
   // Collateral with highest balance, excluding the input token
-  const tokensWithoutInputToken = tokensTo.filter(
+  const tokensWithoutInputToken = eligibility.destinations(tokensTo, defaultInputToken).filter(
     (token) =>
       // Filter out tokens that match by addressToSwap OR underlyingAddress
       // This prevents the same asset from appearing in both lists
@@ -142,8 +147,7 @@ const getTokensFrom = (
 
       // Prefer showing native symbol if it matches and available
       const isWrappedNative =
-        WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase() ===
-        borrowPosition.reserve.underlyingAsset.toLowerCase();
+        getWrappedNativeAddress(chainId) === borrowPosition.reserve.underlyingAsset.toLowerCase();
       const nativeToken = isWrappedNative
         ? TOKEN_LIST.tokens.find(
             (t) => (t as TokenInfoWithBalance).extensions?.isNative && t.chainId === chainId
@@ -200,8 +204,7 @@ const getTokensTo = (
       );
       if (baseToken) {
         // Prefer showing native symbol (e.g., ETH) instead of WETH when applicable, but keep underlying address
-        const wrappedNative =
-          WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase();
+        const wrappedNative = getWrappedNativeAddress(chainId);
         const isWrappedNative =
           wrappedNative && position.reserve.underlyingAsset.toLowerCase() === wrappedNative;
         const nativeToken = isWrappedNative

@@ -44,6 +44,8 @@ export type TokensSwapParams = {
   forcedOutputToken?: SwappableToken;
   /** Suggested default input token if none is forced. */
   suggestedDefaultInputToken?: SwappableToken;
+  /** Asset the modal was opened from: beats a pair saved before it opened, still changeable. */
+  selectedInputToken?: SwappableToken;
   /** Suggested default output token if none is forced. */
   suggestedDefaultOutputToken?: SwappableToken;
   /** Whether to show destination balance by default. */
@@ -80,6 +82,8 @@ export type TokensSwapParams = {
   resultScreenTokensToTitle?: ReactNode;
   /** Label for the title items in the result screen. */
   resultScreenTitleItems?: ReactNode;
+  /** Replaces the result screen's "successfully swapped" line. */
+  resultScreenSuccessDescription?: ReactNode;
 };
 
 export const isProtocolSwapParams = (params: SwapParams): params is ProtocolSwapParams => {
@@ -89,7 +93,8 @@ export const isProtocolSwapParams = (params: SwapParams): params is ProtocolSwap
     (params.swapType === SwapType.DebtSwap ||
       params.swapType === SwapType.CollateralSwap ||
       params.swapType === SwapType.RepayWithCollateral ||
-      params.swapType === SwapType.WithdrawAndSwap)
+      params.swapType === SwapType.WithdrawAndSwap ||
+      params.swapType === SwapType.Leverage)
   );
 };
 
@@ -107,7 +112,8 @@ export type ProtocolSwapParams = Omit<TokensSwapParams, 'swapType'> & {
     | SwapType.DebtSwap
     | SwapType.CollateralSwap
     | SwapType.RepayWithCollateral
-    | SwapType.WithdrawAndSwap;
+    | SwapType.WithdrawAndSwap
+    | SwapType.Leverage;
 
   sourceReserve: FormattedUserReserves;
   destinationReserve: FormattedUserReserves;

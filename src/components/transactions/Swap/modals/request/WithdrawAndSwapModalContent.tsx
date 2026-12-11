@@ -1,4 +1,3 @@
-import { SupportedChainId, WRAPPED_NATIVE_CURRENCIES } from '@cowprotocol/cow-sdk';
 import { Trans } from '@lingui/macro';
 import { Box, CircularProgress } from '@mui/material';
 import { useQueryClient } from '@tanstack/react-query';
@@ -10,7 +9,9 @@ import { useRootStore } from 'src/store/root';
 import { TOKEN_LIST, TokenInfo } from 'src/ui-config/TokenList';
 import { useShallow } from 'zustand/shallow';
 
+import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwappableToken, SwapParams, SwapType, TokenType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 import { getDefaultOutputToken, getFilteredTokensForSwitch } from './SwapModalContent';
@@ -28,7 +29,8 @@ export const WithdrawAndSwapModalContent = ({ underlyingAsset }: { underlyingAss
 
   const initialDefaultTokens = useMemo(() => getFilteredTokensForSwitch(chainId), [chainId]);
 
-  const tokensFrom = getTokensFrom(user, initialDefaultTokens, chainId);
+  const eligibility = useSwapEligibility(SwapType.WithdrawAndSwap);
+  const tokensFrom = eligibility.sources(getTokensFrom(user, initialDefaultTokens, chainId));
 
   const reserves = useAppDataContext().reserves;
   const { data: initialTokens, isFetching: tokensLoading } = useTokensBalance(
@@ -73,7 +75,11 @@ export const WithdrawAndSwapModalContent = ({ underlyingAsset }: { underlyingAss
   const defaultInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
   );
-  const defaultOutputToken = getDefaultOutputToken(swappableTokens ?? [], underlyingAsset);
+  // The swap inputs filter this list again whenever the user picks another source.
+  const defaultOutputToken = getDefaultOutputToken(
+    eligibility.destinations(swappableTokens ?? [], defaultInputToken),
+    underlyingAsset
+  );
 
   const params: Partial<SwapParams> = {
     swapType: SwapType.WithdrawAndSwap,
@@ -132,8 +138,7 @@ const getTokensFrom = (
       );
       if (baseToken) {
         // Prefer showing native symbol (e.g., ETH) instead of WETH when applicable, but keep underlying address
-        const wrappedNative =
-          WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase();
+        const wrappedNative = getWrappedNativeAddress(chainId);
         const isWrappedNative =
           wrappedNative && position.reserve.underlyingAsset.toLowerCase() === wrappedNative;
         const nativeToken = isWrappedNative

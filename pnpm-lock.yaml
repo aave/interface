@@ -40,14 +40,14 @@ importers:
         specifier: 1.38.0
         version: 1.38.0(bignumber.js@9.3.1)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(reflect-metadata@0.1.14)(tslib@2.8.1)
       '@aave/graphql':
-        specifier: 0.16.0
-        version: 0.16.0(typescript@5.9.3)
+        specifier: 0.17.0
+        version: 0.17.0(typescript@5.9.3)
       '@aave/math-utils':
         specifier: 1.38.0
         version: 1.38.0(bignumber.js@9.3.1)(tslib@2.8.1)
       '@aave/react':
-        specifier: 0.13.0
-        version: 0.13.0(57bad105c19865684bed9e74d28d38fb)
+        specifier: 0.14.0
+        version: 0.14.0(57bad105c19865684bed9e74d28d38fb)
       '@amplitude/analytics-browser':
         specifier: ^2.13.0
         version: 2.44.5
@@ -388,8 +388,8 @@ packages:
       wagmi:
         optional: true
 
-  '@aave/client@0.15.0':
-    resolution: {integrity: sha512-YEmGmxmPmxyIGwperE+psLVEpjwbVOR2Kt97IMUmB4PBjcfXvKadYVApXYbUgia/4ImAnNVJUeqDUH1XqdNc9A==}
+  '@aave/client@0.16.0':
+    resolution: {integrity: sha512-6G9UqUMorTpRA1GbspIVp8nzO3idQo9CERxmEGAF9QS5nPQj6CkcOGHJsQelRSMIKLBjik9h73iTNHg0nYvzdg==}
     peerDependencies:
       '@privy-io/server-auth': ^1.32.5
       ethers: ^6.14.4
@@ -430,14 +430,14 @@ packages:
   '@aave/core@0.1.0':
     resolution: {integrity: sha512-c+QsD/XO7y1pr6hGqufWAbAVI5w2E4s8IzEI545HbWa+Qqe4EhfRZ67P+yXBayfjUROU33AgIuI0Fq+7qMdHMA==}
 
-  '@aave/core@0.1.1':
-    resolution: {integrity: sha512-deodQFHklDHopXA489zAjXbVf1eNXds7YLllIFR2MJZ2070xV0xGQULaXPQ3Sy9yVD0AjQgAprxNZR61aEeq7A==}
+  '@aave/core@0.2.0':
+    resolution: {integrity: sha512-ploJHpSGJp9HkDs6bbcnzkpDgZVY2M3ErUQfZ9uWDDE6fgQ6j7Y/BXAKCb5wM6AI2QDGZu74XXFR9KmwgxHnZg==}
 
   '@aave/graphql@0.11.1':
     resolution: {integrity: sha512-kMldPrDNPSYCfBKBKzweQxjv2jKDmiYS0AiEjGqV6kxPVz/R+S9ckiBby2r7gNshORwlbqg6YfAJOKkYnsxSmw==}
 
-  '@aave/graphql@0.16.0':
-    resolution: {integrity: sha512-GGEka4/+/KfgJc3DoIKcPz9g22x2M9N7GyEtA9ImU1FzEf1nlHyvTx0XU379Lm6Qt7Ojuw1d3NJpVmM5W11DAg==}
+  '@aave/graphql@0.17.0':
+    resolution: {integrity: sha512-zoseYMA+HWo9GWsKj83bNV7F4PBUPLHQMCzaGSworxh6orw22O6Q4d9zn3fXpXewvODn1I0lA/yoXWiuHeXazQ==}
 
   '@aave/math-utils@1.38.0':
     resolution: {integrity: sha512-Zeq2Dpflb5zst3OZKHA7UMVI4wcfpxbxA8tXZyVTmw313Q7oF1oOctrEF3JnfyjcyusmU91qdJRrCAXQrQtyXA==}
@@ -445,8 +445,8 @@ packages:
       bignumber.js: ^9.3.1
       tslib: ^2.4.x
 
-  '@aave/react@0.13.0':
-    resolution: {integrity: sha512-1MmCMZzPGZPhpcmb+CJcwH3FNUT7L2C9qMy4u/JMzOdsfY2VAvB+OCkGt/33EYMxAxEW/9CSSPM19n6uSdifOQ==}
+  '@aave/react@0.14.0':
+    resolution: {integrity: sha512-V88OHPRajDkiYEG7u/Bsco2xGD2ct5uF2YXl1xk12lc7q6Fc63GCkRhmBaWttSgjtXAjIvDUkWSJUmy1iaWXKQ==}
     peerDependencies:
       '@privy-io/react-auth': ^2.20.0
       '@types/react': ^18.3.30
@@ -467,8 +467,8 @@ packages:
   '@aave/types@0.2.0':
     resolution: {integrity: sha512-T2iYj1bA5xYhtewptcmcwypsvRIkNW31oJQZD2MpZLzclUTY28v9i/sVZXcrMIgqaxQfdjzNGAFEwhbSS8pMtw==}
 
-  '@aave/types@0.3.0':
-    resolution: {integrity: sha512-KwPYuf1T+CRurLS5hwG2BZuk9t1IISPxHzYI02VycE8bINizDJKYZKGApEVLYuJc5Y3CWMM5caxXqLLy0FS6LQ==}
+  '@aave/types@0.4.0':
+    resolution: {integrity: sha512-+6+IDfHw8glh6JC9x3neNryA6RGAK4AYb3sDRAoHzEGpZJM6lgr4pnwO0tU2ZJCnDQHv6spsprHJUEfvZpWkqA==}
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
@@ -10288,11 +10288,11 @@ snapshots:
       viem: 2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76)
       wagmi: 2.19.5(@tanstack/query-core@5.101.2)(@tanstack/react-query@5.101.2(react@18.3.1))(@types/react@18.3.31)(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(immer@9.0.21)(react@18.3.1)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))(zod@3.25.76)
 
-  '@aave/client@0.15.0(@privy-io/server-auth@1.32.5(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76)))(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(thirdweb@5.120.1(@hey-api/openapi-ts@0.99.0(typescript@5.9.3))(@solana/sysvars@5.5.1(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3))(@tanstack/query-core@5.101.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(fastestsmallesttextencoderdecoder@1.0.22)(immer@9.0.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(utf-8-validate@6.0.6)(ws@8.18.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)))(typescript@5.9.3)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))':
+  '@aave/client@0.16.0(@privy-io/server-auth@1.32.5(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76)))(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(thirdweb@5.120.1(@hey-api/openapi-ts@0.99.0(typescript@5.9.3))(@solana/sysvars@5.5.1(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3))(@tanstack/query-core@5.101.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(fastestsmallesttextencoderdecoder@1.0.22)(immer@9.0.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(utf-8-validate@6.0.6)(ws@8.18.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)))(typescript@5.9.3)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))':
     dependencies:
-      '@aave/core': 0.1.1
-      '@aave/graphql': 0.16.0(typescript@5.9.3)
-      '@aave/types': 0.3.0
+      '@aave/core': 0.2.0
+      '@aave/graphql': 0.17.0(typescript@5.9.3)
+      '@aave/types': 0.4.0
       '@urql/core': 5.2.0(graphql@16.14.2)
       graphql: 16.14.2
     optionalDependencies:
@@ -10341,9 +10341,9 @@ snapshots:
       '@urql/core': 5.2.0(graphql@16.14.2)
       graphql: 16.14.2
 
-  '@aave/core@0.1.1':
+  '@aave/core@0.2.0':
     dependencies:
-      '@aave/types': 0.3.0
+      '@aave/types': 0.4.0
       '@urql/core': 5.2.0(graphql@16.14.2)
       graphql: 16.14.2
 
@@ -10358,9 +10358,9 @@ snapshots:
       - '@gql.tada/vue-support'
       - typescript
 
-  '@aave/graphql@0.16.0(typescript@5.9.3)':
+  '@aave/graphql@0.17.0(typescript@5.9.3)':
     dependencies:
-      '@aave/types': 0.3.0
+      '@aave/types': 0.4.0
       gql.tada: 1.11.2(graphql@16.14.2)(typescript@5.9.3)
       graphql: 16.14.2
       type-fest: 4.41.0
@@ -10374,11 +10374,11 @@ snapshots:
       bignumber.js: 9.3.1
       tslib: 2.8.1
 
-  '@aave/react@0.13.0(57bad105c19865684bed9e74d28d38fb)':
+  '@aave/react@0.14.0(57bad105c19865684bed9e74d28d38fb)':
     dependencies:
-      '@aave/client': 0.15.0(@privy-io/server-auth@1.32.5(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76)))(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(thirdweb@5.120.1(@hey-api/openapi-ts@0.99.0(typescript@5.9.3))(@solana/sysvars@5.5.1(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3))(@tanstack/query-core@5.101.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(fastestsmallesttextencoderdecoder@1.0.22)(immer@9.0.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(utf-8-validate@6.0.6)(ws@8.18.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)))(typescript@5.9.3)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))
-      '@aave/graphql': 0.16.0(typescript@5.9.3)
-      '@aave/types': 0.3.0
+      '@aave/client': 0.16.0(@privy-io/server-auth@1.32.5(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76)))(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(thirdweb@5.120.1(@hey-api/openapi-ts@0.99.0(typescript@5.9.3))(@solana/sysvars@5.5.1(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3))(@tanstack/query-core@5.101.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(fastestsmallesttextencoderdecoder@1.0.22)(immer@9.0.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(utf-8-validate@6.0.6)(ws@8.18.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)))(typescript@5.9.3)(viem@2.45.1(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))
+      '@aave/graphql': 0.17.0(typescript@5.9.3)
+      '@aave/types': 0.4.0
       react: 18.3.1
       thirdweb: 5.120.1(@hey-api/openapi-ts@0.99.0(typescript@5.9.3))(@solana/sysvars@5.5.1(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3))(@tanstack/query-core@5.101.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(bufferutil@4.1.0)(ethers@5.8.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(fastestsmallesttextencoderdecoder@1.0.22)(immer@9.0.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(utf-8-validate@6.0.6)(ws@8.18.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))
       urql: 4.2.2(@urql/core@5.2.0(graphql@16.14.2))(react@18.3.1)
@@ -10398,7 +10398,7 @@ snapshots:
       neverthrow: 8.2.0
       type-fest: 4.41.0
 
-  '@aave/types@0.3.0':
+  '@aave/types@0.4.0':
     dependencies:
       neverthrow: 8.2.0
       type-fest: 4.41.0
