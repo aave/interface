@@ -1,0 +1,25 @@
+src/components/transactions/Repay/RepayModal.tsx
+  s_ae3045cbc2fcc5::t_03c9120bc107dd 46-48
+src/components/transactions/Swap/hooks/useSwapEligibility.ts
+  s_ae3045cbc2fcc5::t_de466406484acf 101-108,112,114-115
+src/components/transactions/Withdraw/WithdrawModal.tsx
+  s_ae3045cbc2fcc5::t_023b66e3634f37 60
+  s_ae3045cbc2fcc5::t_a8a9753cd394ad 48,52
+  s_ae3045cbc2fcc5::t_138ce64214ba66 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "94d70e2c7d88338f7ef0bc2b3f91cfc887e42dd8",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

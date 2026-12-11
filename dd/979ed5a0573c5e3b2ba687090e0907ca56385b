@@ -1,0 +1,45 @@
+src/modules/history/HistoryItemLoader.tsx
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 12,19,36
+src/modules/history/TransactionRowItem.tsx
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 1-3,5,14-19,26,32-33,38-78,83,89,103-120,146-157,160-162,164,166-176,178,180-190,195-201,203-205,207-212
+src/modules/history/HistoryListLayout.tsx
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 24-38
+src/modules/history/HistoryWrapper.tsx
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 8,12,60-63,65,81,135-141
+src/hooks/useTransactionHistory.tsx
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 25-29,110,214-229,333,343
+  s_ae3045cbc2fcc5::t_595defd54f356d 24
+src/modules/history/types.ts
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 69-70
+src/modules/history/HistoryExportMenu.tsx
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 8-9,12,29-30
+src/locales/en/messages.po
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 3330-3333,4689-4691
+  s_ae3045cbc2fcc5::t_f0719f5e72f16a 4692
+src/modules/history/helpers.ts
+  s_ae3045cbc2fcc5::t_23e8d4075a2c37 168-174,179,182-194,196-227,231,234-235,241,243,250,254-263,265,268-279,281-305,307-328,330-339,341,343-348,350-353,356-367,369-371,373-375,377-381,383-386,389-400,402-404,406,408-417,420-429,432-435,437-440,444,448,450-451,457-465,469,471-535
+src/locales/el/messages.js
+  s_ae3045cbc2fcc5::t_38413c9708d99b 1
+src/locales/en/messages.js
+  s_ae3045cbc2fcc5::t_9dbe119a165ac2 1
+src/locales/es/messages.js
+  s_ae3045cbc2fcc5::t_dce428a83f2fd1 1
+src/locales/fr/messages.js
+  s_ae3045cbc2fcc5::t_fc0624dede71a1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dd979ed5a0573c5e3b2ba687090e0907ca56385b",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

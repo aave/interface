@@ -1,0 +1,25 @@
+src/modules/history/TransactionRowItem.tsx
+  s_3e48bc055335a5::t_c62e9174586b1e 5,26,56-57,67-68,106,111,114,121,162,197
+src/modules/history/HistoryListLayout.tsx
+  s_3e48bc055335a5::t_43b1e31ae7a88a 24-38
+src/modules/history/HistoryItemLoader.tsx
+  s_3e48bc055335a5::t_281ac8a66b4c01 19
+  s_3e48bc055335a5::t_db21911749ad66 12
+  s_3e48bc055335a5::t_8df781a4d8bb5e 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0a6469723f0e35ca7540b63c973b23d7f52c6b1d",
+  "prompts": {},
+  "sessions": {
+    "s_3e48bc055335a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e08e5672-142e-40b9-8f12-71a79a882067",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+src/utils/__tests__/formatDuration.test.ts
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-27
+src/modules/reserve-overview/ReserveOracleCard/__tests__/oracleUtils.test.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-126
+src/utils/borrowCapSummary.ts
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-103
+src/modules/reserve-overview/graphs/ApyGraph.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 2,13,160,163
+src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 5-6,17,34,42-77,83,88,102-118,122-124,129-142,144-145,148
+src/hooks/useReserveOracle.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-40
+src/components/incentives/IncentivesCard.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 27
+src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-258
+src/locales/fr/messages.js
+  s_ae3045cbc2fcc5::t_113b9f658e5c49 1
+src/modules/reserve-overview/ReserveConfiguration.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 6,42
+src/modules/reserve-overview/ReserveStat/components/CapTooltipLabel/index.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 7,17-18,34-40
+public/icons/other/chainlink.svg
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1
+src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-96
+src/modules/reserve-overview/graphs/GraphTimeRangeSelector.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 5,24,35,38-39
+src/modules/markets/InstantBorrowLiquidity.tsx
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-222
+src/modules/reserve-overview/ReserveOracleCard/oracleUtils.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-90
+src/modules/markets/MarketAssetsList.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 3,12,45-48,58,66-75,111-115,128
+src/modules/reserve-overview/ReserveApyRow/index.tsx
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-80
+src/components/caps/CapUpdateCountdown.tsx
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-48
+src/utils/formatDuration.ts
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-20
+src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 9,55
+src/modules/reserve-overview/ReserveStat/components/ReserveStatAmount/index.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 5-6,11-13,16-22,34-45,61-72
+src/modules/reserve-overview/ReserveStat/index.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 16-22
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 7-8,15,19-20,24-25,28-32,37,53-67,69-72,84-95,97-122
+src/modules/reserve-overview/ReserveTopDetailsWrapper.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 27,30-33,100,102-103,105,181,184,190-194
+src/ui-config/merklConfig.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 54
+src/utils/marketsAndNetworksConfig.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 166
+src/layouts/LowHealthFactorBanner.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 3-4,6,9,11,13-18,21,24-25,30-38,41-53,55-56,59,63-171,191,193
+src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 12,26-33,45,51-59,69,75,80-84,89,99,105,110-114,127,158-175,177-199
+src/locales/en/messages.js
+  s_ae3045cbc2fcc5::t_113b9f658e5c49 1
+src/hooks/useOtherMarketsAtRisk.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-103
+src/components/icons/DynamicCapIcon.tsx
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-22
+src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 5,11,14-19,24,34,59-75,88-89,91-129,133-139,141,146-163,167-180,182-183,185,190-198,202-204,209-223,225-228,235,250
+src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-228
+src/modules/markets/MarketAssetsListMobileItem.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 22,153-160
+  s_ae3045cbc2fcc5::t_ea0e75b559e20a 161-162
+src/modules/reserve-overview/ReserveOracleCard/index.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-363
+src/ui-config/queries.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 20-25
+src/modules/markets/MarketAssetsListItem.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 28,164-165
+  s_ae3045cbc2fcc5::t_cea3413a536e7d 166-167
+src/utils/dynamicBorrowCap.ts
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-35
+src/locales/es/messages.js
+  s_ae3045cbc2fcc5::t_113b9f658e5c49 1
+pages/api/rpc-proxy.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 36-39
+src/components/infoTooltips/tooltipLabelProps.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 3-6,8
+src/utils/__tests__/dynamicBorrowCap.test.ts
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-17
+package.json
+  s_ae3045cbc2fcc5::t_1dc2f68af48852 62,64
+src/utils/events.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 94-99
+src/utils/healthFactorWarning.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-85
+src/utils/__tests__/borrowCapSummary.test.ts
+  s_ae3045cbc2fcc5::t_dea5e363ef3a78 1-136
+src/locales/el/messages.js
+  s_ae3045cbc2fcc5::t_113b9f658e5c49 1
+src/locales/en/messages.po
+  s_ae3045cbc2fcc5::t_113b9f658e5c49 158-161,290-293,308-311,501-504,509-512,563-566,618-621,705-712,737-740,796-799,908-915,937-940,949-957,1045-1052,1115-1118,1159-1162,1184-1187,1200-1203,1319-1322,1343-1346,1351-1354,1376-1379,1511-1514,1528-1531,1553-1556,1598-1601,1668-1671,1782-1785,1795-1798,1859-1862,1892-1895,1936-1939,2061-2064,2196-2199,2224-2227,2243-2248,2254-2257,2339-2342,2411-2414,2443-2446,2646-2649,2666-2669,2682-2689,2802-2807,2921-2924,3038-3042,3056-3059,3064-3067,3227,3374-3377,3386-3389,3548-3551,3556-3559,3787-3790,3807-3810,3890-3893,3994-3997,4072-4080,4215-4218,4239-4242,4347-4350,4355-4358,4407-4410,4436,4458-4465,4609,4751-4754,4801-4804,4834-4837,5098-5101,5170,5172
+pages/reserve-overview.page.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 95-98
+src/components/ContentWithTooltip.tsx
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 10,17-18,70,84-86
+src/utils/__tests__/healthFactorWarning.test.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 1-104
+src/utils/figmaColors.ts
+  s_ae3045cbc2fcc5::t_7ebdf2b1a4a936 91-93,226-228
+pnpm-lock.yaml
+  s_ae3045cbc2fcc5::t_90ab4d4cf8b3cb 43-44,49-50,391-392,430-431,436-437,448-449,467-468,10291,10293-10295,10338,10340,10350,10352,10377,10379-10381,10396
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0d87f242c920bdf7eb5d887df67bf1b0689682d9",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

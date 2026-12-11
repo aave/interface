@@ -1,0 +1,39 @@
+src/locales/en/messages.js
+  s_7a437b00b9d63a::t_97ea043f2bc8d4 1
+src/locales/es/messages.js
+  s_7a437b00b9d63a::t_97ea043f2bc8d4 1
+src/locales/fr/messages.js
+  s_7a437b00b9d63a::t_97ea043f2bc8d4 1
+src/utils/__tests__/healthFactorWarning.test.ts
+  s_7a437b00b9d63a::t_2fe90d92e5fa0c 1-104
+src/locales/el/messages.js
+  s_7a437b00b9d63a::t_97ea043f2bc8d4 1
+src/layouts/LowHealthFactorBanner.tsx
+  s_7a437b00b9d63a::t_11f3770624c9c7 3-4,6,9,13-18,21,24-25,30-38,41-49,53,55-56,59,63-160,164-171,191,193
+  s_7a437b00b9d63a::t_97ea043f2bc8d4 50-52,161-163
+src/hooks/useOtherMarketsAtRisk.ts
+  s_7a437b00b9d63a::t_c9c1d9d569f81d 1-103
+src/locales/en/messages.po
+  s_7a437b00b9d63a::t_97ea043f2bc8d4 493-496,901-904,1664-1667,2274-2277,2497-2499
+  s_7a437b00b9d63a::t_e6928eff5d69d0 2500
+src/utils/events.ts
+  s_7a437b00b9d63a::t_a5a25b742f889c 96-97
+src/utils/healthFactorWarning.ts
+  s_7a437b00b9d63a::t_1740d279d7c2af 1-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "97e91613ec1b5b34e23aef9cfaa12fae10b06a51",
+  "prompts": {},
+  "sessions": {
+    "s_7a437b00b9d63a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "26d1ce91-0516-46ef-9f56-6ddcef629c32",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+package.json
+  s_73f311630fe05b::t_fc848475779224 8
+.nvmrc
+  s_73f311630fe05b::t_fc848475779224 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2a3938ea1b873d827b3b46109ebe7854050f24c1",
+  "prompts": {},
+  "sessions": {
+    "s_73f311630fe05b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "537ec045-3211-4e5a-bc0d-f9aee67d9323",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
+  s_ae3045cbc2fcc5::t_f9204be943f007 158-160,162,167-190
+  s_ae3045cbc2fcc5::t_df73cf04a44ffb 235-236
+  s_ae3045cbc2fcc5::t_9d75a656320b78 192-194,196-234
+  s_ae3045cbc2fcc5::t_1a379140f78a18 67-68
+cypress/support/steps/main.steps.ts
+  s_ae3045cbc2fcc5::t_70c3d76aa6936a 323
+  s_ae3045cbc2fcc5::t_3d67957844ad99 403
+  s_ae3045cbc2fcc5::t_9aca6d7b6eda64 8-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fba757e4c6c0a829ef4a0e9e5c6a131f62c00edc",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}

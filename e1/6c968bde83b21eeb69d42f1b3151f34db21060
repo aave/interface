@@ -1,0 +1,19 @@
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  s_792d1df3574278::t_f9f275f42c8f56 21,103-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e16c968bde83b21eeb69d42f1b3151f34db21060",
+  "prompts": {},
+  "sessions": {
+    "s_792d1df3574278": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5abf9f5-6b09-46d8-b431-f259ea7bb82e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
