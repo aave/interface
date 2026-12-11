@@ -54,7 +54,7 @@ const TABLE_SX = {
   flexDirection: 'column',
   minWidth: 'max-content',
   '--label-inset': INSET,
-  '--row-height': '3.125rem',
+  '--row-height': '3.0625rem',
   '&[data-gutter="true"]': { '--label-inset': `calc(${INSET} + ${GUTTER})` },
   '&[data-layout="cards"]': { '--row-height': '3rem' },
 } as const;

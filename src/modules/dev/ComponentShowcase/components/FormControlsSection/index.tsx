@@ -12,6 +12,8 @@ import {
   TextField,
 } from '@mui/material';
 import { useState } from 'react';
+import { FilterDropdown } from 'src/components/FilterDropdown';
+import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { SearchInput } from 'src/components/SearchInput';
 
 import { Section } from '../Section';
@@ -69,6 +71,29 @@ const MultiSelectDemo = () => {
     >
       {networkMenuItems}
     </Select>
+  );
+};
+
+const FILTER_OPTIONS = [
+  { id: 'USDC', label: 'USD Coin', trailingLabel: 'USDC' },
+  { id: 'WBTC', label: 'Wrapped BTC', trailingLabel: 'WBTC' },
+  { id: 'WETH', label: 'Wrapped Ether', trailingLabel: 'WETH' },
+  { id: 'wstETH', label: 'Wrapped liquid staked Ether 2.0', trailingLabel: 'wstETH' },
+].map((option) => ({
+  ...option,
+  icon: <TokenIcon symbol={option.id} sx={{ fontSize: 20, flexShrink: 0 }} />,
+}));
+
+const FilterDropdownDemo = () => {
+  const [selected, setSelected] = useState<string[]>([]);
+  return (
+    <FilterDropdown
+      label="Collateral Exposure"
+      options={FILTER_OPTIONS}
+      selected={selected}
+      onChange={setSelected}
+      search={{ placeholder: 'Search assets', emptyMessage: 'No assets found' }}
+    />
   );
 };
 
@@ -150,6 +175,10 @@ export const FormControlsSection = () => (
         onSearchTermChange={() => undefined}
         wrapperSx={{ width: { xs: '100%', sm: 320 } }}
       />
+    </Specimen>
+
+    <Specimen label="FilterDropdown (pick to see the count and clear button)" fullWidth>
+      <FilterDropdownDemo />
     </Specimen>
   </Section>
 );

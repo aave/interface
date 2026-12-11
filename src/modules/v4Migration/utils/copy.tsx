@@ -77,6 +77,28 @@ export const PREVIEW_TITLES = {
 };
 
 export const PREVIEW_ROWS = {
+  useAsCollateral: {
+    label: <Trans>Use as collateral</Trans>,
+    tooltip: (
+      <Trans>
+        This asset can be used as collateral and will affect your borrowing power and Health Factor
+      </Trans>
+    ),
+    /** On the switch when the wallet already has the asset as collateral where it is going. */
+    alreadyCollateral: (symbol: string) => (
+      <Trans>
+        You already use {symbol} as collateral in this market, so the migrated amount will be
+        collateral too.
+      </Trans>
+    ),
+    /** On the switch when no V4 market the position can move to takes the asset as collateral. */
+    notAccepted: (symbol: string) => (
+      <Trans>{symbol} can&apos;t be used as collateral on Aave V4 right now.</Trans>
+    ),
+    /** Read out for the V3 side's mark, which is an icon alone. */
+    v3State: (isCollateral: boolean) =>
+      isCollateral ? t`Used as collateral` : t`Not used as collateral`,
+  },
   market: {
     label: <Trans>Market</Trans>,
     tooltip: <Trans>The market where your assets are deposited and your position is managed</Trans>,
@@ -160,6 +182,20 @@ export const collateralExposureRow = (hubName: string) => ({
   tooltip: <Trans>Assets that share liquidity and risk within the {hubName} Hub</Trans>,
 });
 
+/** The card that opens over a row of collateral icons. */
+export const EXPOSURE_CARD = {
+  title: <Trans>Collateral Exposure</Trans>,
+  assets: <Trans>Supported Collateral</Trans>,
+  hub: (symbol: string, hubName: string) => (
+    <Trans>
+      Collateral backing {symbol} borrows from the {hubName} Hub
+    </Trans>
+  ),
+  market: (marketName: string) => (
+    <Trans>Collateral assets that share liquidity and risk within the {marketName} Market</Trans>
+  ),
+};
+
 export const hubTitle = (hub: string) => <Trans>{hub} Hub</Trans>;
 
 export const marketTitle = (market: string) => <Trans>{market} Market</Trans>;
@@ -169,6 +205,12 @@ export const HUB_PICKER = {
   earnHubs: <Trans>Earn Hubs</Trans>,
   hubs: <Trans>Hubs</Trans>,
   unavailableHubs: <Trans>Unavailable Hubs</Trans>,
+};
+
+export const COLLATERAL_EXPOSURE_FILTER = {
+  label: () => t`Collateral Exposure`,
+  search: () => ({ placeholder: t`Search assets`, emptyMessage: t`No assets found` }),
+  empty: <Trans>Try adjusting your search or filters.</Trans>,
 };
 
 const COLLATERAL_FACTOR_SX = { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' } as const;
@@ -188,6 +230,9 @@ export const MARKET_PICKER = {
       Markets that accept {symbol} as collateral. Migrating opens a new position in that market.
     </Trans>
   ),
+  markets: <Trans>Markets</Trans>,
+  unavailableMarkets: <Trans>Unavailable Markets</Trans>,
+  unavailableMarketsTooltip: <Trans>Markets this position can&apos;t be migrated to</Trans>,
   borrowable: <Trans>Borrowable</Trans>,
   collateralFactor: (factor: number) => (
     <Box component="span" sx={COLLATERAL_FACTOR_SX}>
@@ -290,8 +335,51 @@ export const MIGRATION_BANNER = {
     label: <Trans>Borrow APY</Trans>,
     tooltip: <Trans>Annual rate charged for borrowing this asset</Trans>,
   },
-  earnExtra: <Trans>Earn an extra</Trans>,
+  earnExtra: <Trans>Earn an Extra</Trans>,
   eligibleToMigrate: <Trans>Eligible to Migrate</Trans>,
   apy: <Trans>APY</Trans>,
   healthFactor: <Trans>Health Factor</Trans>,
+};
+
+export const INELIGIBLE_POSITIONS = {
+  show: () => t`Show ineligible positions`,
+  hide: () => t`Hide ineligible positions`,
+};
+
+/**
+ * Why a position cannot be migrated, by the migration API's criterion it fell at. The key type is
+ * `IneligibleReason`; it is spelled out here so this file stays free of the page's types.
+ */
+export const INELIGIBLE_REASONS: Record<
+  'ASSET_SUPPORTED' | 'LIQUIDITY_CAP' | 'RATE_IMPACT' | 'NET_APY' | 'UNAVAILABLE',
+  { label: ReactNode; tooltip: ReactNode }
+> = {
+  ASSET_SUPPORTED: {
+    label: <Trans>Asset Not Listed</Trans>,
+    tooltip: <Trans>No Aave V4 market lists every asset of this position yet.</Trans>,
+  },
+  LIQUIDITY_CAP: {
+    label: <Trans>Market Capacity Reached</Trans>,
+    tooltip: (
+      <Trans>Aave V4 markets don&apos;t have enough room for this position right now.</Trans>
+    ),
+  },
+  RATE_IMPACT: {
+    label: <Trans>High Market Impact</Trans>,
+    tooltip: (
+      <Trans>Migrating this position would move the rates on Aave V4 markets too much.</Trans>
+    ),
+  },
+  NET_APY: {
+    label: <Trans>Rate Too Low</Trans>,
+    tooltip: (
+      <Trans>
+        The rate this position would get on Aave V4 right now is too far below its V3 rate.
+      </Trans>
+    ),
+  },
+  UNAVAILABLE: {
+    label: <Trans>Not Available</Trans>,
+    tooltip: <Trans>This position can&apos;t be migrated to Aave V4 right now.</Trans>,
+  },
 };

@@ -34,6 +34,7 @@ import { useConnectGate } from 'src/hooks/useConnectGate';
 import { useModalContext } from 'src/hooks/useModal';
 import { useSwapOrdersTracking } from 'src/hooks/useSwapOrdersTracking';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
+import { V4MigrationNavButton } from 'src/modules/v4Migration/V4MigrationNavButton';
 import { useRootStore } from 'src/store/root';
 import { endIconSizeSx, iconButtonSx } from 'src/utils/buttonStyles';
 import { figVars } from 'src/utils/figmaColors';
@@ -346,6 +347,8 @@ export function AppHeader() {
               </Button>
             )}
           </NoSsr>
+
+          <NoSsr>{!mobile && <V4MigrationNavButton collapsed={collapsed} />}</NoSsr>
 
           <NoSsr>
             <StyledBadge

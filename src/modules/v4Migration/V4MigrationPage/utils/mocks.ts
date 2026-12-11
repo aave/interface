@@ -53,6 +53,7 @@ export const EARN_POSITIONS: EarnMigrationPosition[] = [
   {
     id: 'earn-ethereum-usdc',
     asset: USDC,
+    marketName: 'Main',
     supplied: { amount: '425.5', usd: '425.5' },
     supplyApy: { current: 0.0384, after: 0.0426 },
     projectedEarningsUSD: { current: 100, after: 200 },
@@ -60,6 +61,7 @@ export const EARN_POSITIONS: EarnMigrationPosition[] = [
   {
     id: 'earn-avalanche-avax',
     asset: AVAX,
+    marketName: 'Core',
     supplied: { amount: '8.25', usd: '198' },
     supplyApy: { current: 0.0162, after: 0.0214 },
     projectedEarningsUSD: { current: 3.21, after: 4.24 },
@@ -67,6 +69,7 @@ export const EARN_POSITIONS: EarnMigrationPosition[] = [
   {
     id: 'earn-ethereum-usdt',
     asset: USDT,
+    marketName: 'Core',
     supplied: { amount: '180.75', usd: '180.75' },
     supplyApy: { current: 0.0357, after: 0.0403 },
     projectedEarningsUSD: { current: 6.45, after: 7.28 },
@@ -79,7 +82,10 @@ export const BORROW_POSITIONS: BorrowMigrationPosition[] = [
     chainId: 1,
     marketName: 'Prime',
     netBalanceUSD: 6120,
-    collateral: [WETH, WBTC],
+    collateral: [
+      { ...WETH, usd: 6400 },
+      { ...WBTC, usd: 3400 },
+    ],
     collateralUSD: 9800,
     borrowed: [USDT],
     borrowedUSD: 3680,
@@ -91,7 +97,7 @@ export const BORROW_POSITIONS: BorrowMigrationPosition[] = [
     chainId: 43114,
     marketName: 'Core',
     netBalanceUSD: 3120,
-    collateral: [BTCB],
+    collateral: [{ ...BTCB, usd: 5200 }],
     collateralUSD: 5200,
     borrowed: [GHO, AVALANCHE_USDC],
     borrowedUSD: 2080,
@@ -103,7 +109,7 @@ export const BORROW_POSITIONS: BorrowMigrationPosition[] = [
     chainId: 8453,
     marketName: 'Core',
     netBalanceUSD: 20120,
-    collateral: [WEETH],
+    collateral: [{ ...WEETH, usd: 98000 }],
     collateralUSD: 98000,
     borrowed: [BASE_WETH],
     borrowedUSD: 77880,

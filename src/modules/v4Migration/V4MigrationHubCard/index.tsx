@@ -2,25 +2,29 @@ import { ChainId } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
 import { Box, Skeleton, Typography } from '@mui/material';
 import { ReactNode } from 'react';
-import { AssetGroup } from 'src/components/AssetGroup';
 import { ChainBadge } from 'src/components/ChainBadge';
 import { SparklineDatum } from 'src/components/charts/SparklineChart';
 import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
 import { Curator } from 'src/components/CuratorBy';
 import { HealthFactorNumber } from 'src/components/HealthFactorNumber';
 import { HubMarketIcon } from 'src/components/HubMarketIcon';
-import { IncentivesIcon } from 'src/components/icons/IncentivesIcon';
 import { OpportunityCard } from 'src/components/OpportunityCard';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { RewardsBreakdown } from 'src/components/RewardsBreakdownCard';
 import { StatRow } from 'src/components/StatRow';
 import { dottedUnderlineSx, figVars } from 'src/utils/figmaColors';
 
+import { V4ExposureAsset } from '../hooks/useV4Reserves';
+import { EXPOSURE_CARD } from '../utils/copy';
+import { V4MigrationExposure } from '../V4MigrationExposure';
 import {
   getAssetIconSymbol,
   getHubDisplayName,
   getMarketDisplayName,
 } from '../V4MigrationPage/utils/positions';
-import { MigrationAsset } from '../V4MigrationPage/utils/types';
+import { V4MigrationRewards } from '../V4MigrationRewards';
+
+const MAX_BACKING_COLLATERAL = 4;
 
 interface CommonProps {
   hubName: string;
@@ -30,24 +34,36 @@ interface CommonProps {
   apyTooltip?: ReactNode;
   apyAverage?: number;
   apyHistory?: SparklineDatum[];
-  hasIncentives?: boolean;
+  /** Given when reward campaigns add to the rate: the card marks it and breaks it down on hover. */
+  rewards?: RewardsBreakdown;
   bestApy?: boolean;
   unavailable?: boolean;
   loading?: boolean;
+  /** The 7-day figures are still on their way; the rest of the card is shown. */
+  historyLoading?: boolean;
+  /** There is no APY history to show: the card drops the 7-day average and the chart. */
+  withoutHistory?: boolean;
   href?: string;
   onClick?: () => void;
 }
 
+/** The hub's own figures are optional: a dash is shown for the ones left out. */
 interface EarnProps extends CommonProps {
   side?: 'earn';
-  totalDepositsUSD: number;
-  backingCollateral: MigrationAsset[];
+  totalDepositsUSD?: number;
+  backingCollateral?: V4ExposureAsset[];
+  /** The asset the hub lends, whose loans `backingCollateral` is behind. */
+  assetSymbol?: string;
 }
 
+/** `hubName` may be empty here: the market is the title, and the hub line is then left out. */
 interface BorrowProps extends CommonProps {
   side: 'borrow';
   marketName: string;
-  healthFactor: string;
+  /** The hubs the market draws from, when there can be more than one. Used instead of `hubName`. */
+  hubNames?: string[];
+  /** Leave out when there is none to report: a dash is shown. */
+  healthFactor?: string;
 }
 
 export type V4MigrationHubCardProps = EarnProps | BorrowProps;
@@ -61,16 +77,27 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
     apyTooltip,
     apyAverage,
     apyHistory,
-    hasIncentives = false,
+    rewards,
     bestApy = false,
     unavailable = false,
     loading,
+    historyLoading,
+    withoutHistory,
     href,
     onClick,
   } = props;
   const borrow = props.side === 'borrow';
   const name = getHubDisplayName(hubName);
   const market = borrow ? getMarketDisplayName(props.marketName) : undefined;
+  const hubs = borrow
+    ? (props.hubNames ?? (name ? [name] : [])).map(getHubDisplayName).join(', ')
+    : '';
+  const hubCount = borrow ? props.hubNames?.length ?? 1 : 0;
+  const hubLine = !hubs ? undefined : hubCount > 1 ? (
+    <Trans>{hubs} Hubs</Trans>
+  ) : (
+    <Trans>{hubs} Hub</Trans>
+  );
   const averageLabel = <Trans>7D avg.</Trans>;
   const rate = <FormattedNumber value={apy} percent variant="inherit" />;
 
@@ -89,7 +116,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
   return (
     <OpportunityCard
       title={borrow ? <Trans>{market} Market</Trans> : <Trans>{name} Hub</Trans>}
-      subtitle={borrow ? <Trans>{name} Hub</Trans> : undefined}
+      subtitle={hubLine}
       curators={curators}
       leading={
         <ChainBadge chainId={chainId} size={24}>
@@ -128,11 +155,11 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
           ) : (
             apyText
           )}
-          {hasIncentives && <IncentivesIcon />}
+          {rewards && <V4MigrationRewards {...rewards} />}
         </>
       }
       apyAverage={
-        loading ? (
+        withoutHistory ? undefined : loading || historyLoading ? (
           <Skeleton
             variant="rectangular"
             width={88}
@@ -147,9 +174,10 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
         ) : undefined
       }
       history={apyHistory}
+      historyLoading={historyLoading}
       historyBaselineLabel={averageLabel}
       historyFadeLeft
-      chartColor={figVars[borrow ? 'data-orange' : 'data-purple']}
+      chartColor={withoutHistory ? undefined : figVars[borrow ? 'data-orange' : 'data-purple']}
     >
       {borrow ? (
         <StatRow
@@ -162,12 +190,16 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
           }
           loading={loading}
         >
-          <HealthFactorNumber
-            value={props.healthFactor}
-            variant="inherit"
-            withHeart
-            heartGap="0.375rem"
-          />
+          {props.healthFactor === undefined ? (
+            '—'
+          ) : (
+            <HealthFactorNumber
+              value={props.healthFactor}
+              variant="inherit"
+              withHeart
+              heartGap="0.375rem"
+            />
+          )}
         </StatRow>
       ) : (
         <>
@@ -175,9 +207,10 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
             label={<Trans>Total deposits</Trans>}
             description={<Trans>Total amount deposited for this asset</Trans>}
             loading={loading}
+            empty={props.totalDepositsUSD === undefined}
           >
             <FormattedNumber
-              value={props.totalDepositsUSD}
+              value={props.totalDepositsUSD ?? 0}
               symbol="USD"
               compact
               variant="inherit"
@@ -186,12 +219,26 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
           <StatRow
             label={<Trans>New Backing Collateral</Trans>}
             description={
-              <Trans>Collateral assets that share liquidity and risk within the {name} Hub</Trans>
+              name ? (
+                <Trans>Collateral assets that share liquidity and risk within the {name} Hub</Trans>
+              ) : (
+                <Trans>Collateral assets that share liquidity and risk within the hub</Trans>
+              )
             }
             loading={loading}
-            empty={props.backingCollateral.length === 0}
+            empty={!props.backingCollateral?.length}
           >
-            <AssetGroup symbols={props.backingCollateral.map(getAssetIconSymbol)} size={20} />
+            <V4MigrationExposure
+              assets={(props.backingCollateral ?? []).map((asset) => ({
+                symbol: asset.symbol,
+                name: asset.name,
+                iconSymbol: getAssetIconSymbol(asset),
+                share: asset.share,
+                usd: asset.usd,
+              }))}
+              description={EXPOSURE_CARD.hub(props.assetSymbol ?? '', name)}
+              max={MAX_BACKING_COLLATERAL}
+            />
           </StatRow>
         </>
       )}

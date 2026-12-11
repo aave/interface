@@ -17,7 +17,10 @@ export interface V4MigrationPositionSummaryProps {
   balanceUSD: number;
   apy: number;
   apyAverage?: number;
-  healthFactor: string;
+  /** A borrow position's. Left out for an earn position, which shows `earningsUSD` in its place. */
+  healthFactor?: string;
+  /** An earn position's earnings over a year at today's rate. */
+  earningsUSD?: number;
   loading?: boolean;
 }
 
@@ -90,6 +93,7 @@ export const V4MigrationPositionSummary = ({
   apy,
   apyAverage,
   healthFactor,
+  earningsUSD,
   loading,
 }: V4MigrationPositionSummaryProps) => {
   const market = getMarketDisplayName(marketName);
@@ -100,10 +104,7 @@ export const V4MigrationPositionSummary = ({
         <ChainBadge chainId={chainId} size={24}>
           <HubMarketIcon kind="market" size={24} />
         </ChainBadge>
-        <TitleWithSubtitle
-          title={<Trans>V3 Protocol</Trans>}
-          subtitle={<Trans>{market} Market</Trans>}
-        />
+        <TitleWithSubtitle title={<Trans>V3 Protocol</Trans>} subtitle={market} />
       </Box>
       <Box
         sx={{
@@ -136,19 +137,27 @@ export const V4MigrationPositionSummary = ({
           loading={loading}
         />
         <Divider />
-        <Stat
-          label={<Trans>Health Factor</Trans>}
-          value={
-            <HealthFactorNumber
-              value={healthFactor}
-              variant="inherit"
-              withHeart
-              heartGap="0.375rem"
-              sx={{ color: 'inherit' }}
-            />
-          }
-          loading={loading}
-        />
+        {healthFactor !== undefined ? (
+          <Stat
+            label={<Trans>Health Factor</Trans>}
+            value={
+              <HealthFactorNumber
+                value={healthFactor}
+                variant="inherit"
+                withHeart
+                heartGap="0.375rem"
+                sx={{ color: 'inherit' }}
+              />
+            }
+            loading={loading}
+          />
+        ) : (
+          <Stat
+            label={<Trans>Earnings</Trans>}
+            value={<FormattedNumber value={earningsUSD ?? 0} symbol="USD" variant="inherit" />}
+            loading={loading}
+          />
+        )}
       </Box>
     </Box>
   );
