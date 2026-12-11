@@ -8,6 +8,8 @@ export const queryKeysFactory = {
   governance: ['governance'] as const,
   staking: ['staking'] as const,
   pool: ['pool'] as const,
+  // Backend reads of pool state, refreshed with the RPC ones and again once a tx is indexed.
+  sdkPool: ['pool', 'sdk'] as const,
   incentives: ['incentives'] as const,
   gho: ['gho'] as const,
   umbrella: ['umbrella'] as const,
