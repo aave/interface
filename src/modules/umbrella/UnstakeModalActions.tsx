@@ -127,7 +127,9 @@ export const UnStakeActions = ({
         unstakeGasLimit = Number(
           gasLimitRecommendations[ProtocolAction.umbrellaStakeGatewayRedeemATokens].recommended
         );
-      case (RedeemType.NATIVE, RedeemType.NORMAL):
+        break;
+      case RedeemType.NATIVE:
+      case RedeemType.NORMAL:
         unstakeGasLimit = Number(
           gasLimitRecommendations[ProtocolAction.umbrellaStakeGatewayRedeem].recommended
         );

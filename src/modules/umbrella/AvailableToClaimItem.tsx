@@ -32,7 +32,6 @@ export const AvailableToClaimItem = ({ stakeData }: { stakeData: MergedStakeData
         }}
         value={totalAvailableToClaim}
         subValue={totalAvailableToClaimUSD}
-        withTooltip
         disabled={totalAvailableToClaim === 0}
       />
       {stakeData.formattedRewards.length > 1 && (
@@ -64,6 +63,7 @@ export const AvailableToClaimTooltipContent = ({ stakeData }: { stakeData: Merge
             symbol={reward.rewardTokenSymbol}
             name={reward.rewardTokenSymbol}
             value={reward.accrued}
+            valueUsd={reward.accruedUsd}
           />
         ))}
       </Box>

@@ -2080,6 +2080,7 @@ msgstr "Protocol APY"
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/stkGho/StkGhoWithdrawRow.tsx
 #: src/modules/umbrella/helpers/StakingDropdown.tsx
+#: src/modules/umbrella/helpers/StakingDropdown.tsx
 msgid "Withdraw"
 msgstr "Withdraw"
 
