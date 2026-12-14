@@ -1,0 +1,19 @@
+src/components/HoverCard/index.tsx
+  s_f4a93b989d9280::t_41fe1bfc42cdd0 64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8f007979f3ba5f5c0755641f2b06cc9de62b44cb",
+  "prompts": {},
+  "sessions": {
+    "s_f4a93b989d9280": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ac0efb0-d10b-4308-800a-78e160624b08",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
