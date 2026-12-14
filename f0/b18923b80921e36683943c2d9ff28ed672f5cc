@@ -62,6 +62,14 @@ src/modules/v4Migration/V4MigrationBorrowFlow/components/ReviewBorrowMigration/i
   s_f4a93b989d9280::t_a05e5bf60b17c8 53
 src/modules/dev/ComponentShowcase/components/MigrationHoverCardsSection/index.tsx
   s_9448d4fad3b4b8::t_aed7eec4e435b6 400
+src/locales/fr/messages.js
+  s_f4a93b989d9280::t_37feba1577806e 1
+src/locales/en/messages.js
+  s_f4a93b989d9280::t_37feba1577806e 1
+src/locales/es/messages.js
+  s_f4a93b989d9280::t_37feba1577806e 1
+src/locales/el/messages.js
+  s_f4a93b989d9280::t_37feba1577806e 1
 ---
 {
   "schema_version": "authorship/3.0.0",
