@@ -379,7 +379,7 @@ const marketOption = (market: MockMarket) => {
             {assets}
           </>,
         ],
-    keywords: [market.marketName, market.hubName, `${market.marketName} ${market.hubName}`],
+    keywords: [market.marketName, `${market.marketName} Market`, market.hubName],
   };
 };
 
@@ -557,7 +557,7 @@ const COLLATERAL_SNIPPET = [
   "  id, kind: 'market', name: market.name, balanceUSD, apy,",
   '  subtitle: [hub, <HealthFactorNumber value={hf} variant="h5" withHeart />,',
   '    MARKET_PICKER.collateralFactor(cf), <AssetGroup symbols={assets} size={20} animated={false} />],',
-  '  keywords: [market.name, hub, `${market.name} ${hub}`],',
+  '  keywords: [market.name, `${market.name} Market`, hub],',
   '}',
 ].join('\n');
 

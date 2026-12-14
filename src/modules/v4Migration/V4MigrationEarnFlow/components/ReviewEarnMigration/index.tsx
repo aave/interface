@@ -39,6 +39,7 @@ import {
   PREVIEW_ROWS,
   PREVIEW_TITLES,
   searchEarnHubsPlaceholder,
+  searchMarketsPlaceholder,
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
 import { change, healthFactor, pct, usd } from '../../../utils/previewCells';
@@ -529,6 +530,7 @@ export const ReviewEarnMigration = ({
               {borrowable}
             </>,
           ],
+      keywords: [marketName, `${marketName} Market`, hubName],
       apy: item.apy,
       balanceUSD: position?.netBalanceUSD,
       disabled: item.unavailable,
@@ -609,6 +611,7 @@ export const ReviewEarnMigration = ({
             options: marketOptions.filter((option) => option.disabled),
           },
         ]}
+        searchPlaceholder={searchMarketsPlaceholder()}
         onSelect={(option) => {
           setMarketPickerOpen(false);
           setWantsCollateral(true);

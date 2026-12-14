@@ -33,6 +33,7 @@ import {
   MIGRATION_TX_ROWS,
   PREVIEW_ROWS,
   PREVIEW_TITLES,
+  searchMarketsPlaceholder,
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
 import {
@@ -486,14 +487,19 @@ export const ReviewBorrowMigration = ({
     );
   }
 
-  const marketOptions = markets.map((item) => ({
-    id: item.id,
-    kind: 'market' as const,
-    name: marketTitle(getMarketDisplayName(item.name)),
-    apy: item.apy,
-    disabled: item.unavailable,
-    market: item,
-  }));
+  const marketOptions = markets.map((item) => {
+    const marketName = getMarketDisplayName(item.name);
+
+    return {
+      id: item.id,
+      kind: 'market' as const,
+      name: marketTitle(marketName),
+      keywords: [marketName, `${marketName} Market`],
+      apy: item.apy,
+      disabled: item.unavailable,
+      market: item,
+    };
+  });
   const openMarketPicker =
     markets.length > 1 && !signing ? () => setMarketPickerOpen(true) : undefined;
 
@@ -514,6 +520,7 @@ export const ReviewBorrowMigration = ({
             options: marketOptions.filter((option) => option.disabled),
           },
         ]}
+        searchPlaceholder={searchMarketsPlaceholder()}
         onSelect={(option) => {
           setMarketPickerOpen(false);
           if (option.id !== market.id) onChangeMarket(option.market);
