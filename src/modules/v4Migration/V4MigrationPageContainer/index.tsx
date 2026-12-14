@@ -6,13 +6,15 @@ import { ConnectWalletPaper } from 'src/components/ConnectWalletPaper';
 import { EmptyStatePaper } from 'src/components/EmptyStatePaper';
 import { ROUTES } from 'src/components/primitives/Link';
 import { Spinner } from 'src/components/Spinner';
+import { usePoolsFormattedReserves } from 'src/hooks/pool/usePoolFormattedReserves';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 
-import { useMigrationOpportunities } from '../hooks/useMigrationApi';
+import { MigrationOpportunity, useMigrationOpportunities } from '../hooks/useMigrationApi';
+import { useV4ReservesByChain } from '../hooks/useV4Reserves';
 import { V4MigrationPage } from '../V4MigrationPage';
-import { MIGRATION_MARKETS } from '../V4MigrationPage/utils/markets';
-import { toMigrationPositions } from '../V4MigrationPage/utils/opportunities';
+import { getMigrationMarketData, MIGRATION_MARKETS } from '../V4MigrationPage/utils/markets';
+import { collateralFactorKey, toMigrationPositions } from '../V4MigrationPage/utils/opportunities';
 
 const Placeholder = ({ children }: { children: ReactNode }) => (
   <V4MigrationPage earnPositions={[]} borrowPositions={[]} placeholder={children} />
@@ -42,6 +44,62 @@ export const V4MigrationPageContainer = () => {
   return <ConnectedV4MigrationPage user={currentAccount} />;
 };
 
+const unique = <T,>(items: T[]) => Array.from(new Set(items));
+
+/**
+ * What the tables' hover cards add to the opportunities: the reward campaigns on the V4 side of an
+ * earn position, and the collateral factors of a borrow position's V3 collateral. Each is asked
+ * for only where the wallet has such a position, and the tables do not wait for it.
+ */
+const usePositionsContext = (opportunities: MigrationOpportunity[] | undefined) => {
+  const earnChains = useMemo(
+    () =>
+      unique(
+        (opportunities ?? [])
+          .filter(({ kind, bestTarget }) => kind === 'EARN' && bestTarget)
+          .map(({ market }) => market.chain.chainId)
+      ),
+    [opportunities]
+  );
+  const borrowMarkets = useMemo(
+    () =>
+      unique(
+        (opportunities ?? [])
+          .filter(({ kind }) => kind === 'BORROW')
+          .flatMap(({ market }) => getMigrationMarketData(market) ?? [])
+      ),
+    [opportunities]
+  );
+
+  const v4Reserves = useV4ReservesByChain(earnChains);
+  const v3Reserves = usePoolsFormattedReserves(borrowMarkets);
+  // The queries' results are new objects on every render; their data is what changes.
+  const v3Data = v3Reserves.map((query) => query.data);
+  const v3CollateralFactors = useMemo(() => {
+    const factors = new Map<string, number>();
+    borrowMarkets.forEach((market, index) => {
+      for (const reserve of v3Data[index] ?? []) {
+        // V3's counterpart of a V4 collateral factor: what the health factor weighs collateral by.
+        const factor = Number(reserve.formattedReserveLiquidationThreshold);
+        if (factor > 0) {
+          factors.set(
+            collateralFactorKey(
+              market.chainId,
+              market.addresses.LENDING_POOL,
+              reserve.underlyingAsset
+            ),
+            factor
+          );
+        }
+      }
+    });
+    return factors;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [borrowMarkets, ...v3Data]);
+
+  return useMemo(() => ({ v4Reserves, v3CollateralFactors }), [v4Reserves, v3CollateralFactors]);
+};
+
 const ConnectedV4MigrationPage = ({ user }: { user: string }) => {
   const router = useRouter();
   const { data, loading, error } = useMigrationOpportunities({
@@ -49,7 +107,8 @@ const ConnectedV4MigrationPage = ({ user }: { user: string }) => {
     user: user,
   });
 
-  const positions = useMemo(() => toMigrationPositions(data ?? []), [data]);
+  const context = usePositionsContext(data);
+  const positions = useMemo(() => toMigrationPositions(data ?? [], context), [data, context]);
 
   if (loading) {
     return (

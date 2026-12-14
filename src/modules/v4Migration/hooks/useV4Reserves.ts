@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { gql, request } from 'graphql-request';
 import { useMemo } from 'react';
 
@@ -58,12 +58,6 @@ const RESERVES_QUERY = gql`
                 name
               }
             }
-            criteria {
-              ... on MerklGenericCriteria {
-                id
-                text
-              }
-            }
           }
           ... on SupplyPointsReward {
             id
@@ -73,12 +67,6 @@ const RESERVES_QUERY = gql`
             multiplier
             program {
               iconUrl
-            }
-            criteria {
-              ... on PointsGenericCriteria {
-                id
-                text
-              }
             }
           }
         }
@@ -138,7 +126,6 @@ interface RewardResponse {
   name?: string | null;
   multiplier?: number | string;
   program?: { iconUrl: string | null } | null;
-  criteria?: Array<{ id?: string; text?: string }> | null;
 }
 
 const SUPPLY_REWARDS = ['MerklSupplyReward', 'SupplyPointsReward'];
@@ -162,8 +149,6 @@ export interface V4SupplyReward {
   apy?: number;
   /** Missing for a campaign with no end. */
   endDate?: Date;
-  /** What a wallet has to do to be paid. */
-  criteria: string[];
 }
 
 const toSupplyReward = (reward: RewardResponse, index: number): V4SupplyReward => {
@@ -183,7 +168,6 @@ const toSupplyReward = (reward: RewardResponse, index: number): V4SupplyReward =
     iconUrl: reward.program?.iconUrl ?? undefined,
     apy: reward.extraApy ? Number(reward.extraApy.value) : undefined,
     endDate: reward.endDate ? new Date(reward.endDate) : undefined,
-    criteria: (reward.criteria ?? []).flatMap(({ text }) => (text ? [text] : [])),
   };
 };
 
@@ -235,6 +219,11 @@ export interface V4ExposureAsset extends V4Asset {
   share: number;
   /** What it is worth. Zero for collateral that is accepted but backs nothing yet. */
   usd: number;
+  /**
+   * The lowest and highest collateral factor the markets lending the asset give this collateral,
+   * 0 to 1. Missing when none of them takes it as collateral now.
+   */
+  collateralFactorRange?: { lowest: number; highest: number };
 }
 
 export interface V4SupplyReserve {
@@ -305,9 +294,17 @@ const toAssetExposures = (
   for (const [assetId, listings] of reservesByAsset) {
     const measured = backing?.get(assetId) ?? [];
     const counted = new Set(measured.map((asset) => asset.id));
-    const accepted = listings
+    // Every collateral reserve on a market that lends the asset.
+    const collateral = listings
       .filter((reserve) => reserve.settings.borrowable)
-      .flatMap((reserve) => collateralBySpoke.get(reserve.spoke.address.toLowerCase()) ?? [])
+      .flatMap((reserve) => collateralBySpoke.get(reserve.spoke.address.toLowerCase()) ?? []);
+    const factorsByToken = new Map<string, number[]>();
+    for (const { asset, settings } of collateral) {
+      const key = asset.underlying.address.toLowerCase();
+      const factor = Number(settings.collateralFactor.value);
+      if (factor > 0) factorsByToken.set(key, [...(factorsByToken.get(key) ?? []), factor]);
+    }
+    const accepted = collateral
       .filter((reserve) => !counted.has(reserve.asset.id))
       .map(({ asset }) => ({
         symbol: asset.underlying.info.symbol,
@@ -335,7 +332,17 @@ const toAssetExposures = (
       assetId,
       held
         .sort((a, b) => b.usd - a.usd)
-        .map((asset) => ({ ...asset, share: total > 0 ? asset.usd / total : 0 }))
+        .map((asset) => {
+          const factors = factorsByToken.get(asset.address.toLowerCase());
+          return {
+            ...asset,
+            share: total > 0 ? asset.usd / total : 0,
+            collateralFactorRange: factors && {
+              lowest: Math.min(...factors),
+              highest: Math.max(...factors),
+            },
+          };
+        })
     );
   }
   return exposures;
@@ -452,19 +459,36 @@ const toBacking = ({ hubAssets }: ExposuresResponse) =>
  * Every V4 reserve on `chainId`, fetched once for all tokens. The collateral behind each is asked
  * for alongside; if that fails the reserves still come, with the collateral they accept at zero.
  */
-export const useV4Reserves = (chainId: number | undefined) => {
-  const reserves = useQuery({
-    queryKey: ['v4', 'reserves', chainId],
-    queryFn: ({ signal }) =>
-      request<ReservesResponse>({
-        url: V4_API_URL,
-        document: RESERVES_QUERY,
-        variables: { request: { query: { chainIds: [chainId] }, filter: 'ALL' } },
-        signal,
-      }),
-    enabled: chainId !== undefined,
-    staleTime: 60_000,
+const reservesQuery = (chainId: number | undefined) => ({
+  queryKey: ['v4', 'reserves', chainId],
+  queryFn: ({ signal }: { signal: AbortSignal }) =>
+    request<ReservesResponse>({
+      url: V4_API_URL,
+      document: RESERVES_QUERY,
+      variables: { request: { query: { chainIds: [chainId] }, filter: 'ALL' } },
+      signal,
+    }),
+  enabled: chainId !== undefined,
+  staleTime: 60_000,
+});
+
+/**
+ * The V4 reserves of several chains at once, by chain, without the collateral behind them. A chain
+ * is missing while it loads, and stays so when the V4 API has nothing for it.
+ */
+export const useV4ReservesByChain = (chainIds: number[]) =>
+  useQueries({
+    queries: chainIds.map(reservesQuery),
+    combine: (results) =>
+      new Map(
+        results.flatMap(({ data }, index) =>
+          data ? [[chainIds[index], toReserves(data, undefined)] as const] : []
+        )
+      ),
   });
+
+export const useV4Reserves = (chainId: number | undefined) => {
+  const reserves = useQuery(reservesQuery(chainId));
   const backing = useQuery({
     queryKey: ['v4', 'collateralExposures', chainId],
     queryFn: ({ signal }) =>

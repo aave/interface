@@ -6,6 +6,12 @@ import { MarketDataType } from 'src/ui-config/marketsConfig';
 import { EXPOSURE_CARD } from '../../../utils/copy';
 import { V4MigrationExposure } from '../../../V4MigrationExposure';
 
+/** V3 gives a collateral one factor per market: its liquidation threshold. */
+const toFactorRange = (threshold: string) => ({
+  lowest: Number(threshold),
+  highest: Number(threshold),
+});
+
 interface V3CollateralExposureProps {
   market: MarketDataType;
   max?: number;
@@ -40,6 +46,7 @@ export const V3CollateralExposure = ({ market, max }: V3CollateralExposureProps)
         iconSymbol: reserve.iconSymbol,
         share: total > 0 ? Number(reserve.totalLiquidityUSD) / total : 0,
         usd: Number(reserve.totalLiquidityUSD),
+        collateralFactorRange: toFactorRange(reserve.formattedReserveLiquidationThreshold),
       }))}
       description={EXPOSURE_CARD.market(market.marketTitle)}
       max={max}

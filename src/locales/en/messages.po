@@ -451,10 +451,6 @@ msgstr "Terms"
 msgid "Maximum available to borrow"
 msgstr "Maximum available to borrow"
 
-#: src/components/RewardsBreakdownModal/index.tsx
-msgid "Rewards"
-msgstr "Rewards"
-
 #: src/components/incentives/MeritIncentivesTooltipContent.tsx
 #: src/components/incentives/MeritIncentivesTooltipContent.tsx
 msgid "or from the"
@@ -588,7 +584,6 @@ msgid "Withdrawing GHO"
 msgstr "Withdrawing GHO"
 
 #: src/components/RewardsBreakdownCard/index.tsx
-#: src/components/RewardsBreakdownModal/index.tsx
 msgid "Base APY"
 msgstr "Base APY"
 
@@ -686,7 +681,6 @@ msgid "Failed"
 msgstr "Failed"
 
 #: src/components/RewardsBreakdownCard/index.tsx
-#: src/components/RewardsBreakdownModal/index.tsx
 msgid "ends {0}"
 msgstr "ends {0}"
 
@@ -1814,7 +1808,6 @@ msgid "Protocol debt ceiling is at 100% for this asset. Further borrowing agains
 msgstr "Protocol debt ceiling is at 100% for this asset. Further borrowing against this asset is unavailable."
 
 #: src/components/RewardsBreakdownCard/index.tsx
-#: src/components/RewardsBreakdownModal/index.tsx
 msgid "Est. Underlying Yield"
 msgstr "Est. Underlying Yield"
 
@@ -3699,7 +3692,6 @@ msgid "about SuperFest."
 msgstr "about SuperFest."
 
 #: src/components/RewardsBreakdownCard/index.tsx
-#: src/components/RewardsBreakdownModal/index.tsx
 msgid "no end date"
 msgstr "no end date"
 

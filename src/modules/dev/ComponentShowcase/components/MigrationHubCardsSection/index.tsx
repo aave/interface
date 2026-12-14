@@ -133,7 +133,6 @@ const REWARDS: RewardsBreakdown = {
       iconSymbol: 'USDC',
       apy: 0.006,
       endDate: new Date('2026-12-17T14:00:00Z'),
-      criteria: ['Supply USDC to the Core Hub'],
     },
   ],
 };

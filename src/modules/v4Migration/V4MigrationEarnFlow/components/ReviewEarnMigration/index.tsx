@@ -264,6 +264,7 @@ const previewRows = ({
             name: asset.name,
             iconSymbol: getAssetIconSymbol(asset),
             share: asset.share,
+            collateralFactorRange: asset.collateralFactorRange,
             usd: asset.usd,
           }))}
           description={EXPOSURE_CARD.hub(supply.currency.symbol, getHubDisplayName(hub.name))}
@@ -479,7 +480,7 @@ export const ReviewEarnMigration = ({
     );
   }
 
-  const rewards = hub.reserve && toRewardsBreakdown(hub.reserve);
+  const rewards = hub.reserve && toRewardsBreakdown(hub.reserve, opportunity.market.chain.chainId);
 
   const hubOptions = hubs.map((item) => ({
     id: item.id,

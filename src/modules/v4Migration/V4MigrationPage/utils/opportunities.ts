@@ -1,4 +1,6 @@
 import { MigrationOpportunity } from '../../hooks/useMigrationApi';
+import { findV4Reserve, V4SupplyReserve } from '../../hooks/useV4Reserves';
+import { toRewardsBreakdown } from '../../utils/rewards';
 import { getMigrationMarketTitle } from './markets';
 import {
   BorrowMigrationPosition,
@@ -126,10 +128,31 @@ export const findBorrowOpportunity = (opportunities: MigrationOpportunity[], id:
     (opportunity) => opportunity.kind === 'BORROW' && positionId(opportunity) === id
   );
 
-const toEarnPosition = (opportunity: MigrationOpportunity): EarnMigrationPosition | undefined => {
+/**
+ * What the opportunities do not say, read elsewhere and joined to them when it has loaded. Without
+ * it the positions are the same, less the rewards and the collateral factors.
+ */
+export interface MigrationPositionsContext {
+  /** Each chain's V4 reserves, which carry the reward campaigns paying on a target. */
+  v4Reserves?: Map<number, V4SupplyReserve[]>;
+  /** A V3 collateral's factor on its market, 0 to 1, by `collateralFactorKey`. */
+  v3CollateralFactors?: Map<string, number>;
+}
+
+export const collateralFactorKey = (chainId: number, market: string, asset: string) =>
+  `${chainId}:${market}:${asset}`.toLowerCase();
+
+const toEarnPosition = (
+  opportunity: MigrationOpportunity,
+  { v4Reserves }: MigrationPositionsContext
+): EarnMigrationPosition | undefined => {
   const supply = opportunity.supplies[0];
   if (!supply) return undefined;
   const target = opportunity.bestTarget;
+  const { chainId } = opportunity.market.chain;
+  const reserve = target
+    ? findV4Reserve(v4Reserves?.get(chainId), target.spoke.address, supply.currency.address)
+    : undefined;
 
   return {
     id: positionId(opportunity, supply.currency.address.toLowerCase()),
@@ -139,6 +162,7 @@ const toEarnPosition = (opportunity: MigrationOpportunity): EarnMigrationPositio
     marketName: getMigrationMarketTitle(opportunity.market),
     supplied: { amount: supply.amount.amount.value, usd: supply.amount.usd },
     supplyApy: toVariation(opportunity.apy?.value, target?.apy?.value, Number),
+    rewards: reserve && toRewardsBreakdown(reserve, chainId),
     projectedEarningsUSD: toVariation(
       opportunity.yearlyEarningsUsd,
       target?.yearlyEarningsUsd,
@@ -147,8 +171,14 @@ const toEarnPosition = (opportunity: MigrationOpportunity): EarnMigrationPositio
   };
 };
 
-const toBorrowPosition = (opportunity: MigrationOpportunity): BorrowMigrationPosition => {
+const toBorrowPosition = (
+  opportunity: MigrationOpportunity,
+  { v3CollateralFactors }: MigrationPositionsContext
+): BorrowMigrationPosition => {
   const target = opportunity.bestTarget;
+  const { market } = opportunity;
+  const factorOf = (asset: string) =>
+    v3CollateralFactors?.get(collateralFactorKey(market.chain.chainId, market.address, asset));
 
   return {
     id: positionId(opportunity),
@@ -157,10 +187,15 @@ const toBorrowPosition = (opportunity: MigrationOpportunity): BorrowMigrationPos
     chainId: opportunity.market.chain.chainId,
     marketName: getMigrationMarketTitle(opportunity.market),
     netBalanceUSD: toNumber(opportunity.netBalanceUsd),
-    collateral: opportunity.supplies.map((supply) => ({
-      ...toAsset(supply.currency),
-      usd: toNumber(supply.amount.usd) ?? 0,
-    })),
+    collateral: opportunity.supplies.map((supply) => {
+      const factor = factorOf(supply.currency.address);
+      return {
+        ...toAsset(supply.currency),
+        usd: toNumber(supply.amount.usd) ?? 0,
+        collateralFactorRange:
+          factor === undefined ? undefined : { lowest: factor, highest: factor },
+      };
+    }),
     collateralUSD: toNumber(opportunity.suppliedUsd) ?? 0,
     borrowed: opportunity.debts.map((debt) => toAsset(debt.currency)),
     borrowedUSD: toNumber(opportunity.borrowedUsd) ?? 0,
@@ -173,12 +208,15 @@ const toBorrowPosition = (opportunity: MigrationOpportunity): BorrowMigrationPos
  * Splits the API's migration opportunities into the page's two tables. The "after" side of every
  * figure is the best eligible V4 spoke's; a position with none keeps only today's values.
  */
-export const toMigrationPositions = (opportunities: MigrationOpportunity[]) => ({
+export const toMigrationPositions = (
+  opportunities: MigrationOpportunity[],
+  context: MigrationPositionsContext = {}
+) => ({
   earnPositions: opportunities
     .filter((opportunity) => opportunity.kind === 'EARN')
-    .map(toEarnPosition)
+    .map((opportunity) => toEarnPosition(opportunity, context))
     .filter((position): position is EarnMigrationPosition => !!position),
   borrowPositions: opportunities
     .filter((opportunity) => opportunity.kind === 'BORROW')
-    .map(toBorrowPosition),
+    .map((opportunity) => toBorrowPosition(opportunity, context)),
 });

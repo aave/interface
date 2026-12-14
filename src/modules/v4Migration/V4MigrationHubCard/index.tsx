@@ -245,6 +245,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
                 name: asset.name,
                 iconSymbol: getAssetIconSymbol(asset),
                 share: asset.share,
+                collateralFactorRange: asset.collateralFactorRange,
                 usd: asset.usd,
               }))}
               description={EXPOSURE_CARD.hub(props.assetSymbol ?? '', name)}

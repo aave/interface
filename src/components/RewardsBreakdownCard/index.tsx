@@ -19,8 +19,6 @@ export interface RewardsBreakdownReward {
   apy?: number;
   /** Missing for a campaign with no end. */
   endDate?: Date;
-  /** What a wallet has to do to be paid. */
-  criteria?: string[];
 }
 
 export interface RewardsBreakdown {
