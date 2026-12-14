@@ -7,10 +7,15 @@ import { DynamicCard } from 'src/components/DynamicCard';
 import { DescriptionItem } from 'src/components/DynamicCard/DescriptionItem';
 import { EmptyStatePaper } from 'src/components/EmptyStatePaper';
 import { InputRange } from 'src/components/InputRange';
+import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link, ROUTES } from 'src/components/primitives/Link';
+import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { SelectTargetModal } from 'src/components/SelectTargetModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
-import { ValueChange } from 'src/modules/v4Migration/V4MigrationPage/components/ValueChange';
+import {
+  ShowChangesContext,
+  ValueChange,
+} from 'src/modules/v4Migration/V4MigrationPage/components/ValueChange';
 
 import { FlashLoanUnavailableError, useMigration } from '../../../hooks/useMigration';
 import {
@@ -30,7 +35,15 @@ import {
   PREVIEW_TITLES,
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
-import { change, healthFactor, healthFactorChange, tokens, usd } from '../../../utils/previewCells';
+import {
+  change,
+  healthFactor,
+  healthFactorChange,
+  pct,
+  tokenDecimals,
+  tokens,
+  usd,
+} from '../../../utils/previewCells';
 import { getMigrationMarketTitle } from '../../../V4MigrationPage/utils/markets';
 import {
   getAssetIconSymbol,
@@ -39,6 +52,7 @@ import {
 } from '../../../V4MigrationPage/utils/positions';
 import { V4MigrationPreview, V4MigrationPreviewRow } from '../../../V4MigrationPreview';
 import { PositionName } from '../../../V4MigrationPreview/components/PositionName';
+import { PreviewDisplayMenu, usePreviewDisplay } from '../../../V4MigrationPreview/display';
 import { BorrowMarket } from '../../utils/markets';
 import { BorrowMigrationStatus } from '../BorrowMigrationStatus';
 
@@ -60,19 +74,25 @@ const names = (holdings: Holding[]) => holdings.map((holding) => holding.currenc
 const sameAsset = (a: { address: string }, b: { address: string }) =>
   a.address.toLowerCase() === b.address.toLowerCase();
 
+const V4_ASSET_SX = { display: 'inline-flex', alignItems: 'center', gap: '0.5rem' } as const;
+
 /**
  * One asset on both sides: what stays on V3 next to what it was, and what the V4 position holds
- * of it once the move lands.
+ * of it once the move lands. Without what the wallet already holds on V4, that side is only what
+ * the move adds.
  */
 const assetCells = (
   holding: Holding,
   remaining: Holding | undefined,
   leg: Leg | undefined,
-  side: 'supplied' | 'borrowed'
+  side: 'supplied' | 'borrowed',
+  includeExisting: boolean
 ): Pick<V4MigrationPreviewRow, 'v3' | 'v4'> => {
   const { symbol } = holding.currency;
   const icon = getAssetIconSymbol(holding.currency);
+  const held = Number(leg?.[side].current.value ?? 0);
   const landed = leg?.[side].after.value;
+  const added = landed === undefined ? undefined : String(Math.max(Number(landed) - held, 0));
 
   return {
     v3: (
@@ -82,7 +102,27 @@ const assetCells = (
         after={tokens(symbol, remaining?.amount.amount.value ?? '0', icon)}
       />
     ),
-    v4: landed === undefined ? undefined : tokens(symbol, landed, icon),
+    v4:
+      landed === undefined || added === undefined ? undefined : !includeExisting ? (
+        tokens(symbol, added, icon)
+      ) : held > 0 ? (
+        // The symbol is spelled once, on the value after, so both fit the column.
+        <Box component="span" sx={V4_ASSET_SX}>
+          <TokenIcon symbol={icon} sx={{ fontSize: '1.25rem' }} />
+          <ValueChange
+            current={
+              <FormattedNumber
+                value={held}
+                visibleDecimals={tokenDecimals(held)}
+                variant="inherit"
+              />
+            }
+            after={tokens(symbol, landed)}
+          />
+        </Box>
+      ) : (
+        tokens(symbol, landed, icon)
+      ),
   };
 };
 
@@ -97,7 +137,8 @@ const assetsRow = (
   holdings: Holding[],
   remaining: Holding[] | undefined,
   legs: Leg[] | undefined,
-  loading: boolean
+  loading: boolean,
+  includeExisting: boolean
 ): V4MigrationPreviewRow => {
   const cells = holdings.map((holding) => ({
     id: `${id}-${holding.currency.address}`,
@@ -106,7 +147,8 @@ const assetsRow = (
           holding,
           remaining.find((item) => sameAsset(item.currency, holding.currency)),
           legs.find((leg) => sameAsset(leg.currency, holding.currency)),
-          side
+          side,
+          includeExisting
         )
       : {}),
     loading,
@@ -123,12 +165,17 @@ const previewRows = ({
   market,
   preview,
   loading,
+  includeExisting,
+  showChanges,
   onChangeMarket,
 }: {
   opportunity: MigrationOpportunity;
   market: BorrowMarket;
   preview?: MigrationPreview;
   loading: boolean;
+  /** Whether the V4 side counts what the wallet already holds on the market. */
+  includeExisting: boolean;
+  showChanges: boolean;
   onChangeMarket?: () => void;
 }): V4MigrationPreviewRow[] => {
   const source = preview?.source;
@@ -147,11 +194,16 @@ const previewRows = ({
     field: K
   ) => change(source && { current: source.current[field], after: source.after[field] }, 'usd');
   // The V4 side starts from what the wallet already holds on the spoke: nothing, for most.
+  // Without it, the figure is what the move adds there.
   const v4Usd = (variation: { current: string | null; after: string | null } | null | undefined) =>
-    change(
-      variation ? { current: variation.current ?? '0', after: variation.after } : undefined,
-      'usd'
-    );
+    includeExisting
+      ? change(
+          variation ? { current: variation.current ?? '0', after: variation.after } : undefined,
+          'usd'
+        )
+      : variation?.after == null
+      ? undefined
+      : usd(Number(variation.after) - Number(variation.current ?? 0));
 
   return [
     {
@@ -183,22 +235,30 @@ const previewRows = ({
         },
         'percent'
       ),
-      v4: change(
-        target?.apy
-          ? {
-              current: target.apy.current?.value ?? '0',
-              after: target.apy.after?.value ?? null,
-            }
-          : undefined,
-        'percent'
-      ),
+      v4: !includeExisting
+        ? target?.movedApy
+          ? pct(Number(target.movedApy.value))
+          : undefined
+        : change(
+            target?.apy
+              ? {
+                  current: target.apy.current?.value ?? '0',
+                  after: target.apy.after?.value ?? null,
+                }
+              : undefined,
+            'percent'
+          ),
       loading,
     },
     {
       id: 'earnings',
       ...PREVIEW_ROWS.borrowEarnings,
       v3: v3('yearlyEarningsUsd'),
-      v4: v4Usd(target?.yearlyEarningsUsd),
+      v4: includeExisting
+        ? v4Usd(target?.yearlyEarningsUsd)
+        : target?.movedYearlyEarningsUsd != null
+        ? usd(Number(target.movedYearlyEarningsUsd))
+        : undefined,
       loading,
     },
     {
@@ -228,7 +288,8 @@ const previewRows = ({
       opportunity.supplies,
       source?.after.supplies,
       target?.legs,
-      loading
+      loading,
+      includeExisting
     ),
     {
       id: 'borrowedValue',
@@ -244,17 +305,24 @@ const previewRows = ({
       opportunity.debts,
       source?.after.debts,
       target?.legs,
-      loading
+      loading,
+      includeExisting
     ),
     {
       id: 'healthFactor',
       ...PREVIEW_ROWS.healthFactor,
-      v3: healthFactorChange(
-        source && { current: source.current.healthFactor, after: source.after.healthFactor }
-      ),
+      // A position moved in full leaves no health factor on V3: with only the value after
+      // shown, that is nothing rather than the one it had.
+      v3:
+        showChanges || source?.after.healthFactor
+          ? healthFactorChange(
+              source && { current: source.current.healthFactor, after: source.after.healthFactor }
+            )
+          : undefined,
       // A wallet with no debt on the spoke has no health factor there to start from.
+      // The health factor is the whole market position's: there is none for the move alone.
       v4:
-        healthFactorChange(target?.healthFactor ?? undefined) ??
+        (includeExisting ? healthFactorChange(target?.healthFactor ?? undefined) : undefined) ??
         (target?.healthFactor?.after ? healthFactor(target.healthFactor.after) : undefined),
       loading,
     },
@@ -274,12 +342,27 @@ const Preview = ({
   onChangeMarket,
   preview,
   loading = false,
-}: PreviewProps & { preview?: MigrationPreview; loading?: boolean }) => (
-  <V4MigrationPreview
-    title={PREVIEW_TITLES.borrow}
-    rows={previewRows({ opportunity, market, preview, loading, onChangeMarket })}
-  />
-);
+}: PreviewProps & { preview?: MigrationPreview; loading?: boolean }) => {
+  const { showChanges, includeExisting } = usePreviewDisplay();
+
+  return (
+    <ShowChangesContext.Provider value={showChanges}>
+      <V4MigrationPreview
+        title={PREVIEW_TITLES.borrow}
+        action={<PreviewDisplayMenu />}
+        rows={previewRows({
+          opportunity,
+          market,
+          preview,
+          loading,
+          includeExisting,
+          showChanges,
+          onChangeMarket,
+        })}
+      />
+    </ShowChangesContext.Provider>
+  );
+};
 
 /** A preview the API answered `PREVIEWED` for, and the market and share it was asked for. */
 interface ConfirmedPreview {

@@ -17,11 +17,13 @@ import { dottedUnderlineSx, figVars } from 'src/utils/figmaColors';
 import { V4ExposureAsset } from '../hooks/useV4Reserves';
 import { EXPOSURE_CARD } from '../utils/copy';
 import { V4MigrationExposure } from '../V4MigrationExposure';
+import { V4MigrationIneligibleReason } from '../V4MigrationIneligibleReason';
 import {
   getAssetIconSymbol,
   getHubDisplayName,
   getMarketDisplayName,
 } from '../V4MigrationPage/utils/positions';
+import { IneligibleReason } from '../V4MigrationPage/utils/types';
 import { V4MigrationRewards } from '../V4MigrationRewards';
 
 const MAX_BACKING_COLLATERAL = 4;
@@ -38,6 +40,8 @@ interface CommonProps {
   rewards?: RewardsBreakdown;
   bestApy?: boolean;
   unavailable?: boolean;
+  /** Why, for an unavailable card: shown where the best-rate badge would be. */
+  unavailableReason?: IneligibleReason;
   loading?: boolean;
   /** The 7-day figures are still on their way; the rest of the card is shown. */
   historyLoading?: boolean;
@@ -80,6 +84,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
     rewards,
     bestApy = false,
     unavailable = false,
+    unavailableReason,
     loading,
     historyLoading,
     withoutHistory,
@@ -124,7 +129,13 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
         </ChainBadge>
       }
       trailing={
-        bestApy && !loading ? (
+        unavailable && unavailableReason && !loading ? (
+          // Above the card's own link, so the reason can be hovered.
+          <V4MigrationIneligibleReason
+            reason={unavailableReason}
+            wrapperProps={{ sx: { position: 'relative', zIndex: 2 } }}
+          />
+        ) : bestApy && !loading ? (
           <Typography
             variant="h5"
             component="span"

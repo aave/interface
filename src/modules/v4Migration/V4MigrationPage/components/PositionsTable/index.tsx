@@ -10,7 +10,6 @@ import {
   useTheme,
 } from '@mui/material';
 import { ReactNode, useState } from 'react';
-import { InfoCircleIcon } from 'src/components/icons/InfoCircleIcon';
 import { PlusMinusIcon } from 'src/components/icons/PlusMinusIcon';
 import { TABLE_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { ListColumn } from 'src/components/lists/ListColumn';
@@ -19,11 +18,11 @@ import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
 import { ListItem } from 'src/components/lists/ListItem';
 import { ListMobileItem } from 'src/components/lists/ListMobileItem';
 import { Row } from 'src/components/primitives/Row';
-import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { cardHeaderBandSx, cardHeaderTitleSx } from 'src/utils/cardStyles';
 import { TextMorph } from 'torph/react';
 
-import { INELIGIBLE_POSITIONS, INELIGIBLE_REASONS } from '../../../utils/copy';
+import { INELIGIBLE_POSITIONS } from '../../../utils/copy';
+import { V4MigrationIneligibleReason } from '../../../V4MigrationIneligibleReason';
 import { sortPositions, SortValue } from '../../utils/positions';
 import { IneligibleReason } from '../../utils/types';
 
@@ -55,8 +54,6 @@ interface MigratablePosition {
   ineligibleReason?: IneligibleReason;
 }
 
-const INFO_ICON = <InfoCircleIcon />;
-
 // Sits a little further from the edge than the button, without changing the row's own padding:
 // that would resize the flexible columns and put them out of line with the rows above.
 const REASON_WRAPPER = { sx: { mr: '0.25rem' } } as const;
@@ -64,22 +61,6 @@ const REASON_WRAPPER = { sx: { mr: '0.25rem' } } as const;
 // The rule between the toggle and the rows under it belongs to the rows, so it opens and closes
 // with them instead of appearing once the animation is over.
 const INELIGIBLE_LIST_SX = { borderTop: '1px solid', borderColor: 'border-0' } as const;
-
-/** Stands where the Migrate button would be, on a position that cannot be migrated. */
-const IneligibleReasonLabel = ({ reason = 'UNAVAILABLE' }: { reason?: IneligibleReason }) => (
-  <TextWithTooltip
-    text={INELIGIBLE_REASONS[reason].label}
-    variant="base"
-    textColor="fg-3"
-    noWrap
-    icon={INFO_ICON}
-    iconSize={16}
-    iconMargin={2}
-    wrapperProps={REASON_WRAPPER}
-  >
-    <>{INELIGIBLE_REASONS[reason].tooltip}</>
-  </TextWithTooltip>
-);
 
 const TOGGLE_SX = {
   display: 'flex',
@@ -167,7 +148,10 @@ export const PositionsTable = <T extends MigratablePosition>({
           ))}
         {ineligible ? (
           <Box sx={{ display: 'flex', justifyContent: 'center', mt: '0.75rem' }}>
-            <IneligibleReasonLabel reason={position.ineligibleReason} />
+            <V4MigrationIneligibleReason
+              reason={position.ineligibleReason}
+              wrapperProps={REASON_WRAPPER}
+            />
           </Box>
         ) : (
           <Button
@@ -197,7 +181,10 @@ export const PositionsTable = <T extends MigratablePosition>({
             rather than pushing every other column out of line with the header. */}
         <ListColumn {...ACTION_COLUMN_LAYOUT} align="right">
           {ineligible ? (
-            <IneligibleReasonLabel reason={position.ineligibleReason} />
+            <V4MigrationIneligibleReason
+              reason={position.ineligibleReason}
+              wrapperProps={REASON_WRAPPER}
+            />
           ) : (
             <Button variant="tertiary" size="small" onClick={() => onMigrate?.(position)}>
               <Trans>Migrate</Trans>

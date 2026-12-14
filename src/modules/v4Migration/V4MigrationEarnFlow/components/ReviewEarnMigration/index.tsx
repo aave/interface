@@ -40,9 +40,10 @@ import {
   PREVIEW_TITLES,
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
-import { change, pct } from '../../../utils/previewCells';
+import { change, healthFactor, pct, usd } from '../../../utils/previewCells';
 import { toRewardsBreakdown } from '../../../utils/rewards';
 import { V4MigrationExposure } from '../../../V4MigrationExposure';
+import { ShowChangesContext } from '../../../V4MigrationPage/components/ValueChange';
 import {
   getMigrationMarketData,
   getMigrationMarketTitle,
@@ -55,6 +56,7 @@ import {
 import { V4MigrationPreview, V4MigrationPreviewRow } from '../../../V4MigrationPreview';
 import { PositionName } from '../../../V4MigrationPreview/components/PositionName';
 import { V3CollateralExposure } from '../../../V4MigrationPreview/components/V3CollateralExposure';
+import { PreviewDisplayMenu, usePreviewDisplay } from '../../../V4MigrationPreview/display';
 import { V4MigrationRewards } from '../../../V4MigrationRewards';
 import { EarnHub, EarnMarket } from '../../utils/hubs';
 import { EarnMigrationStatus } from '../EarnMigrationStatus';
@@ -96,6 +98,7 @@ const previewRows = ({
   preview,
   loading,
   useAsCollateral,
+  includeExisting,
   collateralSwitch,
   onChangeHub,
 }: {
@@ -105,6 +108,8 @@ const previewRows = ({
   preview?: MigrationPreview;
   loading: boolean;
   useAsCollateral: boolean;
+  /** Whether the V4 side counts what the wallet already holds where the supply lands. */
+  includeExisting: boolean;
   collateralSwitch: ReactNode;
   onChangeHub?: () => void;
 }): V4MigrationPreviewRow[] => {
@@ -117,6 +122,13 @@ const previewRows = ({
   // The V4 side starts from what the wallet already holds on the spoke: nothing, for most.
   const fromZero = (variation: { current: string | null; after: string | null } | undefined) =>
     variation && { current: variation.current ?? '0', after: variation.after };
+  // Before and after on V4, or only what the move adds there.
+  const v4Usd = (variation: { current: string | null; after: string | null } | null | undefined) =>
+    includeExisting
+      ? change(fromZero(variation ?? undefined), 'usd')
+      : variation?.after == null
+      ? undefined
+      : usd(Number(variation.after) - Number(variation.current ?? 0));
   const v3Market = getMigrationMarketData(opportunity.market);
   const exposure = hub.reserve?.exposure ?? [];
 
@@ -158,7 +170,7 @@ const previewRows = ({
         },
         'usd'
       ),
-      v4: change(fromZero(target?.netBalanceUsd ?? undefined), 'usd'),
+      v4: v4Usd(target?.netBalanceUsd),
       loading,
     },
     {
@@ -173,17 +185,21 @@ const previewRows = ({
         },
         'percent'
       ),
-      v4: change(
-        fromZero(
-          target?.apy
-            ? {
-                current: target.apy.current?.value ?? null,
-                after: target.apy.after?.value ?? null,
-              }
-            : undefined
-        ),
-        'percent'
-      ),
+      v4: !includeExisting
+        ? target?.movedApy
+          ? pct(Number(target.movedApy.value))
+          : undefined
+        : change(
+            fromZero(
+              target?.apy
+                ? {
+                    current: target.apy.current?.value ?? null,
+                    after: target.apy.after?.value ?? null,
+                  }
+                : undefined
+            ),
+            'percent'
+          ),
       loading,
     },
     {
@@ -196,7 +212,11 @@ const previewRows = ({
         },
         'usd'
       ),
-      v4: change(fromZero(target?.yearlyEarningsUsd ?? undefined), 'usd'),
+      v4: includeExisting
+        ? v4Usd(target?.yearlyEarningsUsd)
+        : target?.movedYearlyEarningsUsd != null
+        ? usd(Number(target.movedYearlyEarningsUsd))
+        : undefined,
       loading,
     },
     ...(useAsCollateral
@@ -204,19 +224,27 @@ const previewRows = ({
           {
             id: 'collateralValue',
             ...PREVIEW_ROWS.collateralValue,
-            v4: change(target?.collateralUsd ?? undefined, 'usd'),
+            v4: includeExisting
+              ? change(target?.collateralUsd ?? undefined, 'usd')
+              : v4Usd(target?.collateralUsd),
             loading,
           },
           {
             id: 'borrowingPower',
             ...PREVIEW_ROWS.borrowingPower,
-            v4: change(target?.borrowingPowerUsd ?? undefined, 'usd'),
+            v4: includeExisting
+              ? change(target?.borrowingPowerUsd ?? undefined, 'usd')
+              : v4Usd(target?.borrowingPowerUsd),
             loading,
           },
           {
             id: 'healthFactor',
             ...PREVIEW_ROWS.healthFactor,
-            v4: change(target?.healthFactor ?? undefined, 'number'),
+            // The health factor is the whole market position's: there is none for the move alone.
+            v4:
+              includeExisting || target?.healthFactor?.after == null
+                ? change(target?.healthFactor ?? undefined, 'number')
+                : healthFactor(target.healthFactor.after),
             loading,
           },
         ]
@@ -270,21 +298,29 @@ const Preview = ({
   onChangeHub,
   preview,
   loading = false,
-}: PreviewProps & { preview?: MigrationPreview; loading?: boolean }) => (
-  <V4MigrationPreview
-    title={PREVIEW_TITLES.earn}
-    rows={previewRows({
-      opportunity,
-      supply,
-      hub,
-      preview,
-      loading,
-      useAsCollateral,
-      collateralSwitch,
-      onChangeHub,
-    })}
-  />
-);
+}: PreviewProps & { preview?: MigrationPreview; loading?: boolean }) => {
+  const { showChanges, includeExisting } = usePreviewDisplay();
+
+  return (
+    <ShowChangesContext.Provider value={showChanges}>
+      <V4MigrationPreview
+        title={PREVIEW_TITLES.earn}
+        action={<PreviewDisplayMenu />}
+        rows={previewRows({
+          opportunity,
+          supply,
+          hub,
+          preview,
+          loading,
+          useAsCollateral,
+          includeExisting,
+          collateralSwitch,
+          onChangeHub,
+        })}
+      />
+    </ShowChangesContext.Provider>
+  );
+};
 
 /** The preview on live data. Only mounted with an amount to move, as the hook cannot be paused. */
 const LivePreview = ({
@@ -666,6 +702,9 @@ export const ReviewEarnMigration = ({
                 kind: 'earn',
                 currency: currency.address,
                 amount: migrateAmount,
+                // The balance grows while the user reads the form, so the whole of it is asked
+                // for as such: as an amount it would leave the interest earned since behind.
+                max: !!amount?.gte(available),
                 useAsCollateral,
               },
             })

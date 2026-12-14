@@ -8,14 +8,19 @@ export interface Variation<T> {
 }
 
 /**
- * Why a position has no V4 spoke to move to: the migration API's criterion it fell at, or
- * `UNAVAILABLE` when the API gave none.
+ * Why a position cannot move to a V4 spoke, or to any of them: the migration API's reason, or
+ * `UNAVAILABLE` when it gave none the user could act on.
  */
 export type IneligibleReason =
-  | 'ASSET_SUPPORTED'
-  | 'LIQUIDITY_CAP'
-  | 'RATE_IMPACT'
-  | 'NET_APY'
+  | 'ASSET_NOT_SUPPORTED'
+  | 'RESERVE_UNAVAILABLE'
+  | 'SUPPLY_CAP_REACHED'
+  | 'BORROW_CAP_REACHED'
+  | 'HUB_LIQUIDITY_SHORT'
+  | 'RATE_MOVE_TOO_LARGE'
+  | 'PAST_KINK'
+  | 'NET_APY_TOO_LOW'
+  | 'BORROW_APY_TOO_HIGH'
   | 'UNAVAILABLE';
 
 export interface MigrationAsset {

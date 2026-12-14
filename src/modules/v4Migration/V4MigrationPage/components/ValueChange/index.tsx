@@ -1,5 +1,5 @@
 import { Box, Typography, TypographyProps } from '@mui/material';
-import { ReactNode } from 'react';
+import { createContext, ReactNode, useContext } from 'react';
 import { ArrowRightIcon } from 'src/components/icons/ArrowRightIcon';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 
@@ -14,30 +14,45 @@ interface ValueChangeProps {
   worse?: boolean;
 }
 
+/** False where only the value after is wanted: the value before and the arrow are left out. */
+export const ShowChangesContext = createContext(true);
+
 const ROW_SX = { display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0 } as const;
 
 const H3_ROW_SX = { ...ROW_SX, gap: '0.625rem' } as const;
 
-export const ValueChange = ({ current, after, variant = 'h5', worse }: ValueChangeProps) => (
-  <Box sx={variant === 'h3' ? H3_ROW_SX : ROW_SX}>
-    <Typography variant={variant} color="fg-3" component="div" sx={{ display: 'flex' }}>
-      {current}
-    </Typography>
-    {after !== undefined && (
-      <>
-        <ArrowRightIcon />
+export const ValueChange = ({ current, after, variant = 'h5', worse }: ValueChangeProps) => {
+  const showChanges = useContext(ShowChangesContext);
+  const before = showChanges || after === undefined;
+
+  return (
+    <Box sx={variant === 'h3' ? H3_ROW_SX : ROW_SX}>
+      {before && (
         <Typography
           variant={variant}
-          color={worse ? 'error.main' : 'fg-1'}
+          color={showChanges ? 'fg-3' : 'fg-1'}
           component="div"
           sx={{ display: 'flex' }}
         >
-          {after}
+          {current}
         </Typography>
-      </>
-    )}
-  </Box>
-);
+      )}
+      {after !== undefined && (
+        <>
+          {before && <ArrowRightIcon />}
+          <Typography
+            variant={variant}
+            color={worse ? 'error.main' : 'fg-1'}
+            component="div"
+            sx={{ display: 'flex' }}
+          >
+            {after}
+          </Typography>
+        </>
+      )}
+    </Box>
+  );
+};
 
 /** Both sides at the two decimals they are shown with, so equal-looking figures compare equal. */
 const shown = (value: number, percent?: boolean) => Math.round(value * (percent ? 10_000 : 100));

@@ -25,6 +25,8 @@ export type V4MigrationPreviewLayout = 'table' | 'cards';
 export interface V4MigrationPreviewProps {
   rows: V4MigrationPreviewRow[];
   title?: ReactNode;
+  /** Sits at the end of the title's line, such as the preview's display menu. */
+  action?: ReactNode;
   layout?: V4MigrationPreviewLayout;
 }
 
@@ -37,6 +39,8 @@ const ROOT_SX = { display: 'flex', flexDirection: 'column', gap: '0.875rem' } as
 const TITLE_SX = {
   display: 'flex',
   alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: '0.5rem',
   minHeight: '1.25rem',
   fontSize: '0.6875rem',
   fontWeight: 500,
@@ -337,7 +341,7 @@ const PreviewTable = ({
   </Box>
 );
 
-export const V4MigrationPreview = ({ rows, title, layout }: V4MigrationPreviewProps) => {
+export const V4MigrationPreview = ({ rows, title, action, layout }: V4MigrationPreviewProps) => {
   const theme = useTheme();
   const narrow = useMediaQuery(theme.breakpoints.down(LIST_CARDS_BELOW));
   const cards = layout ? layout === 'cards' : narrow;
@@ -346,9 +350,12 @@ export const V4MigrationPreview = ({ rows, title, layout }: V4MigrationPreviewPr
   return (
     <Box sx={ROOT_SX}>
       {title ? (
-        <Typography variant="inherit" component="h2" sx={TITLE_SX}>
-          {title}
-        </Typography>
+        <Box sx={TITLE_SX}>
+          <Typography variant="inherit" component="h2">
+            {title}
+          </Typography>
+          {action}
+        </Box>
       ) : null}
       {cards ? (
         <Box sx={CARDS_SX}>

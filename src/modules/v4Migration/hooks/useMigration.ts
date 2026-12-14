@@ -19,6 +19,11 @@ export type MigrationPositionRequest =
       currency: string;
       /** In whole tokens. */
       amount: string;
+      /**
+       * Moves the whole supply instead of `amount`, with the interest it earns until the
+       * transaction executes, so nothing is left behind on V3.
+       */
+      max?: boolean;
       useAsCollateral: boolean;
     }
   | {
@@ -136,7 +141,9 @@ export const useMigration = () => {
                 ? {
                     earn: {
                       currency: request.position.currency,
-                      amount: request.position.amount,
+                      ...(request.position.max
+                        ? { max: true }
+                        : { amount: request.position.amount }),
                       useAsCollateral: request.position.useAsCollateral,
                     },
                   }

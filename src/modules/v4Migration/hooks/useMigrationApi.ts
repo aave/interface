@@ -118,6 +118,7 @@ const OPPORTUNITIES_QUERY = gql`
       criterion
       met
       assets
+      reasons
     }
     apy {
       ...PercentValue
@@ -167,6 +168,10 @@ const PREVIEW_FIELDS = gql`
       yearlyEarningsUsd {
         ...MigrationUsdVariation
       }
+      movedApy {
+        ...PercentValue
+      }
+      movedYearlyEarningsUsd
       collateralUsd {
         ...MigrationUsdVariation
       }
@@ -381,7 +386,13 @@ interface MigrationSpoke {
 export interface MigrationTarget {
   spoke: MigrationSpoke;
   eligible: boolean;
-  criteria: Array<{ criterion: string; met: boolean; assets: string[] }>;
+  criteria: Array<{
+    criterion: string;
+    met: boolean;
+    assets: string[];
+    /** Why the criterion is not met. Empty when it is. */
+    reasons: string[];
+  }>;
   apy: PercentValue | null;
   borrowApy: PercentValue | null;
   yearlyEarningsUsd: Decimal | null;
@@ -445,6 +456,10 @@ export interface MigrationPreview {
     netBalanceUsd: Variation<Decimal> | null;
     apy: Variation<PercentValue> | null;
     yearlyEarningsUsd: Variation<Decimal> | null;
+    /** What this move alone adds, as a rate on the balance it brings. */
+    movedApy: PercentValue | null;
+    /** A year at `movedApy` on the balance this move brings. */
+    movedYearlyEarningsUsd: Decimal | null;
     collateralUsd: Variation<Decimal> | null;
     netCollateralUsd: Variation<Decimal> | null;
     debtUsd: Variation<Decimal> | null;
@@ -538,7 +553,16 @@ export interface MigratePositionRequest {
   market: MigrationMarketInput;
   spoke: string;
   position:
-    | { earn: { currency: string; amount: string; useAsCollateral: boolean } }
+    | {
+        earn: {
+          currency: string;
+          /** In whole tokens. Left out when `max` is true. */
+          amount?: string;
+          /** Moves the whole supply, with the interest it earns until the transaction executes. */
+          max?: boolean;
+          useAsCollateral: boolean;
+        };
+      }
     | { borrow: { percentage: string } };
   /** Omitted on the first call. On the next ones, the plan and what was signed so far. */
   signed?: { plan: string; signatures: string[]; safeSignature?: string };

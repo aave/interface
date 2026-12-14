@@ -57,18 +57,37 @@ export const listsPosition = (target: Target) =>
  * The order the API judges a spoke in. A spoke that fails one criterion is not judged on the later
  * ones, which then read as unmet too, so only the first unmet one says why it was ruled out.
  */
-const CRITERIA_ORDER: IneligibleReason[] = [
-  'ASSET_SUPPORTED',
-  'LIQUIDITY_CAP',
-  'RATE_IMPACT',
-  'NET_APY',
-];
+const CRITERIA_ORDER = ['ASSET_SUPPORTED', 'LIQUIDITY_CAP', 'RATE_IMPACT', 'NET_APY'];
 
-const stageOf = (target: Target) => {
-  const unmet = new Set(
-    target.criteria.filter(({ met }) => !met).map(({ criterion }) => criterion)
+const REASONS: ReadonlySet<string> = new Set<IneligibleReason>([
+  'ASSET_NOT_SUPPORTED',
+  'RESERVE_UNAVAILABLE',
+  'SUPPLY_CAP_REACHED',
+  'BORROW_CAP_REACHED',
+  'HUB_LIQUIDITY_SHORT',
+  'RATE_MOVE_TOO_LARGE',
+  'PAST_KINK',
+  'NET_APY_TOO_LOW',
+  'BORROW_APY_TOO_HIGH',
+]);
+
+/** The criterion that ruled the spoke out, with how far down the API's order it stands. */
+const ruledOutAt = (target: Target) => {
+  const unmet = target.criteria.filter(({ met }) => !met);
+  const stage = CRITERIA_ORDER.findIndex((criterion) =>
+    unmet.some((result) => result.criterion === criterion)
   );
-  return CRITERIA_ORDER.findIndex((criterion) => unmet.has(criterion));
+  return { stage, result: unmet.find((result) => result.criterion === CRITERIA_ORDER[stage]) };
+};
+
+/**
+ * Why the position cannot move to this spoke, in the API's own words: the first reason of the
+ * criterion that ruled it out. Missing when the spoke is eligible.
+ */
+export const toTargetIneligibleReason = (target: Target): IneligibleReason | undefined => {
+  if (target.eligible) return undefined;
+  const reason = ruledOutAt(target).result?.reasons.find((item) => REASONS.has(item));
+  return (reason as IneligibleReason | undefined) ?? 'UNAVAILABLE';
 };
 
 /**
@@ -78,8 +97,16 @@ const stageOf = (target: Target) => {
  */
 const toIneligibleReason = (opportunity: MigrationOpportunity): IneligibleReason | undefined => {
   if (opportunity.bestTarget) return undefined;
-  const furthest = Math.max(-1, ...opportunity.targets.map(stageOf));
-  return CRITERIA_ORDER[furthest] ?? 'UNAVAILABLE';
+  let closest: Target | undefined;
+  let furthest = -1;
+  for (const target of opportunity.targets) {
+    const { stage } = ruledOutAt(target);
+    if (!target.eligible && stage > furthest) {
+      furthest = stage;
+      closest = target;
+    }
+  }
+  return closest ? toTargetIneligibleReason(closest) : 'UNAVAILABLE';
 };
 
 /** The earn opportunity a row of the earn table was built from. */

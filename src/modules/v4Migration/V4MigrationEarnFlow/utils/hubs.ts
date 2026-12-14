@@ -1,6 +1,7 @@
 import { MigrationOpportunity } from '../../hooks/useMigrationApi';
 import { findV4Reserve, V4SupplyReserve } from '../../hooks/useV4Reserves';
-import { listsPosition } from '../../V4MigrationPage/utils/opportunities';
+import { listsPosition, toTargetIneligibleReason } from '../../V4MigrationPage/utils/opportunities';
+import { IneligibleReason } from '../../V4MigrationPage/utils/types';
 import { toEarnEntrySpokes } from './earnMarkets';
 
 export interface EarnHub {
@@ -13,6 +14,8 @@ export interface EarnHub {
   apy: number;
   bestApy: boolean;
   unavailable: boolean;
+  /** Why, when `unavailable`. */
+  unavailableReason?: IneligibleReason;
   /** Whether the spoke takes the asset as collateral. False when the V4 API could not tell. */
   canUseAsCollateral: boolean;
   /** The V4 reserve the position lands in, with the hub behind it. Missing as `name` says. */
@@ -55,6 +58,7 @@ export const toEarnHubs = (
       apy: Number(target.apy?.value ?? 0),
       bestApy: bestApy || !!shown?.bestApy,
       unavailable: !target.eligible,
+      unavailableReason: toTargetIneligibleReason(target),
       // As collateral the position lands in the spoke's lowest reserve that takes it as such, which
       // need not be `reserve`.
       canUseAsCollateral: !!reserves?.some(
@@ -98,6 +102,7 @@ export const toEarnMarkets = (
           apy: Number(target.apy?.value ?? 0),
           bestApy: false,
           unavailable: !target.eligible,
+          unavailableReason: toTargetIneligibleReason(target),
           canUseAsCollateral: true,
           reserve,
         },

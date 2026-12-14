@@ -76,6 +76,24 @@ export const PREVIEW_TITLES = {
   borrow: <Trans>Position after migration</Trans>,
 };
 
+export const PREVIEW_DISPLAY = {
+  showChanges: {
+    label: <Trans>Show position changes</Trans>,
+    ariaLabel: () => t`Show position changes`,
+    tooltip: <Trans>Show each figure before and after the migration, not only after.</Trans>,
+  },
+  includeExisting: {
+    label: <Trans>Include existing position</Trans>,
+    ariaLabel: () => t`Include existing position`,
+    tooltip: (
+      <Trans>
+        Count what you already hold on Aave V4 where the position lands. When off, the V4 side shows
+        only what this migration adds.
+      </Trans>
+    ),
+  },
+};
+
 export const PREVIEW_ROWS = {
   useAsCollateral: {
     label: <Trans>Use as collateral</Trans>,
@@ -347,34 +365,69 @@ export const INELIGIBLE_POSITIONS = {
 };
 
 /**
- * Why a position cannot be migrated, by the migration API's criterion it fell at. The key type is
+ * Why a position cannot be migrated, by the migration API's reason. The key type is
  * `IneligibleReason`; it is spelled out here so this file stays free of the page's types.
  */
 export const INELIGIBLE_REASONS: Record<
-  'ASSET_SUPPORTED' | 'LIQUIDITY_CAP' | 'RATE_IMPACT' | 'NET_APY' | 'UNAVAILABLE',
+  | 'ASSET_NOT_SUPPORTED'
+  | 'RESERVE_UNAVAILABLE'
+  | 'SUPPLY_CAP_REACHED'
+  | 'BORROW_CAP_REACHED'
+  | 'HUB_LIQUIDITY_SHORT'
+  | 'RATE_MOVE_TOO_LARGE'
+  | 'PAST_KINK'
+  | 'NET_APY_TOO_LOW'
+  | 'BORROW_APY_TOO_HIGH'
+  | 'UNAVAILABLE',
   { label: ReactNode; tooltip: ReactNode }
 > = {
-  ASSET_SUPPORTED: {
+  ASSET_NOT_SUPPORTED: {
     label: <Trans>Asset Not Listed</Trans>,
     tooltip: <Trans>No Aave V4 market lists every asset of this position yet.</Trans>,
   },
-  LIQUIDITY_CAP: {
-    label: <Trans>Market Capacity Reached</Trans>,
+  RESERVE_UNAVAILABLE: {
+    label: <Trans>Asset Paused</Trans>,
+    tooltip: <Trans>An asset of this position is paused or frozen on Aave V4 right now.</Trans>,
+  },
+  SUPPLY_CAP_REACHED: {
+    label: <Trans>Supply Cap Reached</Trans>,
+    tooltip: <Trans>This position would go past the supply cap on Aave V4.</Trans>,
+  },
+  BORROW_CAP_REACHED: {
+    label: <Trans>Borrow Cap Reached</Trans>,
+    tooltip: <Trans>This position&apos;s debt would go past the borrow cap on Aave V4.</Trans>,
+  },
+  HUB_LIQUIDITY_SHORT: {
+    label: <Trans>Not Enough Liquidity</Trans>,
     tooltip: (
-      <Trans>Aave V4 markets don&apos;t have enough room for this position right now.</Trans>
+      <Trans>Aave V4 has less available to borrow than this position&apos;s debt right now.</Trans>
     ),
   },
-  RATE_IMPACT: {
+  RATE_MOVE_TOO_LARGE: {
     label: <Trans>High Market Impact</Trans>,
+    tooltip: <Trans>Migrating this position would move the rates on Aave V4 too much.</Trans>,
+  },
+  PAST_KINK: {
+    label: <Trans>High Utilization</Trans>,
     tooltip: (
-      <Trans>Migrating this position would move the rates on Aave V4 markets too much.</Trans>
+      <Trans>
+        This position&apos;s debt would push utilization on Aave V4 past its optimal level.
+      </Trans>
     ),
   },
-  NET_APY: {
+  NET_APY_TOO_LOW: {
     label: <Trans>Rate Too Low</Trans>,
     tooltip: (
       <Trans>
         The rate this position would get on Aave V4 right now is too far below its V3 rate.
+      </Trans>
+    ),
+  },
+  BORROW_APY_TOO_HIGH: {
+    label: <Trans>Borrow Rate Too High</Trans>,
+    tooltip: (
+      <Trans>
+        The borrow rate this position would pay on Aave V4 right now is too far above its V3 rate.
       </Trans>
     ),
   },
