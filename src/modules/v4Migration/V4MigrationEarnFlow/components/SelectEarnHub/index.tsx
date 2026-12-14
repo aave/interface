@@ -152,7 +152,7 @@ export const SelectEarnHub = ({ chainId, hubs, onSelect }: SelectEarnHubProps) =
             <Box sx={{ pt: '1.125rem' }}>
               <AssetListGroup
                 label={HUB_PICKER.unavailableHubs}
-                tooltip={<Trans>Hubs this position can&apos;t be migrated to</Trans>}
+                tooltip={HUB_PICKER.unavailableHubsTooltip}
               >
                 <Box sx={{ ...LIST_SX, mt: '1.625rem' }}>{unavailable.map(renderHub)}</Box>
               </AssetListGroup>

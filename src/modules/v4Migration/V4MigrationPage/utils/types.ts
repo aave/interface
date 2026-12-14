@@ -62,7 +62,7 @@ export interface BorrowMigrationPosition {
   netBalanceUSD?: number;
   collateral: MigrationHolding[];
   collateralUSD: number;
-  borrowed: MigrationAsset[];
+  borrowed: MigrationHolding[];
   borrowedUSD: number;
   borrowApy?: Variation<number>;
   healthFactor?: Variation<string>;

@@ -1,7 +1,7 @@
 import { Box, Typography, TypographyProps } from '@mui/material';
 import { createContext, ReactNode, useContext } from 'react';
 import { ArrowRightIcon } from 'src/components/icons/ArrowRightIcon';
-import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { flushSymbolsSx, FormattedNumber } from 'src/components/primitives/FormattedNumber';
 
 import { Variation } from '../../utils/types';
 
@@ -68,22 +68,28 @@ export const NumberChange = ({
   symbol?: string;
   /** Which way is an improvement. A change the other way is drawn in red; unset, none is. */
   better?: 'higher' | 'lower';
-}) => (
-  <ValueChange
-    worse={
-      better !== undefined &&
-      value.after !== undefined &&
-      (better === 'higher'
-        ? shown(value.after, percent) < shown(value.current, percent)
-        : shown(value.after, percent) > shown(value.current, percent))
-    }
-    current={
-      <FormattedNumber value={value.current} percent={percent} symbol={symbol} variant="inherit" />
-    }
-    after={
-      value.after !== undefined ? (
-        <FormattedNumber value={value.after} percent={percent} symbol={symbol} variant="inherit" />
-      ) : undefined
-    }
-  />
-);
+}) => {
+  const formatted = (amount: number) => (
+    <FormattedNumber
+      value={amount}
+      percent={percent}
+      symbol={symbol}
+      variant="inherit"
+      sx={flushSymbolsSx}
+    />
+  );
+
+  return (
+    <ValueChange
+      worse={
+        better !== undefined &&
+        value.after !== undefined &&
+        (better === 'higher'
+          ? shown(value.after, percent) < shown(value.current, percent)
+          : shown(value.after, percent) > shown(value.current, percent))
+      }
+      current={formatted(value.current)}
+      after={value.after !== undefined ? formatted(value.after) : undefined}
+    />
+  );
+};

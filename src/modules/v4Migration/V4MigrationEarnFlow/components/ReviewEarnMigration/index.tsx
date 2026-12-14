@@ -38,6 +38,7 @@ import {
   MIGRATION_TX_ROWS,
   PREVIEW_ROWS,
   PREVIEW_TITLES,
+  searchEarnHubsPlaceholder,
   SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
 import { change, healthFactor, pct, usd } from '../../../utils/previewCells';
@@ -53,6 +54,7 @@ import {
   getHubDisplayName,
   getMarketDisplayName,
 } from '../../../V4MigrationPage/utils/positions';
+import { V4MigrationPoweredBy } from '../../../V4MigrationPoweredBy';
 import { V4MigrationPreview, V4MigrationPreviewRow } from '../../../V4MigrationPreview';
 import { PositionName } from '../../../V4MigrationPreview/components/PositionName';
 import { V3CollateralExposure } from '../../../V4MigrationPreview/components/V3CollateralExposure';
@@ -482,14 +484,19 @@ export const ReviewEarnMigration = ({
 
   const rewards = hub.reserve && toRewardsBreakdown(hub.reserve, opportunity.market.chain.chainId);
 
-  const hubOptions = hubs.map((item) => ({
-    id: item.id,
-    kind: 'hub' as const,
-    name: hubTitle(getHubDisplayName(item.name)),
-    apy: item.apy,
-    disabled: item.unavailable,
-    hub: item,
-  }));
+  const hubOptions = hubs.map((item) => {
+    const hubName = getHubDisplayName(item.name);
+
+    return {
+      id: item.id,
+      kind: 'hub' as const,
+      name: hubTitle(hubName),
+      keywords: [hubName, `${hubName} Hub`],
+      apy: item.apy,
+      disabled: item.unavailable,
+      hub: item,
+    };
+  });
   const openHubPicker = hubs.length > 1 && !signing ? () => setHubPickerOpen(true) : undefined;
 
   const marketOptions = markets.map((item) => {
@@ -571,9 +578,11 @@ export const ReviewEarnMigration = ({
           { label: HUB_PICKER.earnHubs, options: hubOptions.filter((option) => !option.disabled) },
           {
             label: HUB_PICKER.unavailableHubs,
+            tooltip: HUB_PICKER.unavailableHubsTooltip,
             options: hubOptions.filter((option) => option.disabled),
           },
         ]}
+        searchPlaceholder={searchEarnHubsPlaceholder()}
         onSelect={(option) => {
           setHubPickerOpen(false);
           if (option.id !== hub.id) onChangeHub(option.hub);
@@ -740,6 +749,7 @@ export const ReviewEarnMigration = ({
           <Trans>Read-only mode. Connect a wallet to migrate.</Trans>
         </Typography>
       )}
+      <V4MigrationPoweredBy />
     </Box>
   );
 };

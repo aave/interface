@@ -1,12 +1,12 @@
 import { Trans } from '@lingui/macro';
 import { Typography } from '@mui/material';
-import { AssetGroup } from 'src/components/AssetGroup';
 import { HealthFactorNumber } from 'src/components/HealthFactorNumber';
 import { MarketLogo } from 'src/components/MarketSwitcher';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { NoData } from 'src/components/primitives/NoData';
 import { getNetworkConfig } from 'src/utils/marketsAndNetworksConfig';
 
+import { NO_ELIGIBLE_POSITIONS } from '../../../utils/copy';
 import { V4MigrationExposure } from '../../../V4MigrationExposure';
 import { getAssetIconSymbol } from '../../utils/positions';
 import { BorrowMigrationPosition, MigrationHolding } from '../../utils/types';
@@ -14,6 +14,7 @@ import { PositionsColumn, PositionsTable } from '../PositionsTable';
 import { NumberChange, ValueChange } from '../ValueChange';
 
 const COLLATERAL = <Trans>Collateral</Trans>;
+const BORROWED = <Trans>Borrowed</Trans>;
 
 const toBreakdown = (holdings: MigrationHolding[], total: number) =>
   holdings
@@ -89,12 +90,15 @@ const COLUMNS: PositionsColumn<BorrowMigrationPosition>[] = [
   },
   {
     key: 'borrowed',
-    title: <Trans>Borrowed</Trans>,
+    title: BORROWED,
     getSortValue: (position) => position.borrowedUSD,
     render: (position) => (
-      <AssetGroup
-        symbols={position.borrowed.map(getAssetIconSymbol)}
-        names={position.borrowed.map((asset) => asset.symbol)}
+      <V4MigrationExposure
+        title={BORROWED}
+        total={position.borrowedUSD}
+        label={BORROWED}
+        assets={toBreakdown(position.borrowed, position.borrowedUSD)}
+        size={24}
         animated={false}
       />
     ),
@@ -146,6 +150,7 @@ interface BorrowPositionsTableProps {
 export const BorrowPositionsTable = ({ positions, onMigrate }: BorrowPositionsTableProps) => (
   <PositionsTable
     title={<Trans>Borrow</Trans>}
+    empty={NO_ELIGIBLE_POSITIONS.borrow}
     positions={positions}
     columns={COLUMNS}
     sortSource="V4 Migration Borrow"

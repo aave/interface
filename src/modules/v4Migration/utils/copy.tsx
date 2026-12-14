@@ -223,6 +223,7 @@ export const HUB_PICKER = {
   earnHubs: <Trans>Earn Hubs</Trans>,
   hubs: <Trans>Hubs</Trans>,
   unavailableHubs: <Trans>Unavailable Hubs</Trans>,
+  unavailableHubsTooltip: <Trans>Hubs this position can&apos;t be migrated to</Trans>,
 };
 
 export const COLLATERAL_EXPOSURE_FILTER = {
@@ -357,6 +358,17 @@ export const MIGRATION_BANNER = {
   eligibleToMigrate: <Trans>Eligible to Migrate</Trans>,
   apy: <Trans>APY</Trans>,
   healthFactor: <Trans>Health Factor</Trans>,
+};
+
+export const NO_ELIGIBLE_POSITIONS = {
+  earn: {
+    title: <Trans>No eligible Earn positions</Trans>,
+    description: <Trans>None of your Earn positions can be migrated.</Trans>,
+  },
+  borrow: {
+    title: <Trans>No eligible Borrow positions</Trans>,
+    description: <Trans>None of your Borrow positions can be migrated.</Trans>,
+  },
 };
 
 export const INELIGIBLE_POSITIONS = {

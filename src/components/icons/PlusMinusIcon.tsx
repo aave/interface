@@ -20,7 +20,7 @@ export const PlusMinusIcon = ({ open, ...rest }: SvgIconProps & { open: boolean 
       strokeWidth="1.35"
       strokeLinecap="round"
       initial={false}
-      animate={{ rotate: open ? 180 : 0 }}
+      animate={{ rotate: open ? 90 : 0, opacity: open ? 0 : 1 }}
       transition={TRANSITION}
     />
   </SvgIcon>

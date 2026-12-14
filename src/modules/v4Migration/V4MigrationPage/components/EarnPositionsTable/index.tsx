@@ -6,6 +6,7 @@ import { NoData } from 'src/components/primitives/NoData';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
 
+import { NO_ELIGIBLE_POSITIONS } from '../../../utils/copy';
 import { tokenDecimals } from '../../../utils/previewCells';
 import { V4MigrationRewards } from '../../../V4MigrationRewards';
 import { EarnMigrationPosition } from '../../utils/types';
@@ -121,6 +122,7 @@ interface EarnPositionsTableProps {
 export const EarnPositionsTable = ({ positions, onMigrate }: EarnPositionsTableProps) => (
   <PositionsTable
     title={<Trans>Earn</Trans>}
+    empty={NO_ELIGIBLE_POSITIONS.earn}
     positions={positions}
     columns={COLUMNS}
     sortSource="V4 Migration Earn"

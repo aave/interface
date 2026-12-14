@@ -370,6 +370,10 @@ msgstr "Net borrow APY"
 msgid "Remaining supply"
 msgstr "Remaining supply"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "No eligible Borrow positions"
+msgstr "No eligible Borrow positions"
+
 #: src/ui-config/errorMapping.tsx
 msgid "There is not enough collateral to cover a new borrow"
 msgstr "There is not enough collateral to cover a new borrow"
@@ -1838,6 +1842,10 @@ msgstr "Network Fee"
 msgid "Isolated"
 msgstr "Isolated"
 
+#: src/modules/v4Migration/V4MigrationPoweredBy/index.tsx
+msgid "Migration powered by DeFi Saver"
+msgstr "Migration powered by DeFi Saver"
+
 #: src/modules/markets/MarketAssetsListContainer.tsx
 msgid "These assets are temporarily restricted. Supplying and borrowing are unavailable, but you can still repay and withdraw."
 msgstr "These assets are temporarily restricted. Supplying and borrowing are unavailable, but you can still repay and withdraw."
@@ -2746,7 +2754,7 @@ msgstr "You'll need to wait {0} before you can unstake your tokens. This cooldow
 msgid "collateral"
 msgstr "collateral"
 
-#: src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
+#: src/modules/v4Migration/utils/copy.tsx
 msgid "Hubs this position can't be migrated to"
 msgstr "Hubs this position can't be migrated to"
 
@@ -2894,6 +2902,10 @@ msgstr "In Progress"
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Position after migration"
 msgstr "Position after migration"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "None of your Earn positions can be migrated."
+msgstr "None of your Earn positions can be migrated."
 
 #: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Because this asset is paused, no actions can be taken until further notice"
@@ -3362,6 +3374,10 @@ msgstr "Risk details"
 msgid "Borrowing is unavailable because you’ve enabled Efficiency Mode (E-Mode) and Isolation mode. To manage E-Mode and Isolation mode visit your <0>Dashboard</0>."
 msgstr "Borrowing is unavailable because you’ve enabled Efficiency Mode (E-Mode) and Isolation mode. To manage E-Mode and Isolation mode visit your <0>Dashboard</0>."
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "No eligible Earn positions"
+msgstr "No eligible Earn positions"
+
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "Something went wrong fetching bridge message, please try again later."
 msgstr "Something went wrong fetching bridge message, please try again later."
@@ -3738,6 +3754,10 @@ msgstr "Earn into sGHO"
 #: src/ui-config/errorMapping.tsx
 msgid "Zero address not valid"
 msgstr "Zero address not valid"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "None of your Borrow positions can be migrated."
+msgstr "None of your Borrow positions can be migrated."
 
 #: src/modules/v4Migration/V4MigrationPositionSummary/index.tsx
 msgid "Earnings"

@@ -81,6 +81,7 @@ import { ChevronDownIcon } from 'src/components/icons/ChevronDownIcon';
 import { ChevronRightIcon } from 'src/components/icons/ChevronRightIcon';
 import { ChevronUpDownIcon } from 'src/components/icons/ChevronUpDownIcon';
 import { CloseIcon } from 'src/components/icons/CloseIcon';
+import { DeFiSaverIcon } from 'src/components/icons/DeFiSaverIcon';
 import { DotsHorizontalIcon } from 'src/components/icons/DotsHorizontalIcon';
 import { HeyIcon } from 'src/components/icons/HeyIcon';
 import { IncentivesIcon } from 'src/components/icons/IncentivesIcon';
@@ -120,6 +121,7 @@ const GROUPS: Group[] = [
       { name: 'ChevronRightIcon', node: <ChevronRightIcon sx={{ fontSize: SIZE }} /> },
       { name: 'ChevronUpDownIcon', node: <ChevronUpDownIcon sx={{ fontSize: SIZE }} /> },
       { name: 'CloseIcon', node: <CloseIcon sx={{ fontSize: SIZE }} /> },
+      { name: 'DeFiSaverIcon', node: <DeFiSaverIcon sx={{ fontSize: SIZE }} /> },
       { name: 'DotsHorizontalIcon', node: <DotsHorizontalIcon sx={{ fontSize: SIZE }} /> },
       { name: 'HeyIcon', node: <HeyIcon sx={{ fontSize: SIZE }} /> },
       { name: 'IncentivesIcon', node: <IncentivesIcon sx={{ fontSize: SIZE }} /> },

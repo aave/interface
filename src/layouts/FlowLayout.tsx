@@ -13,7 +13,7 @@ import { iconButtonSx } from 'src/utils/buttonStyles';
 import { FORK_ENABLED } from 'src/utils/marketsAndNetworksConfig';
 
 /** Width of the flow's single column, side padding included. */
-export const FLOW_COLUMN_WIDTH = '35rem';
+export const FLOW_COLUMN_WIDTH = '43.25rem';
 
 interface FlowLayoutProps {
   /** Where the close button leaves to: the page the flow was started from. */

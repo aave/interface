@@ -19,6 +19,7 @@ import { ListItem } from 'src/components/lists/ListItem';
 import { ListMobileItem } from 'src/components/lists/ListMobileItem';
 import { Row } from 'src/components/primitives/Row';
 import { cardHeaderBandSx, cardHeaderTitleSx } from 'src/utils/cardStyles';
+import { motion as motionTokens } from 'src/utils/motion';
 import { TextMorph } from 'torph/react';
 
 import { INELIGIBLE_POSITIONS } from '../../../utils/copy';
@@ -68,12 +69,35 @@ const TOGGLE_SX = {
   justifyContent: 'space-between',
   width: '100%',
   height: '3rem',
-  pl: '1.25rem',
+  pl: '1rem',
   pr: '1rem',
   color: 'fg-1',
-  '&:hover, &.Mui-focusVisible': { bgcolor: 'table-item-hover-2' },
+  '&:hover [data-icon], &.Mui-focusVisible [data-icon]': { color: 'fg-1' },
+  '&.Mui-focusVisible': { outline: '2px solid', outlineOffset: '-2px' },
   '&:last-child': { borderBottomLeftRadius: 'inherit', borderBottomRightRadius: 'inherit' },
 } as const;
+
+const TOGGLE_ICON_SX = {
+  display: 'inline-flex',
+  mx: '0.4375rem',
+  color: 'fg-3',
+  transition: `color ${motionTokens.duration.hover}ms ${motionTokens.easing.standard}`,
+} as const;
+
+const EMPTY_SX = {
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: '0.5rem',
+  py: '3rem',
+  px: '1rem',
+  textAlign: 'center',
+  borderBottom: '1px solid',
+  borderColor: 'border-0',
+  '&:last-child': { borderBottom: 0 },
+} as const;
+
+const EMPTY_DESCRIPTION_SX = { lineHeight: '1.1875rem', letterSpacing: 'normal' } as const;
 
 /** Opens the positions that cannot be migrated, listed under the ones that can. */
 const IneligibleToggle = ({ open, onToggle }: { open: boolean; onToggle: () => void }) => (
@@ -81,7 +105,7 @@ const IneligibleToggle = ({ open, onToggle }: { open: boolean; onToggle: () => v
     <Typography variant="h5" color="inherit">
       <TextMorph>{open ? INELIGIBLE_POSITIONS.hide() : INELIGIBLE_POSITIONS.show()}</TextMorph>
     </Typography>
-    <Box sx={{ display: 'inline-flex', mx: '0.4375rem', color: 'fg-3' }}>
+    <Box data-icon sx={TOGGLE_ICON_SX}>
       <PlusMinusIcon open={open} sx={{ fontSize: 20 }} />
     </Box>
   </ButtonBase>
@@ -89,6 +113,8 @@ const IneligibleToggle = ({ open, onToggle }: { open: boolean; onToggle: () => v
 
 interface PositionsTableProps<T> {
   title: ReactNode;
+  /** Takes the place of the rows when none of the positions can be migrated. */
+  empty: { title: ReactNode; description: ReactNode };
   positions: T[];
   columns: PositionsColumn<T>[];
   sortSource: string;
@@ -97,6 +123,7 @@ interface PositionsTableProps<T> {
 
 export const PositionsTable = <T extends MigratablePosition>({
   title,
+  empty,
   positions,
   columns,
   sortSource,
@@ -114,14 +141,20 @@ export const PositionsTable = <T extends MigratablePosition>({
   );
   const eligiblePositions = sortedPositions.filter((position) => position.canMigrate !== false);
   const ineligiblePositions = sortedPositions.filter((position) => position.canMigrate === false);
-  // Open from the start when it is all there is to show; otherwise the user's choice.
-  const [ineligibleToggled, setIneligibleToggled] = useState<boolean>();
-  const ineligibleOpen = ineligibleToggled ?? eligiblePositions.length === 0;
+  const noneEligible = eligiblePositions.length === 0;
+  const [ineligibleOpen, setIneligibleOpen] = useState(false);
   const toggle = ineligiblePositions.length > 0 && (
-    <IneligibleToggle
-      open={ineligibleOpen}
-      onToggle={() => setIneligibleToggled(!ineligibleOpen)}
-    />
+    <IneligibleToggle open={ineligibleOpen} onToggle={() => setIneligibleOpen((open) => !open)} />
+  );
+  const emptyState = (
+    <Box sx={EMPTY_SX}>
+      <Typography variant="h5" color="fg-1">
+        {empty.title}
+      </Typography>
+      <Typography variant="description" color="fg-3" sx={EMPTY_DESCRIPTION_SX}>
+        {empty.description}
+      </Typography>
+    </Box>
   );
 
   const cardHeaderColumns = columns.filter((column) => column.inCardHeader);
@@ -195,6 +228,26 @@ export const PositionsTable = <T extends MigratablePosition>({
     );
   };
 
+  const header = (
+    <ListHeaderWrapper sx={{ pr: 3 }}>
+      {columns.map((column) => (
+        <ListColumn key={column.key} {...columnLayout(column)}>
+          <ListHeaderTitle
+            sortKey={column.key}
+            sortName={sortName}
+            sortDesc={sortDesc}
+            setSortName={setSortName}
+            setSortDesc={setSortDesc}
+            source={sortSource}
+          >
+            {column.title}
+          </ListHeaderTitle>
+        </ListColumn>
+      ))}
+      <ListColumn {...ACTION_COLUMN_LAYOUT} />
+    </ListHeaderWrapper>
+  );
+
   return (
     <Paper variant="table">
       <Box
@@ -212,7 +265,7 @@ export const PositionsTable = <T extends MigratablePosition>({
 
       {showCards ? (
         <Box sx={{ borderRadius: 'inherit' }}>
-          {eligiblePositions.map(renderCard)}
+          {noneEligible ? emptyState : eligiblePositions.map(renderCard)}
           {toggle}
           <Collapse in={ineligibleOpen} unmountOnExit>
             <Box sx={INELIGIBLE_LIST_SX}>{ineligiblePositions.map(renderCard)}</Box>
@@ -220,28 +273,14 @@ export const PositionsTable = <T extends MigratablePosition>({
         </Box>
       ) : (
         <>
-          <ListHeaderWrapper sx={{ pr: 3 }}>
-            {columns.map((column) => (
-              <ListColumn key={column.key} {...columnLayout(column)}>
-                <ListHeaderTitle
-                  sortKey={column.key}
-                  sortName={sortName}
-                  sortDesc={sortDesc}
-                  setSortName={setSortName}
-                  setSortDesc={setSortDesc}
-                  source={sortSource}
-                >
-                  {column.title}
-                </ListHeaderTitle>
-              </ListColumn>
-            ))}
-            <ListColumn {...ACTION_COLUMN_LAYOUT} />
-          </ListHeaderWrapper>
-
+          {noneEligible ? emptyState : header}
           {eligiblePositions.map(renderRow)}
           {toggle}
           <Collapse in={ineligibleOpen} unmountOnExit>
-            <Box sx={INELIGIBLE_LIST_SX}>{ineligiblePositions.map(renderRow)}</Box>
+            <Box sx={INELIGIBLE_LIST_SX}>
+              {noneEligible && header}
+              {ineligiblePositions.map(renderRow)}
+            </Box>
           </Collapse>
         </>
       )}

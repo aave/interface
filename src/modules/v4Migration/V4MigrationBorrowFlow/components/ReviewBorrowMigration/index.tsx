@@ -50,6 +50,7 @@ import {
   getHubDisplayName,
   getMarketDisplayName,
 } from '../../../V4MigrationPage/utils/positions';
+import { V4MigrationPoweredBy } from '../../../V4MigrationPoweredBy';
 import { V4MigrationPreview, V4MigrationPreviewRow } from '../../../V4MigrationPreview';
 import { PositionName } from '../../../V4MigrationPreview/components/PositionName';
 import { PreviewDisplayMenu, usePreviewDisplay } from '../../../V4MigrationPreview/display';
@@ -642,6 +643,7 @@ export const ReviewBorrowMigration = ({
           <Trans>Read-only mode. Connect a wallet to migrate.</Trans>
         </Typography>
       )}
+      <V4MigrationPoweredBy />
     </Box>
   );
 };

@@ -197,7 +197,10 @@ const toBorrowPosition = (
       };
     }),
     collateralUSD: toNumber(opportunity.suppliedUsd) ?? 0,
-    borrowed: opportunity.debts.map((debt) => toAsset(debt.currency)),
+    borrowed: opportunity.debts.map((debt) => ({
+      ...toAsset(debt.currency),
+      usd: toNumber(debt.amount.usd) ?? 0,
+    })),
     borrowedUSD: toNumber(opportunity.borrowedUsd) ?? 0,
     borrowApy: toVariation(opportunity.borrowApy?.value, target?.borrowApy?.value, Number),
     healthFactor: toVariation(opportunity.healthFactor, target?.healthFactor, String),

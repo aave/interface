@@ -397,7 +397,7 @@ export const MigrationHoverCardsSection = () => (
       </Frame>
     </Specimen>
     <Specimen
-      label="In the /migrate tables (mock rows) — hover the incentives icon and the Collateral icons"
+      label="In the /migrate tables (mock rows) — hover the incentives icon and the Collateral and Borrowed icons"
       fullWidth
     >
       <Box sx={TABLES_SX}>

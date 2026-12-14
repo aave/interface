@@ -57,7 +57,9 @@ const GROUP_HEADING_SX = {
 
 const GROUP_LABEL_SX = { ...GROUP_HEADING_SX, display: 'block' } as const;
 
-const GROUP_TOOLTIP_WRAPPER = { sx: { '& .MuiIconButton-root': { height: 0 } } } as const;
+const GROUP_TOOLTIP_WRAPPER = {
+  sx: { '& .MuiIconButton-root': { height: 0, transform: 'translateY(-0.5px)' } },
+} as const;
 
 const GROUP_HEADER_SX = {
   display: 'flex',

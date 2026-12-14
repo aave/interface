@@ -1,17 +1,19 @@
 import { Box } from '@mui/material';
 import { ReactNode } from 'react';
 import { HealthFactorNumber } from 'src/components/HealthFactorNumber';
-import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { flushSymbolsSx, FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 
 import { NumberChange, ValueChange } from '../V4MigrationPage/components/ValueChange';
 
 /** Cells for the migration preview table, shared by the earn and borrow review steps. */
 
-export const pct = (value: number) => <FormattedNumber value={value} percent variant="inherit" />;
+export const pct = (value: number) => (
+  <FormattedNumber value={value} percent variant="inherit" sx={flushSymbolsSx} />
+);
 
 export const usd = (value: number) => (
-  <FormattedNumber value={value} symbol="USD" variant="inherit" />
+  <FormattedNumber value={value} symbol="USD" variant="inherit" sx={flushSymbolsSx} />
 );
 
 /** A before/after cell, or nothing when the API has no figure for the "before" side. */
