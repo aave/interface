@@ -1,0 +1,89 @@
+src/modules/v4Migration/V4MigrationPage/utils/mocks.ts
+  s_9448d4fad3b4b8::t_8d0f1f418975e4 107,119-122,134
+src/components/AssetListItem/index.tsx
+  s_9448d4fad3b4b8::t_4d0d184524b3c2 60-62
+src/components/icons/PlusMinusIcon.tsx
+  s_9448d4fad3b4b8::t_4d0d184524b3c2 23
+src/modules/dev/ComponentShowcase/components/MigrationPreviewSection/index.tsx
+  s_9448d4fad3b4b8::t_50e0093f134e3f 16,238,267,271,611-619
+src/modules/v4Migration/V4MigrationPage/utils/opportunities.ts
+  s_9448d4fad3b4b8::t_8d0f1f418975e4 200-203
+src/modules/v4Migration/utils/previewCells.tsx
+  s_9448d4fad3b4b8::t_4d0d184524b3c2 4,11-13,16
+src/components/primitives/FormattedNumber.tsx
+  s_f4a93b989d9280::t_01cb3706f10646 151
+  s_9448d4fad3b4b8::t_4d0d184524b3c2 75-76,126-127,150
+  s_f4a93b989d9280::t_24d2f40db1ba23 124-125
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_f4a93b989d9280::t_0b6b15434b6af7 487-499
+  s_f4a93b989d9280::t_5c53a651034b81 57
+  s_f4a93b989d9280::t_e4c0fc9b881528 752
+  s_9448d4fad3b4b8::t_6c34ffe3b61f0b 41,581,585
+src/modules/v4Migration/V4MigrationPage/components/PositionsTable/index.tsx
+  s_f4a93b989d9280::t_a62733a8394c32 281
+  s_9448d4fad3b4b8::t_ac99d4c02900a1 22,72,75-76,80-101,108,116-117,126,144-145,149-157,268,276,280,282-283
+  s_9448d4fad3b4b8::t_37677849b115db 148,231-250
+  s_f4a93b989d9280::t_1cd637dee4fe1b 147
+src/modules/v4Migration/V4MigrationPage/utils/types.ts
+  s_9448d4fad3b4b8::t_8d0f1f418975e4 65
+src/modules/v4Migration/V4MigrationPage/components/EarnPositionsTable/index.tsx
+  s_9448d4fad3b4b8::t_f4810286622f11 9,125
+src/locales/en/messages.po
+  s_f4a93b989d9280::t_9c22e527820b22 1845-1848
+  s_9448d4fad3b4b8::t_dacd17019ab120 373-376,2757,2906-2909,3377-3380,3758-3760
+  s_f4a93b989d9280::t_2a82a50987b5a1 3761
+src/modules/dev/ComponentShowcase/components/IconsSection/index.tsx
+  s_f4a93b989d9280::t_e20af295d8ce0b 84
+  s_f4a93b989d9280::t_37c0a92aab72fd 124
+src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
+  s_9448d4fad3b4b8::t_f4810286622f11 155
+src/modules/dev/ComponentShowcase/components/MigrationFlowSection/index.tsx
+  s_f4a93b989d9280::t_b497baef303e35 13
+  s_f4a93b989d9280::t_968e74d39487f8 153-160
+src/layouts/FlowLayout.tsx
+  s_f4a93b989d9280::t_04e7547ab184e2 16
+src/modules/v4Migration/V4MigrationPage/components/ValueChange/index.tsx
+  s_f4a93b989d9280::t_6039c1d540d4a6 71-95
+  s_9448d4fad3b4b8::t_7c2c1cdc151051 4
+src/modules/v4Migration/V4MigrationPage/components/BorrowPositionsTable/index.tsx
+  s_9448d4fad3b4b8::t_f4810286622f11 9,153
+  s_9448d4fad3b4b8::t_8d0f1f418975e4 17,93,96-101
+src/modules/v4Migration/V4MigrationPoweredBy/index.tsx
+  s_f4a93b989d9280::t_32635081b2758b 1-4,14,16-19
+  s_f4a93b989d9280::t_868aa35cd079b8 5-12,15
+  s_f4a93b989d9280::t_f911057fc9ec0b 13
+src/modules/v4Migration/utils/copy.tsx
+  s_9448d4fad3b4b8::t_f4810286622f11 226,363-371
+  s_9448d4fad3b4b8::t_b982972593f8b2 372-373
+src/components/icons/DeFiSaverIcon.tsx
+  s_f4a93b989d9280::t_bec6127e7576a3 1-11
+src/modules/v4Migration/V4MigrationBorrowFlow/components/ReviewBorrowMigration/index.tsx
+  s_f4a93b989d9280::t_a3282e172f5223 646
+  s_f4a93b989d9280::t_a05e5bf60b17c8 53
+src/modules/dev/ComponentShowcase/components/MigrationHoverCardsSection/index.tsx
+  s_9448d4fad3b4b8::t_aed7eec4e435b6 400
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f0b18923b80921e36683943c2d9ff28ed672f5cc",
+  "prompts": {},
+  "sessions": {
+    "s_9448d4fad3b4b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9e51836a-1883-45f2-a252-8be9e0383d3a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    },
+    "s_f4a93b989d9280": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ac0efb0-d10b-4308-800a-78e160624b08",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
