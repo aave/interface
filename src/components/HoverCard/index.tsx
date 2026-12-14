@@ -61,6 +61,7 @@ export const HoverCard = ({ card, side = 'bottom', children }: HoverCardProps) =
     title={card ?? ''}
     placement={`${side}-start`}
     enterTouchDelay={0}
+    disableFocusListener
     PopperComponent={PopperComponent}
     componentsProps={{
       popper: {
