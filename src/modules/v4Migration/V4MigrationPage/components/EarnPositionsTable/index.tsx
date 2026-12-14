@@ -7,9 +7,12 @@ import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
 
 import { tokenDecimals } from '../../../utils/previewCells';
+import { V4MigrationRewards } from '../../../V4MigrationRewards';
 import { EarnMigrationPosition } from '../../utils/types';
 import { PositionsColumn, PositionsTable } from '../PositionsTable';
 import { NumberChange } from '../ValueChange';
+
+const RATE_SX = { display: 'flex', alignItems: 'center', gap: '0.5rem' } as const;
 
 const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
   {
@@ -83,9 +86,14 @@ const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
     title: <Trans>Earn APY</Trans>,
     getSortValue: (position) =>
       position.supplyApy?.after ?? position.supplyApy?.current ?? -Infinity,
-    render: (position) =>
-      position.supplyApy ? (
-        <NumberChange value={position.supplyApy} percent better="higher" />
+    render: ({ supplyApy, rewards }) =>
+      supplyApy ? (
+        <Box sx={RATE_SX}>
+          <NumberChange value={supplyApy} percent better="higher" />
+          {rewards && supplyApy.after !== undefined ? (
+            <V4MigrationRewards side="bottom" {...rewards} />
+          ) : null}
+        </Box>
       ) : (
         <NoData />
       ),

@@ -1,9 +1,23 @@
 import { Tooltip } from '@mui/material';
 import { ReactElement, ReactNode } from 'react';
-import { CARD_CLASS, PopperComponent } from 'src/components/ContentWithTooltip';
+import { CARD_CLASS, PopperComponent, TOOLTIP_SURFACE_SX } from 'src/components/ContentWithTooltip';
 import { darkScheme } from 'src/utils/theme';
 
 type Palette = { vars: { palette: Record<string, string> } };
+
+const SURFACE = { light: 'bg-1', dark: 'bg-3' } as const;
+const CARD_PADDING = '5px';
+const CARD_RADIUS = '0.75rem';
+
+export const HOVER_CARD_FRAME_SX = {
+  ...TOOLTIP_SURFACE_SX,
+  display: 'inline-block',
+  p: CARD_PADDING,
+  borderRadius: CARD_RADIUS,
+  textAlign: 'start',
+  bgcolor: SURFACE.light,
+  ...darkScheme({ bgcolor: SURFACE.dark }),
+} as const;
 
 /**
  * The surface a hover card sits on: a thin frame around its panel. Goes on the popper, since the
@@ -13,16 +27,18 @@ const popperSx = (side: 'bottom' | 'right') =>
   ({
     // Doubled so these outrank the popper's own card rules, colour included.
     '&&': {
-      '--tooltip-surface': (theme: Palette) => theme.vars.palette['bg-1'],
-      ...darkScheme({ '--tooltip-surface': (theme: Palette) => theme.vars.palette['bg-3'] }),
+      '--tooltip-surface': (theme: Palette) => theme.vars.palette[SURFACE.light],
+      ...darkScheme({
+        '--tooltip-surface': (theme: Palette) => theme.vars.palette[SURFACE.dark],
+      }),
     },
     '&& .MuiTooltip-tooltip': {
       // The gap to the trigger is a margin inside the popper, so the pointer can cross it to reach
       // the card without leaving the tooltip.
       m: side === 'bottom' ? '12px 0 !important' : '0 12px !important',
-      p: '5px',
+      p: CARD_PADDING,
       maxWidth: 'none',
-      borderRadius: '0.75rem',
+      borderRadius: CARD_RADIUS,
     },
   } as const);
 

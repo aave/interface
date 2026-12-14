@@ -1,6 +1,13 @@
 import { Box, Typography } from '@mui/material';
 import { ReactNode, useState } from 'react';
-import { AssetBreakdownItem } from 'src/components/AssetBreakdownCard';
+import {
+  AssetBreakdownItem,
+  COLLATERAL_FACTOR_DESCRIPTION,
+  CollateralFactorValue,
+  ExposureMode,
+  ExposureToggle,
+  hasCollateralFactors,
+} from 'src/components/AssetBreakdownCard';
 import {
   AssetList,
   AssetListEmpty,
@@ -21,6 +28,10 @@ interface AssetBreakdownModalProps {
   /** Largest first. */
   assets: AssetBreakdownItem[];
   searchPlaceholder: string;
+  /** The card's description, behind the heading's ⓘ while the Assets | CF toggle shows. */
+  description?: ReactNode;
+  mode: ExposureMode;
+  onModeChange: (mode: ExposureMode) => void;
 }
 
 const SEARCH_SX = { width: '100%', flexShrink: 0 } as const;
@@ -34,10 +45,15 @@ const Assets = ({
   label,
   assets,
   searchPlaceholder,
-}: Pick<AssetBreakdownModalProps, 'label' | 'assets' | 'searchPlaceholder'>) => {
+  description,
+  mode,
+  onModeChange,
+}: Omit<AssetBreakdownModalProps, 'open' | 'setOpen' | 'title'>) => {
   const [query, setQuery] = useState('');
   const term = query.trim().toLowerCase();
   const visible = assets.filter((asset) => matches(asset, term));
+  const toggle = hasCollateralFactors(assets);
+  const factors = toggle && mode === 'cf';
 
   return (
     <>
@@ -49,7 +65,11 @@ const Assets = ({
       />
       <AssetList scrollEdges>
         {visible.length ? (
-          <AssetListGroup label={label}>
+          <AssetListGroup
+            label={label}
+            tooltip={toggle ? (factors ? COLLATERAL_FACTOR_DESCRIPTION : description) : undefined}
+            action={toggle ? <ExposureToggle mode={mode} onModeChange={onModeChange} /> : undefined}
+          >
             {visible.map((asset) => (
               <AssetListItem
                 key={asset.symbol}
@@ -67,25 +87,29 @@ const Assets = ({
                   </>
                 }
                 right={
-                  <Box component="span" sx={FIGURES_SX}>
-                    <FormattedNumber
-                      component="span"
-                      value={asset.usd}
-                      symbol="USD"
-                      compact
-                      variant="base"
-                      color="fg-1"
-                    />
-                    {asset.share !== undefined ? (
+                  factors ? (
+                    <CollateralFactorValue range={asset.collateralFactorRange} />
+                  ) : (
+                    <Box component="span" sx={FIGURES_SX}>
                       <FormattedNumber
                         component="span"
-                        value={asset.share}
-                        percent
+                        value={asset.usd}
+                        symbol="USD"
+                        compact
                         variant="base"
-                        color="fg-3"
+                        color="fg-1"
                       />
-                    ) : null}
-                  </Box>
+                      {asset.share !== undefined ? (
+                        <FormattedNumber
+                          component="span"
+                          value={asset.share}
+                          percent
+                          variant="base"
+                          color="fg-3"
+                        />
+                      ) : null}
+                    </Box>
+                  )
                 }
               />
             ))}
@@ -102,15 +126,13 @@ export const AssetBreakdownModal = ({
   open,
   setOpen,
   title,
-  label,
-  assets,
-  searchPlaceholder,
+  ...list
 }: AssetBreakdownModalProps) => (
   // The modal is drawn elsewhere, but a click in it still climbs to whatever holds this, which
   // may be a card that is itself pressed.
   <Box sx={{ display: 'contents' }} onClick={(event) => event.stopPropagation()}>
     <SelectModal open={open} setOpen={setOpen} title={title}>
-      <Assets label={label} assets={assets} searchPlaceholder={searchPlaceholder} />
+      <Assets {...list} />
     </SelectModal>
   </Box>
 );

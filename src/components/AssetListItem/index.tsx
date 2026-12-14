@@ -55,10 +55,16 @@ const GROUP_HEADING_SX = {
   color: 'fg-3',
 } as const;
 
-const GROUP_LABEL_SX = { ...GROUP_HEADING_SX, display: 'block', mb: '0.25rem' } as const;
+const GROUP_LABEL_SX = { ...GROUP_HEADING_SX, display: 'block' } as const;
 
-const GROUP_TOOLTIP_WRAPPER = {
-  sx: { mb: '0.25rem', '& .MuiIconButton-root': { height: 0 } },
+const GROUP_TOOLTIP_WRAPPER = { sx: { '& .MuiIconButton-root': { height: 0 } } } as const;
+
+const GROUP_HEADER_SX = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: '1rem',
+  mb: '0.25rem',
 } as const;
 
 const INFO_ICON = <InfoCircleIcon />;
@@ -125,32 +131,38 @@ export const AssetList = ({
 export const AssetListGroup = ({
   label,
   tooltip,
+  action,
   children,
 }: {
   label: ReactNode;
   tooltip?: ReactNode;
+  /** On the heading's far end, such as a toggle for what the rows show. */
+  action?: ReactNode;
   children: ReactNode;
 }) => (
   <Box>
-    {tooltip ? (
-      <TextWithTooltip
-        component="h3"
-        variant="inherit"
-        text={label}
-        sx={GROUP_HEADING_SX}
-        icon={INFO_ICON}
-        iconSize={16}
-        iconColor="fg-4"
-        iconMargin={1.5}
-        wrapperProps={GROUP_TOOLTIP_WRAPPER}
-      >
-        <>{tooltip}</>
-      </TextWithTooltip>
-    ) : (
-      <Typography variant="inherit" component="h3" sx={GROUP_LABEL_SX}>
-        {label}
-      </Typography>
-    )}
+    <Box sx={GROUP_HEADER_SX}>
+      {tooltip ? (
+        <TextWithTooltip
+          component="h3"
+          variant="inherit"
+          text={label}
+          sx={GROUP_HEADING_SX}
+          icon={INFO_ICON}
+          iconSize={16}
+          iconColor="fg-4"
+          iconMargin={1.5}
+          wrapperProps={GROUP_TOOLTIP_WRAPPER}
+        >
+          <>{tooltip}</>
+        </TextWithTooltip>
+      ) : (
+        <Typography variant="inherit" component="h3" sx={GROUP_LABEL_SX}>
+          {label}
+        </Typography>
+      )}
+      {action}
+    </Box>
     {children}
   </Box>
 );

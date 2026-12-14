@@ -155,6 +155,10 @@ msgstr "Migration Cancelled"
 msgid "Nothing to migrate"
 msgstr "Nothing to migrate"
 
+#: src/components/RewardsBreakdownCard/index.tsx
+msgid "Third-party incentive programs are supported by Merkl. Aave Labs does not guarantee or endorse these programs and accepts no liability in connection with them. Amounts shown are indicative estimates only. Rewards must be manually claimed. T&Cs apply."
+msgstr "Third-party incentive programs are supported by Merkl. Aave Labs does not guarantee or endorse these programs and accepts no liability in connection with them. Amounts shown are indicative estimates only. Rewards must be manually claimed. T&Cs apply."
+
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Liquidation risk"
 msgstr "Liquidation risk"
@@ -443,7 +447,6 @@ msgstr "Terms"
 msgid "Maximum available to borrow"
 msgstr "Maximum available to borrow"
 
-#: src/components/RewardsBreakdownCard/index.tsx
 #: src/components/RewardsBreakdownModal/index.tsx
 msgid "Rewards"
 msgstr "Rewards"
@@ -1047,10 +1050,6 @@ msgstr "Asset category"
 msgid "Withdraw GHO"
 msgstr "Withdraw GHO"
 
-#: src/components/RewardsBreakdownCard/index.tsx
-msgid "Show details"
-msgstr "Show details"
-
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 msgid "{symbol} can be borrowed against supplied collateral"
 msgstr "{symbol} can be borrowed against supplied collateral"
@@ -1472,6 +1471,7 @@ msgstr "Aave V4 markets don't have enough room for this position right now."
 msgid "This asset is frozen due to an Aave Protocol Governance decision. On the 20th of December 2022, renFIL will no longer be supported and cannot be bridged back to its native network. It is recommended to withdraw supply positions and repay borrow positions so that renFIL can be bridged back to FIL before the deadline. After this date, it will no longer be possible to convert renFIL to FIL. <0>More details</0>"
 msgstr "This asset is frozen due to an Aave Protocol Governance decision. On the 20th of December 2022, renFIL will no longer be supported and cannot be bridged back to its native network. It is recommended to withdraw supply positions and repay borrow positions so that renFIL can be bridged back to FIL before the deadline. After this date, it will no longer be possible to convert renFIL to FIL. <0>More details</0>"
 
+#: src/components/AssetBreakdownCard/index.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 #: src/modules/migration/MigrationList.tsx
 msgid "Assets"
@@ -1703,10 +1703,6 @@ msgstr "{0}"
 msgid "Enter amount"
 msgstr "Enter amount"
 
-#: src/modules/v4Migration/V4MigrationRewards/index.tsx
-msgid "Deposit Rate"
-msgstr "Deposit Rate"
-
 #: src/components/transactions/Swap/warnings/postInputs/ZeroLTVDestinationWarning.tsx
 msgid "{0} has a Loan-to-Value of 0, so it will not be enabled as collateral automatically after the swap."
 msgstr "{0} has a Loan-to-Value of 0, so it will not be enabled as collateral automatically after the swap."
@@ -1924,6 +1920,10 @@ msgstr "Rewards to claim"
 #: src/components/transactions/GovVote/GovVoteModalContent.tsx
 msgid "No voting power"
 msgstr "No voting power"
+
+#: src/components/AssetBreakdownCard/index.tsx
+msgid "Asset values or collateral factor"
+msgstr "Asset values or collateral factor"
 
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsListItem.tsx
@@ -2686,10 +2686,6 @@ msgstr "Price impact is the spread between the total value of the entry tokens s
 msgid "Creator"
 msgstr "Creator"
 
-#: src/components/RewardsBreakdownCard/index.tsx
-msgid "This is a program initiated by the Aave DAO and implemented by Merkl. Aave Labs does not guarantee the program and accepts no liability. Rewards are claimed separately to your position. Rewards APY assumes rewards are claimed and compounded weekly. Merkl updates rewards every ~8 hours, so they may take up to 8 hours to appear after becoming eligible."
-msgstr "This is a program initiated by the Aave DAO and implemented by Merkl. Aave Labs does not guarantee the program and accepts no liability. Rewards are claimed separately to your position. Rewards APY assumes rewards are claimed and compounded weekly. Merkl updates rewards every ~8 hours, so they may take up to 8 hours to appear after becoming eligible."
-
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Net balance moving"
 msgstr "Net balance moving"
@@ -2842,6 +2838,10 @@ msgstr "E-Mode increases your LTV for a selected category of assets up to<0/>. <
 #: src/modules/reserve-overview/ReserveTopDetails.tsx
 msgid "Reserve size"
 msgstr "Reserve size"
+
+#: src/components/AssetBreakdownCard/index.tsx
+msgid "CF"
+msgstr "CF"
 
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "tokens"
@@ -3478,6 +3478,10 @@ msgstr "The value of the debt that moves at this amount"
 #: src/modules/reserve-overview/TokenLinkDropdown.tsx
 msgid "Aave debt token"
 msgstr "Aave debt token"
+
+#: src/components/AssetBreakdownCard/index.tsx
+msgid "Collateral factor is the percentage of the asset's value that can be used as collateral."
+msgstr "Collateral factor is the percentage of the asset's value that can be used as collateral."
 
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "This transaction will enable E-Mode ({0}). Borrowing will be restricted to assets within this category."
@@ -5144,6 +5148,10 @@ msgstr "Stable debt supply is not zero"
 #: src/modules/sGho/SGhoHeader.tsx
 msgid "Savings GHO"
 msgstr "Savings GHO"
+
+#: src/components/AssetBreakdownCard/index.tsx
+msgid "CF {value}"
+msgstr "CF {value}"
 
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 msgid "Rewards APR"

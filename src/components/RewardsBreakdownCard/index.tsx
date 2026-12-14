@@ -1,7 +1,8 @@
+import { ChainId } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
-import { Box, ButtonBase, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { ReactNode } from 'react';
-import { ExpandIcon } from 'src/components/AssetBreakdownCard';
+import { ChainBadge } from 'src/components/ChainBadge';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { figVars } from 'src/utils/figmaColors';
@@ -25,6 +26,8 @@ export interface RewardsBreakdownReward {
 export interface RewardsBreakdown {
   /** The rate before anything is added; 0.05 is 5%. */
   baseApy: number;
+  /** Badges each reward token's icon with the chain it pays on. */
+  chainId?: ChainId;
   /** What the asset earns by itself. Left out of the card at zero. */
   underlyingApy?: number;
   rewards: RewardsBreakdownReward[];
@@ -37,8 +40,6 @@ export const totalApy = ({ baseApy, underlyingApy = 0, rewards }: RewardsBreakdo
 interface RewardsBreakdownCardProps extends RewardsBreakdown {
   /** Names the rate being broken down. */
   title: ReactNode;
-  /** Asked for by the button under the notes. */
-  onShowDetails?: () => void;
 }
 
 const CARD_SX = { display: 'flex', flexDirection: 'column', width: '18.8125rem' } as const;
@@ -112,18 +113,7 @@ const NOTE_SX = {
   lineHeight: 1.35,
   letterSpacing: 0,
   textWrap: 'pretty',
-} as const;
-
-const DETAILS_SX = {
-  justifyContent: 'space-between',
-  width: '100%',
-  mt: '4px',
-  p: '8px',
-  borderRadius: '7px',
-  typography: 'h5',
-  color: 'fg-1',
-  '&:hover': { bgcolor: 'selected' },
-  '&:active': { opacity: 0.8 },
+  '&:last-child': { pb: 0, borderBottom: 0 },
 } as const;
 
 const POINTS_ICON_SX = { width: 20, height: 20, borderRadius: '50%', flexShrink: 0 } as const;
@@ -160,18 +150,27 @@ export const RewardsNotes = {
   ),
   full: (
     <Trans>
-      This is a program initiated by the Aave DAO and implemented by Merkl. Aave Labs does not
-      guarantee the program and accepts no liability. Rewards are claimed separately to your
-      position. Rewards APY assumes rewards are claimed and compounded weekly. Merkl updates rewards
-      every ~8 hours, so they may take up to 8 hours to appear after becoming eligible.
+      Third-party incentive programs are supported by Merkl. Aave Labs does not guarantee or endorse
+      these programs and accepts no liability in connection with them. Amounts shown are indicative
+      estimates only. Rewards must be manually claimed. T&Cs apply.
     </Trans>
   ),
 };
 
 /** A campaign's icon and name, as both the card and the details window head a reward. */
-export const RewardTitle = ({ reward }: { reward: RewardsBreakdownReward }) => (
+export const RewardTitle = ({
+  reward,
+  chainId,
+}: {
+  reward: RewardsBreakdownReward;
+  chainId?: ChainId;
+}) => (
   <>
-    {reward.iconSymbol ? (
+    {reward.iconSymbol && chainId ? (
+      <ChainBadge chainId={chainId} size={20}>
+        <TokenIcon symbol={reward.iconSymbol} sx={{ fontSize: 20 }} />
+      </ChainBadge>
+    ) : reward.iconSymbol ? (
       <TokenIcon symbol={reward.iconSymbol} sx={{ fontSize: 20, flexShrink: 0 }} />
     ) : reward.iconUrl ? (
       <Box component="img" src={reward.iconUrl} alt="" sx={POINTS_ICON_SX} />
@@ -194,9 +193,9 @@ export const formatRewardEnd = (date: Date, month: 'short' | 'long' = 'short') =
 export const RewardsBreakdownCard = ({
   title,
   baseApy,
+  chainId,
   underlyingApy = 0,
   rewards,
-  onShowDetails,
 }: RewardsBreakdownCardProps) => (
   // The card can sit over a clickable parent, which a click in it should not reach.
   <Box sx={CARD_SX} onClick={(event) => event.stopPropagation()}>
@@ -229,16 +228,10 @@ export const RewardsBreakdownCard = ({
       {rewards.length > 0 && (
         <>
           <Box component="li" role="separator" sx={RULE_SX} />
-          <Box component="li" sx={{ ...ROW_SX, justifyContent: 'flex-start', gap: '4px' }}>
-            <Typography variant="h5" component="span" sx={{ color: figVars['purple-2'] }}>
-              {rewards.length}
-            </Typography>
-            <Trans>Rewards</Trans>
-          </Box>
           {rewards.map((reward) => (
             <Box component="li" key={reward.id} sx={ROW_SX}>
               <Box sx={{ ...REWARD_SX, flex: 1 }}>
-                <RewardTitle reward={reward} />
+                <RewardTitle reward={reward} chainId={chainId} />
                 <Box component="span" sx={ENDS_SX}>
                   {reward.endDate ? (
                     <Trans>ends {formatRewardEnd(reward.endDate)}</Trans>
@@ -268,19 +261,5 @@ export const RewardsBreakdownCard = ({
         </Box>
       </Box>
     )}
-    {rewards.length > 0 && onShowDetails ? (
-      <ButtonBase
-        onClick={(event) => {
-          event.stopPropagation();
-          onShowDetails();
-        }}
-        sx={DETAILS_SX}
-      >
-        <span>
-          <Trans>Show details</Trans>
-        </span>
-        <ExpandIcon />
-      </ButtonBase>
-    ) : null}
   </Box>
 );

@@ -1,3 +1,5 @@
+import { RewardsBreakdown } from 'src/components/RewardsBreakdownCard';
+
 import { BorrowMigrationPosition, EarnMigrationPosition, MigrationAsset } from './types';
 
 const USDC: MigrationAsset = {
@@ -49,6 +51,20 @@ const BASE_WETH: MigrationAsset = {
   address: '0x4200000000000000000000000000000000000006',
 };
 
+export const DESIGN_REWARDS: RewardsBreakdown = {
+  baseApy: 0.0358,
+  chainId: 1,
+  rewards: [
+    {
+      id: 'usdc-supply',
+      name: 'USDC',
+      iconSymbol: 'USDC',
+      apy: 0.0068,
+      endDate: new Date('2026-12-31T12:00:00Z'),
+    },
+  ],
+};
+
 export const EARN_POSITIONS: EarnMigrationPosition[] = [
   {
     id: 'earn-ethereum-usdc',
@@ -56,6 +72,7 @@ export const EARN_POSITIONS: EarnMigrationPosition[] = [
     marketName: 'Main',
     supplied: { amount: '425.5', usd: '425.5' },
     supplyApy: { current: 0.0384, after: 0.0426 },
+    rewards: DESIGN_REWARDS,
     projectedEarningsUSD: { current: 100, after: 200 },
   },
   {
@@ -83,8 +100,8 @@ export const BORROW_POSITIONS: BorrowMigrationPosition[] = [
     marketName: 'Prime',
     netBalanceUSD: 6120,
     collateral: [
-      { ...WETH, usd: 6400 },
-      { ...WBTC, usd: 3400 },
+      { ...WETH, usd: 6400, collateralFactorRange: { lowest: 0.84, highest: 0.84 } },
+      { ...WBTC, usd: 3400, collateralFactorRange: { lowest: 0.85, highest: 0.85 } },
     ],
     collateralUSD: 9800,
     borrowed: [USDT],

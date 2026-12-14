@@ -15,13 +15,15 @@ import { NumberChange, ValueChange } from '../ValueChange';
 
 const COLLATERAL = <Trans>Collateral</Trans>;
 
-const toBreakdown = (holdings: MigrationHolding[]) =>
+const toBreakdown = (holdings: MigrationHolding[], total: number) =>
   holdings
     .map((holding) => ({
       symbol: holding.symbol,
       name: holding.name,
       iconSymbol: getAssetIconSymbol(holding),
       usd: holding.usd,
+      share: total > 0 ? holding.usd / total : undefined,
+      collateralFactorRange: holding.collateralFactorRange,
     }))
     .sort((a, b) => b.usd - a.usd);
 
@@ -79,7 +81,7 @@ const COLUMNS: PositionsColumn<BorrowMigrationPosition>[] = [
         title={COLLATERAL}
         total={position.collateralUSD}
         label={COLLATERAL}
-        assets={toBreakdown(position.collateral)}
+        assets={toBreakdown(position.collateral, position.collateralUSD)}
         size={24}
         animated={false}
       />

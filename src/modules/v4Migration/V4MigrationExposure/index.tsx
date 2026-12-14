@@ -1,13 +1,18 @@
 import { t } from '@lingui/macro';
 import { ReactNode, useState } from 'react';
-import { AssetBreakdownCard, AssetBreakdownItem } from 'src/components/AssetBreakdownCard';
+import {
+  AssetBreakdownCard,
+  AssetBreakdownItem,
+  ExposureMode,
+} from 'src/components/AssetBreakdownCard';
 import { AssetBreakdownModal } from 'src/components/AssetBreakdownModal';
 import { AssetGroup } from 'src/components/AssetGroup';
+import { useLocalStorageState } from 'src/hooks/compliance/useLocalStorageState';
 
 import { EXPOSURE_CARD } from '../utils/copy';
 
 interface V4MigrationExposureProps {
-  /** Largest first. */
+  /** Largest first. Give any asset a `collateralFactorRange` and the card offers an Assets | CF toggle. */
   assets: AssetBreakdownItem[];
   /** Heads the card and the modal. Defaults to "Collateral Exposure". */
   title?: ReactNode;
@@ -38,6 +43,9 @@ export const V4MigrationExposure = ({
   animated,
 }: V4MigrationExposureProps) => {
   const [showAll, setShowAll] = useState(false);
+  const [mode, setMode] = useLocalStorageState<ExposureMode>('asset-group-tooltip-exposure-mode', {
+    defaultValue: 'assets',
+  });
 
   return (
     <>
@@ -52,6 +60,8 @@ export const V4MigrationExposure = ({
               description={description}
               assets={assets}
               onShowAll={() => setShowAll(true)}
+              mode={mode}
+              onModeChange={setMode}
             />
           )
         }
@@ -66,6 +76,9 @@ export const V4MigrationExposure = ({
         label={label}
         assets={assets}
         searchPlaceholder={t`Search assets`}
+        description={description}
+        mode={mode}
+        onModeChange={setMode}
       />
     </>
   );

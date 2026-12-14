@@ -1,3 +1,6 @@
+import { CollateralFactorRange } from 'src/components/AssetBreakdownCard';
+import { RewardsBreakdown } from 'src/components/RewardsBreakdownCard';
+
 export interface Variation<T> {
   current: T;
   /** Missing when no V4 spoke is eligible for the position, so there is nothing to compare to. */
@@ -24,6 +27,8 @@ export interface MigrationAsset {
 /** An asset with what the position holds of it. */
 export interface MigrationHolding extends MigrationAsset {
   usd: number;
+  /** Offers the CF view in the collateral card. */
+  collateralFactorRange?: CollateralFactorRange;
 }
 
 export interface EarnMigrationPosition {
@@ -36,6 +41,8 @@ export interface EarnMigrationPosition {
   marketName: string;
   supplied: { amount: string; usd: string };
   supplyApy?: Variation<number>;
+  /** What makes up the V4 rate, on hover of an incentives icon after it. */
+  rewards?: RewardsBreakdown;
   projectedEarningsUSD?: Variation<number>;
 }
 

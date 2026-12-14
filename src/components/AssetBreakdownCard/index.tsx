@@ -1,9 +1,18 @@
-import { Trans } from '@lingui/macro';
-import { Box, ButtonBase, Typography } from '@mui/material';
+import { t, Trans } from '@lingui/macro';
+import { Box, ButtonBase, SxProps, Theme, Typography } from '@mui/material';
 import { ReactNode } from 'react';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
+import { ToggleGroup, ToggleGroupItem } from 'src/components/ToggleGroup';
 import { darkScheme } from 'src/utils/theme';
+
+/** Fractions, 0.85 for 85%. The same value twice reads as one. */
+export interface CollateralFactorRange {
+  lowest: number;
+  highest: number;
+}
+
+export type ExposureMode = 'assets' | 'cf';
 
 export interface AssetBreakdownItem {
   symbol: string;
@@ -12,6 +21,8 @@ export interface AssetBreakdownItem {
   /** This asset's part of the whole, 0 to 1. Left out, the row shows the value alone. */
   share?: number;
   usd: number;
+  /** Read in the CF view. An asset without one shows a dash there. */
+  collateralFactorRange?: CollateralFactorRange;
 }
 
 interface AssetBreakdownCardProps {
@@ -25,6 +36,9 @@ interface AssetBreakdownCardProps {
   max?: number;
   /** Asked for by the button under the list, which offers the assets past `max`. */
   onShowAll?: () => void;
+  /** The toggle shows once any asset has a CF, in place of the total. */
+  mode: ExposureMode;
+  onModeChange: (mode: ExposureMode) => void;
 }
 
 const MAX_ASSETS = 10;
@@ -46,6 +60,10 @@ const TITLE_ROW_SX = {
   justifyContent: 'space-between',
   gap: '1rem',
 } as const;
+
+const TITLE_ROW_WITH_TOGGLE_SX = { ...TITLE_ROW_SX, mr: '-0.325rem' } as const;
+
+const FACTOR_SX = { ml: 'auto', flexShrink: 0 } as const;
 
 const DESCRIPTION_SX = {
   display: 'block',
@@ -96,7 +114,7 @@ const MORE_SX = {
 } as const;
 
 /** Two arrows pulling apart: there is more to open. */
-export const ExpandIcon = () => (
+const ExpandIcon = () => (
   <Box
     component="svg"
     width={20}
@@ -123,9 +141,76 @@ export const ExpandIcon = () => (
   </Box>
 );
 
+export const COLLATERAL_FACTOR_DESCRIPTION = (
+  <Trans>
+    Collateral factor is the percentage of the asset&apos;s value that can be used as collateral.
+  </Trans>
+);
+
+export const hasCollateralFactors = (assets: AssetBreakdownItem[]) =>
+  assets.some((asset) => asset.collateralFactorRange !== undefined);
+
+const factorDecimals = (value: number) => {
+  const hundredths = Math.round(value * 10000);
+  return hundredths % 100 === 0 ? 0 : hundredths % 10 === 0 ? 1 : 2;
+};
+
+const factor = (value: number) => (
+  <FormattedNumber
+    value={value}
+    percent
+    visibleDecimals={factorDecimals(value)}
+    variant="inherit"
+  />
+);
+
+const TOGGLE_SLOT_SX = { display: 'flex', alignItems: 'center', height: 0 } as const;
+
+export const CollateralFactorValue = ({
+  range,
+  sx,
+}: {
+  range?: CollateralFactorRange;
+  sx?: SxProps<Theme>;
+}) => {
+  const value = !range ? undefined : Math.round(range.lowest * 10000) ===
+    Math.round(range.highest * 10000) ? (
+    factor(range.lowest)
+  ) : (
+    <>
+      {factor(range.lowest)} – {factor(range.highest)}
+    </>
+  );
+
+  return (
+    <Typography component="span" variant="base" color="fg-3" noWrap sx={sx}>
+      {value ? <Trans>CF {value}</Trans> : '-'}
+    </Typography>
+  );
+};
+
+export const ExposureToggle = ({
+  mode,
+  onModeChange,
+}: {
+  mode: ExposureMode;
+  onModeChange: (mode: ExposureMode) => void;
+}) => (
+  <Box sx={TOGGLE_SLOT_SX}>
+    <ToggleGroup
+      value={mode}
+      onValueChange={(next) => onModeChange(next as ExposureMode)}
+      aria-label={t`Asset values or collateral factor`}
+    >
+      <ToggleGroupItem value="assets">{t`Assets`}</ToggleGroupItem>
+      <ToggleGroupItem value="cf">{t`CF`}</ToggleGroupItem>
+    </ToggleGroup>
+  </Box>
+);
+
 /**
- * What a stack of asset icons stands for, spelled out: each asset with its share and value.
- * Made for a `HoverCard`.
+ * What a stack of asset icons stands for, spelled out: each asset with its share and value, or its
+ * collateral factor. Made for a `HoverCard`.
  */
 export const AssetBreakdownCard = ({
   title,
@@ -134,24 +219,31 @@ export const AssetBreakdownCard = ({
   assets,
   max = MAX_ASSETS,
   onShowAll,
+  mode,
+  onModeChange,
 }: AssetBreakdownCardProps) => {
   const hidden = Math.max(assets.length - max, 0);
+  const toggle = hasCollateralFactors(assets);
+  const factors = toggle && mode === 'cf';
+  const shownDescription = factors ? COLLATERAL_FACTOR_DESCRIPTION : description;
 
   return (
     // The card can sit over a clickable parent, which a click in it should not reach.
     <Box sx={CARD_SX} onClick={(event) => event.stopPropagation()}>
       <Box sx={HEAD_SX}>
-        <Box sx={TITLE_ROW_SX}>
+        <Box sx={toggle ? TITLE_ROW_WITH_TOGGLE_SX : TITLE_ROW_SX}>
           <Typography variant="h5" color="fg-1">
             {title}
           </Typography>
-          {total !== undefined ? (
+          {toggle ? (
+            <ExposureToggle mode={mode} onModeChange={onModeChange} />
+          ) : total !== undefined ? (
             <FormattedNumber value={total} symbol="USD" compact variant="h5" color="fg-1" />
           ) : null}
         </Box>
-        {description ? (
+        {shownDescription ? (
           <Typography variant="base" color="fg-3" sx={DESCRIPTION_SX}>
-            {description}
+            {shownDescription}
           </Typography>
         ) : null}
       </Box>
@@ -162,23 +254,29 @@ export const AssetBreakdownCard = ({
             <Typography variant="base" color="fg-1" noWrap sx={{ lineHeight: 'inherit' }}>
               {asset.symbol}
             </Typography>
-            {asset.share !== undefined ? (
-              <FormattedNumber
-                value={asset.share}
-                percent
-                variant="base"
-                color="fg-3"
-                sx={{ flexShrink: 0 }}
-              />
-            ) : null}
-            <FormattedNumber
-              value={asset.usd}
-              symbol="USD"
-              compact
-              variant="h5"
-              color="fg-1"
-              sx={{ ml: 'auto', flexShrink: 0 }}
-            />
+            {factors ? (
+              <CollateralFactorValue range={asset.collateralFactorRange} sx={FACTOR_SX} />
+            ) : (
+              <>
+                {asset.share !== undefined ? (
+                  <FormattedNumber
+                    value={asset.share}
+                    percent
+                    variant="base"
+                    color="fg-3"
+                    sx={{ flexShrink: 0 }}
+                  />
+                ) : null}
+                <FormattedNumber
+                  value={asset.usd}
+                  symbol="USD"
+                  compact
+                  variant="h5"
+                  color="fg-1"
+                  sx={{ ml: 'auto', flexShrink: 0 }}
+                />
+              </>
+            )}
           </Box>
         ))}
       </Box>
