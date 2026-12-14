@@ -1,0 +1,73 @@
+src/modules/v4Migration/V4MigrationPreview/display.tsx
+  s_36fe408f2b1273::t_1c73f5a0ae360e 1-62
+src/modules/v4Migration/V4MigrationPage/utils/opportunities.ts
+  s_36fe408f2b1273::t_4cad1532608e1c 60-78,80-90,100-109
+src/components/DisplaySettingsMenu.tsx
+  s_36fe408f2b1273::t_1c73f5a0ae360e 32-36,44-50,59-92,174,187-192
+  s_36fe408f2b1273::t_aae4ed044e7041 15,108-113
+  s_36fe408f2b1273::t_cc7c6492d8a098 165-168
+src/modules/v4Migration/V4MigrationPage/components/PositionsTable/index.tsx
+  s_36fe408f2b1273::t_ee0c4be7578179 24-25,151-154,184-187
+src/modules/v4Migration/V4MigrationPage/utils/types.ts
+  s_36fe408f2b1273::t_4cad1532608e1c 11-12,15-23
+src/modules/v4Migration/V4MigrationPreview/index.tsx
+  s_36fe408f2b1273::t_1c73f5a0ae360e 28-29,42-43,344,353-358
+src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
+  s_36fe408f2b1273::t_ee0c4be7578179 75
+src/modules/v4Migration/V4MigrationBorrowFlow/components/ReviewBorrowMigration/index.tsx
+  s_36fe408f2b1273::t_cc7c6492d8a098 10,12,55
+  s_36fe408f2b1273::t_0010d196388bdc 15-18,38-46,77-78,81-82,88-89,93,95,105-125,140-141,150-151,168,176-177,197,199-206,238-250,257-261,291-292,308-309,323,325,345-358,360-365
+  s_36fe408f2b1273::t_45e5eeb39ce580 169,178,314-321,359
+src/modules/v4Migration/V4MigrationIneligibleReason/index.tsx
+  s_36fe408f2b1273::t_ee0c4be7578179 1-32
+src/modules/v4Migration/hooks/useMigrationApi.ts
+  s_36fe408f2b1273::t_1c73f5a0ae360e 171-174,459-462
+  s_36fe408f2b1273::t_5f5910d32036ca 121,389-395,556-565
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_36fe408f2b1273::t_5f5910d32036ca 705-707
+  s_36fe408f2b1273::t_0010d196388bdc 101,111-112,125-131,173,188-202,215-219,227-229,235-237,301-323
+  s_36fe408f2b1273::t_cc7c6492d8a098 43,46,59,243-247
+src/modules/v4Migration/utils/copy.tsx
+  s_36fe408f2b1273::t_4cad1532608e1c 368,372-381,384,388-401,406,408-411,413-415,418,426-431,433
+  s_36fe408f2b1273::t_ee0c4be7578179 403
+  s_36fe408f2b1273::t_cc7c6492d8a098 90-91
+  s_36fe408f2b1273::t_1c73f5a0ae360e 79-89,92-96,432
+src/modules/v4Migration/V4MigrationBorrowFlow/components/SelectBorrowMarket/index.tsx
+  s_36fe408f2b1273::t_ee0c4be7578179 46
+src/modules/v4Migration/V4MigrationEarnFlow/utils/hubs.ts
+  s_36fe408f2b1273::t_ee0c4be7578179 3-4,17-18,61,105
+src/modules/v4Migration/V4MigrationPage/components/ValueChange/index.tsx
+  s_36fe408f2b1273::t_1c73f5a0ae360e 2,17-19,24-30,33,37,39-55
+src/modules/v4Migration/V4MigrationHubCard/index.tsx
+  s_36fe408f2b1273::t_ee0c4be7578179 20,26,43-44,87,132-138
+src/modules/v4Migration/hooks/useMigration.ts
+  s_36fe408f2b1273::t_5f5910d32036ca 22-26,144-146
+src/modules/v4Migration/V4MigrationBorrowFlow/utils/markets.ts
+  s_36fe408f2b1273::t_ee0c4be7578179 3-4,17-18,70
+src/locales/en/messages.po
+  s_36fe408f2b1273::t_90922c929eddc5 430-433,1121-1125,1518-1521,1956-1959,2453-2457,2563-2566,3038-3041,3104-3107,3139-3142,3286-3289,3306-3309,3536-3539,3668-3671,4184,4623-4626,4857-4860,5410-5413,5443-5446
+src/locales/fr/messages.js
+  s_36fe408f2b1273::t_1d63ce14a0cb0d 1
+src/locales/es/messages.js
+  s_36fe408f2b1273::t_1d63ce14a0cb0d 1
+src/locales/el/messages.js
+  s_36fe408f2b1273::t_1d63ce14a0cb0d 1
+src/locales/en/messages.js
+  s_36fe408f2b1273::t_1d63ce14a0cb0d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b7b42b978c574e99db1f364758e3bf558795ab37",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
