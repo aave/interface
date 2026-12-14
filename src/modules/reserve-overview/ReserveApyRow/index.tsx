@@ -22,7 +22,7 @@ interface ReserveApyRowProps {
 }
 
 const Item = ({ label, children }: { label: ReactNode; children: ReactNode }) => (
-  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
+  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.525rem' }}>
     <Box
       sx={{
         display: 'flex',
