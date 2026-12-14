@@ -1,0 +1,36 @@
+src/modules/v4Migration/V4MigrationPreview/components/V3CollateralExposure/index.tsx
+  s_36fe408f2b1273::t_1ffb4facc3b5e5 9-14,49
+src/modules/v4Migration/hooks/useV4Reserves.ts
+  s_36fe408f2b1273::t_1ffb4facc3b5e5 1,222-226,297-298,300-307,335-345,462-487,489-491
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_36fe408f2b1273::t_1ffb4facc3b5e5 267
+  s_36fe408f2b1273::t_6f24f84326ca18 483
+src/modules/v4Migration/V4MigrationHubCard/index.tsx
+  s_36fe408f2b1273::t_1ffb4facc3b5e5 248
+src/modules/v4Migration/V4MigrationPage/utils/opportunities.ts
+  s_36fe408f2b1273::t_aa87c32aa5b327 153-155
+  s_36fe408f2b1273::t_6f24f84326ca18 2-3,131-148,152,165,174-177,179-181,190-198,211-214,217,221
+src/modules/v4Migration/V4MigrationPageContainer/index.tsx
+  s_36fe408f2b1273::t_aa87c32aa5b327 97
+  s_36fe408f2b1273::t_6f24f84326ca18 9,13-14,16-17,47-96,98-102,110-111
+src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
+  s_36fe408f2b1273::t_1ffb4facc3b5e5 72
+src/modules/v4Migration/utils/rewards.ts
+  s_36fe408f2b1273::t_1ffb4facc3b5e5 10-14,19,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "306133e92780881a5414e9bf5f27133dfca6cfc4",
+  "prompts": {},
+  "sessions": {
+    "s_36fe408f2b1273": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0eff099-3798-439e-a9c3-93a9b5db1e0f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
