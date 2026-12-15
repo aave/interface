@@ -1,0 +1,87 @@
+src/layouts/TopBarNotify.tsx
+  s_47c67f07fc4a47::t_03bd94d0cea262 12
+  s_47c67f07fc4a47::t_dabdb2d7bdb908 55,58
+  s_47c67f07fc4a47::t_143f99e796c66d 291,296
+  s_47c67f07fc4a47::t_d7b096a4652797 196
+  s_47c67f07fc4a47::t_eb914afbbf80bf 225,236,247,251,265
+  s_47c67f07fc4a47::t_bb14739aff08c5 2,53-54,56-57,59-75,259-261
+  s_dfc6c0c261991e::t_ea38bb0bd8e2ff 217
+  s_47c67f07fc4a47::t_f8e6a57cd710a8 220-222
+  s_47c67f07fc4a47::t_140b00030a27d9 240,243-244
+  s_dfc6c0c261991e::t_d5e6ae4210218e 18
+  s_47c67f07fc4a47::t_20751a4ff37861 184,192,194-195
+  s_47c67f07fc4a47::t_e8c046bb79d0e4 289,292-293
+  s_47c67f07fc4a47::t_71e4f2a15011c5 16
+  s_47c67f07fc4a47::t_1cc5ba176bffcb 256-258,262-263
+  s_dfc6c0c261991e::t_21c106c60aa658 17
+src/layouts/components/TopBarSmoke/index.tsx
+  s_47c67f07fc4a47::t_af65501473f0c9 3
+  s_47c67f07fc4a47::t_75628f422a35e0 11
+  s_47c67f07fc4a47::t_e2445f19473248 7
+  s_47c67f07fc4a47::t_cc3d817fcf6136 2,4,12
+  s_dfc6c0c261991e::t_e0927ff86c4aae 5-6,9-10
+  s_47c67f07fc4a47::t_a7f3edc3d1ef1d 13-18
+  s_47c67f07fc4a47::t_362dbe7e576d35 1,20
+  s_dfc6c0c261991e::t_e253263f783b74 19
+  s_47c67f07fc4a47::t_8d32c7461073e7 8,21-31
+src/modules/dev/ComponentShowcase/components/BannersSection/index.tsx
+  s_47c67f07fc4a47::t_af65501473f0c9 87-116
+  s_47c67f07fc4a47::t_b29d2eefaffe1c 51
+  s_47c67f07fc4a47::t_a7f3edc3d1ef1d 1,3-4,7,28-50,52,81-85,117
+  s_47c67f07fc4a47::t_e46565bd514fe4 86
+package.json
+  s_47c67f07fc4a47::t_719566d1a49a6e 166
+src/layouts/components/TopBarSmoke/styles.module.scss
+  s_dfc6c0c261991e::t_5a65b4ecb62e07 216-228
+  s_dfc6c0c261991e::t_36916e8fcadcc4 294,297
+  s_dfc6c0c261991e::t_0179b0f35b6c39 269-270
+  s_dfc6c0c261991e::t_b571661a9c4e67 347-354
+  s_dfc6c0c261991e::t_accad424e1bdd6 187,195
+  s_dfc6c0c261991e::t_ea47cca2e0400e 50,54-55
+  s_47c67f07fc4a47::t_af65501473f0c9 1-9,11-49,51-53,56-156,162-186,188-194,196-215,229-268,271-293,295-296,298-346,355
+  s_dfc6c0c261991e::t_458229ecbfaea0 10
+  s_dfc6c0c261991e::t_cfb90d4db2122a 157-161
+src/layouts/MainLayout.tsx
+  s_47c67f07fc4a47::t_0fb2cc41590c79 16-18
+  s_47c67f07fc4a47::t_990b2ff60be1d4 4
+src/components/icons/AndroidIcon.tsx
+  s_47c67f07fc4a47::t_def2bc6e46aa31 1-22
+src/utils/figmaColors.ts
+  s_47c67f07fc4a47::t_f9445e80559e38 233,236
+  s_47c67f07fc4a47::t_759ac8d0545625 94
+  s_dfc6c0c261991e::t_aa36d47137382d 95
+  s_47c67f07fc4a47::t_ed7f9d40591615 96,235
+  s_47c67f07fc4a47::t_5630033d8b4c91 97
+  s_47c67f07fc4a47::t_0bbe7877c6de17 234
+pnpm-lock.yaml
+  s_47c67f07fc4a47::t_aa5e52ad148305 113,191,349-351,2614-2695,6911-6913,8076-8078,8991-8995,13440-13496,14477,14489,19390-19391,20891,20909,20918-20920,21991-21998
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "91abc164a7f328354d9bbdf79b1c0ecd22789d5c",
+  "prompts": {},
+  "humans": {
+    "h_407f16e676115d": {
+      "author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_47c67f07fc4a47": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "62d9b00e-638f-4e2b-a4dd-d01f6f8a6876",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    },
+    "s_dfc6c0c261991e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91644917-c5cf-4cd8-a6ee-22288a1bdee5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
