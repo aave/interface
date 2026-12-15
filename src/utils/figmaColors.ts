@@ -91,7 +91,7 @@ export const figmaLight = {
   // Dynamic borrow cap banner: data-orange wash behind the card and its icon tile.
   'data-orange-wash': 'rgba(255, 112, 41, 0.05)',
   'data-orange-tint': 'rgba(255, 112, 41, 0.1)',
-  'top-bar-purple': 'rgba(128, 117, 255, 0.08)',
+  'top-bar-purple': 'rgba(128, 117, 255, 0.056)',
   'top-bar-smoke': 'rgba(128, 117, 255, 0.19)',
   'top-bar-halo': 'rgba(128, 117, 255, 0.13)',
   'android-icon': '#9896ff',
@@ -230,7 +230,7 @@ export const figmaDark = {
   // Dynamic borrow cap banner: data-orange wash behind the card and its icon tile.
   'data-orange-wash': 'rgba(230, 134, 98, 0.05)',
   'data-orange-tint': 'rgba(230, 134, 98, 0.1)',
-  'top-bar-purple': 'rgba(128, 117, 255, 0.12)',
+  'top-bar-purple': 'rgba(128, 117, 255, 0.084)',
   'top-bar-smoke': 'rgba(128, 117, 255, 0.12)',
   'top-bar-halo': 'rgba(128, 117, 255, 0.13)',
   'android-icon': '#9896ff',
