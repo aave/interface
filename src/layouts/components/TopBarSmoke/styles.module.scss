@@ -1,0 +1,355 @@
+@use 'sass:math';
+
+$seed: 44;
+$speed: 2.5;
+$particle-spacing: 16rem;
+$smoke: var(--mui-palette-top-bar-smoke);
+$halo: var(--mui-palette-top-bar-halo);
+
+$modulus: 2147483647;
+
+@function random($n) {
+  $k1: ($seed * 48271) % $modulus;
+  $k2: ($k1 * 48271) % $modulus;
+  $state: (($n + 1) * $k1 + (($n * $k2) % $modulus) * $n) % ($modulus - 1) + 1;
+  @for $i from 1 through 3 {
+    $state: ($state * 48271) % $modulus;
+  }
+  @return math.div($state, $modulus);
+}
+
+@function between($n, $min, $max) {
+  @return $min + ($max - $min) * random($n);
+}
+
+@function sign($n) {
+  @if random($n) < 0.5 {
+    @return -1;
+  }
+  @return 1;
+}
+
+@function fixed($value) {
+  @return math.div(math.round($value * 1000), 1000);
+}
+
+@function cycle($name, $duration, $n, $alternate: false) {
+  $seconds: fixed(math.div($duration, $speed));
+  @if $alternate {
+    @return $name($seconds * 1s) ease-in-out (fixed(-1 * between($n, 0, $seconds * 2)) * 1s)
+      infinite alternate;
+  }
+  @return $name($seconds * 1s) ease-in-out (fixed(-1 * between($n, 0, $seconds)) * 1s) infinite;
+}
+
+@function bob($n, $min, $max, $duration-min, $duration-max) {
+  $px: math.round(between($n, $min, $max) * 16);
+  @return cycle(bob#{$px}px, between($n + 1, $duration-min, $duration-max), $n + 2, true);
+}
+
+@mixin soft($tint, $mid: 55%, $rim: 20%) {
+  background: radial-gradient(
+    closest-side,
+    $tint,
+    color-mix(in srgb, #{$tint} $mid, transparent) 35%,
+    color-mix(in srgb, #{$tint} $rim, transparent) 65%,
+    transparent
+  );
+}
+
+@mixin flat($tint) {
+  background: radial-gradient(
+    closest-side,
+    $tint,
+    $tint 30%,
+    color-mix(in srgb, #{$tint} 60%, transparent) 55%,
+    color-mix(in srgb, #{$tint} 20%, transparent) 80%,
+    transparent
+  );
+}
+
+@mixin placement($left, $edge, $offset, $width, $height, $shift: 0rem) {
+  left: $left;
+  #{$edge}: fixed($offset);
+  width: fixed($width);
+  height: fixed($height);
+  margin-left: fixed($shift - math.div($width, 2));
+  margin-#{$edge}: fixed(math.div(-$height, 2));
+}
+
+@mixin drifting($name, $n, $peak, $travel, $rise, $grow) {
+  @keyframes #{$name} {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(fixed(between($n, 0.85, 0.95)));
+    }
+    #{fixed(between($n + 1, 25, 35))}% {
+      opacity: fixed($peak);
+      transform: translate(fixed($travel * 0.3), fixed($rise * -0.4)) scale(1);
+    }
+    #{fixed(between($n + 2, 65, 75))}% {
+      opacity: fixed($peak * between($n + 3, 0.75, 0.9));
+      transform: translate(fixed($travel * 0.7), fixed($rise * -0.8))
+        scale(fixed(math.div(1 + $grow, 2)));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(fixed($travel), fixed(-$rise)) scale(fixed($grow));
+    }
+  }
+}
+
+@mixin rising($name, $n, $peak, $dx, $rise) {
+  @keyframes #{$name} {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(fixed(between($n, 0.6, 0.75)));
+    }
+    #{fixed(between($n + 1, 25, 40))}% {
+      opacity: fixed($peak);
+      transform: translate(fixed($dx * 0.4), fixed($rise * -0.35)) scale(1);
+    }
+    #{fixed(between($n + 2, 60, 75))}% {
+      opacity: fixed($peak * between($n + 3, 0.7, 0.85));
+      transform: translate(fixed($dx * 0.75), fixed($rise * -0.75)) scale(1.1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(fixed($dx), fixed(-$rise)) scale(fixed(between($n + 4, 1.2, 1.3)));
+    }
+  }
+}
+
+.edge,
+.icon {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.edge {
+  inset: 0 0 1px;
+  overflow: hidden;
+}
+
+.icon {
+  top: 0;
+  bottom: 1px;
+  width: 1.25rem;
+  overflow-y: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge,
+  .icon {
+    display: none;
+  }
+}
+
+.edge > *,
+.icon > * {
+  position: absolute;
+  opacity: 0;
+}
+
+.edge > *,
+.smokeGradient {
+  @include soft($smoke, 75%, 40%);
+}
+
+:global([data-mui-color-scheme='dark']) .edge > *,
+:global([data-mui-color-scheme='dark']) .smokeGradient {
+  @include soft($smoke);
+}
+
+.icon > *,
+.haloGradient {
+  @include soft($halo);
+}
+
+.halo,
+.hoverGlow,
+.haloCoreGradient {
+  @include flat($halo);
+}
+
+@for $px from 1 through 8 {
+  @keyframes bob#{$px}px {
+    0% {
+      translate: 0 math.div(-$px, 16) * 1rem;
+    }
+    100% {
+      translate: 0 math.div($px, 16) * 1rem;
+    }
+  }
+}
+
+@for $i from 1 through 4 {
+  $n: 1000 + $i * 100;
+  $width: between($n, 20, 30) * 1rem;
+  $height: between($n + 1, 3, 4.5) * 1rem;
+  $travel: between($n + 2, 6, 9) * 1rem;
+
+  .wisp#{$i} {
+    @include placement(
+      fixed(($i - 1 + between($n + 3, 0.2, 0.8)) * 25%),
+      bottom,
+      between($n + 4, 0.5, 1.25) * 1rem - math.div($height, 2),
+      $width,
+      $height,
+      math.div(-$travel, 2)
+    );
+    animation: cycle(wisp#{$i}Drift, between($n + 5, 20, 30), $n + 6),
+      bob($n + 7, 0.25, 0.375, 5, 8);
+  }
+
+  @include drifting(
+    wisp#{$i}Drift,
+    $n + 10,
+    between($n + 20, 0.5, 0.7),
+    $travel,
+    between($n + 21, 0, 0.25) * 1rem,
+    between($n + 22, 1.05, 1.15)
+  );
+}
+
+.wisp1,
+.wisp3 {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .wisp1,
+  .wisp3 {
+    display: block;
+  }
+}
+
+@for $i from 1 through 16 {
+  $n: 2000 + $i * 100;
+  $width: between($n, 6, 9) * 1rem;
+  $height: between($n + 1, 3.5, 5) * 1rem;
+  $travel: between($n + 2, 3, 5) * 1rem;
+
+  .particle#{$i} {
+    @include placement(
+      fixed(($i - 0.5 + between($n + 3, -0.25, 0.25)) * $particle-spacing),
+      bottom,
+      between($n + 4, 0.375, 1) * 1rem - math.div($height, 2),
+      $width,
+      $height,
+      math.div(-$travel, 2)
+    );
+    animation: cycle(particle#{$i}Drift, between($n + 5, 10, 15), $n + 6),
+      bob($n + 7, 0.25, 0.5, 4, 6);
+  }
+
+  @if $i > 1 {
+    .particle#{$i} {
+      display: none;
+    }
+
+    @media (min-width: ($i - 1) * $particle-spacing) {
+      .particle#{$i} {
+        display: block;
+      }
+    }
+  }
+
+  @include drifting(
+    particle#{$i}Drift,
+    $n + 10,
+    between($n + 20, 0.5, 0.65),
+    $travel,
+    between($n + 21, 0.5, 1) * 1rem,
+    between($n + 22, 1.15, 1.25)
+  );
+}
+
+@for $i from 1 through 3 {
+  $n: 3000 + $i * 100;
+  $width: between($n, 3, 5) * 1rem;
+  $height: between($n + 1, 2.5, 3.25) * 1rem;
+
+  .plume#{$i} {
+    @include placement(
+      fixed(50% + between($n + 2, -40, 40) * 1%),
+      bottom,
+      between($n + 3, -0.5, 0) * 1rem,
+      $width,
+      $height
+    );
+    animation: cycle(plume#{$i}Rise, between($n + 4, 6, 10), $n + 5), bob($n + 6, 0.125, 0.25, 3, 5);
+  }
+
+  @include rising(
+    plume#{$i}Rise,
+    $n + 10,
+    between($n + 20, 0.3, 0.4),
+    between($n + 21, 0.5, 0.875) * sign($n + 22) * 1rem,
+    between($n + 23, 0.75, 1.25) * 1rem
+  );
+}
+
+@for $i from 1 through 2 {
+  $n: 4000 + $i * 100;
+  $size: between($n, 2.25, 2.75) * 1rem;
+  $side: $i * 2 - 3;
+
+  .haloPuff#{$i} {
+    @include placement(50%, top, 1.5rem, $size, $size);
+    animation: cycle(haloPuff#{$i}Drift, between($n + 1, 6, 9), $n + 2, true),
+      bob($n + 3, 0.125, 0.25, 3, 5);
+  }
+
+  @keyframes haloPuff#{$i}Drift {
+    0% {
+      opacity: fixed(between($n + 10, 0.25, 0.35));
+      transform: translate(
+          fixed($side * between($n + 11, 0.625, 0.75) * 1rem),
+          fixed(-1 * between($n + 12, 0.25, 0.375) * 1rem)
+        )
+        scale(0.9);
+    }
+    100% {
+      opacity: fixed(between($n + 13, 0.4, 0.5));
+      transform: translate(
+          fixed(-$side * between($n + 14, 0.125, 0.25) * 1rem),
+          fixed(-1 * between($n + 15, 0.5, 0.625) * 1rem)
+        )
+        scale(1.1);
+    }
+  }
+}
+
+$halo-n: 5000;
+$halo-size: between($halo-n, 2.75, 3.25) * 1rem;
+
+.halo {
+  @include placement(50%, top, 1.5rem, $halo-size, $halo-size);
+  animation: cycle(haloBreathe, between($halo-n + 1, 5, 8), $halo-n + 2, true),
+    bob($halo-n + 3, 0.0625, 0.125, 4, 6);
+}
+
+@keyframes haloBreathe {
+  0% {
+    opacity: fixed(between($halo-n + 10, 0.55, 0.65));
+    transform: translate(0, 0.0625rem) scale(fixed(between($halo-n + 11, 0.9, 0.95)));
+  }
+  100% {
+    opacity: fixed(between($halo-n + 12, 0.8, 0.9));
+    transform: translate(0, -0.0625rem) scale(fixed(between($halo-n + 13, 1.05, 1.12)));
+  }
+}
+
+.hoverGlow {
+  @include placement(50%, top, 1.75rem, 3.5rem, 4rem);
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .hoverTarget:hover .hoverGlow {
+    opacity: 0.175;
+    transition-duration: 0.6s;
+  }
+}

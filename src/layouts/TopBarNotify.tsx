@@ -1,6 +1,5 @@
 import { Trans } from '@lingui/macro';
-import CloseIcon from '@mui/icons-material/Close';
-import { useMediaQuery, useTheme } from '@mui/material';
+import { Box, keyframes, useMediaQuery, useTheme } from '@mui/material';
 import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
@@ -10,9 +9,13 @@ import Typography from '@mui/material/Typography';
 import { useRouter } from 'next/router';
 import { ReactNode, useEffect, useState } from 'react';
 import { ArrowUpRightIcon } from 'src/components/icons/ArrowUpRightIcon';
+import { CloseIcon } from 'src/components/icons/CloseIcon';
 import { MarketLogo } from 'src/components/MarketSwitcher';
 import { Link } from 'src/components/primitives/Link';
 import { useRootStore } from 'src/store/root';
+import { figVars } from 'src/utils/figmaColors';
+
+import { TopBarSmoke, topBarSmokeHoverTarget } from './components/TopBarSmoke';
 
 export type ButtonAction =
   | { type: 'url'; value: string; target?: '_blank' | '_self' }
@@ -46,6 +49,29 @@ interface TopBarNotifyProps {
    */
   preview?: boolean;
 }
+
+const iconBob = keyframes`
+  0% {
+    translate: 0 0.0625rem;
+  }
+  100% {
+    translate: 0 -0.0625rem;
+  }
+`;
+
+const iconSway = keyframes`
+  0% {
+    rotate: -1.5deg;
+  }
+  100% {
+    rotate: 1.5deg;
+  }
+`;
+
+const iconFloatSx = {
+  display: 'inline-flex',
+  animation: `${iconBob} 3.2s ease-in-out infinite alternate, ${iconSway} 4.6s ease-in-out -2.3s infinite alternate`,
+} as const;
 
 export default function TopBarNotify({
   campaigns,
@@ -155,7 +181,7 @@ export default function TopBarNotify({
   const ctaLabel = currentCampaign.buttonText ?? 'Learn more';
   const showCta = Boolean(ctaHref || ctaOnClick);
 
-  // "Try it out" text link — purple-2, Base type, with the arrow 0.25rem after the label. Shared
+  // "Learn more" text link — purple-1, H5 type, with the arrow 0.25rem after the label. Shared
   // by both the <Link> (URL) and <Button> (handler) render paths.
   const ctaSx: SxProps<Theme> = {
     display: 'inline-flex',
@@ -163,10 +189,11 @@ export default function TopBarNotify({
     gap: '0.25rem',
     minWidth: 'auto',
     p: 0,
-    color: 'purple-2',
+    color: 'purple-1',
     fontSize: '0.875rem',
-    fontWeight: 400,
-    lineHeight: 1,
+    fontWeight: 500,
+    lineHeight: '1.125rem',
+    letterSpacing: 0,
     textTransform: 'none',
     textDecoration: 'underline',
     textDecorationColor: 'transparent',
@@ -187,13 +214,15 @@ export default function TopBarNotify({
       <AppBar
         component="header"
         position="static"
+        className={topBarSmokeHoverTarget}
         sx={{
           bgcolor: 'bg-1',
+          '&&': {
+            backgroundImage: `linear-gradient(180deg, transparent 0%, ${figVars['top-bar-purple']} 100%)`,
+          },
           color: 'fg-1',
           borderRadius: 0,
-          borderBottom: '1px solid',
-          borderColor: 'border-0',
-          boxShadow: 'none',
+          boxShadow: `inset 0px -1px 0px ${figVars['border-0']}`,
         }}
       >
         <Toolbar
@@ -204,27 +233,36 @@ export default function TopBarNotify({
             flexWrap: 'wrap',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: '0.38rem',
+            gap: '0.5rem',
             width: '100%',
             px: 6,
             py: 3,
+            isolation: 'isolate',
           }}
         >
+          <TopBarSmoke />
+
           <Typography
             component="div"
+            variant="base"
             sx={{
               display: 'inline-flex',
               alignItems: 'center',
+              gap: '0.375rem',
               textAlign: 'center',
               color: 'fg-1',
-              fontSize: '0.875rem',
-              fontWeight: 400,
-              lineHeight: 1,
             }}
           >
-            <Trans>{currentCampaign.notifyText}</Trans>
+            {currentCampaign.customIcon ? (
+              <>
+                <TopBarSmoke variant="icon" />
+                <Box component="span" sx={iconFloatSx}>
+                  {currentCampaign.customIcon}
+                </Box>
+              </>
+            ) : null}
 
-            {currentCampaign.customIcon ? currentCampaign.customIcon : null}
+            <Trans>{currentCampaign.notifyText}</Trans>
 
             {currentCampaign.icon && !sm ? (
               <MarketLogo sx={{ ml: 2 }} size={28} logo={currentCampaign.icon} />
@@ -246,16 +284,16 @@ export default function TopBarNotify({
           <IconButton
             onClick={handleClose}
             aria-label="Dismiss notification"
-            size="small"
             sx={{
               position: 'absolute',
-              right: 8,
+              right: '0.75rem',
               top: '50%',
-              transform: 'translateY(-50%)',
-              color: 'fg-1',
+              mt: '-0.625rem',
+              p: 0,
+              color: 'fg-chevron',
             }}
           >
-            <CloseIcon fontSize="small" />
+            <CloseIcon sx={{ fontSize: '1.25rem' }} />
           </IconButton>
         </Toolbar>
       </AppBar>

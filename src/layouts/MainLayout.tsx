@@ -1,6 +1,7 @@
 import { Box } from '@mui/material';
 import React, { ReactNode } from 'react';
 import AnalyticsConsent from 'src/components/Analytics/AnalyticsConsent';
+import { AndroidIcon } from 'src/components/icons/AndroidIcon';
 // import { useModalContext } from 'src/hooks/useModal';
 import { SupportModal } from 'src/layouts/SupportModal';
 import { FORK_ENABLED, getSupportedChainIds } from 'src/utils/marketsAndNetworksConfig';
@@ -12,8 +13,9 @@ import TopBarNotify from './TopBarNotify';
 
 // Shown on every supported chain. Bump bannerVersion to re-show it to users who dismissed it.
 const globalCampaign = {
-  notifyText: 'The Aave mobile app is now available on iOS and Android',
-  buttonText: 'Get the app',
+  notifyText: 'The Aave mobile app is now available on Android',
+  customIcon: <AndroidIcon />,
+  buttonText: 'Learn more',
   buttonAction: {
     type: 'url' as const,
     value: 'https://aave.com/app',
