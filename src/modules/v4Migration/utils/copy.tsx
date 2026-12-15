@@ -83,12 +83,12 @@ export const PREVIEW_DISPLAY = {
     tooltip: <Trans>Show each figure before and after the migration, not only after.</Trans>,
   },
   includeExisting: {
-    label: <Trans>Include existing position</Trans>,
-    ariaLabel: () => t`Include existing position`,
+    label: <Trans>Include existing V4 position</Trans>,
+    ariaLabel: () => t`Include existing V4 position`,
     tooltip: (
       <Trans>
-        Count what you already hold on Aave V4 where the position lands. When off, the V4 side shows
-        only what this migration adds.
+        When enabled, see what impact it has on your whole position including existing
+        deposits/borrows. When disabled, compare the migration markets like for like.
       </Trans>
     ),
   },

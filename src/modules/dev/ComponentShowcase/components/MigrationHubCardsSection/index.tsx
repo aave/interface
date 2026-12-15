@@ -326,7 +326,7 @@ const PROPS: PropRow[] = [
     name: 'backingCollateral',
     type: 'V4ExposureAsset[]',
     scope: 'earn',
-    description: 'New Backing Collateral row, as overlapping asset icons.',
+    description: 'Backing Collateral row, as overlapping asset icons.',
   },
   {
     name: 'healthFactor',

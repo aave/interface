@@ -1116,11 +1116,6 @@ msgstr "Max"
 msgid "Votes tallied and sent to governance"
 msgstr "Votes tallied and sent to governance"
 
-#: src/modules/v4Migration/utils/copy.tsx
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "Include existing position"
-msgstr "Include existing position"
-
 #: src/components/incentives/MerklIncentivesTooltipContent.tsx
 msgid "Points"
 msgstr "Points"
@@ -1449,10 +1444,6 @@ msgstr "Sending cancel..."
 #: src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
 msgid "GHO is a native decentralized, collateral-backed digital asset pegged to USD. It is created by users via borrowing against multiple collateral. When user repays their GHO borrow position, the protocol burns that user's GHO. All the interest payments accrued by minters of GHO would be directly transferred to the AaveDAO treasury."
 msgstr "GHO is a native decentralized, collateral-backed digital asset pegged to USD. It is created by users via borrowing against multiple collateral. When user repays their GHO borrow position, the protocol burns that user's GHO. All the interest payments accrued by minters of GHO would be directly transferred to the AaveDAO treasury."
-
-#: src/modules/v4Migration/V4MigrationHubCard/index.tsx
-msgid "New Backing Collateral"
-msgstr "New Backing Collateral"
 
 #: src/components/transactions/Emode/EmodeActions.tsx
 msgid "Switch E-Mode"
@@ -2358,6 +2349,11 @@ msgstr "Confirm in your wallet"
 msgid "Not reached"
 msgstr "Not reached"
 
+#: src/modules/v4Migration/utils/copy.tsx
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "Include existing V4 position"
+msgstr "Include existing V4 position"
+
 #: src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
 msgid "Auto"
 msgstr "Auto"
@@ -3141,10 +3137,6 @@ msgstr "Disable testnet"
 msgid "Max slashing"
 msgstr "Max slashing"
 
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "Count what you already hold on Aave V4 where the position lands. When off, the V4 side shows only what this migration adds."
-msgstr "Count what you already hold on Aave V4 where the position lands. When off, the V4 side shows only what this migration adds."
-
 #: src/components/transactions/Warnings/SNXWarning.tsx
 msgid "Before supplying"
 msgstr "Before supplying"
@@ -3799,6 +3791,10 @@ msgstr "Activate Cooldown"
 #: src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
 msgid "The migration couldn't be started. Please try again."
 msgstr "The migration couldn't be started. Please try again."
+
+#: src/modules/v4Migration/V4MigrationHubCard/index.tsx
+msgid "Backing Collateral"
+msgstr "Backing Collateral"
 
 #: src/modules/dashboard/DashboardTopPanel.tsx
 #: src/modules/umbrella/UmbrellaHeader.tsx
@@ -4464,6 +4460,10 @@ msgstr "Cooldown to unstake"
 #: src/ui-config/errorMapping.tsx
 msgid "User does not have outstanding variable rate debt on this reserve"
 msgstr "User does not have outstanding variable rate debt on this reserve"
+
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "When enabled, see what impact it has on your whole position including existing deposits/borrows. When disabled, compare the migration markets like for like."
+msgstr "When enabled, see what impact it has on your whole position including existing deposits/borrows. When disabled, compare the migration markets like for like."
 
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "The order couldn't be filled."

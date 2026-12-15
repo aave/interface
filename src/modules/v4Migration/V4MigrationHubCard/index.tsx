@@ -231,7 +231,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
             />
           </StatRow>
           <StatRow
-            label={<Trans>New Backing Collateral</Trans>}
+            label={<Trans>Backing Collateral</Trans>}
             description={
               name ? (
                 <Trans>Collateral assets that share liquidity and risk within the {name} Hub</Trans>
