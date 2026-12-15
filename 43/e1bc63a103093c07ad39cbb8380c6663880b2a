@@ -1,0 +1,32 @@
+src/modules/v4Migration/hooks/useMigrationNetworkFee.ts
+  s_ecd254f4788262::t_48f5cb267ebe92 2-75,80
+  s_ecd254f4788262::t_e8082033116226 1,76-79,81-95
+src/modules/v4Migration/V4MigrationNetworkFee/index.tsx
+  s_ecd254f4788262::t_266eb5bdaa6722 1-36
+src/locales/en/messages.po
+  s_ecd254f4788262::t_8c603aa7ae5ce8 724-727,1829
+src/modules/dev/ComponentShowcase/components/MigrationTransactionSection/index.tsx
+  s_ecd254f4788262::t_ecef50cee88198 107,124,192
+src/modules/v4Migration/V4MigrationBorrowFlow/components/ReviewBorrowMigration/index.tsx
+  s_ecd254f4788262::t_4ee6c6fab42493 26-29,50,475,595-603
+src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
+  s_ecd254f4788262::t_bb020ace1ba2b9 26-29,50,445-449,689-692
+src/modules/v4Migration/utils/copy.tsx
+  s_ecd254f4788262::t_c342e87c9dfe20 330-339
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "43e1bc63a103093c07ad39cbb8380c6663880b2a",
+  "prompts": {},
+  "sessions": {
+    "s_ecd254f4788262": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "522a54b9-6b52-597d-a4a8-6e4751bf8728",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
