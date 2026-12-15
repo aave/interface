@@ -1,0 +1,19 @@
+src/layouts/components/TopBarSmoke/styles.module.scss
+  s_dfc6c0c261991e::t_4f54b8dc325da0 356-370
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ffa8cb4ad3c4718cc6640fa4583c915551b3e2c4",
+  "prompts": {},
+  "sessions": {
+    "s_dfc6c0c261991e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91644917-c5cf-4cd8-a6ee-22288a1bdee5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}

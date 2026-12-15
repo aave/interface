@@ -1,0 +1,19 @@
+src/layouts/TopBarNotify.tsx
+  s_dfc6c0c261991e::t_f5fb5dbc0ca1f3 236-237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0f6be819833d3611a8bf8cc6f1d5f79ffb28bee1",
+  "prompts": {},
+  "sessions": {
+    "s_dfc6c0c261991e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91644917-c5cf-4cd8-a6ee-22288a1bdee5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}

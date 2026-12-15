@@ -1,0 +1,19 @@
+src/utils/figmaColors.ts
+  s_dfc6c0c261991e::t_eccfcaa146866a 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd7348e7b70ecf94e23e236e1d72dfccaa5ab80c",
+  "prompts": {},
+  "sessions": {
+    "s_dfc6c0c261991e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91644917-c5cf-4cd8-a6ee-22288a1bdee5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
