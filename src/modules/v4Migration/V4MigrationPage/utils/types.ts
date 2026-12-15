@@ -23,6 +23,20 @@ export type IneligibleReason =
   | 'BORROW_APY_TOO_HIGH'
   | 'UNAVAILABLE';
 
+/**
+ * Development only: the whole-position move a reason was given for, less the wallet, so the
+ * figures behind the reason can be read from its preview.
+ */
+export type IneligibleReasonDebug =
+  | {
+      kind: 'earn';
+      market: { address: string; chainId: number };
+      spoke: string;
+      currency: string;
+      amount: string;
+    }
+  | { kind: 'borrow'; market: { address: string; chainId: number }; spoke: string };
+
 export interface MigrationAsset {
   symbol: string;
   name: string;
@@ -42,6 +56,7 @@ export interface EarnMigrationPosition {
   canMigrate?: boolean;
   /** Set when `canMigrate` is false. */
   ineligibleReason?: IneligibleReason;
+  ineligibleDebug?: IneligibleReasonDebug;
   asset: MigrationAsset;
   marketName: string;
   supplied: { amount: string; usd: string };
@@ -57,6 +72,7 @@ export interface BorrowMigrationPosition {
   canMigrate?: boolean;
   /** Set when `canMigrate` is false. */
   ineligibleReason?: IneligibleReason;
+  ineligibleDebug?: IneligibleReasonDebug;
   chainId: number;
   marketName: string;
   netBalanceUSD?: number;

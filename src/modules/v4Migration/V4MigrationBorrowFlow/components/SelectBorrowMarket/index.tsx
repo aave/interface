@@ -44,6 +44,7 @@ export const SelectBorrowMarket = ({ chainId, markets, onSelect }: SelectBorrowM
       bestApy={market.best}
       unavailable={market.unavailable}
       unavailableReason={market.unavailableReason}
+      unavailableDebug={market.unavailableDebug}
       healthFactor={market.healthFactor}
       onClick={market.unavailable ? undefined : () => onSelect(market)}
     />

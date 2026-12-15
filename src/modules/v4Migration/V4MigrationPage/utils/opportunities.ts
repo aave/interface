@@ -6,6 +6,7 @@ import {
   BorrowMigrationPosition,
   EarnMigrationPosition,
   IneligibleReason,
+  IneligibleReasonDebug,
   MigrationAsset,
   Variation,
 } from './types';
@@ -97,8 +98,10 @@ export const toTargetIneligibleReason = (target: Target): IneligibleReason | und
  * takes the spoke that came closest: a position one spoke turned down on rates alone is "rate too
  * low", even if other spokes do not list its asset at all.
  */
-const toIneligibleReason = (opportunity: MigrationOpportunity): IneligibleReason | undefined => {
-  if (opportunity.bestTarget) return undefined;
+const toIneligible = (
+  opportunity: MigrationOpportunity
+): Pick<EarnMigrationPosition, 'ineligibleReason' | 'ineligibleDebug'> => {
+  if (opportunity.bestTarget) return {};
   let closest: Target | undefined;
   let furthest = -1;
   for (const target of opportunity.targets) {
@@ -108,7 +111,30 @@ const toIneligibleReason = (opportunity: MigrationOpportunity): IneligibleReason
       closest = target;
     }
   }
-  return closest ? toTargetIneligibleReason(closest) : 'UNAVAILABLE';
+  return {
+    ineligibleReason: closest ? toTargetIneligibleReason(closest) : 'UNAVAILABLE',
+    ineligibleDebug: closest && toIneligibleDebug(opportunity, closest),
+  };
+};
+
+/** The whole position moved to one spoke, as the preview that explains its reason asks for it. */
+export const toIneligibleDebug = (
+  opportunity: MigrationOpportunity,
+  target: Target
+): IneligibleReasonDebug | undefined => {
+  const market = { address: opportunity.market.address, chainId: opportunity.market.chain.chainId };
+  const spoke = target.spoke.address;
+  if (opportunity.kind === 'BORROW') return { kind: 'borrow', market, spoke };
+  const supply = opportunity.supplies[0];
+  return (
+    supply && {
+      kind: 'earn',
+      market,
+      spoke,
+      currency: supply.currency.address,
+      amount: supply.amount.amount.value,
+    }
+  );
 };
 
 /** The earn opportunity a row of the earn table was built from. */
@@ -157,7 +183,7 @@ const toEarnPosition = (
   return {
     id: positionId(opportunity, supply.currency.address.toLowerCase()),
     canMigrate: !!target,
-    ineligibleReason: toIneligibleReason(opportunity),
+    ...toIneligible(opportunity),
     asset: toAsset(supply.currency),
     marketName: getMigrationMarketTitle(opportunity.market),
     supplied: { amount: supply.amount.amount.value, usd: supply.amount.usd },
@@ -183,7 +209,7 @@ const toBorrowPosition = (
   return {
     id: positionId(opportunity),
     canMigrate: !!target,
-    ineligibleReason: toIneligibleReason(opportunity),
+    ...toIneligible(opportunity),
     chainId: opportunity.market.chain.chainId,
     marketName: getMigrationMarketTitle(opportunity.market),
     netBalanceUSD: toNumber(opportunity.netBalanceUsd),

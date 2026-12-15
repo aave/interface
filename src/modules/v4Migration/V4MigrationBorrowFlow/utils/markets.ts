@@ -1,7 +1,11 @@
 import { MigrationOpportunity } from '../../hooks/useMigrationApi';
 import { findV4Reserve, V4SupplyReserve } from '../../hooks/useV4Reserves';
-import { listsPosition, toTargetIneligibleReason } from '../../V4MigrationPage/utils/opportunities';
-import type { IneligibleReason } from '../../V4MigrationPage/utils/types';
+import {
+  listsPosition,
+  toIneligibleDebug,
+  toTargetIneligibleReason,
+} from '../../V4MigrationPage/utils/opportunities';
+import type { IneligibleReason, IneligibleReasonDebug } from '../../V4MigrationPage/utils/types';
 
 export interface BorrowMarket {
   /** The V4 spoke's address. */
@@ -16,6 +20,7 @@ export interface BorrowMarket {
   unavailable: boolean;
   /** Why, when `unavailable`. */
   unavailableReason?: IneligibleReason;
+  unavailableDebug?: IneligibleReasonDebug;
   /** The hubs the position's assets sit in on this market. Empty when the V4 API did not answer. */
   hubs: BorrowMarketHub[];
 }
@@ -68,6 +73,7 @@ export const toBorrowMarkets = (
         best: target.spoke.address === opportunity.bestTarget?.spoke.address,
         unavailable: !target.eligible,
         unavailableReason: toTargetIneligibleReason(target),
+        unavailableDebug: toIneligibleDebug(opportunity, target),
         hubs: toMarketHubs(opportunity, target.spoke.address, reserves),
       };
     })

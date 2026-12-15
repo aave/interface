@@ -23,7 +23,7 @@ import {
   getHubDisplayName,
   getMarketDisplayName,
 } from '../V4MigrationPage/utils/positions';
-import { IneligibleReason } from '../V4MigrationPage/utils/types';
+import { IneligibleReason, IneligibleReasonDebug } from '../V4MigrationPage/utils/types';
 import { V4MigrationRewards } from '../V4MigrationRewards';
 
 const MAX_BACKING_COLLATERAL = 4;
@@ -42,6 +42,7 @@ interface CommonProps {
   unavailable?: boolean;
   /** Why, for an unavailable card: shown where the best-rate badge would be. */
   unavailableReason?: IneligibleReason;
+  unavailableDebug?: IneligibleReasonDebug;
   loading?: boolean;
   /** The 7-day figures are still on their way; the rest of the card is shown. */
   historyLoading?: boolean;
@@ -85,6 +86,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
     bestApy = false,
     unavailable = false,
     unavailableReason,
+    unavailableDebug,
     loading,
     historyLoading,
     withoutHistory,
@@ -133,6 +135,7 @@ export const V4MigrationHubCard = (props: V4MigrationHubCardProps) => {
           // Above the card's own link, so the reason can be hovered.
           <V4MigrationIneligibleReason
             reason={unavailableReason}
+            debug={unavailableDebug}
             wrapperProps={{ sx: { position: 'relative', zIndex: 2 } }}
           />
         ) : bestApy && !loading ? (

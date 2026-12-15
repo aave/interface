@@ -73,6 +73,7 @@ const EarnHubCard = ({
       bestApy={hub.bestApy}
       unavailable={hub.unavailable}
       unavailableReason={hub.unavailableReason}
+      unavailableDebug={hub.unavailableDebug}
       totalDepositsUSD={reserve?.suppliedUSD}
       backingCollateral={reserve?.exposure}
       assetSymbol={reserve?.symbol}

@@ -25,7 +25,7 @@ import { TextMorph } from 'torph/react';
 import { INELIGIBLE_POSITIONS } from '../../../utils/copy';
 import { V4MigrationIneligibleReason } from '../../../V4MigrationIneligibleReason';
 import { sortPositions, SortValue } from '../../utils/positions';
-import { IneligibleReason } from '../../utils/types';
+import { IneligibleReason, IneligibleReasonDebug } from '../../utils/types';
 
 const ACTION_COLUMN_LAYOUT = { p: 0, minWidth: 108, maxWidth: 108 };
 
@@ -53,6 +53,7 @@ interface MigratablePosition {
   id: string;
   canMigrate?: boolean;
   ineligibleReason?: IneligibleReason;
+  ineligibleDebug?: IneligibleReasonDebug;
 }
 
 // Sits a little further from the edge than the button, without changing the row's own padding:
@@ -183,6 +184,7 @@ export const PositionsTable = <T extends MigratablePosition>({
           <Box sx={{ display: 'flex', justifyContent: 'center', mt: '0.75rem' }}>
             <V4MigrationIneligibleReason
               reason={position.ineligibleReason}
+              debug={position.ineligibleDebug}
               wrapperProps={REASON_WRAPPER}
             />
           </Box>
@@ -216,6 +218,7 @@ export const PositionsTable = <T extends MigratablePosition>({
           {ineligible ? (
             <V4MigrationIneligibleReason
               reason={position.ineligibleReason}
+              debug={position.ineligibleDebug}
               wrapperProps={REASON_WRAPPER}
             />
           ) : (

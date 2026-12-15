@@ -285,6 +285,64 @@ const BORROW_PREVIEW_QUERY = gql`
   ${PREVIEW_FIELDS}
 `;
 
+const RATE_IMPACT_FIELDS = gql`
+  fragment MigrationRateImpacts on MigrationPreview {
+    target {
+      status
+    }
+    sourceRateImpacts {
+      ...MigrationRateImpact
+    }
+    targetRateImpacts {
+      ...MigrationRateImpact
+    }
+  }
+  fragment MigrationRateImpact on MigrationRateImpact {
+    currency {
+      symbol
+    }
+    hub
+    supplyApy {
+      ...RateImpactVariation
+    }
+    borrowApy {
+      ...RateImpactVariation
+    }
+    utilization {
+      ...RateImpactVariation
+    }
+    optimalUtilization {
+      value
+    }
+  }
+  fragment RateImpactVariation on MigrationPercentVariation {
+    current {
+      value
+    }
+    after {
+      value
+    }
+  }
+`;
+
+const EARN_RATE_IMPACTS_QUERY = gql`
+  query MigrationEarnRateImpacts($request: MigrationEarnPreviewRequest!) {
+    value: migrationEarnPreview(request: $request) {
+      ...MigrationRateImpacts
+    }
+  }
+  ${RATE_IMPACT_FIELDS}
+`;
+
+const BORROW_RATE_IMPACTS_QUERY = gql`
+  query MigrationBorrowRateImpacts($request: MigrationBorrowPreviewRequest!) {
+    value: migrationBorrowPreview(request: $request) {
+      ...MigrationRateImpacts
+    }
+  }
+  ${RATE_IMPACT_FIELDS}
+`;
+
 const MIGRATE_POSITION_QUERY = gql`
   query MigratePosition($request: MigratePositionRequest!) {
     value: migratePosition(request: $request) {
@@ -483,6 +541,30 @@ export interface MigrationPreview {
   };
 }
 
+type RateVariation = Variation<{ value: Decimal } | null> | null;
+
+/** How a move shifts one asset's pool, on the V3 market it leaves or the V4 hub it enters. */
+export interface MigrationRateImpact {
+  currency: { symbol: string };
+  /** The V4 hub's address. Null on the V3 side. */
+  hub: string | null;
+  supplyApy: RateVariation;
+  borrowApy: RateVariation;
+  utilization: RateVariation;
+  optimalUtilization: { value: Decimal } | null;
+}
+
+export interface MigrationRateImpacts {
+  target: { status: MigrationPreview['target']['status'] };
+  sourceRateImpacts: MigrationRateImpact[];
+  targetRateImpacts: MigrationRateImpact[];
+}
+
+/** A whole-position preview to read the rate impacts from: an earn or a borrow one. */
+export type MigrationRateImpactsRequest =
+  | { kind: 'earn'; request: MigrationEarnPreviewRequest }
+  | { kind: 'borrow'; request: MigrationBorrowPreviewRequest };
+
 /** An EIP-712 document for the wallet to sign as it is. */
 export interface MigrationTypedData {
   types: unknown;
@@ -611,6 +693,25 @@ export const useMigrationBorrowPreview = (variables: MigrationBorrowPreviewReque
     queryFn: ({ signal }) =>
       call<MigrationPreview>(BORROW_PREVIEW_QUERY, { request: variables }, signal),
     ...PREVIEW_OPTIONS,
+  });
+  return { data, loading: isLoading, error };
+};
+
+/** Development only: how the move a preview describes shifts the rates of the pools it touches. */
+export const useMigrationRateImpacts = ({
+  kind,
+  request: variables,
+}: MigrationRateImpactsRequest) => {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['v4Migration', 'rateImpacts', kind, variables],
+    queryFn: ({ signal }) =>
+      call<MigrationRateImpacts>(
+        kind === 'earn' ? EARN_RATE_IMPACTS_QUERY : BORROW_RATE_IMPACTS_QUERY,
+        { request: variables },
+        signal
+      ),
+    staleTime: 30_000,
+    refetchOnWindowFocus: false,
   });
   return { data, loading: isLoading, error };
 };
