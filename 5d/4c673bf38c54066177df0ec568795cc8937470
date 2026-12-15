@@ -1,0 +1,25 @@
+src/layouts/components/SettingsSubmenuList/index.tsx
+  s_dfc6c0c261991e::t_7813e893c515cd 43
+  s_dfc6c0c261991e::t_08f73329a3d29d 4
+src/components/BackButton/index.tsx
+  s_dfc6c0c261991e::t_b3610d974c6e9f 2,4
+  s_dfc6c0c261991e::t_bfeb178ccbcf7a 26
+src/components/icons/ArrowLeftIcon.tsx
+  s_dfc6c0c261991e::t_55776b368ca8d6 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5d4c673bf38c54066177df0ec568795cc8937470",
+  "prompts": {},
+  "sessions": {
+    "s_dfc6c0c261991e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91644917-c5cf-4cd8-a6ee-22288a1bdee5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
