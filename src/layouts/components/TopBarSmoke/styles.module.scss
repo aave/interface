@@ -353,3 +353,18 @@ $halo-size: between($halo-n, 2.75, 3.25) * 1rem;
     transition-duration: 0.6s;
   }
 }
+
+@media (max-width: 759.95px) {
+  .icon {
+    top: auto;
+    bottom: auto;
+    height: 3rem;
+    overflow-y: visible;
+  }
+
+  .plume1,
+  .plume2,
+  .plume3 {
+    display: none;
+  }
+}
