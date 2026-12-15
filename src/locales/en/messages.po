@@ -721,6 +721,10 @@ msgstr "Reached"
 msgid "Earn APY"
 msgstr "Earn APY"
 
+#: src/modules/v4Migration/utils/copy.tsx
+msgid "An estimate of what the network charges for this migration. Your wallet shows the final amount before you confirm."
+msgstr "An estimate of what the network charges for this migration. Your wallet shows the final amount before you confirm."
+
 #: src/layouts/AppHeader.tsx
 msgid "Fork mode is ON"
 msgstr "Fork mode is ON"
@@ -1822,6 +1826,7 @@ msgstr "This represents the threshold at which a borrow position will be conside
 msgid "Total Staked"
 msgstr "Total Staked"
 
+#: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Network Fee"
 msgstr "Network Fee"
@@ -5064,10 +5069,6 @@ msgstr "Migrating"
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Earn more on your supply."
 msgstr "Earn more on your supply."
-
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "Sponsored by Aave"
-msgstr "Sponsored by Aave"
 
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Select a hub to migrate your position on {chain}"

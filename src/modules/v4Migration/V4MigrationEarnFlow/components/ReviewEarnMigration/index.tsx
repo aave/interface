@@ -23,6 +23,10 @@ import {
   MigrationPreview,
   useMigrationEarnPreview,
 } from '../../../hooks/useMigrationApi';
+import {
+  earnMigrationGas,
+  useApprovesPositionManagers,
+} from '../../../hooks/useMigrationNetworkFee';
 import { useSignsWithOwnKey } from '../../../hooks/useSignsWithOwnKey';
 import { useV4UserPositions, useV4UserSupplies } from '../../../hooks/useV4Reserves';
 import {
@@ -35,16 +39,15 @@ import {
   MIGRATE_AMOUNT,
   MIGRATE_FLOW,
   MIGRATION_TX_BUTTONS,
-  MIGRATION_TX_ROWS,
   PREVIEW_ROWS,
   PREVIEW_TITLES,
   searchEarnHubsPlaceholder,
   searchMarketsPlaceholder,
-  SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
 import { change, healthFactor, pct, usd } from '../../../utils/previewCells';
 import { toRewardsBreakdown } from '../../../utils/rewards';
 import { V4MigrationExposure } from '../../../V4MigrationExposure';
+import { V4MigrationNetworkFee } from '../../../V4MigrationNetworkFee';
 import { ShowChangesContext } from '../../../V4MigrationPage/components/ValueChange';
 import {
   getMigrationMarketData,
@@ -439,6 +442,11 @@ export const ReviewEarnMigration = ({
   const [marketPickerOpen, setMarketPickerOpen] = useState(false);
   // Permits authorise the move, and a contract wallet cannot sign them.
   const contractWallet = useSignsWithOwnKey(user, opportunity.market.chain.chainId).data === false;
+  const approvesManagers = useApprovesPositionManagers(
+    user,
+    hub.id,
+    opportunity.market.chain.chainId
+  );
 
   const toRequestAmount = (value: BigNumber | null) =>
     value && value.gt(0) && value.lte(available)
@@ -678,15 +686,10 @@ export const ReviewEarnMigration = ({
         )}
       </Box>
 
-      <DynamicCard>
-        <DynamicCard.Inner>
-          <DescriptionItem
-            label={MIGRATION_TX_ROWS.networkFee.label}
-            labelTooltip={MIGRATION_TX_ROWS.networkFee.tooltip}
-            value={SPONSORED_BY_AAVE}
-          />
-        </DynamicCard.Inner>
-      </DynamicCard>
+      <V4MigrationNetworkFee
+        chainId={opportunity.market.chain.chainId}
+        gasUnits={earnMigrationGas(useAsCollateral, approvesManagers)}
+      />
 
       <Box sx={BUTTON_ROW_SX}>
         <Button

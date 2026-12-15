@@ -23,6 +23,10 @@ import {
   MigrationPreview,
   useMigrationBorrowPreview,
 } from '../../../hooks/useMigrationApi';
+import {
+  borrowMigrationGas,
+  useApprovesPositionManagers,
+} from '../../../hooks/useMigrationNetworkFee';
 import { useSignsWithOwnKey } from '../../../hooks/useSignsWithOwnKey';
 import {
   MARKET_PICKER,
@@ -30,11 +34,9 @@ import {
   MIGRATE_AMOUNT,
   MIGRATE_FLOW,
   MIGRATION_TX_BUTTONS,
-  MIGRATION_TX_ROWS,
   PREVIEW_ROWS,
   PREVIEW_TITLES,
   searchMarketsPlaceholder,
-  SPONSORED_BY_AAVE,
 } from '../../../utils/copy';
 import {
   change,
@@ -45,6 +47,7 @@ import {
   tokens,
   usd,
 } from '../../../utils/previewCells';
+import { V4MigrationNetworkFee } from '../../../V4MigrationNetworkFee';
 import { getMigrationMarketTitle } from '../../../V4MigrationPage/utils/markets';
 import {
   getAssetIconSymbol,
@@ -469,6 +472,7 @@ export const ReviewBorrowMigration = ({
   const chainId = opportunity.market.chain.chainId;
   // Permits authorise the move, and a contract wallet cannot sign them.
   const contractWallet = useSignsWithOwnKey(user, chainId).data === false;
+  const approvesManagers = useApprovesPositionManagers(user, market.id, chainId);
   const [marketPickerOpen, setMarketPickerOpen] = useState(false);
 
   if (run.status !== 'idle' && run.status !== 'signing' && confirmed) {
@@ -588,15 +592,15 @@ export const ReviewBorrowMigration = ({
         <Preview opportunity={opportunity} market={market} onChangeMarket={openMarketPicker} />
       )}
 
-      <DynamicCard>
-        <DynamicCard.Inner>
-          <DescriptionItem
-            label={MIGRATION_TX_ROWS.networkFee.label}
-            labelTooltip={MIGRATION_TX_ROWS.networkFee.tooltip}
-            value={SPONSORED_BY_AAVE}
-          />
-        </DynamicCard.Inner>
-      </DynamicCard>
+      {/* The migration moves every supply and debt in the market, whatever share is picked. */}
+      <V4MigrationNetworkFee
+        chainId={chainId}
+        gasUnits={borrowMigrationGas(
+          opportunity.supplies.length,
+          opportunity.debts.length,
+          approvesManagers
+        )}
+      />
 
       <Box sx={BUTTON_ROW_SX}>
         <Button

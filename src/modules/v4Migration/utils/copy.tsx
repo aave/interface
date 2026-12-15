@@ -327,11 +327,16 @@ export const MIGRATION_TX_BUTTONS = {
   close: <Trans>Close</Trans>,
 };
 
-export const SPONSORED_BY_AAVE = (
-  <Box component="span" sx={{ color: 'purple-2' }}>
-    <Trans>Sponsored by Aave</Trans>
-  </Box>
-);
+/** The network fee row before the migration is sent, when the fee is still an estimate. */
+export const NETWORK_FEE_ESTIMATE = {
+  label: <Trans>Network Fee</Trans>,
+  tooltip: (
+    <Trans>
+      An estimate of what the network charges for this migration. Your wallet shows the final amount
+      before you confirm.
+    </Trans>
+  ),
+};
 
 export const MIGRATION_BANNER = {
   eligibleDescription: (markets: number) => (
