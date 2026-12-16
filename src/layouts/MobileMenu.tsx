@@ -5,6 +5,7 @@ import { BridgeIcon } from 'src/components/icons/BridgeIcon';
 import { SwapIcon } from 'src/components/icons/SwapIcon';
 import { AAVE_PRO_URL } from 'src/components/MarketSwitcher';
 import { Link } from 'src/components/primitives/Link';
+import { FlagGate } from 'src/flags/FlagGate';
 import { useConnectGate } from 'src/hooks/useConnectGate';
 import { useModalContext } from 'src/hooks/useModal';
 import { V4MigrationNavButton } from 'src/modules/v4Migration/V4MigrationNavButton';
@@ -168,7 +169,9 @@ export const MobileMenu = ({ open, setOpen }: MobileMenuProps) => {
                 >
                   <ListItemText>Aave V4</ListItemText>
                 </ListItem>
-                <V4MigrationNavButton menuItem onClick={() => setOpen(false)} />
+                <FlagGate flag="v4Migration">
+                  <V4MigrationNavButton menuItem onClick={() => setOpen(false)} />
+                </FlagGate>
                 <ListItem sx={{ color: 'fg-1' }} onClick={handleOpenReadMode}>
                   <ListItemText>
                     <Trans>Watch Wallet</Trans>

@@ -9,6 +9,7 @@ import { useShallow } from 'zustand/shallow';
 
 import { ConnectWalletPaper } from '../src/components/ConnectWalletPaper';
 import { CONTENT_TOP_PADDING, ContentContainer } from '../src/components/ContentContainer';
+import { FlagGate } from '../src/flags/FlagGate';
 import { MainLayout } from '../src/layouts/MainLayout';
 import { useWeb3Context } from '../src/libs/hooks/useWeb3Context';
 import { DashboardContentWrapper } from '../src/modules/dashboard/DashboardContentWrapper';
@@ -35,7 +36,9 @@ export default function Dashboard() {
       <DashboardTopPanel />
 
       <ContentContainer>
-        <V4MigrationDashboardBanner />
+        <FlagGate flag="v4Migration">
+          <V4MigrationDashboardBanner />
+        </FlagGate>
 
         {currentAccount && (
           <Box

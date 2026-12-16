@@ -14,6 +14,7 @@ import {
 import { useRouter } from 'next/router';
 import * as React from 'react';
 import { ChevronDownIcon } from 'src/components/icons/ChevronDownIcon';
+import { FlagGate } from 'src/flags/FlagGate';
 import { useRootStore } from 'src/store/root';
 import { NAV_BAR } from 'src/utils/events';
 import { useShallow } from 'zustand/shallow';
@@ -226,13 +227,15 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
                   indent
                   onClick={() => handleClick('Safety Module', true)}
                 />
-                <MobileNavLink
-                  href={ROUTES.migrationToolV4}
-                  label={<Trans>Migrate</Trans>}
-                  active={isActive(ROUTES.migrationToolV4)}
-                  indent
-                  onClick={() => handleClick('Migrate', true)}
-                />
+                <FlagGate flag="v4Migration">
+                  <MobileNavLink
+                    href={ROUTES.migrationToolV4}
+                    label={<Trans>Migrate</Trans>}
+                    active={isActive(ROUTES.migrationToolV4)}
+                    indent
+                    onClick={() => handleClick('Migrate', true)}
+                  />
+                </FlagGate>
               </Box>
             </Collapse>
           </>

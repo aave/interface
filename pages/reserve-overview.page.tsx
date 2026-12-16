@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { StyledTxModalToggleButton } from 'src/components/StyledToggleButton';
 import { StyledTxModalToggleGroup } from 'src/components/StyledToggleButtonGroup';
+import { FlagGate } from 'src/flags/FlagGate';
 import {
   ComputedReserveData,
   ReserveWithId,
@@ -148,7 +149,9 @@ export default function ReserveOverview() {
             <AssetCapsProvider asset={reserveLegacy}>
               <ReserveActions reserve={reserveLegacy} />
             </AssetCapsProvider>
-            <V4MigrationAssetCard underlyingAsset={reserveLegacy.underlyingAsset} />
+            <FlagGate flag="v4Migration">
+              <V4MigrationAssetCard underlyingAsset={reserveLegacy.underlyingAsset} />
+            </FlagGate>
           </Box>
         </Box>
       </ContentContainer>

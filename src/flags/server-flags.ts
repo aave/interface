@@ -50,8 +50,12 @@ export async function getGateFlags(req: GetServerSidePropsContext['req']): Promi
  * no SDK key) means the flag's default, so a default-off feature stays hidden.
  *
  *   export const getServerSideProps = flagGate('v4Migration');
+ *
+ * A static export (`build:static`, the IPFS build) can't have `getServerSideProps`, so there it's
+ * `undefined` and the page is built ungated; hide its entry points with `<FlagGate>`.
  */
 export function flagGate(flag: FlagName) {
+  if (process.env.STATIC_EXPORT === 'true') return undefined;
   return async ({ req }: GetServerSidePropsContext) => {
     const flags = await getGateFlags(req);
     return flags[flag] === true ? { props: {} } : { notFound: true as const };

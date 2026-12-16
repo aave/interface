@@ -30,6 +30,7 @@ import { SwapIcon } from 'src/components/icons/SwapIcon';
 import { AAVE_PRO_URL } from 'src/components/MarketSwitcher';
 import { UserDisplay } from 'src/components/UserDisplay';
 import { ConnectWalletButton } from 'src/components/WalletConnection/ConnectWalletButton';
+import { FlagGate } from 'src/flags/FlagGate';
 import { useConnectGate } from 'src/hooks/useConnectGate';
 import { useModalContext } from 'src/hooks/useModal';
 import { useSwapOrdersTracking } from 'src/hooks/useSwapOrdersTracking';
@@ -348,7 +349,13 @@ export function AppHeader() {
             )}
           </NoSsr>
 
-          <NoSsr>{!mobile && <V4MigrationNavButton collapsed={collapsed} />}</NoSsr>
+          <NoSsr>
+            {!mobile && (
+              <FlagGate flag="v4Migration">
+                <V4MigrationNavButton collapsed={collapsed} />
+              </FlagGate>
+            )}
+          </NoSsr>
 
           <NoSsr>
             <StyledBadge

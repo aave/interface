@@ -9,6 +9,7 @@ import { NoSearchResults } from 'src/components/NoSearchResults';
 import { ReserveWithId, useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { usePoolTokensBalance } from 'src/hooks/pool/usePoolTokensBalance';
 import { useCoingeckoCategories } from 'src/hooks/useCoinGeckoCategories';
+import { useFeatureFlags } from 'src/hooks/useFeatureFlags';
 import MarketAssetsList from 'src/modules/markets/MarketAssetsList';
 import { useRootStore } from 'src/store/root';
 import { CustomMarket } from 'src/ui-config/marketsConfig';
@@ -19,7 +20,7 @@ import { isAssetHidden } from '../dashboard/lists/constants';
 import { SavingsGhoBanner } from './Gho/GhoBanner';
 import { MarketAssetsAccordion } from './MarketAssetsAccordion';
 import { AssetCategory, matchesSelectedCategories } from './utils/assetCategories';
-import { useV4Rates } from './utils/v4Rates';
+import { useV4Rates, V4Rates } from './utils/v4Rates';
 
 function shouldDisplayGhoBanner(marketTitle: string, searchTerm: string): boolean {
   // GHO banner is only displayed on markets where new GHO is mintable (i.e. Ethereum)
@@ -37,6 +38,8 @@ function shouldDisplayGhoBanner(marketTitle: string, searchTerm: string): boolea
     normalizedSearchTerm.length <= 3 && GHO_SYMBOL.toLowerCase().includes(normalizedSearchTerm)
   );
 }
+
+const NO_V4_RATES: Record<string, V4Rates> = {};
 
 export const MarketAssetsListContainer = () => {
   const { data, isLoading, error } = useCoingeckoCategories();
@@ -56,7 +59,10 @@ export const MarketAssetsListContainer = () => {
   const [selectedCategories, setSelectedCategories] = useState<AssetCategory[]>([]);
   const [inWalletOnly, setInWalletOnly] = useState(false);
   const [showV4Rates, setShowV4Rates] = useState(true);
-  const v4Rates = useV4Rates(currentMarketData.chainId);
+  const { v4Migration } = useFeatureFlags();
+  const allV4Rates = useV4Rates(currentMarketData.chainId);
+  // Part of the V4 migration: with its flag off there are no rates, so the toggle hides too.
+  const v4Rates = v4Migration ? allV4Rates : NO_V4_RATES;
   const visibleV4Rates = showV4Rates ? v4Rates : undefined;
 
   const { breakpoints } = useTheme();

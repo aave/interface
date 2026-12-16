@@ -27,8 +27,17 @@ The type, default, LaunchDarkly key mapping, and Flags Explorer entry all come f
 A flag's type is inferred from its `default`. A LaunchDarkly value of the wrong type is ignored
 and the default is used instead.
 
-Use `useFlagsReady()` when showing the default for a moment would be wrong, e.g. hiding a nav item
-until the real value is known.
+To show a component only while a boolean flag is on, wrap it. Its children don't mount while the
+flag is off, so their hooks and requests don't run:
+
+```tsx
+<FlagGate flag="v4Migration">
+  <V4MigrationDashboardBanner />
+</FlagGate>
+```
+
+Use `useFlagsReady()` when showing the default for a moment would be wrong, e.g. a flag that
+defaults to on and hides something once LaunchDarkly turns it off.
 
 ## Gating a route
 
@@ -43,6 +52,10 @@ export const getServerSideProps = flagGate('v4Migration');
 The page 404s unless the flag is on. If LaunchDarkly is unreachable or `LAUNCHDARKLY_SDK_KEY` is
 unset, the flag's default is used, so a feature that defaults to off stays hidden. Server flags are
 evaluated for an anonymous context: wallet targeting only applies in the browser.
+
+A static export (`build:static`, the IPFS build) can't run `getServerSideProps`, so there
+`flagGate` returns `undefined` and the page is built ungated. Its `<FlagGate>`-wrapped entry points
+are still hidden.
 
 ## Env
 
