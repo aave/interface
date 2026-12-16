@@ -214,9 +214,13 @@ export const isMarketQuoteOutdated = (state: SwapState): boolean =>
       ? state.outputAmount !== state.debouncedOutputAmount
       : state.inputAmount !== state.debouncedInputAmount));
 
-/** The shown quote cannot be placed yet: its amounts are still re-quoting, or only its fast price is in. */
+/** Placed from the quote id; a limit order is placed at the user's own amounts instead. */
+export const placesQuoteId = (state: SwapState): boolean =>
+  state.orderType === OrderType.MARKET || state.swapType === SwapType.Leverage;
+
+/** The shown quote cannot be placed yet: amounts still re-quoting, or only its fast price is in. */
 export const isQuotePending = (state: SwapState): boolean =>
-  isMarketQuoteOutdated(state) || isFastQuote(state.swapRate);
+  isMarketQuoteOutdated(state) || (placesQuoteId(state) && isFastQuote(state.swapRate));
 
 /** A leverage whose quote is not priced at the user's multiplier: the backend's own pick is never shown or placed. */
 export const isLeverageQuoteUnchosen = (state: SwapState): boolean =>

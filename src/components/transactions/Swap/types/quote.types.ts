@@ -109,5 +109,18 @@ export const isBackendRates = (rates?: SwapQuoteType): rates is BackendRatesType
 export const isFastQuote = (rates?: SwapQuoteType): boolean =>
   isBackendRates(rates) && rates.backendQuote.accuracy !== QuoteAccuracy.Accurate;
 
+export type QuoteQueryResult = {
+  data?: SwapQuoteType | null;
+  error: Error | null;
+  isLoading: boolean;
+};
+
+/** The accurate quote once it is in, the fast one until then; a failed accurate quote wins. */
+export const pickShownQuote = (fast: QuoteQueryResult | undefined, accurate: QuoteQueryResult) => ({
+  swapQuote: accurate.data ?? (accurate.error ? undefined : fast?.data),
+  ratesError: accurate.error ?? (accurate.data ? null : fast?.error ?? null),
+  ratesLoading: accurate.isLoading && !fast?.data && !fast?.error,
+});
+
 /** Union of all provider quote types consumed by the UI. */
 export type SwapQuoteType = ParaswapRatesType | BackendRatesType;
