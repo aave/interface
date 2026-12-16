@@ -1,0 +1,57 @@
+src/flags/definitions.ts
+  s_e1817c7ad7bd16::t_bcce64f1b89dd3 1-26,34-85
+  s_e1817c7ad7bd16::t_4250da94a516e0 27-33
+src/flags/ld-server.ts
+  s_e1817c7ad7bd16::t_48c90275c44697 1-40
+middleware.ts
+  s_e1817c7ad7bd16::t_66760346e12ac3 1-6,11-55
+  s_e1817c7ad7bd16::t_4250da94a516e0 7-10
+src/hooks/useFeatureFlags.ts
+  s_e1817c7ad7bd16::t_d9301a0644fa1f 1-11
+pages/api/flags.ts
+  s_e1817c7ad7bd16::t_7113631a495a6d 1-48
+src/flags/FeatureFlagsProvider.tsx
+  s_e1817c7ad7bd16::t_4250da94a516e0 3
+  s_e1817c7ad7bd16::t_85244a7d6479ae 16-17
+  s_e1817c7ad7bd16::t_0d15915123d5e3 1-2,4-15,18-50
+src/flags/README.md
+  s_e1817c7ad7bd16::t_38f9265eb24bf3 1-82
+src/flags/server-flags.ts
+  s_e1817c7ad7bd16::t_4250da94a516e0 8-9
+  s_e1817c7ad7bd16::t_11babeed050e46 1-7,10-59
+.env.example
+  s_e1817c7ad7bd16::t_43ef236b54be28 16-17,66-70
+src/flags/FlagOverrideReader.tsx
+  s_e1817c7ad7bd16::t_87a830bf928a15 1-25
+package.json
+  s_e1817c7ad7bd16::t_b2f693880b1537 76,106,112
+src/flags/__tests__/definitions.test.ts
+  s_e1817c7ad7bd16::t_02b35218766723 1-36
+src/flags/LDFeatureFlagsProvider.tsx
+  s_e1817c7ad7bd16::t_4250da94a516e0 47-50
+  s_e1817c7ad7bd16::t_6fec6ed819cf98 1-46,51-92
+src/flags/cookies.ts
+  s_e1817c7ad7bd16::t_e93c9a3c8dab7d 1-5
+pages/_app.page.tsx
+  s_e1817c7ad7bd16::t_43ef236b54be28 24-26,174-215
+next.config.js
+  s_e1817c7ad7bd16::t_43ef236b54be28 58-66
+pnpm-lock.yaml
+  s_e1817c7ad7bd16::t_1124dd42c8e804 84-86,174-176,192-194,1352-1355,2174-2182,4896-4899,6397-6399,6488-6507,6825-6828,7409-7411,7544-7559,11766-11767,12869-12883,13148,17013-17014,18869-18870,18949-18957,19323-19329,20103-20104,20242-20261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "47ee7440c557c4550fe2a4f571c5dec786274929",
+  "prompts": {},
+  "sessions": {
+    "s_e1817c7ad7bd16": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7c1ca741-0636-4f4d-9d3e-8755cea3520d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
