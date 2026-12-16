@@ -55,6 +55,15 @@ module.exports = withSentryConfig(
     trailingSlash: true,
     pageExtensions,
     env: devEnv,
+    // Vercel Flags Explorer reads flag definitions from this well-known path (pages/api/flags.ts).
+    // Rewrites don't exist in a static export, so it's left out of that build.
+    ...(process.env.STATIC_EXPORT === 'true'
+      ? {}
+      : {
+          async rewrites() {
+            return [{ source: '/.well-known/vercel/flags', destination: '/api/flags' }];
+          },
+        }),
     // NOTE: Needed for SAFE testing locally
     // async headers() {
     //   return [
