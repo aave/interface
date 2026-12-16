@@ -601,18 +601,21 @@ export const useSwapQuote = ({
     if (swapQuote) {
       if (state.quoteRefreshPaused) return;
 
-      // Track placeable quotes only.
-      if (!isFastQuote(swapQuote)) {
+      // A fast quote is neither tracked nor timed, so the first accurate quote still counts as new.
+      const placeable = !isFastQuote(swapQuote);
+      if (placeable) {
         trackingHandlers?.trackSwapQuote(Boolean(state.quoteLastUpdatedAt), swapQuote);
       }
 
       setState({
         provider: swapQuote.provider,
         ...quoteToState(swapQuote),
-        quoteLastUpdatedAt: Date.now(),
-        // Reset pause bookkeeping on new quote
-        quoteTimerPausedAt: null,
-        quoteTimerPausedAccumMs: 0,
+        ...(placeable && {
+          quoteLastUpdatedAt: Date.now(),
+          // Reset pause bookkeeping on new quote
+          quoteTimerPausedAt: null,
+          quoteTimerPausedAccumMs: 0,
+        }),
 
         error: undefined,
         actionsBlocked: {},
