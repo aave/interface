@@ -1,0 +1,20 @@
+src/components/transactions/Swap/hooks/useSwapQuote.ts
+  s_ae3045cbc2fcc5::t_79a12517f8fd05 613-618
+  s_ae3045cbc2fcc5::t_46633e6c4c4c59 604-606
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6078efaa3ee9f321ff51dae062bc63c9824d5a88",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
