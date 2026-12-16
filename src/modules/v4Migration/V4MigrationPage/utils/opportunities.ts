@@ -228,13 +228,16 @@ const toBorrowPosition = (
     })),
     borrowedUSD: toNumber(opportunity.borrowedUsd) ?? 0,
     borrowApy: toVariation(opportunity.borrowApy?.value, target?.borrowApy?.value, Number),
-    healthFactor: toVariation(opportunity.healthFactor, target?.healthFactor, String),
+    // Like for like: the V3 position against the same position alone on V4, not merged into
+    // whatever the wallet already holds on the spoke.
+    healthFactor: toVariation(opportunity.healthFactor, target?.standaloneHealthFactor, String),
   };
 };
 
 /**
  * Splits the API's migration opportunities into the page's two tables. The "after" side of every
- * figure is the best eligible V4 spoke's; a position with none keeps only today's values.
+ * figure is the best eligible V4 spoke's; a position with none keeps only today's values. The health
+ * factor is the moved position's alone on that spoke, leaving out what the wallet already holds there.
  */
 export const toMigrationPositions = (
   opportunities: MigrationOpportunity[],

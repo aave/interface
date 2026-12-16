@@ -324,11 +324,15 @@ const previewRows = ({
               source && { current: source.current.healthFactor, after: source.after.healthFactor }
             )
           : undefined,
-      // A wallet with no debt on the spoke has no health factor there to start from.
-      // The health factor is the whole market position's: there is none for the move alone.
-      v4:
-        (includeExisting ? healthFactorChange(target?.healthFactor ?? undefined) : undefined) ??
-        (target?.healthFactor?.after ? healthFactor(target.healthFactor.after) : undefined),
+      // With the existing position counted, the spoke's whole health factor before and after
+      // (a wallet with no debt there has none to start from); without it, the moved position's
+      // own, as a new position on the spoke.
+      v4: includeExisting
+        ? healthFactorChange(target?.healthFactor ?? undefined) ??
+          (target?.healthFactor?.after ? healthFactor(target.healthFactor.after) : undefined)
+        : target?.standaloneHealthFactor
+        ? healthFactor(target.standaloneHealthFactor)
+        : undefined,
       loading,
     },
   ];

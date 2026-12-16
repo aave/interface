@@ -250,11 +250,13 @@ const previewRows = ({
           {
             id: 'healthFactor',
             ...PREVIEW_ROWS.healthFactor,
-            // The health factor is the whole market position's: there is none for the move alone.
-            v4:
-              includeExisting || target?.healthFactor?.after == null
-                ? change(target?.healthFactor ?? undefined, 'number')
-                : healthFactor(target.healthFactor.after),
+            // The spoke's whole health factor counts the existing position; without it, this is
+            // the moved position's own, which an earn move (no debt) never has.
+            v4: includeExisting
+              ? change(target?.healthFactor ?? undefined, 'number')
+              : target?.standaloneHealthFactor
+              ? healthFactor(target.standaloneHealthFactor)
+              : undefined,
             loading,
           },
         ]

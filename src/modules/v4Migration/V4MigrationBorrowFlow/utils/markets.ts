@@ -69,7 +69,7 @@ export const toBorrowMarkets = (
         id: target.spoke.address,
         name: target.spoke.name,
         apy,
-        healthFactor: target.healthFactor ?? undefined,
+        healthFactor: target.standaloneHealthFactor ?? undefined,
         best: target.spoke.address === opportunity.bestTarget?.spoke.address,
         unavailable: !target.eligible,
         unavailableReason: toTargetIneligibleReason(target),

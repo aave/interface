@@ -128,6 +128,7 @@ const OPPORTUNITIES_QUERY = gql`
     }
     yearlyEarningsUsd
     healthFactor
+    standaloneHealthFactor
   }
   ${COMMON_FIELDS}
 `;
@@ -191,6 +192,7 @@ const PREVIEW_FIELDS = gql`
         current
         after
       }
+      standaloneHealthFactor
       legs {
         currency {
           ...Currency
@@ -454,7 +456,11 @@ export interface MigrationTarget {
   apy: PercentValue | null;
   borrowApy: PercentValue | null;
   yearlyEarningsUsd: Decimal | null;
+  /** The spoke's health factor once the position has moved, counting what the wallet holds there. */
   healthFactor: Decimal | null;
+  /** The moved position's health factor on its own, as a new position on the spoke. Null when the
+   * move brings no debt. */
+  standaloneHealthFactor: Decimal | null;
 }
 
 /** What a V3 position holds and earns; shared by an opportunity and each side of a preview. */
@@ -524,6 +530,9 @@ export interface MigrationPreview {
     borrowApy: Variation<PercentValue> | null;
     borrowingPowerUsd: Variation<Decimal> | null;
     healthFactor: Variation<Decimal | null> | null;
+    /** The moved position's health factor on its own, leaving out what the wallet already holds
+     * on the spoke. Null when the move brings no debt. */
+    standaloneHealthFactor: Decimal | null;
     legs: Array<{
       currency: Currency;
       hub: string;
