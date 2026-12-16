@@ -33,7 +33,6 @@ export type IneligibleReasonDebug =
       market: { address: string; chainId: number };
       spoke: string;
       currency: string;
-      amount: string;
     }
   | { kind: 'borrow'; market: { address: string; chainId: number }; spoke: string };
 

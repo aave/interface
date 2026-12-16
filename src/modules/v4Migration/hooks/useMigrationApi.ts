@@ -617,8 +617,10 @@ export interface MigrationEarnPreviewRequest {
   market: MigrationMarketInput;
   currency: string;
   spoke: string;
-  /** In whole tokens. */
-  amount: string;
+  /** In whole tokens. Left out when `max` is true. */
+  amount?: string;
+  /** Previews moving the whole supply, as `migratePosition` moves it with `max`. */
+  max?: boolean;
   useAsCollateral: boolean;
 }
 

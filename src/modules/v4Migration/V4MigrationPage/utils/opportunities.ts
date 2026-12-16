@@ -132,7 +132,6 @@ export const toIneligibleDebug = (
       market,
       spoke,
       currency: supply.currency.address,
-      amount: supply.amount.amount.value,
     }
   );
 };

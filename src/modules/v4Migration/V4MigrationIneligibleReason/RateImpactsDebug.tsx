@@ -43,7 +43,7 @@ const toRequest = (debug: IneligibleReasonDebug, user: string): MigrationRateImp
           market,
           spoke,
           currency: debug.currency,
-          amount: debug.amount,
+          max: true,
           useAsCollateral: false,
         },
       }

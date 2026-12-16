@@ -121,6 +121,10 @@ const previewRows = ({
 }): V4MigrationPreviewRow[] => {
   const source = preview?.source;
   const target = preview?.target;
+  // With the whole supply moved nothing is left on V3, which the API reports as no APY at all. It
+  // reads as zero there, as the balance and earnings do.
+  const v3Emptied = !!source && !source.after.supplies.length && !source.after.debts.length;
+  const v3After = (value: string | null) => value ?? (v3Emptied ? '0' : null);
   const curators = (target?.hubs ?? [])
     .map((targetHub) => targetHub.externalCurator)
     .filter((curator): curator is NonNullable<typeof curator> => !!curator)
@@ -172,7 +176,7 @@ const previewRows = ({
       v3: change(
         source && {
           current: source.current.netBalanceUsd,
-          after: source.after.netBalanceUsd,
+          after: v3After(source.after.netBalanceUsd),
         },
         'usd'
       ),
@@ -187,7 +191,7 @@ const previewRows = ({
       v3: change(
         source && {
           current: source.current.apy?.value ?? null,
-          after: source.after.apy?.value ?? null,
+          after: v3After(source.after.apy?.value ?? null),
         },
         'percent'
       ),
@@ -214,7 +218,7 @@ const previewRows = ({
       v3: change(
         source && {
           current: source.current.yearlyEarningsUsd,
-          after: source.after.yearlyEarningsUsd,
+          after: v3After(source.after.yearlyEarningsUsd),
         },
         'usd'
       ),
@@ -339,10 +343,13 @@ const LivePreview = ({
   user,
   supply,
   amount,
+  max,
   onPreviewed,
 }: PreviewProps & {
   user: string;
   amount: string;
+  /** Whether `amount` is the whole supply, previewed as such so nothing shows as left behind. */
+  max: boolean;
   /** Called once the API confirms this amount, with this collateral setting, can be migrated. */
   onPreviewed: (key: string) => void;
 }) => {
@@ -354,7 +361,9 @@ const LivePreview = ({
     },
     currency: supply.currency.address,
     spoke: hub.id,
-    amount: amount,
+    // As the transaction does, the whole supply is asked for as such: as an amount it would leave
+    // the interest earned since the balance was read behind on V3.
+    ...(max ? { max: true } : { amount }),
     useAsCollateral,
   });
 
@@ -452,6 +461,8 @@ export const ReviewEarnMigration = ({
     value && value.gt(0) && value.lte(available)
       ? value.decimalPlaces(currency.decimals, BigNumber.ROUND_DOWN).toFixed()
       : undefined;
+  // The balance grows while the user reads the form, so the whole of it is asked for as such.
+  const isMax = (value: BigNumber | null) => !!value?.gte(available);
   const previewAmount = toRequestAmount(debouncedAmount);
   const migrateAmount = toRequestAmount(amount);
   const iconSymbol = getAssetIconSymbol(currency);
@@ -657,6 +668,7 @@ export const ReviewEarnMigration = ({
             user={user}
             supply={supply}
             amount={previewAmount}
+            max={isMax(debouncedAmount)}
             onPreviewed={setPreviewedKey}
           />
         ) : (
@@ -703,9 +715,7 @@ export const ReviewEarnMigration = ({
                 kind: 'earn',
                 currency: currency.address,
                 amount: migrateAmount,
-                // The balance grows while the user reads the form, so the whole of it is asked
-                // for as such: as an amount it would leave the interest earned since behind.
-                max: !!amount?.gte(available),
+                max: isMax(amount),
                 useAsCollateral,
               },
             })
