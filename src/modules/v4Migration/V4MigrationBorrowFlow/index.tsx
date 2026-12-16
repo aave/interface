@@ -114,8 +114,13 @@ const BorrowFlowSteps = ({
   // The hubs and curators come from the V4 API. The cards don't wait for it: they are filled in
   // once it answers, and stay without a hub line if it fails.
   const reserves = useV4Reserves(chainId);
+  // Only the markets the position can move to are listed: an unavailable one has no simulated APY
+  // to show, and nothing to offer the user.
   const markets = useMemo(
-    () => (opportunity ? toBorrowMarkets(opportunity, reserves.data) : undefined),
+    () =>
+      opportunity
+        ? toBorrowMarkets(opportunity, reserves.data).filter((item) => !item.unavailable)
+        : undefined,
     [opportunity, reserves.data]
   );
 
@@ -130,9 +135,10 @@ const BorrowFlowSteps = ({
 
   if (!loading && !opportunity) return <PositionNotFound />;
 
-  // A market that is not in the list, or that cannot take the position, falls back to the list.
+  // A market that is not in the list, as one that cannot take the position is not, falls back to
+  // the list.
   const market = marketId
-    ? markets?.find((item) => item.id.toLowerCase() === marketId.toLowerCase() && !item.unavailable)
+    ? markets?.find((item) => item.id.toLowerCase() === marketId.toLowerCase())
     : undefined;
 
   if (opportunity && market && markets) {

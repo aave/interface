@@ -502,7 +502,6 @@ export const ReviewEarnMigration = ({
       name: hubTitle(hubName),
       keywords: [hubName, `${hubName} Hub`],
       apy: item.apy,
-      disabled: item.unavailable,
       hub: item,
     };
   });
@@ -541,11 +540,9 @@ export const ReviewEarnMigration = ({
       keywords: [marketName, `${marketName} Market`, hubName],
       apy: item.apy,
       balanceUSD: position?.netBalanceUSD,
-      disabled: item.unavailable,
       market: item,
     };
   });
-  const availableMarkets = marketOptions.filter((option) => !option.disabled);
   // With a single market, and the position already headed there, there is nothing to choose.
   const marketIsGiven = markets.length === 1 && markets[0].id === hub.id;
   const openMarketPicker = !marketIsGiven && !signing ? () => setMarketPickerOpen(true) : undefined;
@@ -559,7 +556,7 @@ export const ReviewEarnMigration = ({
       title={
         alreadyCollateral
           ? PREVIEW_ROWS.useAsCollateral.alreadyCollateral(currency.symbol)
-          : availableMarkets.length === 0
+          : marketOptions.length === 0
           ? PREVIEW_ROWS.useAsCollateral.notAccepted(currency.symbol)
           : ''
       }
@@ -570,7 +567,7 @@ export const ReviewEarnMigration = ({
         <Switch
           checked={useAsCollateral || alreadyCollateral}
           onChange={(_, checked) => toggleCollateral(checked)}
-          disabled={alreadyCollateral || availableMarkets.length === 0 || signing}
+          disabled={alreadyCollateral || marketOptions.length === 0 || signing}
           inputProps={{ 'aria-label': MIGRATE_AMOUNT.useAsCollateral.ariaLabel() }}
           sx={DISABLED_SWITCH_SX}
         />
@@ -584,14 +581,7 @@ export const ReviewEarnMigration = ({
         open={hubPickerOpen}
         setOpen={setHubPickerOpen}
         title={HUB_PICKER.title}
-        groups={[
-          { label: HUB_PICKER.earnHubs, options: hubOptions.filter((option) => !option.disabled) },
-          {
-            label: HUB_PICKER.unavailableHubs,
-            tooltip: HUB_PICKER.unavailableHubsTooltip,
-            options: hubOptions.filter((option) => option.disabled),
-          },
-        ]}
+        groups={[{ label: HUB_PICKER.earnHubs, options: hubOptions }]}
         searchPlaceholder={searchEarnHubsPlaceholder()}
         onSelect={(option) => {
           setHubPickerOpen(false);
@@ -606,17 +596,12 @@ export const ReviewEarnMigration = ({
           {
             label: MARKET_PICKER.existingPositions,
             tooltip: MARKET_PICKER.existingPositionsTooltip(currency.symbol),
-            options: availableMarkets.filter((option) => option.balanceUSD !== undefined),
+            options: marketOptions.filter((option) => option.balanceUSD !== undefined),
           },
           {
             label: MARKET_PICKER.opportunities,
             tooltip: MARKET_PICKER.opportunitiesTooltip(currency.symbol),
-            options: availableMarkets.filter((option) => option.balanceUSD === undefined),
-          },
-          {
-            label: MARKET_PICKER.unavailableMarkets,
-            tooltip: MARKET_PICKER.unavailableMarketsTooltip,
-            options: marketOptions.filter((option) => option.disabled),
+            options: marketOptions.filter((option) => option.balanceUSD === undefined),
           },
         ]}
         searchPlaceholder={searchMarketsPlaceholder()}

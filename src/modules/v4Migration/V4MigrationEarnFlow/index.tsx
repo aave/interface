@@ -103,13 +103,21 @@ const EarnFlowSteps = ({
   // The V4 API says which hub each spoke belongs to, so the hubs wait for it. If it fails they are
   // listed spoke by spoke, and the position can still be moved.
   const reserves = useV4SupplyReserves(chainId, supply?.currency.address);
+  // Only the hubs and markets the position can move to are listed: an unavailable one has no
+  // simulated APY to show, and nothing to offer the user.
   const hubs = useMemo(
-    () => (opportunity && !reserves.isLoading ? toEarnHubs(opportunity, reserves.data) : undefined),
+    () =>
+      opportunity && !reserves.isLoading
+        ? toEarnHubs(opportunity, reserves.data).filter((item) => !item.unavailable)
+        : undefined,
     [opportunity, reserves.isLoading, reserves.data]
   );
 
   const markets = useMemo(
-    () => (opportunity && !reserves.isLoading ? toEarnMarkets(opportunity, reserves.data) : []),
+    () =>
+      opportunity && !reserves.isLoading
+        ? toEarnMarkets(opportunity, reserves.data).filter((item) => !item.unavailable)
+        : [],
     [opportunity, reserves.isLoading, reserves.data]
   );
 
@@ -124,10 +132,10 @@ const EarnFlowSteps = ({
 
   if (!loading && !opportunity) return <PositionNotFound />;
 
-  // A spoke that is in neither list, or that cannot take the position, falls back to the hubs. A
-  // hub is listed through one of its spokes only, so a market picked as collateral may not be one.
-  const picked = (item: { id: string; unavailable: boolean }) =>
-    item.id.toLowerCase() === hubId?.toLowerCase() && !item.unavailable;
+  // A spoke that is in neither list, as one that cannot take the position is not, falls back to the
+  // hubs. A hub is listed through one of its spokes only, so a market picked as collateral may not
+  // be one.
+  const picked = (item: { id: string }) => item.id.toLowerCase() === hubId?.toLowerCase();
   const hub = hubId ? hubs?.find(picked) ?? markets.find(picked) : undefined;
 
   if (opportunity && supply && hub && hubs) {

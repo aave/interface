@@ -1,7 +1,6 @@
 import { Trans } from '@lingui/macro';
 import { Box, Button } from '@mui/material';
 import { useMemo, useState } from 'react';
-import { AssetListGroup } from 'src/components/AssetListItem';
 import { EmptyStatePaper } from 'src/components/EmptyStatePaper';
 import { FilterDropdown, FilterOption } from 'src/components/FilterDropdown';
 import { NoSearchResults } from 'src/components/NoSearchResults';
@@ -9,11 +8,7 @@ import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { SearchInput } from 'src/components/SearchInput';
 
 import { useV4SupplyApyHistory, V4ExposureAsset } from '../../../hooks/useV4Reserves';
-import {
-  COLLATERAL_EXPOSURE_FILTER,
-  HUB_PICKER,
-  searchEarnHubsPlaceholder,
-} from '../../../utils/copy';
+import { COLLATERAL_EXPOSURE_FILTER, searchEarnHubsPlaceholder } from '../../../utils/copy';
 import { toRewardsBreakdown } from '../../../utils/rewards';
 import { V4MigrationHubCard } from '../../../V4MigrationHubCard';
 import { getAssetIconSymbol } from '../../../V4MigrationPage/utils/positions';
@@ -89,7 +84,7 @@ interface SelectEarnHubProps {
   onSelect: (hub: EarnHub) => void;
 }
 
-/** First step of the earn flow: the V4 hubs the position can move to. */
+/** First step of the earn flow: the V4 hubs the position can move to, unavailable ones left out. */
 export const SelectEarnHub = ({ chainId, hubs, onSelect }: SelectEarnHubProps) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [exposure, setExposure] = useState<string[]>([]);
@@ -100,9 +95,6 @@ export const SelectEarnHub = ({ chainId, hubs, onSelect }: SelectEarnHubProps) =
   const matching = (hubs ?? []).filter(
     (hub) => hub.name.toLowerCase().includes(term) && isExposedTo(hub, exposure)
   );
-  const available = matching.filter((hub) => !hub.unavailable);
-  const unavailable = matching.filter((hub) => hub.unavailable);
-
   const renderHub = (hub: EarnHub) => (
     <EarnHubCard key={hub.id} chainId={chainId} hub={hub} onSelect={onSelect} />
   );
@@ -132,8 +124,8 @@ export const SelectEarnHub = ({ chainId, hubs, onSelect }: SelectEarnHubProps) =
         ))
       ) : hubs.length === 0 ? (
         <EmptyStatePaper
-          title={<Trans>No hubs for this asset</Trans>}
-          description={<Trans>No Aave V4 hub lists this asset yet.</Trans>}
+          title={<Trans>No hubs available</Trans>}
+          description={<Trans>No Aave V4 hub can take this position right now.</Trans>}
         />
       ) : matching.length === 0 ? (
         <NoSearchResults
@@ -147,19 +139,7 @@ export const SelectEarnHub = ({ chainId, hubs, onSelect }: SelectEarnHubProps) =
           )}
         </NoSearchResults>
       ) : (
-        <>
-          {available.map(renderHub)}
-          {unavailable.length > 0 && (
-            <Box sx={{ pt: '1.125rem' }}>
-              <AssetListGroup
-                label={HUB_PICKER.unavailableHubs}
-                tooltip={HUB_PICKER.unavailableHubsTooltip}
-              >
-                <Box sx={{ ...LIST_SX, mt: '1.625rem' }}>{unavailable.map(renderHub)}</Box>
-              </AssetListGroup>
-            </Box>
-          )}
-        </>
+        matching.map(renderHub)
       )}
     </Box>
   );

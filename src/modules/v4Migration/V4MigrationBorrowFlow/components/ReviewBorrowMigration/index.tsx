@@ -500,7 +500,6 @@ export const ReviewBorrowMigration = ({
       name: marketTitle(marketName),
       keywords: [marketName, `${marketName} Market`],
       apy: item.apy,
-      disabled: item.unavailable,
       market: item,
     };
   });
@@ -513,17 +512,7 @@ export const ReviewBorrowMigration = ({
         open={marketPickerOpen}
         setOpen={setMarketPickerOpen}
         title={MARKET_PICKER.title}
-        groups={[
-          {
-            label: MARKET_PICKER.markets,
-            options: marketOptions.filter((option) => !option.disabled),
-          },
-          {
-            label: MARKET_PICKER.unavailableMarkets,
-            tooltip: MARKET_PICKER.unavailableMarketsTooltip,
-            options: marketOptions.filter((option) => option.disabled),
-          },
-        ]}
+        groups={[{ label: MARKET_PICKER.markets, options: marketOptions }]}
         searchPlaceholder={searchMarketsPlaceholder()}
         onSelect={(option) => {
           setMarketPickerOpen(false);

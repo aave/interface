@@ -1128,6 +1128,10 @@ msgstr "Points"
 msgid "Collateral sent"
 msgstr "Collateral sent"
 
+#: src/modules/v4Migration/V4MigrationBorrowFlow/components/SelectBorrowMarket/index.tsx
+msgid "No Aave V4 market can take this position right now."
+msgstr "No Aave V4 market can take this position right now."
+
 #: src/layouts/components/LanguageSwitcher.tsx
 msgid "Greek"
 msgstr "Greek"
@@ -2061,6 +2065,10 @@ msgstr "Asset can be only used as collateral in isolation mode with limited borr
 msgid "View all"
 msgstr "View all"
 
+#: src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
+msgid "No hubs available"
+msgstr "No hubs available"
+
 #: src/modules/sGho/SGhoHeader.tsx
 msgid "Weekly Rewards"
 msgstr "Weekly Rewards"
@@ -2336,7 +2344,6 @@ msgid "The network fee paid for the transaction"
 msgstr "The network fee paid for the transaction"
 
 #: src/modules/v4Migration/utils/copy.tsx
-#: src/modules/v4Migration/V4MigrationBorrowFlow/components/SelectBorrowMarket/index.tsx
 msgid "No Aave V4 market lists every asset of this position yet."
 msgstr "No Aave V4 market lists every asset of this position yet."
 
@@ -3822,10 +3829,6 @@ msgstr "Submit"
 msgid "Change market ({market} Market)"
 msgstr "Change market ({market} Market)"
 
-#: src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
-msgid "No Aave V4 hub lists this asset yet."
-msgstr "No Aave V4 hub lists this asset yet."
-
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 msgid "Debt Swap"
@@ -3955,6 +3958,10 @@ msgstr "Debt received"
 #: src/components/transactions/Warnings/AAVEWarning.tsx
 msgid "tokens is not the same as staking them. If you wish to stake your"
 msgstr "tokens is not the same as staking them. If you wish to stake your"
+
+#: src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
+msgid "No Aave V4 hub can take this position right now."
+msgstr "No Aave V4 hub can take this position right now."
 
 #: src/components/transactions/Swap/details/DebtSwapDetails.tsx
 msgid "Borrow balance after swap"
@@ -4274,10 +4281,6 @@ msgstr "Selected borrow assets"
 msgid "Balancer Pool"
 msgstr "Balancer Pool"
 
-#: src/modules/v4Migration/V4MigrationEarnFlow/components/SelectEarnHub/index.tsx
-msgid "No hubs for this asset"
-msgstr "No hubs for this asset"
-
 #: src/modules/dashboard/DashboardEModeButton.tsx
 msgid "E-Mode increases your LTV for a selected category of assets. <0>Learn more</0>"
 msgstr "E-Mode increases your LTV for a selected category of assets. <0>Learn more</0>"
@@ -4331,10 +4334,6 @@ msgstr "Depositing"
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Use as collateral"
 msgstr "Use as collateral"
-
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "Markets this position can't be migrated to"
-msgstr "Markets this position can't be migrated to"
 
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 msgid "Borrow Cap"
@@ -4494,10 +4493,6 @@ msgstr "Staking this asset will earn the underlying asset supply yield in additi
 msgid "Stable interest rate will <0>stay the same</0> for the duration of your loan. Recommended for long-term loan periods and for users who prefer predictability."
 msgstr "Stable interest rate will <0>stay the same</0> for the duration of your loan. Recommended for long-term loan periods and for users who prefer predictability."
 
-#: src/modules/v4Migration/V4MigrationBorrowFlow/components/SelectBorrowMarket/index.tsx
-msgid "No markets for this position"
-msgstr "No markets for this position"
-
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "Time remaining until the 48 hour withdraw period starts."
@@ -4611,10 +4606,6 @@ msgstr "Total value of your supplied assets minus your outstanding debt"
 #: src/components/transactions/GovRepresentatives/GovRepresentativesActions.tsx
 msgid "Confirming transaction"
 msgstr "Confirming transaction"
-
-#: src/modules/v4Migration/utils/copy.tsx
-msgid "Unavailable Markets"
-msgstr "Unavailable Markets"
 
 #: src/components/transactions/StakeCooldown/StakeCooldownModalContent.tsx
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
@@ -5596,6 +5587,10 @@ msgstr "Filled"
 #: src/components/transactions/Repay/RepayModalContent.tsx
 msgid "Remaining debt"
 msgstr "Remaining debt"
+
+#: src/modules/v4Migration/V4MigrationBorrowFlow/components/SelectBorrowMarket/index.tsx
+msgid "No markets available"
+msgstr "No markets available"
 
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 #: src/components/transactions/Withdraw/WithdrawModalContent.tsx
