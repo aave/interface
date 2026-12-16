@@ -126,10 +126,10 @@ const getSwapMarketPool = (chainId: number, currentMarketData: MarketDataType) =
 export const toSwapTokenInput = (address: string) =>
   isNativeToken(address) ? { native: true as const } : { erc20: evmAddress(address) };
 
-// The backend leaves wallet swap legs unpriced, so USD values still come from CoW's price feed.
 // Long enough for the fast and accurate quotes of one edit to share a price call.
 const USD_PRICE_STALE_TIME = 10_000;
 
+// The backend leaves wallet swap legs unpriced, so USD values still come from CoW's price feed.
 const getUsdPrices = async (
   queryClient: QueryClient,
   chainId: number,
@@ -140,11 +140,18 @@ const getUsdPrices = async (
   const prices = new CoWProtocolPricesService();
   const usdPrice = (token: string) => {
     const address = isNativeToken(token) ? getWrappedNativeAddress(chainId) ?? token : token;
-    return queryClient.fetchQuery({
-      queryKey: queryKeysFactory.swapUsdPrice(chainId, address),
-      queryFn: async () => (await prices.getTokenUsdPrice(chainId, address)) ?? null,
-      staleTime: USD_PRICE_STALE_TIME,
-    });
+    return queryClient
+      .fetchQuery({
+        queryKey: queryKeysFactory.swapUsdPrice(chainId, address.toLowerCase()),
+        // Thrown rather than returned, so a missing price is not cached for the next quote.
+        queryFn: async () => {
+          const price = await prices.getTokenUsdPrice(chainId, address);
+          if (!price) throw new Error(`No USD price for ${address}`);
+          return price;
+        },
+        staleTime: USD_PRICE_STALE_TIME,
+      })
+      .catch(() => undefined);
   };
   const [srcTokenPriceUsd, destTokenPriceUsd] = await Promise.all([
     usdPrice(srcToken),
