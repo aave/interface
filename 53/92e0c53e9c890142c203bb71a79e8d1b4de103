@@ -1,0 +1,19 @@
+src/layouts/MainLayout.tsx
+  s_547f676a2aafaf::t_96679835a9405d 16,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5392e0c53e9c890142c203bb71a79e8d1b4de103",
+  "prompts": {},
+  "sessions": {
+    "s_547f676a2aafaf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ce913a12-5f95-420b-8b5f-f0466f411763",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
