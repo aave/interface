@@ -5,11 +5,11 @@ import { ChevronUpDownIcon } from 'src/components/icons/ChevronUpDownIcon';
 import { useRootStore } from 'src/store/root';
 import { TRANSACTION_HISTORY } from 'src/utils/events';
 
-import { downloadData, formatTransactionData, toCsv } from './helpers';
-import { HistoryFilters, TransactionHistoryItemUnion } from './types';
+import { downloadData, formatTransactionData, HistoryRow, toCsv } from './helpers';
+import { HistoryFilters } from './types';
 
 interface HistoryExportMenuProps {
-  fetchForDownload: (filters: HistoryFilters) => Promise<TransactionHistoryItemUnion[]>;
+  fetchForDownload: (filters: HistoryFilters) => Promise<HistoryRow[]>;
   filters: HistoryFilters;
 }
 
@@ -26,8 +26,8 @@ export const HistoryExportMenu = ({ fetchForDownload, filters }: HistoryExportMe
     setLoading(true);
 
     try {
-      const data = await fetchForDownload(filters);
-      const formattedData = formatTransactionData({ data, csv: format === 'CSV' });
+      const rows = await fetchForDownload(filters);
+      const formattedData = formatTransactionData({ rows, csv: format === 'CSV' });
 
       if (format === 'CSV') {
         downloadData('transactions.csv', toCsv(formattedData), 'text/csv');

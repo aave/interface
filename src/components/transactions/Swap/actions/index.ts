@@ -14,6 +14,7 @@ import { ActionsBlocked } from './ActionsBlocked';
 import { ActionsLoading } from './ActionsSkeleton';
 import { CollateralSwapActions } from './CollateralSwap/CollateralSwapActions';
 import { DebtSwapActions } from './DebtSwap/DebtSwapActions';
+import { LeverageActions } from './Leverage/LeverageActions';
 import { RepayWithCollateralActions } from './RepayWithCollateral/RepayWithCollateralActions';
 import { SwapActions } from './SwapActions';
 import { WithdrawAndSwapActions } from './WithdrawAndSwap/WithdrawAndSwapActions';
@@ -34,7 +35,12 @@ export const BaseSwapActions = ({
   setState: Dispatch<Partial<SwapState>>;
   trackingHandlers: TrackAnalyticsHandlers;
 }) => {
-  if (state.ratesLoading || state.actionsLoading || !state.isSwapFlowSelected) {
+  if (
+    state.ratesLoading ||
+    state.actionsLoading ||
+    state.hfPreviewLoading ||
+    !state.isSwapFlowSelected
+  ) {
     return React.createElement(ActionsLoading, { state });
   }
 
@@ -57,6 +63,13 @@ export const BaseSwapActions = ({
         return React.createElement(DebtSwapActions, { params, state, setState, trackingHandlers });
       case SwapType.RepayWithCollateral:
         return React.createElement(RepayWithCollateralActions, {
+          params,
+          state,
+          setState,
+          trackingHandlers,
+        });
+      case SwapType.Leverage:
+        return React.createElement(LeverageActions, {
           params,
           state,
           setState,

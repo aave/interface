@@ -6,17 +6,18 @@ import { ActionsBlockedReason, SwapError, SwapState, SwapType } from '../../type
 import { BalanceLowerThanInput } from './BalanceLowerThanInput';
 
 export const hasInsufficientBalance = (state: SwapState) => {
-  // Determine which token pays and which amount to compare.
-  // - Default: sell side pays.
-  // - Inverted flows (e.g., RepayWithCollateral) use destination token.
-  // - DebtSwap is special: the buy side pays (repaying with the bought debt token).
-  const paysOnBuySide = state.swapType === SwapType.DebtSwap;
-  const payingToken = paysOnBuySide ? state.buyAmountToken : state.sellAmountToken;
-
-  const requiredAmount = paysOnBuySide ? state.buyAmountFormatted : state.sellAmountFormatted;
-
-  return valueToBigNumber(requiredAmount || 0).isGreaterThan(
-    valueToBigNumber(payingToken?.balance || 0)
+  // A leverage pays with a flash loan of the debt it draws; the backend sizes it to the position.
+  if (state.swapType === SwapType.Leverage) return false;
+  // A debt swap repays the input debt. Its buy leg adds an interest buffer past that debt, so the
+  // check uses the amount chosen to repay.
+  if (state.swapType === SwapType.DebtSwap) {
+    return valueToBigNumber(state.inputAmount || 0).isGreaterThan(
+      valueToBigNumber(state.sourceToken?.balance || 0)
+    );
+  }
+  // Otherwise the sell side pays; inverted flows (e.g., RepayWithCollateral) sell the destination token.
+  return valueToBigNumber(state.sellAmountFormatted || 0).isGreaterThan(
+    valueToBigNumber(state.sellAmountToken?.balance || 0)
   );
 };
 
