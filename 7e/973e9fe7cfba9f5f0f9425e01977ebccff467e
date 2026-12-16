@@ -1,0 +1,49 @@
+src/modules/markets/MarketAssetsListContainer.tsx
+  s_e1817c7ad7bd16::t_143b85eb939b1d 12,23,42-43,62-65
+src/flags/server-flags.ts
+  s_e1817c7ad7bd16::t_658252df2c1c18 53-55,58
+pages/migrate.page.tsx
+  s_e1817c7ad7bd16::t_68fe93f1fd4424 1,5-6
+  s_e1817c7ad7bd16::t_d74d6801aa47ad 7
+pages/dashboard.page.tsx
+  s_e1817c7ad7bd16::t_143b85eb939b1d 12
+  s_e1817c7ad7bd16::t_68fe93f1fd4424 39-41
+src/flags/FlagGate.tsx
+  s_e1817c7ad7bd16::t_ebac00fdedd334 1-18
+src/layouts/AppHeader.tsx
+  s_e1817c7ad7bd16::t_68fe93f1fd4424 33,352-358
+pages/reserve-overview.page.tsx
+  s_e1817c7ad7bd16::t_143b85eb939b1d 8
+  s_e1817c7ad7bd16::t_68fe93f1fd4424 152-154
+src/layouts/MobileMenu.tsx
+  s_e1817c7ad7bd16::t_68fe93f1fd4424 8,172-174
+pages/migrate/earn.page.tsx
+  s_e1817c7ad7bd16::t_68fe93f1fd4424 6-8
+  s_e1817c7ad7bd16::t_658252df2c1c18 2
+src/flags/README.md
+  s_e1817c7ad7bd16::t_441623de790389 56-59
+  s_e1817c7ad7bd16::t_697da6b0528ffe 30-40
+src/flags/__tests__/gates.test.tsx
+  s_e1817c7ad7bd16::t_ce52d4f98ffd01 1-53
+src/layouts/components/NavItems.tsx
+  s_e1817c7ad7bd16::t_68fe93f1fd4424 17,230-238
+pages/migrate/borrow.page.tsx
+  s_e1817c7ad7bd16::t_68fe93f1fd4424 6-8
+  s_e1817c7ad7bd16::t_658252df2c1c18 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7e973e9fe7cfba9f5f0f9425e01977ebccff467e",
+  "prompts": {},
+  "sessions": {
+    "s_e1817c7ad7bd16": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7c1ca741-0636-4f4d-9d3e-8755cea3520d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
