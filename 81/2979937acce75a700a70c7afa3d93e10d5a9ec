@@ -1,0 +1,45 @@
+src/ui-config/queries.ts
+  s_ae3045cbc2fcc5::t_558957b60133cb 163
+src/components/transactions/Swap/types/__tests__/pickShownQuote.test.ts
+  s_ae3045cbc2fcc5::t_bb96afe98d63d1 1-64
+src/components/transactions/Swap/types/quote.types.ts
+  s_ae3045cbc2fcc5::t_254c0fc0578fb4 112-124
+src/components/transactions/Swap/types/state.types.ts
+  s_ae3045cbc2fcc5::t_17d4497e4c42dd 217-221,223
+src/components/transactions/Swap/hooks/useSwapQuote.ts
+  s_ae3045cbc2fcc5::t_7a7c417547b45d 335
+  s_ae3045cbc2fcc5::t_ffa8182983f1ad 130-132,134,141-148,150-151
+  s_ae3045cbc2fcc5::t_3f4c76f0402b27 265
+  s_ae3045cbc2fcc5::t_0fe2f1e49457f1 499,505-508
+  s_ae3045cbc2fcc5::t_5ef1d86e218ba2 850-851
+  s_ae3045cbc2fcc5::t_fe2b0e9d0d3f4e 597
+  s_ae3045cbc2fcc5::t_039e0f634815c0 527
+  s_ae3045cbc2fcc5::t_c5a39c74da4c79 304,313
+  s_ae3045cbc2fcc5::t_31eaf0f45327ca 47-48
+  s_ae3045cbc2fcc5::t_52df87f35a0d1f 370
+  s_ae3045cbc2fcc5::t_b50967f2a6d49a 23
+  s_ae3045cbc2fcc5::t_02b22da1abceab 404
+  s_ae3045cbc2fcc5::t_b85bc069f9c8ab 666
+  s_ae3045cbc2fcc5::t_60a5df2a5de2e6 751
+  s_ae3045cbc2fcc5::t_213672e8b95bf7 773
+  s_ae3045cbc2fcc5::t_1463d5386459ce 657
+  s_ae3045cbc2fcc5::t_7945464436a1d8 385
+  s_ae3045cbc2fcc5::t_8656ba3d4a48fa 763
+  s_ae3045cbc2fcc5::t_3080221fbf4f00 231,239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "812979937acce75a700a70c7afa3d93e10d5a9ec",
+  "prompts": {},
+  "sessions": {
+    "s_ae3045cbc2fcc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bddec105-b2fb-4868-938b-6eb1943b6617",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Martin Grabina <mgrabina@itba.edu.ar>"
+    }
+  }
+}
