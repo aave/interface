@@ -327,6 +327,7 @@ export const marketsData: {
     v3: true,
     permitDisabled: true,
     chainId: ChainId.base_sepolia,
+    enabledFeatures: { collateralRepay: true }, // TEMP: local testing only, do not commit
     addresses: {
       LENDING_POOL_ADDRESS_PROVIDER: AaveV3BaseSepolia.POOL_ADDRESSES_PROVIDER,
       LENDING_POOL: AaveV3BaseSepolia.POOL,

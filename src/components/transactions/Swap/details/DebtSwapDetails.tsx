@@ -22,9 +22,12 @@ export const DebtSwapDetails = ({
   params: ProtocolSwapParams;
   state: ProtocolSwapState;
 }) => {
-  const sourceAmountAfterSwap = valueToBigNumber(state.sourceReserve.variableBorrows).minus(
-    valueToBigNumber(state.buyAmountFormatted ?? '0')
-  );
+  // The bought amount can pass the debt by its interest buffer; the debt stops at zero.
+  const currentDebt = valueToBigNumber(state.sourceReserve.variableBorrows);
+  const repaidAmount = valueToBigNumber(state.buyAmountFormatted ?? '0');
+  const sourceAmountAfterSwap = repaidAmount.gt(currentDebt)
+    ? valueToBigNumber(0)
+    : currentDebt.minus(repaidAmount);
   const targetAmountAfterSwap = valueToBigNumber(state.destinationReserve.variableBorrows).plus(
     valueToBigNumber(state.sellAmountFormatted ?? '0')
   );
@@ -50,9 +53,6 @@ export const DebtSwapDetails = ({
 
   return (
     <TxModalDetails gasLimit={state.gasLimit} showGasStation={state.showGasStation}>
-      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
-      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
-
       <Row caption={<Trans>Borrow apy</Trans>} captionVariant="description" mb={4}>
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
           {state.ratesLoading ? (
@@ -190,6 +190,9 @@ export const DebtSwapDetails = ({
           </Box>
         </Box>
       </Row>
+
+      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
+      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
     </TxModalDetails>
   );
 };

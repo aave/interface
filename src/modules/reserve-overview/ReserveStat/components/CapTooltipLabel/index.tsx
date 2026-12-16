@@ -4,6 +4,7 @@ import { tooltipLabelProps } from 'src/components/infoTooltips/tooltipLabelProps
 import { Link } from 'src/components/primitives/Link';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
+import { DYNAMIC_BORROW_CAP_LEARN_MORE_URL, getDynamicBorrowCap } from 'src/utils/dynamicBorrowCap';
 import { GENERAL } from 'src/utils/events';
 
 interface CapTooltipLabelProps {
@@ -12,6 +13,8 @@ interface CapTooltipLabelProps {
   reserve: ReserveWithId;
   children: ReactNode;
 }
+
+const CAPS_LEARN_MORE_URL = 'https://docs.aave.com/developers/whats-new/supply-borrow-caps';
 
 export const CapTooltipLabel = ({ label, tooltip, reserve, children }: CapTooltipLabelProps) => (
   <TextWithTooltip
@@ -28,7 +31,13 @@ export const CapTooltipLabel = ({ label, tooltip, reserve, children }: CapToolti
   >
     <>
       {children}{' '}
-      <Link href="https://docs.aave.com/developers/whats-new/supply-borrow-caps" underline="always">
+      <Link
+        // Reserves with a dynamic cap link to the ARFC explaining it, on both cards.
+        href={
+          getDynamicBorrowCap(reserve) ? DYNAMIC_BORROW_CAP_LEARN_MORE_URL : CAPS_LEARN_MORE_URL
+        }
+        underline="always"
+      >
         <Trans>Learn more</Trans>
       </Link>
     </>

@@ -1,5 +1,4 @@
 import { valueToBigNumber } from '@aave/math-utils';
-import { SupportedChainId, WRAPPED_NATIVE_CURRENCIES } from '@cowprotocol/cow-sdk';
 import { Trans } from '@lingui/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -13,7 +12,9 @@ import { TOKEN_LIST, TokenInfo } from 'src/ui-config/TokenList';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
 import { useShallow } from 'zustand/shallow';
 
+import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
+import { useSwapEligibility } from '../../hooks/useSwapEligibility';
 import { SwappableToken, SwapParams, SwapType, TokenType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
@@ -35,8 +36,8 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
     };
   });
 
-  const tokensFrom = getTokensFrom(user, baseTokens, chainId);
-  const tokensTo = getTokensTo(user, reserves, baseTokens, currentMarketName, chainId);
+  const eligibility = useSwapEligibility(SwapType.CollateralSwap);
+  const tokensFrom = eligibility.sources(getTokensFrom(user, baseTokens, chainId));
 
   const userSelectedInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
@@ -44,7 +45,13 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
   const defaultInputToken =
     userSelectedInputToken ?? (tokensFrom.length > 0 ? tokensFrom[0] : undefined);
 
-  const defaultOutputToken = getDefaultOutputToken(tokensTo, defaultInputToken);
+  // The swap inputs filter this list again whenever the user picks another source.
+  const tokensTo = getTokensTo(user, reserves, baseTokens, currentMarketName, chainId);
+
+  const defaultOutputToken = getDefaultOutputToken(
+    eligibility.destinations(tokensTo, defaultInputToken),
+    defaultInputToken
+  );
 
   const invalidateAppState = () => {
     invalidateAppStateForSwap({
@@ -133,7 +140,7 @@ const getDefaultOutputToken = (
   return undefined;
 };
 
-const getTokensFrom = (
+export const getTokensFrom = (
   user: ExtendedFormattedUser | undefined,
   baseTokensInfo: TokenInfo[],
   chainId: number
@@ -150,8 +157,7 @@ const getTokensFrom = (
       );
       if (baseToken) {
         // Prefer showing native symbol (e.g., ETH) instead of WETH when applicable, but keep underlying address
-        const wrappedNative =
-          WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase();
+        const wrappedNative = getWrappedNativeAddress(chainId);
         const isWrappedNative =
           wrappedNative && position.reserve.underlyingAsset.toLowerCase() === wrappedNative;
         const nativeToken = isWrappedNative
@@ -239,8 +245,7 @@ const getTokensTo = (
         )?.underlyingBalance ?? '0';
 
       // Prefer showing native symbol (e.g., ETH) instead of WETH when applicable, but keep underlying address
-      const wrappedNative =
-        WRAPPED_NATIVE_CURRENCIES[chainId as SupportedChainId]?.address?.toLowerCase();
+      const wrappedNative = getWrappedNativeAddress(chainId);
       const isWrappedNative =
         wrappedNative && reserve.underlyingAsset.toLowerCase() === wrappedNative;
       const nativeToken = isWrappedNative

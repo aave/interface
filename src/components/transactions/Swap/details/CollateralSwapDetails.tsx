@@ -25,7 +25,7 @@ import {
 } from '../../FlowCommons/TxModalDetails';
 import { getAssetCollateralType } from '../../utils';
 import { getCollateralSwapReceivedVia } from '../helpers/shared/provider.helpers';
-import { SwapParams, SwapProvider, SwapState } from '../types';
+import { isBackendRates, SwapParams, SwapProvider, SwapState } from '../types';
 import { CowCostsDetails } from './CowCostsDetails';
 import { ParaswapCostsDetails } from './ParaswapCostsDetails';
 
@@ -89,20 +89,23 @@ export const ColalteralSwapDetails = ({ state }: { params: SwapParams; state: Sw
     targetDebtCeiling
   );
 
-  // Health factor after swap using slippage-adjusted output amount
-  const { hfAfterSwap } = calculateHFAfterSwap({
-    fromAmount,
-    fromAssetData: poolReserve,
-    fromAssetUserData: userReserve,
-    user,
-    toAmountAfterSlippage: valueToBigNumber(toAmount || '0'),
-    toAssetData: targetReserve,
-    toAssetUserData: userTargetReserve,
-    toAssetReceivedVia: getCollateralSwapReceivedVia(state.useFlashloan),
-    fromAssetType: 'collateral',
-    toAssetType: 'collateral',
-    eModes,
-  });
+  // A backend quote's HF is the backend's preview; ParaSwap's is computed here on the
+  // slippage-adjusted output amount.
+  const hfAfterSwap = isBackendRates(state.swapRate)
+    ? state.hfAfterSwap.toString()
+    : calculateHFAfterSwap({
+        fromAmount,
+        fromAssetData: poolReserve,
+        fromAssetUserData: userReserve,
+        user,
+        toAmountAfterSlippage: valueToBigNumber(toAmount || '0'),
+        toAssetData: targetReserve,
+        toAssetUserData: userTargetReserve,
+        toAssetReceivedVia: getCollateralSwapReceivedVia(state.useFlashloan),
+        fromAssetType: 'collateral',
+        toAssetType: 'collateral',
+        eModes,
+      }).hfAfterSwap.toString();
 
   const sourceAmountAfterSwap = valueToBigNumber(userReserve.underlyingBalance).minus(
     valueToBigNumber(fromAmount)
@@ -132,9 +135,6 @@ export const ColalteralSwapDetails = ({ state }: { params: SwapParams; state: Sw
       chainId={state.chainId}
       showGasStation={state.showGasStation}
     >
-      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
-      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
-
       {swapSourceCollateralType !== swapTargetCollateralType && (
         <Row caption={<Trans>Collateralization</Trans>} captionVariant="description" mb={4}>
           <Box
@@ -171,9 +171,9 @@ export const ColalteralSwapDetails = ({ state }: { params: SwapParams; state: Sw
       {hfAfterSwap && (
         <DetailsHFLine
           healthFactor={user.healthFactor}
-          futureHealthFactor={hfAfterSwap.toString()}
+          futureHealthFactor={hfAfterSwap}
           visibleHfChange={showHealthFactor}
-          loading={state.ratesLoading}
+          loading={state.ratesLoading || state.hfPreviewLoading}
         />
       )}
       <DetailsNumberLine
@@ -312,6 +312,9 @@ export const ColalteralSwapDetails = ({ state }: { params: SwapParams; state: Sw
           </Box>
         </Row>
       )}
+
+      {state.provider === SwapProvider.COW_PROTOCOL && <CowCostsDetails state={state} />}
+      {state.provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
     </TxModalDetails>
   );
 };

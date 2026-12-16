@@ -88,6 +88,13 @@ export const figmaLight = {
   danger: '#DC2626',
   // sGHO markets-banner gradient: a data-green wash at 6% fading to the banner's own surface.
   'sgho-banner-green': 'rgba(50, 201, 88, 0.06)',
+  // Dynamic borrow cap banner: data-orange wash behind the card and its icon tile.
+  'data-orange-wash': 'rgba(255, 112, 41, 0.05)',
+  'data-orange-tint': 'rgba(255, 112, 41, 0.1)',
+  'top-bar-purple': 'rgba(128, 117, 255, 0.045)',
+  'top-bar-smoke': 'rgba(128, 117, 255, 0.19)',
+  'top-bar-halo': 'rgba(128, 117, 255, 0.13)',
+  'android-icon': '#9896ff',
   'chain-testnet': '#8594ab',
   'chain-ethereum': '#25292e',
   'chain-polygon': '#8347e5',
@@ -220,6 +227,13 @@ export const figmaDark = {
   danger: '#DC2626',
   // sGHO markets-banner gradient: a data-green wash at 6% fading to the banner's own surface.
   'sgho-banner-green': 'rgba(102, 195, 153, 0.06)',
+  // Dynamic borrow cap banner: data-orange wash behind the card and its icon tile.
+  'data-orange-wash': 'rgba(230, 134, 98, 0.05)',
+  'data-orange-tint': 'rgba(230, 134, 98, 0.1)',
+  'top-bar-purple': 'rgba(128, 117, 255, 0.084)',
+  'top-bar-smoke': 'rgba(128, 117, 255, 0.12)',
+  'top-bar-halo': 'rgba(128, 117, 255, 0.13)',
+  'android-icon': '#9896ff',
   'wallet-modal-more-networks-label': 'rgba(255, 255, 255, 0.4)',
   'chain-testnet': '#bfc6d1',
   'chain-ethereum': '#7e8287',

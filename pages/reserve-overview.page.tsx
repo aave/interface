@@ -92,7 +92,10 @@ export default function ReserveOverview() {
 
   return (
     <AssetCapsProviderSDK asset={reserve}>
-      <ReserveTopDetailsWrapper underlyingAsset={underlyingAsset} />
+      <ReserveTopDetailsWrapper
+        underlyingAsset={underlyingAsset}
+        onShowOracle={() => setMode('overview')}
+      />
 
       <ContentContainer>
         <Box

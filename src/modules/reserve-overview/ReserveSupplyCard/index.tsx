@@ -2,19 +2,19 @@ import { ProtocolAction } from '@aave/contract-helpers';
 import { valueToBigNumber } from '@aave/math-utils';
 import { Trans } from '@lingui/macro';
 import { Alert, AlertTitle, Box, Divider } from '@mui/material';
-import { CapsCircularStatus } from 'src/components/caps/CapsCircularStatus';
+import { BigNumber } from 'bignumber.js';
+import { ReactNode } from 'react';
 import { DebtCeilingStatus } from 'src/components/caps/DebtCeilingStatus';
 import { mapAaveProtocolIncentives } from 'src/components/incentives/incentives.helper';
 import { IncentivesCard } from 'src/components/incentives/IncentivesCard';
-import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
 import { ReserveOverviewBox } from 'src/components/ReserveOverviewBox';
 import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCapsSDK } from 'src/hooks/useAssetCapsSDK';
 import { useRootStore } from 'src/store/root';
-import { figVars } from 'src/utils/figmaColors';
 
 import { SupplyApyGraph } from '../graphs/ApyGraphContainer';
+import { ReserveApyRow } from '../ReserveApyRow';
 import { ReserveCard } from '../ReserveCard';
 import { ReserveConfigSection } from '../ReserveConfigSection';
 import { useCollateralConfigRows } from '../ReserveConfigSection/hooks/useCollateralConfigRows';
@@ -31,7 +31,7 @@ interface ReserveSupplyCardProps {
 
 export const ReserveSupplyCard = ({ reserve, showChart }: ReserveSupplyCardProps) => {
   const currentMarketData = useRootStore((store) => store.currentMarketData);
-  const { supplyCap, debtCeiling } = useAssetCapsSDK();
+  const { debtCeiling } = useAssetCapsSDK();
   const collateralRows = useCollateralConfigRows(reserve);
 
   const symbol = reserve.underlyingToken.symbol;
@@ -39,60 +39,56 @@ export const ReserveSupplyCard = ({ reserve, showChart }: ReserveSupplyCardProps
   const supplyProtocolIncentives = mapAaveProtocolIncentives(reserve.incentives, 'supply');
   const apyValue = Number(reserve.supplyInfo?.apy.value);
   const canBeCollateral = collateralRows.some((row) => row.maxLTV > 0);
+  const availableToDeposit = hasSupplyCap
+    ? BigNumber.max(
+        valueToBigNumber(reserve.supplyInfo.supplyCap.amount.value).minus(
+          reserve.supplyInfo.total.value
+        ),
+        0
+      )
+    : undefined;
+
+  const capTooltip = (
+    label: ReactNode,
+    tooltip: string,
+    content: ReactNode = (
+      <Trans>
+        Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to
+        help manage risks involved.
+      </Trans>
+    )
+  ) => (
+    <CapTooltipLabel label={label} tooltip={tooltip} reserve={reserve}>
+      {content}
+    </CapTooltipLabel>
+  );
+
+  const apyCard = (
+    <IncentivesCard
+      value={Number.isFinite(apyValue) ? apyValue : '-1'}
+      incentives={supplyProtocolIncentives}
+      address={reserve.aToken.address}
+      symbol={symbol}
+      variant="h2"
+      market={currentMarketData.market}
+      protocolAction={ProtocolAction.supply}
+      inlineIncentives
+    />
+  );
 
   return (
     <ReserveCard title={<Trans>Supply</Trans>}>
       <ReserveStatusAlerts reserve={reserve} />
 
-      <Box sx={{ mt: '1.375rem' }}>
+      <Box sx={{ mt: '1.5rem' }}>
         <ReserveStatsRow>
           <ReserveStat
             label={
               hasSupplyCap ? (
-                <CapTooltipLabel
-                  label={<Trans>Total Deposits</Trans>}
-                  tooltip="Total Supply"
-                  reserve={reserve}
-                >
-                  <Trans>
-                    Asset supply is limited to a certain amount to reduce protocol exposure to the
-                    asset and to help manage risks involved.
-                  </Trans>
-                </CapTooltipLabel>
+                capTooltip(<Trans>Total Deposits</Trans>, 'Total Supply')
               ) : (
                 <Trans>Total Deposits</Trans>
               )
-            }
-            ring={
-              hasSupplyCap ? (
-                <CapsCircularStatus
-                  compact
-                  value={supplyCap.percentUsed}
-                  color={figVars['data-purple']}
-                  tooltipContent={
-                    <Trans>
-                      Maximum amount available to supply is{' '}
-                      <FormattedNumber
-                        value={
-                          valueToBigNumber(reserve.supplyInfo.supplyCap.amount.value).toNumber() -
-                          valueToBigNumber(reserve.supplyInfo.total.value).toNumber()
-                        }
-                        variant="subheader2"
-                      />{' '}
-                      {reserve.underlyingToken.symbol} (
-                      <FormattedNumber
-                        value={
-                          valueToBigNumber(reserve.supplyInfo.supplyCap.usd).toNumber() -
-                          valueToBigNumber(reserve.size.usd).toNumber()
-                        }
-                        variant="subheader2"
-                        symbol="USD"
-                      />
-                      ).
-                    </Trans>
-                  }
-                />
-              ) : undefined
             }
           >
             <ReserveStatAmount
@@ -103,32 +99,53 @@ export const ReserveSupplyCard = ({ reserve, showChart }: ReserveSupplyCardProps
             />
           </ReserveStat>
 
-          <ReserveStat label={<Trans>APY</Trans>}>
-            <IncentivesCard
-              value={Number.isFinite(apyValue) ? apyValue : '-1'}
-              incentives={supplyProtocolIncentives}
-              address={reserve.aToken.address}
-              symbol={symbol}
-              variant="h2"
-              market={currentMarketData.market}
-              protocolAction={ProtocolAction.supply}
-              inlineIncentives
-            />
-          </ReserveStat>
+          {availableToDeposit && (
+            <ReserveStat
+              label={capTooltip(
+                <Trans>Available to Deposit</Trans>,
+                'Available to deposit',
+                <Trans>
+                  The amount that can still be supplied before the supply cap is reached.
+                </Trans>
+              )}
+            >
+              <ReserveStatAmount
+                usd={availableToDeposit.multipliedBy(reserve.usdExchangeRate).toFixed()}
+                amount={availableToDeposit.toFixed()}
+                symbol={symbol}
+              />
+            </ReserveStat>
+          )}
         </ReserveStatsRow>
       </Box>
 
-      {showChart && (
+      <Divider sx={{ my: '2.5rem' }} />
+
+      {showChart ? (
         <SupplyApyGraph
           chain={currentMarketData.chainId}
           underlyingToken={reserve.underlyingToken.address}
           market={currentMarketData.addresses.LENDING_POOL}
+          renderHeader={({ average, timeRange, loading }) => (
+            <ReserveApyRow
+              apyLabel={<Trans>APY</Trans>}
+              apy={apyCard}
+              average={average}
+              timeRange={timeRange}
+              loading={loading}
+              averageTooltip={
+                <Trans>
+                  Average supply APY over the selected time period, matching the chart below.
+                </Trans>
+              }
+            />
+          )}
         />
+      ) : (
+        <ReserveApyRow apyLabel={<Trans>APY</Trans>} apy={apyCard} />
       )}
 
-      <Divider sx={{ mt: '2.5rem' }} />
-
-      <Box sx={{ mt: '2.375rem' }}>
+      <Box sx={{ mt: '2.5rem' }}>
         <ReserveConfigSection
           enabled={canBeCollateral}
           title={

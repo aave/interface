@@ -19,6 +19,7 @@ import { FormattedNumber } from '../../components/primitives/FormattedNumber';
 import { Link, ROUTES } from '../../components/primitives/Link';
 import { Row } from '../../components/primitives/Row';
 import { ListMobileItemWrapper } from '../dashboard/lists/ListMobileItemWrapper';
+import { InstantBorrowLiquidity } from './InstantBorrowLiquidity';
 import { ReserveWithProtocolIncentives } from './MarketAssetsList';
 import { showBorrowingDisabledNote } from './utils/borrowingDisabled';
 
@@ -147,6 +148,16 @@ export const MarketAssetsListMobileItem = ({ ...reserve }: ReserveWithProtocolIn
           />
           {showBorrowingDisabledNote(reserve) && <ReserveSubheader value={'Disabled'} />}
           {borrowableOnlyInEModeLabels.length > 0 && <BorrowableOnlyInEModeTooltip />}
+        </Box>
+      </Row>
+      <Row
+        caption={<Trans>Instant borrow liquidity</Trans>}
+        captionVariant="description"
+        mb="1.5rem"
+        align="flex-start"
+      >
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+          <InstantBorrowLiquidity reserve={reserve} data={reserve.instantBorrowLiquidity} />
         </Box>
       </Row>
       <Button

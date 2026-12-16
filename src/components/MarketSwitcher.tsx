@@ -455,18 +455,12 @@ export const MarketSwitcher = ({ hideDescription }: MarketSwitcherProps) => {
         }}
       >
         {renderRowLogo(logo)}
-        <Typography
-          noWrap
-          variant="h5"
-          color="fg-1"
-          sx={{
-            flex: '1 1 0',
-            minWidth: 0,
-          }}
-        >
-          {marketNaming.name} {market.isFork ? 'Fork' : ''}
-        </Typography>
-        {market.externalUrl && EXTERNAL_LINK_ICON}
+        <Box sx={{ flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'center' }}>
+          <Typography noWrap variant="h5" color="fg-1" sx={{ minWidth: 0 }}>
+            {marketNaming.name} {market.isFork ? 'Fork' : ''}
+          </Typography>
+          {market.externalUrl && EXTERNAL_LINK_ICON}
+        </Box>
         <IconButton
           className="grid-fav-btn"
           size="small"
@@ -539,16 +533,14 @@ export const MarketSwitcher = ({ hideDescription }: MarketSwitcherProps) => {
       >
         {renderRowLogo(logo)}
         {badge ? (
-          <Box
-            sx={{ flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
+          <Box sx={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Typography noWrap variant="h5" color="fg-1" sx={{ minWidth: 0 }}>
               {label}
             </Typography>
             {badge}
           </Box>
         ) : (
-          <Typography noWrap variant="h5" color="fg-1" sx={{ flex: '1 1 0', minWidth: 0 }}>
+          <Typography noWrap variant="h5" color="fg-1" sx={{ minWidth: 0 }}>
             {label}
           </Typography>
         )}

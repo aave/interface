@@ -3,6 +3,7 @@ import { ReserveWithId } from 'src/hooks/app-data-provider/useAppDataProvider';
 
 import { ReserveBorrowCard } from './ReserveBorrowCard';
 import { ReserveInterestRateCard } from './ReserveInterestRateCard';
+import { ReserveOracleCard } from './ReserveOracleCard';
 import { ReserveSupplyCard } from './ReserveSupplyCard';
 
 /**
@@ -38,6 +39,7 @@ export const ReserveConfiguration: React.FC<ReserveConfigurationProps> = ({ rese
         showCollectorInfo
       />
       {showBorrowDetails && <ReserveInterestRateCard reserve={reserve} />}
+      <ReserveOracleCard reserve={reserve} />
     </>
   );
 };
