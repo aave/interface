@@ -1,10 +1,18 @@
 import { ProtocolAction } from '@aave/contract-helpers';
+import { ArrowCircleDownIcon, TrendingUpIcon } from '@heroicons/react/outline';
 import { Trans } from '@lingui/macro';
-import { Button } from '@mui/material';
+import { Button, ListItemText, Menu, MenuItem, SvgIcon } from '@mui/material';
+import { useState } from 'react';
+import { DotsHorizontalIcon } from 'src/components/icons/DotsHorizontalIcon';
+import { isChainIdSupportedByCoWProtocol } from 'src/components/transactions/Swap/constants/cow.constants';
+import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
+import { SwapClosedTooltip } from 'src/components/transactions/Swap/shared/SwapClosedTooltip';
+import { SwapType } from 'src/components/transactions/Swap/types';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
 import { useModalContext } from 'src/hooks/useModal';
 import { useRootStore } from 'src/store/root';
+import { iconButtonSx } from 'src/utils/buttonStyles';
 import { DashboardReserve } from 'src/utils/dashboardSortUtils';
 import { GENERAL } from 'src/utils/events';
 import { showExternalIncentivesTooltip } from 'src/utils/utils';
@@ -27,7 +35,8 @@ export const SuppliedPositionsListItem = ({
 }: DashboardReserve) => {
   const { user } = useAppDataContext();
   const { isIsolated, aIncentivesData, aTokenAddress, isFrozen, isActive, isPaused } = reserve;
-  const { openSupply, openWithdraw, openCollateralChange, openCollateralSwap } = useModalContext();
+  const { openSupply, openWithdraw, openCollateralChange, openCollateralSwap, openLeverage } =
+    useModalContext();
   const { debtCeiling } = useAssetCaps();
   const [trackEvent, currentMarketData, currentMarket] = useRootStore(
     useShallow((store) => [store.trackEvent, store.currentMarketData, store.currentMarket])
@@ -49,7 +58,23 @@ export const SuppliedPositionsListItem = ({
         (reserve.isIsolated && user.totalCollateralMarketReferenceCurrency === '0'))
     : false;
 
-  const disableSwap = !isActive || isPaused || reserve.symbol == 'stETH';
+  const collateralSwap = useSwapEligibility(SwapType.CollateralSwap);
+  const leverage = useSwapEligibility(SwapType.Leverage);
+  const swapBlocked = !isActive || isPaused || reserve.symbol == 'stETH';
+  const swapClosedReason = swapBlocked ? undefined : collateralSwap.closedReason(underlyingAsset);
+  const leverageClosedReason = swapBlocked ? undefined : leverage.closedReason(underlyingAsset);
+  const disableSwap = swapBlocked || !!swapClosedReason;
+  const disableLeverage = swapBlocked || !!leverageClosedReason;
+  // The backend only leverages a position that already counts as collateral, and only through CoW.
+  const showLeverageButton =
+    showSwitchButton &&
+    usageAsCollateralEnabledOnUser &&
+    isChainIdSupportedByCoWProtocol(currentMarketData.chainId);
+
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const extraActionsOpen = Boolean(anchorEl);
+  const extraButtonId = `supplied-extra-button-${underlyingAsset}`;
+  const extraMenuId = `supplied-item-extra-menu-${underlyingAsset}`;
   const disableWithdraw = !isActive || isPaused;
   const disableSupply = !isActive || isFrozen || isPaused;
 
@@ -110,25 +135,27 @@ export const SuppliedPositionsListItem = ({
 
       <ListButtonsColumn>
         {showSwitchButton ? (
-          <Button
-            size="small"
-            disabled={disableSwap}
-            variant="contained"
-            onClick={() => {
-              // track
+          <SwapClosedTooltip reason={swapClosedReason} symbol={reserve.symbol}>
+            <Button
+              size="small"
+              disabled={disableSwap}
+              variant="contained"
+              onClick={() => {
+                // track
 
-              trackEvent(GENERAL.OPEN_MODAL, {
-                modal: 'Swap Collateral',
-                market: currentMarket,
-                assetName: reserve.name,
-                asset: underlyingAsset,
-              });
-              openCollateralSwap(underlyingAsset);
-            }}
-            data-cy={`swapButton`}
-          >
-            <Trans>Swap</Trans>
-          </Button>
+                trackEvent(GENERAL.OPEN_MODAL, {
+                  modal: 'Swap Collateral',
+                  market: currentMarket,
+                  assetName: reserve.name,
+                  asset: underlyingAsset,
+                });
+                openCollateralSwap(underlyingAsset);
+              }}
+              data-cy={`swapButton`}
+            >
+              <Trans>Swap</Trans>
+            </Button>
+          </SwapClosedTooltip>
         ) : (
           <Button
             size="small"
@@ -139,16 +166,87 @@ export const SuppliedPositionsListItem = ({
             <Trans>Supply</Trans>
           </Button>
         )}
-        <Button
-          size="small"
-          disabled={disableWithdraw}
-          variant="tertiary"
-          onClick={() => {
-            openWithdraw(underlyingAsset, currentMarket, reserve.name, 'dashboard');
-          }}
-        >
-          <Trans>Withdraw</Trans>
-        </Button>
+        {!showLeverageButton ? (
+          <Button
+            size="small"
+            disabled={disableWithdraw}
+            variant="tertiary"
+            onClick={() => {
+              openWithdraw(underlyingAsset, currentMarket, reserve.name, 'dashboard');
+            }}
+          >
+            <Trans>Withdraw</Trans>
+          </Button>
+        ) : (
+          <>
+            <Button
+              id={extraButtonId}
+              sx={iconButtonSx}
+              size="small"
+              variant="tertiary"
+              onClick={(event) => setAnchorEl(event.currentTarget)}
+              aria-controls={extraActionsOpen ? extraMenuId : undefined}
+              aria-haspopup="true"
+              aria-expanded={extraActionsOpen ? 'true' : undefined}
+              data-cy="suppliedExtraActionsButton"
+            >
+              <DotsHorizontalIcon sx={{ fontSize: 20, color: 'fg-3' }} />
+            </Button>
+            <Menu
+              id={extraMenuId}
+              anchorEl={anchorEl}
+              open={extraActionsOpen}
+              MenuListProps={{
+                'aria-labelledby': extraButtonId,
+                sx: { py: 0 },
+              }}
+              onClose={() => setAnchorEl(null)}
+              keepMounted={true}
+              PaperProps={{ sx: { minWidth: '120px', py: 0 } }}
+            >
+              <MenuItem
+                sx={{ gap: 2 }}
+                disabled={disableWithdraw}
+                onClick={() => {
+                  setAnchorEl(null);
+                  openWithdraw(underlyingAsset, currentMarket, reserve.name, 'dashboard');
+                }}
+                data-cy="withdrawButton"
+              >
+                <SvgIcon fontSize="small">
+                  <ArrowCircleDownIcon />
+                </SvgIcon>
+                <ListItemText>
+                  <Trans>Withdraw</Trans>
+                </ListItemText>
+              </MenuItem>
+              <SwapClosedTooltip reason={leverageClosedReason} symbol={reserve.symbol} fullWidth>
+                <MenuItem
+                  sx={{ gap: 2 }}
+                  disabled={disableLeverage}
+                  onClick={() => {
+                    setAnchorEl(null);
+                    trackEvent(GENERAL.OPEN_MODAL, {
+                      modal: 'Leverage',
+                      market: currentMarket,
+                      assetName: reserve.name,
+                      asset: underlyingAsset,
+                    });
+                    openLeverage(underlyingAsset);
+                  }}
+                  data-cy="leverageButton"
+                >
+                  <SvgIcon fontSize="small">
+                    <TrendingUpIcon />
+                  </SvgIcon>
+                  <ListItemText>
+                    <Trans>Leverage</Trans>
+                  </ListItemText>
+                </MenuItem>
+              </SwapClosedTooltip>
+            </Menu>
+          </>
+        )}
       </ListButtonsColumn>
     </ListItemWrapper>
   );

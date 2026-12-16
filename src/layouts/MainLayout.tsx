@@ -13,9 +13,9 @@ import TopBarNotify from './TopBarNotify';
 
 // Shown on every supported chain. Bump bannerVersion to re-show it to users who dismissed it.
 const globalCampaign = {
-  notifyText: 'The Aave mobile app is now available on Android',
+  notifyText: 'The Aave mobile app is now available on iOS and Android',
   customIcon: <AndroidIcon />,
-  buttonText: 'Learn more',
+  buttonText: 'Get the app',
   buttonAction: {
     type: 'url' as const,
     value: 'https://aave.com/app',

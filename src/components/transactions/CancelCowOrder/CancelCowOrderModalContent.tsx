@@ -17,6 +17,7 @@ import { GasEstimationError } from '../FlowCommons/GasEstimationError';
 import { DetailsNumberLine, DetailsTextLine, TxModalDetails } from '../FlowCommons/TxModalDetails';
 import { ChangeNetworkWarning } from '../Warnings/ChangeNetworkWarning';
 import { CancelAdapterOrderActions } from './CancelAdapterOrderActions';
+import { CancelBackendOrderActions } from './CancelBackendOrderActions';
 import { CancelCowOrderActions } from './CancelCowOrderActions';
 
 interface CancelCowOrderModalContentProps {
@@ -58,7 +59,12 @@ export const CancelCowOrderModalContent = ({ cowOrder }: CancelCowOrderModalCont
           <Trans>Cancel order</Trans>
         </Typography>
         <Typography sx={{ mt: 2, mb: 4 }} variant="description" color="fg-2">
-          {isCowSwapSubset(cowOrder) && cowOrder.usedAdapter ? (
+          {isCowSwapSubset(cowOrder) && cowOrder.viaBackend ? (
+            <Trans>
+              You sign the cancellation, or send a transaction when the order can only be cancelled
+              on-chain. Keep in mind that a solver may already have filled your order.
+            </Trans>
+          ) : isCowSwapSubset(cowOrder) && cowOrder.usedAdapter ? (
             <Trans>
               This will cancel the order via an on-chain transaction. Note that the order will not
               be marked as cancelled in the CoW Protocol system, but will remain open and expire
@@ -88,7 +94,13 @@ export const CancelCowOrderModalContent = ({ cowOrder }: CancelCowOrderModalCont
         />
       </TxModalDetails>
       {txError && <GasEstimationError txError={txError} />}
-      {isCowSwapSubset(cowOrder) && cowOrder.usedAdapter && cowOrder.adapterInstanceAddress ? (
+      {isCowSwapSubset(cowOrder) && cowOrder.viaBackend ? (
+        <CancelBackendOrderActions
+          orderId={cowOrder.orderId}
+          chainId={cowOrder.chainId}
+          blocked={false}
+        />
+      ) : isCowSwapSubset(cowOrder) && cowOrder.usedAdapter && cowOrder.adapterInstanceAddress ? (
         <CancelAdapterOrderActions
           cowOrder={
             cowOrder as TransactionHistoryItem<

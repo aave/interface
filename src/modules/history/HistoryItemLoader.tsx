@@ -9,12 +9,14 @@ import {
   HISTORY_ROW_MIN_HEIGHT,
   HISTORY_ROW_PX,
   HistoryDateHeading,
+  HistoryToggleGutter,
 } from './HistoryListLayout';
 
 const HistoryRowItem = ({ stacked }: { stacked?: boolean }) => {
   if (stacked) {
     return (
       <ListItem sx={{ px: HISTORY_ROW_PX, py: 4 }}>
+        <HistoryToggleGutter top />
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, width: '100%' }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
             <Skeleton width={72} height={18} />
@@ -31,6 +33,7 @@ const HistoryRowItem = ({ stacked }: { stacked?: boolean }) => {
 
   return (
     <ListItem minHeight={HISTORY_ROW_MIN_HEIGHT} sx={{ px: HISTORY_ROW_PX }}>
+      <HistoryToggleGutter />
       <ListColumn {...HISTORY_ACTION_COLUMN}>
         <Skeleton width={72} height={18} />
         <Skeleton width={56} height={14} />
