@@ -601,10 +601,9 @@ export const useSwapQuote = ({
     if (swapQuote) {
       if (state.quoteRefreshPaused) return;
 
-      // Track placeable quotes only; the first one after a fast quote is not a refresh.
+      // Track placeable quotes only.
       if (!isFastQuote(swapQuote)) {
-        const isAutoRefreshed = Boolean(state.quoteLastUpdatedAt) && !isFastQuote(state.swapRate);
-        trackingHandlers?.trackSwapQuote(isAutoRefreshed, swapQuote);
+        trackingHandlers?.trackSwapQuote(Boolean(state.quoteLastUpdatedAt), swapQuote);
       }
 
       setState({
