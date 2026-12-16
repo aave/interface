@@ -6,6 +6,7 @@ import {
   tokenSwapQuote,
   withdrawSwapQuote,
 } from '@aave/client/actions';
+import { QuoteAccuracy } from '@aave/graphql';
 import { normalize, normalizeBN } from '@aave/math-utils';
 import {
   AaveClient,
@@ -41,8 +42,10 @@ import { getSwitchProvider } from '../helpers/shared/provider.helpers';
 import {
   BackendRatesType,
   isBackendRates,
+  isFastQuote,
   OrderType,
   ProviderRatesParams,
+  SwapError,
   SwapParams,
   SwapProvider,
   SwapQuoteType as SwapQuoteType,
@@ -166,10 +169,12 @@ const fetchPositionSwapQuote = (
   pool: string,
   amount: string,
   fixesDestination: boolean,
+  accuracy: QuoteAccuracy,
   selectedSlippage?: string
 ) => {
   const legs = positionSwapLegs(state, pool);
   const common = {
+    accuracy,
     amount: bigDecimal(amount),
     user: legs.user,
     selectedSlippage: selectedSlippage ? bigDecimal(selectedSlippage) : undefined,
@@ -213,12 +218,14 @@ const getBackendPositionSwapRates = async ({
   client,
   pool,
   state,
+  accuracy,
   selectedSlippage,
   setError,
 }: {
   client: AaveClient;
   pool: string;
   state: SwapState;
+  accuracy: QuoteAccuracy;
   selectedSlippage?: string;
   setError: (error: Error) => void;
 }): Promise<BackendRatesType> => {
@@ -232,7 +239,15 @@ const getBackendPositionSwapRates = async ({
   const srcToken = state.sourceToken.underlyingAddress;
   const destToken = state.destinationToken.underlyingAddress;
   const [result, { srcTokenPriceUsd, destTokenPriceUsd }] = await Promise.all([
-    fetchPositionSwapQuote(client, state, pool, roundedAmount, fixesDestination, selectedSlippage),
+    fetchPositionSwapQuote(
+      client,
+      state,
+      pool,
+      roundedAmount,
+      fixesDestination,
+      accuracy,
+      selectedSlippage
+    ),
     getUsdPrices(state.chainId, srcToken, destToken, setError),
   ]);
   if (result.isErr()) {
@@ -275,6 +290,7 @@ const getBackendLeverageRates = async ({
   pool,
   state,
   multiplier,
+  accuracy,
   selectedSlippage,
   setError,
 }: {
@@ -282,6 +298,7 @@ const getBackendLeverageRates = async ({
   pool: string;
   state: SwapState;
   multiplier?: number;
+  accuracy: QuoteAccuracy;
   selectedSlippage?: string;
   setError: (error: Error) => void;
 }): Promise<BackendRatesType> => {
@@ -291,6 +308,7 @@ const getBackendLeverageRates = async ({
   const [result, { srcTokenPriceUsd, destTokenPriceUsd }] = await Promise.all([
     leverageQuote(client, {
       market: {
+        accuracy,
         collateralReserve: reserveId({ ...ids, underlyingToken: evmAddress(srcToken) }),
         debtReserve: reserveId({ ...ids, underlyingToken: evmAddress(destToken) }),
         multiplier: multiplier !== undefined ? bigDecimal(multiplier.toString()) : undefined,
@@ -342,16 +360,19 @@ const getBackendTokenSwapRates = async ({
   destDecimals,
   amount,
   side = 'sell',
+  accuracy,
   selectedSlippage,
   setError,
 }: ProviderRatesParams & {
   client: AaveClient;
   pool: string;
+  accuracy: QuoteAccuracy;
   selectedSlippage?: string;
 }): Promise<BackendRatesType> => {
   const [result, prices] = await Promise.allSettled([
     tokenSwapQuote(client, {
       market: {
+        accuracy,
         market: evmAddress(pool),
         chainId: sdkChainId(chainId),
         sell: toSwapTokenInput(srcToken),
@@ -450,17 +471,23 @@ export const useSwapQuote = ({
     [provider, params.swapType]
   );
 
-  const {
-    data: swapQuote,
-    isLoading: ratesLoading,
-    error: ratesError,
-  } = useMultiProviderSwapQuoteQuery({
+  const quoteArgs = {
     provider: provider ?? SwapProvider.NONE,
     params,
     state,
     setState,
     requiresQuoteInverted,
+  };
+  // The fast quote shows amounts at once; only the accurate one is placed and kept fresh.
+  const fast = useMultiProviderSwapQuoteQuery({ ...quoteArgs, accuracy: QuoteAccuracy.Fast });
+  const accurate = useMultiProviderSwapQuoteQuery({
+    ...quoteArgs,
+    accuracy: QuoteAccuracy.Accurate,
   });
+  // A failed accurate quote replaces the fast one, which could never be placed.
+  const swapQuote = accurate.data ?? (accurate.error ? undefined : fast.data);
+  const ratesError = accurate.error ?? (accurate.data ? null : fast.error);
+  const ratesLoading = accurate.isLoading && !fast.data && !fast.error;
 
   const quoteToState = (quote: SwapQuoteType | null | undefined) => {
     if (!quote) return;
@@ -480,9 +507,11 @@ export const useSwapQuote = ({
       state.inputAmountUSD == nextInputAmountUSD &&
       state.outputAmountUSD == nextOutputAmountUSD &&
       // A backend quote id fixes the order and its slippage, so a new id must reach state.
+      // The accurate quote must also replace a fast one, which is never placed.
       (!isBackendRates(quote) ||
         (isBackendRates(state.swapRate) &&
-          state.swapRate.backendQuote.quoteId === quote.backendQuote.quoteId))
+          state.swapRate.backendQuote.quoteId === quote.backendQuote.quoteId &&
+          state.swapRate.backendQuote.accuracy === quote.backendQuote.accuracy))
     ) {
       return;
     }
@@ -548,8 +577,11 @@ export const useSwapQuote = ({
     if (swapQuote) {
       if (state.quoteRefreshPaused) return;
 
-      const isAutoRefreshed = Boolean(state.quoteLastUpdatedAt);
-      trackingHandlers?.trackSwapQuote(isAutoRefreshed, swapQuote);
+      // Only placeable quotes are tracked; the first accurate one after an edit is new, not a refresh.
+      if (!isFastQuote(swapQuote)) {
+        const isAutoRefreshed = Boolean(state.quoteLastUpdatedAt) && !isFastQuote(state.swapRate);
+        trackingHandlers?.trackSwapQuote(isAutoRefreshed, swapQuote);
+      }
 
       setState({
         provider: swapQuote.provider,
@@ -595,13 +627,21 @@ const useMultiProviderSwapQuoteQuery = ({
   setState,
   provider,
   requiresQuoteInverted,
+  accuracy,
 }: {
   params: SwapParams;
   state: SwapState;
   setState: Dispatch<Partial<SwapState>>;
   provider: SwapProvider;
   requiresQuoteInverted: boolean;
+  accuracy: QuoteAccuracy;
 }) => {
+  // Only the backend quotes at two accuracies; ParaSwap runs once, as the accurate query.
+  const isFast = accuracy === QuoteAccuracy.Fast;
+  // The accurate query owns the error state; useSwapQuote surfaces a fast failure only while nothing better is in.
+  const setErrorState = (error: SwapError) => {
+    if (!isFast) setState({ error });
+  };
   const { approvalTxState } = useModalContext();
   const [currentMarket, currentMarketData] = useRootStore(
     useShallow((state) => [state.currentMarket, state.currentMarketData])
@@ -656,34 +696,28 @@ const useMultiProviderSwapQuoteQuery = ({
   return useQuery<SwapQuoteType | null>({
     queryFn: async () => {
       if (!provider) {
-        setState({
-          error: {
-            rawError: new Error('No swap provider found in the selected chain for this pair'),
-            message: 'No swap provider found in the selected chain for this pair',
-            actionBlocked: true,
-          },
+        setErrorState({
+          rawError: new Error('No swap provider found in the selected chain for this pair'),
+          message: 'No swap provider found in the selected chain for this pair',
+          actionBlocked: true,
         });
         return null;
       }
 
       if (state.sourceToken.addressToSwap === state.destinationToken.addressToSwap) {
-        setState({
-          error: {
-            rawError: new Error('Source and destination tokens cannot be the same'),
-            message: 'Source and destination tokens cannot be the same',
-            actionBlocked: true,
-          },
+        setErrorState({
+          rawError: new Error('Source and destination tokens cannot be the same'),
+          message: 'Source and destination tokens cannot be the same',
+          actionBlocked: true,
         });
         return null;
       }
 
       const setError = (error: Error | TxErrorType) => {
-        setState({
-          error: {
-            rawError: isTxErrorType(error) ? error.rawError : error,
-            message: isTxErrorType(error) ? 'Error in Swap Quote' : error.message,
-            actionBlocked: true,
-          },
+        setErrorState({
+          rawError: isTxErrorType(error) ? error.rawError : error,
+          message: isTxErrorType(error) ? 'Error in Swap Quote' : error.message,
+          actionBlocked: true,
         });
       };
 
@@ -700,6 +734,7 @@ const useMultiProviderSwapQuoteQuery = ({
               pool,
               state,
               multiplier: leverageMultiplier,
+              accuracy,
               selectedSlippage,
               setError,
             });
@@ -709,6 +744,7 @@ const useMultiProviderSwapQuoteQuery = ({
               client,
               pool,
               state,
+              accuracy,
               selectedSlippage,
               setError,
             });
@@ -716,6 +752,7 @@ const useMultiProviderSwapQuoteQuery = ({
           return await getBackendTokenSwapRates({
             client,
             pool,
+            accuracy,
             selectedSlippage,
             swapType: state.swapType,
             chainId: state.chainId,
@@ -772,6 +809,7 @@ const useMultiProviderSwapQuoteQuery = ({
         params.swapType,
         state.side
       ),
+      accuracy,
     ],
     enabled: (() => {
       // Allow fetch when user has entered a positive amount, even if normalization rounded to '0'
@@ -789,6 +827,7 @@ const useMultiProviderSwapQuoteQuery = ({
       const isFlashloanDisabled = hasFlashLoanDisabled(state);
 
       return (
+        (!isFast || provider === SwapProvider.COW_PROTOCOL) &&
         hasPositiveUserAmount &&
         !isSameTokenPair &&
         !isFlashloanDisabled &&
@@ -809,7 +848,9 @@ const useMultiProviderSwapQuoteQuery = ({
       const isInsufficientBalance = hasInsufficientBalance(state);
       const isFlashloanDisabled = hasFlashLoanDisabled(state);
 
-      return !state.actionsLoading &&
+      // The fast quote only bridges the wait for the first accurate one.
+      return !isFast &&
+        !state.actionsLoading &&
         !state.quoteRefreshPaused &&
         !state.mainTxState.success &&
         !state.mainTxState.txHash &&

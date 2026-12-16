@@ -32,7 +32,7 @@ import {
   ExpiryToSecondsMap,
   isBackendRates,
   isLeverageQuoteUnchosen,
-  isMarketQuoteOutdated,
+  isQuotePending,
   isShieldBlocked,
   isSwapQuote,
   OrderType,
@@ -269,7 +269,7 @@ export const PositionSwapActionsViaBackend = ({
   };
 
   const action = async () => {
-    if (!isBackendRates(state.swapRate) || !walletClient || isMarketQuoteOutdated(state)) return;
+    if (!isBackendRates(state.swapRate) || !walletClient || isQuotePending(state)) return;
 
     // Loading also pauses the quote refresh, so the quote id stays the one shown.
     setMainTxState({ ...mainTxState, loading: true });
@@ -317,7 +317,7 @@ export const PositionSwapActionsViaBackend = ({
         content: texts.action,
         handleClick: action,
       }}
-      fetchingData={state.actionsLoading || isMarketQuoteOutdated(state)}
+      fetchingData={state.actionsLoading || isQuotePending(state)}
       blocked={blocked}
       blockedText={blockedText}
     />

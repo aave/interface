@@ -4,7 +4,7 @@ import { TxStateType } from 'src/hooks/useModal';
 import { Expiry } from '../constants/limitOrders.constants';
 import { ValidationData } from '../helpers/shared/slippage.helpers';
 import { SwapParams } from './params.types';
-import { isBackendRates, SwapQuoteType } from './quote.types';
+import { isBackendRates, isFastQuote, SwapQuoteType } from './quote.types';
 import {
   OrderType,
   SwapError,
@@ -213,6 +213,10 @@ export const isMarketQuoteOutdated = (state: SwapState): boolean =>
     (state.side === 'buy'
       ? state.outputAmount !== state.debouncedOutputAmount
       : state.inputAmount !== state.debouncedInputAmount));
+
+/** The shown quote cannot be placed yet: its amounts are still re-quoting, or only its fast price is in. */
+export const isQuotePending = (state: SwapState): boolean =>
+  isMarketQuoteOutdated(state) || isFastQuote(state.swapRate);
 
 /** A leverage whose quote is not priced at the user's multiplier: the backend's own pick is never shown or placed. */
 export const isLeverageQuoteUnchosen = (state: SwapState): boolean =>
