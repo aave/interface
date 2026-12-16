@@ -21,6 +21,9 @@ import { Meta } from 'src/components/Meta';
 import { TransactionEventHandler } from 'src/components/TransactionEventHandler';
 import { GasStationProvider } from 'src/components/transactions/GasStation/GasStationProvider';
 import { CowOrderToast } from 'src/components/transactions/Swap/modals/result/CowOrderToast';
+import { FeatureFlagsProvider } from 'src/flags/FeatureFlagsProvider';
+import { FlagOverrideReader } from 'src/flags/FlagOverrideReader';
+import { LDFeatureFlagsProvider } from 'src/flags/LDFeatureFlagsProvider';
 import { AppDataProvider } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { ComplianceProvider } from 'src/hooks/compliance/compliance';
 import { ModalContextProvider } from 'src/hooks/useModal';
@@ -175,44 +178,49 @@ export default function MyApp(props: MyAppProps) {
               <QueryClientProvider client={queryClient}>
                 <ConnectKitProvider onDisconnect={cleanLocalStorage}>
                   <Web3ContextProvider>
-                    <AppGlobalStyles>
-                      <ComplianceProvider>
-                        <AddressBlocked>
-                          <SwapOrdersTrackingProvider>
-                            <ModalContextProvider>
-                              <SharedDependenciesProvider>
-                                <AppDataProvider>
-                                  <GasStationProvider>
-                                    {getLayout(<Component {...pageProps} />)}
-                                    <SupplyModal />
-                                    <FunkitCheckout />
-                                    <WithdrawModal />
-                                    <BorrowModal />
-                                    <RepayModal />
-                                    <CollateralChangeModal />
-                                    <ClaimRewardsModal />
-                                    <EmodeModal />
-                                    <FaucetModal />
-                                    <TransactionEventHandler />
-                                    <StakingMigrateModal />
-                                    <BridgeModal />
-                                    <ReadOnlyModal />
+                    <FeatureFlagsProvider>
+                      <LDFeatureFlagsProvider>
+                        <FlagOverrideReader />
+                        <AppGlobalStyles>
+                          <ComplianceProvider>
+                            <AddressBlocked>
+                              <SwapOrdersTrackingProvider>
+                                <ModalContextProvider>
+                                  <SharedDependenciesProvider>
+                                    <AppDataProvider>
+                                      <GasStationProvider>
+                                        {getLayout(<Component {...pageProps} />)}
+                                        <SupplyModal />
+                                        <FunkitCheckout />
+                                        <WithdrawModal />
+                                        <BorrowModal />
+                                        <RepayModal />
+                                        <CollateralChangeModal />
+                                        <ClaimRewardsModal />
+                                        <EmodeModal />
+                                        <FaucetModal />
+                                        <TransactionEventHandler />
+                                        <StakingMigrateModal />
+                                        <BridgeModal />
+                                        <ReadOnlyModal />
 
-                                    {/* Swap Modals */}
-                                    <SwapModal />
-                                    <CollateralSwapModal />
-                                    <LeverageModal />
-                                    <DebtSwapModal />
-                                    <CancelCowOrderModal />
-                                    <CowOrderToast />
-                                  </GasStationProvider>
-                                </AppDataProvider>
-                              </SharedDependenciesProvider>
-                            </ModalContextProvider>
-                          </SwapOrdersTrackingProvider>
-                        </AddressBlocked>
-                      </ComplianceProvider>
-                    </AppGlobalStyles>
+                                        {/* Swap Modals */}
+                                        <SwapModal />
+                                        <CollateralSwapModal />
+                                        <LeverageModal />
+                                        <DebtSwapModal />
+                                        <CancelCowOrderModal />
+                                        <CowOrderToast />
+                                      </GasStationProvider>
+                                    </AppDataProvider>
+                                  </SharedDependenciesProvider>
+                                </ModalContextProvider>
+                              </SwapOrdersTrackingProvider>
+                            </AddressBlocked>
+                          </ComplianceProvider>
+                        </AppGlobalStyles>
+                      </LDFeatureFlagsProvider>
+                    </FeatureFlagsProvider>
                   </Web3ContextProvider>
                 </ConnectKitProvider>
                 <ReactQueryDevtools initialIsOpen={false} />
