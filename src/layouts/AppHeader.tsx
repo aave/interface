@@ -214,21 +214,16 @@ export function AppHeader() {
     <HideOnScroll>
       <Box
         component="header"
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        sx={(theme) => ({
+        sx={{
           height: HEADER_HEIGHT,
-          position: 'sticky',
-          top: 0,
-          transition: theme.transitions.create('top'),
-          zIndex: theme.zIndex.appBar,
+          position: 'relative',
           bgcolor: 'bg-3',
           ...darkScheme({ backgroundColor: figVars['bg-1'] }),
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
           boxShadow: `inset 0px -1px 0px ${figVars['border-0']}`,
-        })}
+        }}
       >
         <Container
           sx={{

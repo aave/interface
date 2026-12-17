@@ -15,6 +15,8 @@ import { FORK_ENABLED } from 'src/utils/marketsAndNetworksConfig';
 /** Width of the flow's single column, side padding included. */
 export const FLOW_COLUMN_WIDTH = '39.5rem';
 
+const BAR_HEIGHT = '4.5rem';
+
 interface FlowLayoutProps {
   /** Where the close button leaves to: the page the flow was started from. */
   closeHref: string;
@@ -35,14 +37,18 @@ export function FlowLayout({ closeHref, children }: FlowLayoutProps) {
     <>
       <Box
         component="header"
+        className="mui-fixed"
         sx={{
-          position: 'sticky',
+          position: 'fixed',
           top: 0,
+          left: 0,
+          right: 0,
           zIndex: 'appBar',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          p: '1.125rem 1rem',
+          height: BAR_HEIGHT,
+          px: '1rem',
           bgcolor: 'bg-1',
         }}
       >
@@ -68,6 +74,7 @@ export function FlowLayout({ closeHref, children }: FlowLayoutProps) {
           <ConnectWalletButton />
         )}
       </Box>
+      <Box sx={{ height: BAR_HEIGHT, flexShrink: 0 }} />
 
       <Box
         component="main"
