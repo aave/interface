@@ -16,7 +16,6 @@ interface AssetsFilterBarProps {
   selectedCategories: AssetCategory[];
   onCategoriesChange: (categories: AssetCategory[]) => void;
   categoriesDisabled?: boolean;
-  showV4Rates?: ToggleState;
   /** Optional "In Wallet" toggle — omit when there is no connected wallet to filter by. */
   inWallet?: ToggleState;
   /** Optional trailing control, e.g. a `DisplaySettingsMenu`. */
@@ -52,7 +51,6 @@ export const AssetsFilterBar = ({
   selectedCategories,
   onCategoriesChange,
   categoriesDisabled = false,
-  showV4Rates,
   inWallet,
   displaySettings,
 }: AssetsFilterBarProps) => {
@@ -82,10 +80,9 @@ export const AssetsFilterBar = ({
           width: { xs: '100%', sm: 'auto' },
         }}
       >
-        {(showV4Rates || inWallet) && (
+        {inWallet && (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            {showV4Rates && <FilterToggle label={<Trans>Show V4 Rates</Trans>} {...showV4Rates} />}
-            {inWallet && <FilterToggle label={<Trans>In Wallet</Trans>} {...inWallet} />}
+            <FilterToggle label={<Trans>In Wallet</Trans>} {...inWallet} />
           </Box>
         )}
 

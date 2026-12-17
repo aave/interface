@@ -22,7 +22,6 @@ import { ListMobileItemWrapper } from '../dashboard/lists/ListMobileItemWrapper'
 import { InstantBorrowLiquidity } from './InstantBorrowLiquidity';
 import { ReserveWithProtocolIncentives } from './MarketAssetsList';
 import { showBorrowingDisabledNote } from './utils/borrowingDisabled';
-import { V4Rate } from './V4Rate';
 
 const RATES_SX = { display: 'flex', flexDirection: 'column', alignItems: 'flex-end' } as const;
 
@@ -97,7 +96,6 @@ export const MarketAssetsListMobileItem = ({ ...reserve }: ReserveWithProtocolIn
             market={currentMarket}
             protocolAction={ProtocolAction.supply}
           />
-          <V4Rate value={reserve.v4Rates?.supplyApy} />
         </Box>
       </Row>
 
@@ -156,7 +154,6 @@ export const MarketAssetsListMobileItem = ({ ...reserve }: ReserveWithProtocolIn
             {showBorrowingDisabledNote(reserve) && <ReserveSubheader value={'Disabled'} />}
             {borrowableOnlyInEModeLabels.length > 0 && <BorrowableOnlyInEModeTooltip />}
           </Box>
-          <V4Rate value={reserve.v4Rates?.borrowApy} />
         </Box>
       </Row>
       <Row
