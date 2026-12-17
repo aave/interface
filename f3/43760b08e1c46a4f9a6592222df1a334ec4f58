@@ -1,0 +1,356 @@
+src/components/transactions/Swap/actions/PositionSwapActionsViaBackend.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-325
+src/components/transactions/Swap/modals/request/WithdrawAndSwapModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 12,14,32-33,78-82,141
+src/components/transactions/Swap/actions/WithdrawAndSwap/WithdrawAndSwapActions.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 5,22
+src/components/transactions/Swap/details/RepayWithCollateralDetails.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 12,40,50-61,81-82,102-103
+src/components/transactions/Swap/modals/request/DebtSwapModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 23,25,36-41,49-52,129,169,191
+.env.example
+  s_f4f66acc24dff6::t_606b90339a15cc 16-19
+src/components/transactions/Swap/errors/shared/__tests__/ZeroLTVBlockingGuard.test.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 9-11,27-35,52,57,62,71-87
+src/locales/en/messages.po
+  s_f4f66acc24dff6::t_cc6e8b767a0b18 55-58,138-141,150-153,166-169,174-177,330-333,352-355,418-425,524-527,562-565,583-586,591-594,625,659-662,720-723,844-851,876-879,915,935-938,997-1000,1055-1062,1067-1070,1100-1103,1112-1120,1192,1208-1211,1221-1224,1227,1260,1300-1303,1320-1323,1348-1351,1373-1376,1393-1396,1455,1536-1539,1560-1563,1572-1575,1589-1592,1601-1604,1639-1642,1664-1667,1672,1677-1680,1694,1754-1757,1771-1774,1801-1804,1850,1852,1856-1859,1915-1916,1926-1929,1968-1971,2046-2053,2074-2077,2087-2090,2158-2165,2200-2203,2244-2247,2381-2384,2435,2506-2509,2525-2528,2561-2564,2588-2593,2613-2616,2706-2709,2723-2726,2792-2795,2836-2839,2902-2905,2951-2954,3075-3082,3099-3102,3119-3126,3173-3176,3264-3269,3357-3360,3399-3402,3530-3533,3547-3551,3565-3568,3577-3584,3589-3592,3630-3633,3761,3860-3863,3880-3883,3947-3950,3963-3966,3992-3995,4005-4008,4069-4072,4105-4108,4149-4152,4182,4188-4195,4204-4207,4216-4219,4466-4469,4486-4489,4545-4548,4592-4595,4600-4603,4659-4662,4665,4667,4706-4709,4800-4808,4822,4895-4898,4960-4963,4980-4983,4988-4991,5009-5012,5041-5044,5129-5132,5137-5140,5165,5198-5201,5227,5250-5257,5267-5270,5422,5454,5471-5474,5534,5578,5582-5585,5589-5591,5644-5647,5686-5689,5821-5824,5833-5836,5897-5900,6034-6037,6120,6122
+src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 11-14,88-89,93
+src/components/transactions/Swap/inputs/SwapInputs.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 3,10-11,17,22,61,487-489,499-501,504-505,522-526,581-584,635,639,657-679,685,702,707,742-746
+src/components/transactions/Swap/hooks/useSwapQuote.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 1-21,23,26,29,31-32,35,38,42-45,66-67,114-402,421-422,433,442,481-485,492-493,495,606-618,640-654,691-719,733,758-775,778-784,820-822
+src/components/transactions/Swap/shared/SwapModalTitle.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 2,5-6,9
+src/locales/el/messages.js
+  s_f4f66acc24dff6::t_cc6e8b767a0b18 1
+src/components/transactions/Swap/constants/paraswap.constants.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 27-28
+src/components/transactions/Swap/details/index.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 4,16,26-31,50-51
+src/components/icons/AndroidIcon.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-22
+public/icons/other/chainlink.svg
+  s_f4f66acc24dff6::t_606b90339a15cc 1
+src/components/caps/CapUpdateCountdown.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-48
+src/components/transactions/AmountInputRow/index.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 72-73,85,89-91
+src/components/incentives/IncentivesCard.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 27
+pages/_app.page.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 32,49-54,126,204
+src/components/transactions/CancelCowOrder/CancelBackendOrderActions.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-107
+src/components/infoTooltips/tooltipLabelProps.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 3-6,8
+src/components/transactions/Swap/actions/DebtSwap/DebtSwapActions.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 5,22
+package.json
+  s_f4f66acc24dff6::t_606b90339a15cc 8,62,64,168
+src/components/transactions/Swap/errors/SwapErrors.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 9-13,50,95-109
+src/components/transactions/Swap/details/LeverageDetails.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-214
+src/components/transactions/Swap/inputs/LeverageInputs.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-80
+src/components/transactions/Swap/modals/LeverageModal.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-34
+src/components/transactions/Swap/errors/shared/ZeroLTVBlockingGuard.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 2-3,23-29,36-37,40-43,62-63,67,101,103
+src/components/transactions/Swap/helpers/shared/provider.helpers.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 2,9-11,13-15,19,22,26-32,44,61,68,74-75,80,84-86,93-111
+src/components/transactions/Swap/errors/shared/InsufficientLiquidityBlockingGuard.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 14,25,44,48
+src/components/transactions/Swap/errors/shared/BuyTokenCollateralBlockingGuard.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-83
+src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-153
+src/components/transactions/Swap/constants/shared.constants.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 1-14,17-34,55
+src/components/ContentWithTooltip.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 10,17-18,74,88-90
+src/components/transactions/Swap/actions/Leverage/LeverageActions.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-29
+src/components/transactions/Swap/analytics/state.helpers.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 3,72,74
+src/components/transactions/Swap/details/SwapDetails.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 42
+src/components/transactions/Swap/hooks/useSwapHealthFactorPreview.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 1-87
+src/components/transactions/Swap/errors/shared/SupplyCapBlockingGuard.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 12,16-19
+src/components/PageHeader/pageBandSx.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 6-11,22
+src/components/icons/DynamicCapIcon.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-22
+src/components/transactions/Swap/helpers/cow/orders.helpers.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 2
+src/components/transactions/Swap/hooks/useSlippageSelector.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 4,50
+src/components/transactions/Swap/hooks/useSwapEligibility.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 1-176
+src/components/transactions/Swap/hooks/useSwapOrderAmounts.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 1,7-8,11-18,25-26,82,88-89,92,98-107,109-110,123-125,197-198,258-279,341
+src/components/transactions/Swap/inputs/primitives/SwapAssetInput.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 17,80,83-84,107,134-141,272,277-281,283-289,644-667
+src/components/transactions/Swap/modals/request/CollateralSwapModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 15,17,39-40,48-54,143,160,248
+src/components/transactions/Swap/modals/request/LeverageModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-95
+src/components/transactions/Swap/modals/request/SwapModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 67-69,91
+src/components/BackButton/index.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 2,4,26
+src/locales/en/messages.js
+  s_f4f66acc24dff6::t_cc6e8b767a0b18 1
+src/components/transactions/Swap/actions/SwapActions/index.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 5,22
+src/components/transactions/Swap/errors/shared/InsufficientBalanceGuard.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 9-20
+src/layouts/MainLayout.tsx
+  s_f4f66acc24dff6::t_5aaeb5fe6b450f 4,12,29-30,37,81
+src/locales/fr/messages.js
+  s_f4f66acc24dff6::t_cc6e8b767a0b18 1
+src/components/transactions/Swap/types/state.types.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 7,30,161-162,182-189,207-223,233-234,247-248,305
+src/components/transactions/Swap/modals/request/RepayWithCollateralModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 16,18,46-49,53-54,57,150,207
+src/components/transactions/Swap/types/quote.types.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 1,76-85,89-93,96-98,103-104,108
+src/locales/es/messages.js
+  s_f4f66acc24dff6::t_cc6e8b767a0b18 1
+src/components/transactions/Swap/actions/CollateralSwap/CollateralSwapActions.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 5,22-29
+src/components/transactions/Swap/actions/SwapActions/SwapActionsViaBackend.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-265
+cypress/support/steps/main.steps.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 8-20,323,403
+src/components/transactions/Supply/SupplyModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 31-36,237-247,257-259
+src/components/transactions/Swap/constants/__tests__/cowPartnerFeeRecipient.test.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 1-36
+src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 220-221
+src/components/transactions/Swap/actions/RepayWithCollateral/RepayWithCollateralActions.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 5,22
+public/icons/tokens/usat.svg
+  s_f4f66acc24dff6::t_606b90339a15cc 1
+src/components/transactions/Swap/helpers/shared/invalidation.helpers.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 24-30,45
+src/components/transactions/Swap/types/params.types.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 47-48,85-86,96-97,115-116
+src/components/transactions/Repay/RepayModal.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 12,14,23,27-28,34,41-48,51,64
+src/components/transactions/Swap/inputs/MarketOrderInputs.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 6,39,201
+src/components/transactions/Swap/shared/SwapClosedTooltip.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-58
+src/components/transactions/Swap/details/WithdrawAndSwapDetails.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 9-10,37-45,70-71,73
+src/components/transactions/Swap/constants/cow.constants.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 1-2,7,24-27,41-43,109-118,125-126,137,148
+.nvmrc
+  s_f4f66acc24dff6::t_606b90339a15cc 1
+src/components/transactions/Swap/modals/result/SwapResultView.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1,3,16,98-101,108,171-172,179,197-198,205,210,212-213,217-221,233-235,245-282,284-297,301,303,322-323,327-334,343,345-346,351,355,359,374,386-388,430
+src/components/transactions/Swap/details/CowCostsDetails.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1,14,19-20,30-40,42,46-48,55
+src/components/transactions/Swap/errors/shared/BuyTokenCollateralBlockingError.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-13
+src/components/transactions/Swap/types/shared.types.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 8
+pages/reserve-overview.page.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 96-99
+src/components/transactions/Swap/details/CollateralSwapDetails.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 27-28,92-108,174,176,315-317
+src/components/transactions/CancelCowOrder/CancelCowOrderModalContent.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 20,62-67,97-103
+src/components/transactions/Swap/details/DebtSwapDetails.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 25-30,193-195
+pages/api/rpc-proxy.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 36-39
+src/components/MarketSwitcher.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 471-476,549,556
+src/components/transactions/Swap/actions/index.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 17,38-43,71-72
+  s_f4f66acc24dff6::t_7817c9df876346 73-77
+src/components/transactions/Swap/errors/shared/ProviderError.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1,3,18-147,149,156-157
+src/components/transactions/Swap/hooks/useFlowSelector.ts
+  s_f4f66acc24dff6::t_606b90339a15cc 9-13,19,28,48,63,67-69,92,101,118-120,122,128-129,135-136,138-146,148-159,161-179,181,183,185-186,203-206,211,218-219,238
+src/components/transactions/Swap/README.md
+  s_f4f66acc24dff6::t_606b90339a15cc 39,43,49
+src/components/icons/ArrowLeftIcon.tsx
+  s_f4f66acc24dff6::t_606b90339a15cc 1-17
+pnpm-lock.yaml
+  s_f4f66acc24dff6::t_d76a715f1c1f2f 43-44,49-50,113,194,355-357,400-401,442-443,448-449,457-458,479-480,2620-2701,5141,6917-6919,8082-8084,8997-9001,10410,10412-10414,10463,10465,10480,10482,10496,10498-10500,10520,13463-13519,14500,14512,19413-19414,20914,20932,20941-20943,22014-22021
+src/components/transactions/Swap/warnings/SwapPostInputWarnings.tsx
+  s_f4f66acc24dff6::t_08e2bee5525df4 4,31
+src/components/transactions/Swap/warnings/postInputs/HighCostsLimitOrderWarning.tsx
+  s_f4f66acc24dff6::t_8992d6378a4334 40-42,67
+src/components/transactions/Withdraw/WithdrawError.tsx
+  s_f4f66acc24dff6::t_7df66e0d9c52ee 5,10,21,29,40
+src/components/transactions/Withdraw/WithdrawModal.tsx
+  s_f4f66acc24dff6::t_84fc33608640c4 10,12,24-28,48,52,60
+src/components/transactions/Withdraw/WithdrawModalContent.tsx
+  s_f4f66acc24dff6::t_2599254c998cb0 87
+src/hooks/__tests__/useZeroLTVBlockingWithdraw.test.ts
+  s_f4f66acc24dff6::t_2d8ce13d8137b2 1-87
+src/hooks/app-data-provider/useMarketsData.ts
+  s_f4f66acc24dff6::t_350b170d0dfadf 3-4,8-10,19,21,25-43
+src/hooks/useModal.tsx
+  s_f4f66acc24dff6::t_3fe2f225c54db7 48,64,108-109,143,258-265,267,388-392
+src/hooks/useOtherMarketsAtRisk.ts
+  s_f4f66acc24dff6::t_a7a3fc4bba5e63 1-103
+src/hooks/useReserveOracle.ts
+  s_f4f66acc24dff6::t_a52f423b2988ab 1-40
+src/hooks/useSwapOrdersTracking.tsx
+  s_f4f66acc24dff6::t_c66759c96196f0 1-2,25,37-42,57-58,77,100-102,269-357,417
+src/hooks/useTransactionHistory.tsx
+  s_f4f66acc24dff6::t_1053832cc5af15 1,6,8-9,11,24-29,49,51,53-54,56-58,71-133,214-229,236,238,256,281-284,326,333,340,343,506-507,524,526-538,587-588,648-649,670,672,674,677
+src/hooks/useZeroLTVBlockingWithdraw.tsx
+  s_f4f66acc24dff6::t_20b773f8894376 1,8-21,23-38,42,53,58,60,62-71,73-85
+src/layouts/LowHealthFactorBanner.tsx
+  s_f4f66acc24dff6::t_a41b1367094fdc 2-7,9,11-12,14-21,24-25,27-38,41-53,55-73,75-76,78-79,81-83,85-145,147-156,158-163,166-171,174-196
+src/layouts/TopBarNotify.tsx
+  s_f4f66acc24dff6::t_7ff509aca3b5f5 2,12,16-18,53-75,184,192,194-196,217,220-222,225,236-237,241,244-245,248,252,257-264,266,290,292-294,297
+src/layouts/components/SettingsSubmenuList/index.tsx
+  s_f4f66acc24dff6::t_0d8800ba24f912 4,43
+src/layouts/components/TopBarSmoke/index.tsx
+  s_f4f66acc24dff6::t_b1acb34ab0b423 1-31
+src/layouts/components/TopBarSmoke/styles.module.scss
+  s_f4f66acc24dff6::t_8b5eb942460d0c 1-88,90-100,102-114,116-163,165-182,184-226,228-232,234-249,252-255,259-280,282,285-303,305-320,323-363,365-368
+src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
+  s_f4f66acc24dff6::t_9a8a848c55a2d9 8-13,57,59,67-70,76,111,125,186-196,217,265-272,274-284
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
+  s_f4f66acc24dff6::t_76b50d6b5a1ed1 2,4-10,15,38-39,61-77,138-144,146-158,169-249
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+  s_f4f66acc24dff6::t_0bae7a03936f78 4-7,35-36,66-72,145-152,154-163,183-198
+src/modules/dev/ComponentShowcase/components/BannersSection/index.tsx
+  s_f4f66acc24dff6::t_6e8e10f053deb0 1,3-4,7,28-52,81-117
+src/modules/governance/ProposalsV3List.tsx
+  s_f4f66acc24dff6::t_80f7b0d280e775 60-70
+src/modules/governance/proposal/ProposalOverview.tsx
+  s_f4f66acc24dff6::t_d192c5e4b72016 299-316
+src/modules/history/HistoryExportMenu.tsx
+  s_f4f66acc24dff6::t_f2c869318a69c6 8-9,12,29-30
+src/modules/history/HistoryFilterMenu.tsx
+  s_f4f66acc24dff6::t_23aeb689ab4873 28
+src/modules/history/HistoryItemLoader.tsx
+  s_f4f66acc24dff6::t_a44ef4878bf257 12,19,36
+src/modules/history/HistoryListLayout.tsx
+  s_f4f66acc24dff6::t_142c7840d20ef5 24-38
+src/modules/history/HistoryWrapper.tsx
+  s_f4f66acc24dff6::t_aa95af421239f6 8,12,60-63,65,81,135-141
+src/modules/history/TransactionRowItem.tsx
+  s_f4f66acc24dff6::t_d09a0dbfd91cd0 1-3,5,14-19,26,32-33,38-78,83,89,103-120,146-157,160-162,164,166-176,178,180-190,195-201,203-205,207-212
+src/modules/history/actions/ActionDetails.tsx
+  s_f4f66acc24dff6::t_0e2be2cc0b4b23 69-70
+src/modules/history/helpers.ts
+  s_f4f66acc24dff6::t_6b7bd125143db6 99,168-174,179,182-194,196-227,231,234-235,241,243,250,254-263,265,268-279,281-305,307-328,330-339,341,343-348,350-353,356-367,369-371,373-375,377-381,383-386,389-400,402-404,406,408-417,420-429,432-435,437-440,444,448,450-451,457-465,469,471-535
+src/modules/history/types.ts
+  s_f4f66acc24dff6::t_779d5ae01327ed 2,7,14-16,30,66-70,79,101-102,116-117,137-138,156-157,164-165,229-230,248,280-281
+src/modules/markets/InstantBorrowLiquidity.tsx
+  s_f4f66acc24dff6::t_822a5540f871eb 1-222
+src/modules/markets/MarketAssetsList.tsx
+  s_f4f66acc24dff6::t_e21337b4c2a39d 3,12,46-49,61,69-78,114-118,132
+src/modules/markets/MarketAssetsListItem.tsx
+  s_f4f66acc24dff6::t_3c97c1cd062754 28,167-170
+src/modules/markets/MarketAssetsListMobileItem.tsx
+  s_f4f66acc24dff6::t_90b103f238e4a2 22,162-171
+src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
+  s_f4f66acc24dff6::t_f605142b9bfa8f 9,55
+src/modules/reserve-overview/ReserveApyRow/index.tsx
+  s_f4f66acc24dff6::t_23b01c54b8cfdc 1-80
+src/modules/reserve-overview/ReserveBorrowCard/components/DynamicBorrowCapBanner.tsx
+  s_f4f66acc24dff6::t_e934b1692a6fbc 1-96
+src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+  s_f4f66acc24dff6::t_f281c4142d35d0 5,11,14-19,24,34,59-75,88-89,91-129,133-139,141,146-163,167-180,182-183,185,190-198,202-204,209-223,225-228,235,250
+src/modules/reserve-overview/ReserveConfiguration.tsx
+  s_f4f66acc24dff6::t_078d466ef009b1 6,42
+src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
+  s_f4f66acc24dff6::t_cfaa253ff420e7 1-258
+src/modules/reserve-overview/ReserveOracleCard/OraclePriceFeeds.tsx
+  s_f4f66acc24dff6::t_2f54e63a8e042f 1-228
+src/modules/reserve-overview/ReserveOracleCard/__tests__/oracleUtils.test.ts
+  s_f4f66acc24dff6::t_b765c0059fcaf2 1-126
+src/modules/reserve-overview/ReserveOracleCard/index.tsx
+  s_f4f66acc24dff6::t_c6f23e4d3e3bac 1-363
+src/modules/reserve-overview/ReserveOracleCard/oracleUtils.ts
+  s_f4f66acc24dff6::t_7d58eb7740f8e4 1-90
+src/modules/reserve-overview/ReserveStat/components/CapTooltipLabel/index.tsx
+  s_f4f66acc24dff6::t_d41db969fde522 7,17-18,34-40
+src/modules/reserve-overview/ReserveStat/components/ReserveStatAmount/index.tsx
+  s_f4f66acc24dff6::t_9693d16697aa87 5-6,11-13,16-22,34-45,61-72
+src/modules/reserve-overview/ReserveStat/index.tsx
+  s_f4f66acc24dff6::t_57bb2490ba6c39 11,16-22
+src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+  s_f4f66acc24dff6::t_9d0becf2b46a33 5-6,17,34,42-77,83,88,102-118,122-124,129-142,144-145,148
+src/modules/reserve-overview/ReserveTopDetails.tsx
+  s_f4f66acc24dff6::t_3030f582bcaef7 7-8,15,19-20,24-25,28-32,37,53-67,69-72,84-95,97-122
+src/modules/reserve-overview/ReserveTopDetailsWrapper.tsx
+  s_f4f66acc24dff6::t_cd9158ab3337ef 27,30-33,100,102-103,105,181,184,190-194
+src/modules/reserve-overview/graphs/ApyGraph.tsx
+  s_f4f66acc24dff6::t_07df461a7cc0eb 2,13,160,163
+src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
+  s_f4f66acc24dff6::t_21e7e2b25410ce 12,26-33,45,51-59,69,75,80-84,89,99,105,110-114,127,158-175,177-199
+src/modules/reserve-overview/graphs/GraphTimeRangeSelector.tsx
+  s_f4f66acc24dff6::t_f51cc5ca4b5e0a 5,24,35,38-39
+src/ui-config/marketsConfig.tsx
+  s_f4f66acc24dff6::t_825429dfc97cd2 330
+src/ui-config/merklConfig.ts
+  s_f4f66acc24dff6::t_c508db54fb56ab 54
+src/ui-config/queries.ts
+  s_f4f66acc24dff6::t_98aa1adb3e203d 20-25,143-147,157-160,163-167
+src/utils/__tests__/borrowCapSummary.test.ts
+  s_f4f66acc24dff6::t_846d98b66286f0 1-136
+src/utils/__tests__/dynamicBorrowCap.test.ts
+  s_f4f66acc24dff6::t_d9d251d4b77c64 1-17
+src/utils/__tests__/formatDuration.test.ts
+  s_f4f66acc24dff6::t_d6a4e18eec66e9 1-27
+src/utils/__tests__/healthFactorWarning.test.ts
+  s_f4f66acc24dff6::t_a04750104517e5 1-104
+src/utils/__tests__/hfUtils.test.ts
+  s_f4f66acc24dff6::t_bbe8e4c0cfa19e 1-410
+src/utils/borrowCapSummary.ts
+  s_f4f66acc24dff6::t_45cacd229472b8 1-103
+src/utils/dynamicBorrowCap.ts
+  s_f4f66acc24dff6::t_5fd1dc6b583b83 1-35
+src/utils/events.ts
+  s_f4f66acc24dff6::t_18d7d7414fe275 94-99
+src/utils/figmaColors.ts
+  s_f4f66acc24dff6::t_e46c596ce52e09 112-118,270-276
+src/utils/formatDuration.ts
+  s_f4f66acc24dff6::t_9ed1e5ec244c2f 1-20
+src/utils/healthFactorWarning.ts
+  s_f4f66acc24dff6::t_3f64f1e1bc3a4b 1-85
+src/utils/hfUtils.ts
+  s_f4f66acc24dff6::t_c87c8b4d31469b 23-32,101-114,122-123,146-147,149,155-159,162-166,207-211,243-294,420-479,488-490,492-493,496,509
+src/utils/marketsAndNetworksConfig.ts
+  s_f4f66acc24dff6::t_1c4fc070069eb4 166
+src/utils/queryHash.ts
+  s_f4f66acc24dff6::t_85b9135307a24a 1-87
+src/utils/sdkEnvironment.ts
+  s_f4f66acc24dff6::t_5d5618e0b53fb5 1-21
+src/utils/swapAdapterHistory.ts
+  s_f4f66acc24dff6::t_36519424f1b52d 1-9,13-69,78-153,169-170
+src/utils/theme.tsx
+  s_f4f66acc24dff6::t_b2e3b009285cb2 1484
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f343760b08e1c46a4f9a6592222df1a334ec4f58",
+  "prompts": {},
+  "sessions": {
+    "s_f4f66acc24dff6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2292a23e-d3bd-410f-b3fc-cd79ca10a3e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
