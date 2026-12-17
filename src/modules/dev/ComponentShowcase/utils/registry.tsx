@@ -135,6 +135,14 @@ export const SHOWCASE_SECTIONS: ShowcaseSection[] = [
     ),
   },
   {
+    slug: 'migration-hover-cards',
+    label: 'Hover cards',
+    group: 'Migration',
+    Component: dynamic(() =>
+      import('../components/MigrationHoverCardsSection').then((m) => m.MigrationHoverCardsSection)
+    ),
+  },
+  {
     slug: 'migration-flow',
     label: 'Flow',
     group: 'Migration',

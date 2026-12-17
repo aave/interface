@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/macro';
 import { Box, BoxProps, Button, Paper, PaperProps } from '@mui/material';
 import { ReactNode, useState } from 'react';
-import { MinusIcon } from 'src/components/icons/MinusIcon';
+import { PlusMinusIcon } from 'src/components/icons/PlusMinusIcon';
 import { useRootStore } from 'src/store/root';
 import { CARD_HEADING_HEIGHT, cardHeaderBandSx, cardHeaderTitleSx } from 'src/utils/cardStyles';
 import { DASHBOARD } from 'src/utils/events';
@@ -204,20 +204,8 @@ export const ListWrapper = ({
                   }
                 }}
                 endIcon={
-                  // − when expanded; a rotated copy fades in to form a + when collapsed.
-                  <Box sx={{ position: 'relative', display: 'inline-flex', color: 'fg-3' }}>
-                    <MinusIcon sx={{ fontSize: 18 }} />
-                    <MinusIcon
-                      sx={{
-                        fontSize: 18,
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        transform: 'rotate(90deg)',
-                        opacity: collapsed ? 1 : 0,
-                        transition: 'opacity 0.2s ease',
-                      }}
-                    />
+                  <Box sx={{ display: 'inline-flex', color: 'fg-3' }}>
+                    <PlusMinusIcon open={!collapsed} sx={{ fontSize: 18 }} />
                   </Box>
                 }
               >

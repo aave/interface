@@ -19,7 +19,17 @@ interface ContentWithTooltipProps {
 }
 
 /** Set on the popper to pick the card surface; `PopperProps` has no room for a data attribute. */
-const CARD_CLASS = 'content-tooltip-card';
+export const CARD_CLASS = 'content-tooltip-card';
+
+export const TOOLTIP_SURFACE_SX = {
+  color: 'fg-1',
+  boxShadow: `0 1px 12px 0 ${figVars['shadow-medium']}, inset 0 0 0 1px ${figVars['border-0']}`,
+  whiteSpace: 'pre-wrap',
+  textWrap: 'pretty',
+  fontSize: '0.75rem',
+  fontWeight: 400,
+  lineHeight: '135%',
+} as const;
 
 export const PopperComponent = styled(Popper)(({ theme }) =>
   theme.unstable_sx({
@@ -28,18 +38,12 @@ export const PopperComponent = styled(Popper)(({ theme }) =>
     // Solid surface framed by an inset border-0 hairline + a soft shadow-medium drop. Padding
     // lives here (not the inner Box).
     '.MuiTooltip-tooltip': {
-      color: 'fg-1',
+      ...TOOLTIP_SURFACE_SX,
       backgroundColor: 'var(--tooltip-surface)',
       borderRadius: '0.5rem',
-      boxShadow: `0 1px 12px 0 ${figVars['shadow-medium']}, inset 0 0 0 1px ${figVars['border-0']}`,
       padding: '0.88rem',
       maxWidth: '250px',
       textAlign: 'center',
-      whiteSpace: 'pre-wrap',
-      textWrap: 'pretty',
-      fontSize: '0.75rem',
-      fontWeight: 400,
-      lineHeight: '135%',
     },
     '.MuiTooltip-arrow': { color: 'var(--tooltip-surface)' },
     /**

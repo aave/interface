@@ -146,7 +146,7 @@ export const V4MigrationBanner = ({
           <StatValue value={value} prevValue={prevValue} />
         </Box>
       ))}
-      <Button variant="outlined" size="medium" onClick={onMigrate} sx={BANNER_BUTTON_SX}>
+      <Button variant="tertiary" size="medium" onClick={onMigrate} sx={BANNER_BUTTON_SX}>
         <Trans>Migrate</Trans>
       </Button>
     </Box>

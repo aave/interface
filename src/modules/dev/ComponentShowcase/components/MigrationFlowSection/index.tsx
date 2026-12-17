@@ -10,6 +10,7 @@ import {
   searchMarketsPlaceholder,
 } from 'src/modules/v4Migration/utils/copy';
 import { V4MigrationPositionSummary } from 'src/modules/v4Migration/V4MigrationPositionSummary';
+import { V4MigrationPoweredBy } from 'src/modules/v4Migration/V4MigrationPoweredBy';
 import { getNetworkConfig } from 'src/utils/marketsAndNetworksConfig';
 
 import { Side, SIDES } from '../../utils/migrationMocks';
@@ -148,6 +149,14 @@ export const MigrationFlowSection = () => (
     </Specimen>
     <Specimen label="SearchInput — large, the hub or market list's search" fullWidth>
       <SearchDemo />
+    </Specimen>
+    <Specimen
+      label="V4MigrationPoweredBy — the last line of both review steps, under Cancel / Migrate"
+      fullWidth
+    >
+      <Box sx={{ width: '100%', maxWidth: COLUMN_WIDTH }}>
+        <V4MigrationPoweredBy />
+      </Box>
     </Specimen>
   </Section>
 );

@@ -4,18 +4,47 @@ import { SystemStyleObject } from '@mui/system';
 import { ReactNode } from 'react';
 import { InfoCircleIcon } from 'src/components/icons/InfoCircleIcon';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
+import { edgeLine, scrollEdgeVisibility } from 'src/utils/edges';
 import { figVars } from 'src/utils/figmaColors';
 import { insetHighlightActive, insetHighlightBase } from 'src/utils/insetHighlight';
+
+const LIST_PAD_Y = '0.25rem';
+const LIST_PAD_X = '0.625rem';
+const LIST_GAP = '1rem';
 
 const LIST_SX = {
   display: 'flex',
   flexDirection: 'column',
-  gap: '1rem',
+  gap: LIST_GAP,
   flex: 1,
   minHeight: 0,
   overflowY: 'auto',
-  m: '-0.25rem -0.625rem',
-  p: '0.25rem 0.625rem',
+  m: `-${LIST_PAD_Y} -${LIST_PAD_X}`,
+  p: `${LIST_PAD_Y} ${LIST_PAD_X}`,
+} as const;
+
+const EDGE_SX = {
+  ...edgeLine,
+  display: 'block',
+  flex: 'none',
+  position: 'sticky',
+  zIndex: 5,
+  mx: `-${LIST_PAD_X}`,
+} as const;
+
+const SCROLL_EDGES_SX = {
+  '&::before': {
+    ...EDGE_SX,
+    top: `-${LIST_PAD_Y}`,
+    mb: `calc(-1px - ${LIST_GAP})`,
+    ...scrollEdgeVisibility('top'),
+  },
+  '&::after': {
+    ...EDGE_SX,
+    bottom: `-${LIST_PAD_Y}`,
+    mt: `calc(-1px - ${LIST_GAP})`,
+    ...scrollEdgeVisibility('bottom'),
+  },
 } as const;
 
 const GROUP_HEADING_SX = {
@@ -26,16 +55,29 @@ const GROUP_HEADING_SX = {
   color: 'fg-3',
 } as const;
 
-const GROUP_LABEL_SX = { ...GROUP_HEADING_SX, display: 'block', mb: '0.25rem' } as const;
+const GROUP_LABEL_SX = { ...GROUP_HEADING_SX, display: 'block' } as const;
 
 const GROUP_TOOLTIP_WRAPPER = {
-  sx: { mb: '0.25rem', '& .MuiIconButton-root': { height: 0 } },
+  sx: { '& .MuiIconButton-root': { height: 0, transform: 'translateY(-0.5px)' } },
+} as const;
+
+const GROUP_HEADER_SX = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: '1rem',
+  mb: '0.25rem',
 } as const;
 
 const INFO_ICON = <InfoCircleIcon />;
 
 const rowSx = (theme: Theme): SystemStyleObject<Theme> => ({
-  ...insetHighlightBase({ theme, radius: '0.5rem', left: '-0.625rem', right: '-0.625rem' }),
+  ...insetHighlightBase({
+    theme,
+    radius: '0.5rem',
+    left: `-${LIST_PAD_X}`,
+    right: `-${LIST_PAD_X}`,
+  }),
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'flex-start',
@@ -80,39 +122,49 @@ const EMPTY_SX = {
   textAlign: 'center',
 } as const;
 
-export const AssetList = ({ children }: { children: ReactNode }) => (
-  <Box sx={LIST_SX}>{children}</Box>
-);
+export const AssetList = ({
+  children,
+  scrollEdges,
+}: {
+  children: ReactNode;
+  scrollEdges?: boolean;
+}) => <Box sx={[LIST_SX, !!scrollEdges && SCROLL_EDGES_SX]}>{children}</Box>;
 
 export const AssetListGroup = ({
   label,
   tooltip,
+  action,
   children,
 }: {
   label: ReactNode;
   tooltip?: ReactNode;
+  /** On the heading's far end, such as a toggle for what the rows show. */
+  action?: ReactNode;
   children: ReactNode;
 }) => (
   <Box>
-    {tooltip ? (
-      <TextWithTooltip
-        component="h3"
-        variant="inherit"
-        text={label}
-        sx={GROUP_HEADING_SX}
-        icon={INFO_ICON}
-        iconSize={16}
-        iconColor="fg-4"
-        iconMargin={1.5}
-        wrapperProps={GROUP_TOOLTIP_WRAPPER}
-      >
-        <>{tooltip}</>
-      </TextWithTooltip>
-    ) : (
-      <Typography variant="inherit" component="h3" sx={GROUP_LABEL_SX}>
-        {label}
-      </Typography>
-    )}
+    <Box sx={GROUP_HEADER_SX}>
+      {tooltip ? (
+        <TextWithTooltip
+          component="h3"
+          variant="inherit"
+          text={label}
+          sx={GROUP_HEADING_SX}
+          icon={INFO_ICON}
+          iconSize={16}
+          iconColor="fg-4"
+          iconMargin={1.5}
+          wrapperProps={GROUP_TOOLTIP_WRAPPER}
+        >
+          <>{tooltip}</>
+        </TextWithTooltip>
+      ) : (
+        <Typography variant="inherit" component="h3" sx={GROUP_LABEL_SX}>
+          {label}
+        </Typography>
+      )}
+      {action}
+    </Box>
     {children}
   </Box>
 );
@@ -127,10 +179,15 @@ export const AssetListItem = ({
   icon: ReactNode;
   left: ReactNode;
   right?: ReactNode;
-  onClick: () => void;
+  /** Left out, the row is something to read rather than to press. */
+  onClick?: () => void;
   disabled?: boolean;
 }) => (
-  <ButtonBase onClick={onClick} disabled={disabled} sx={rowSx}>
+  <ButtonBase
+    {...(onClick ? { onClick } : { component: 'div', disableRipple: true, tabIndex: -1 })}
+    disabled={disabled}
+    sx={onClick ? rowSx : [rowSx, { cursor: 'default' }]}
+  >
     {icon}
     <Box sx={CONTENT_SX}>
       <Box sx={LEFT_SX}>{left}</Box>

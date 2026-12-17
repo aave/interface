@@ -13,6 +13,7 @@ import {
   marketTitle,
   PREVIEW_ROWS,
   PREVIEW_TITLES,
+  searchEarnHubsPlaceholder,
   searchMarketsPlaceholder,
 } from 'src/modules/v4Migration/utils/copy';
 import {
@@ -234,6 +235,7 @@ const hubOptions = (side: Side) =>
     ...hub,
     kind: 'hub' as const,
     name: hubTitle(hub.hubName),
+    keywords: [hub.hubName, `${hub.hubName} Hub`],
     apy: side === 'earn' ? hub.earnApy : hub.positionApy,
   }));
 
@@ -262,9 +264,11 @@ const HubPicker = ({
         },
         {
           label: HUB_PICKER.unavailableHubs,
+          tooltip: HUB_PICKER.unavailableHubsTooltip,
           options: options.filter((option) => option.disabled),
         },
       ]}
+      searchPlaceholder={side === 'earn' ? searchEarnHubsPlaceholder() : undefined}
       onSelect={(option) => {
         onSelect(option);
         setOpen(false);
@@ -375,7 +379,7 @@ const marketOption = (market: MockMarket) => {
             {assets}
           </>,
         ],
-    keywords: [market.marketName, market.hubName, `${market.marketName} ${market.hubName}`],
+    keywords: [market.marketName, `${market.marketName} Market`, market.hubName],
   };
 };
 
@@ -553,7 +557,7 @@ const COLLATERAL_SNIPPET = [
   "  id, kind: 'market', name: market.name, balanceUSD, apy,",
   '  subtitle: [hub, <HealthFactorNumber value={hf} variant="h5" withHeart />,',
   '    MARKET_PICKER.collateralFactor(cf), <AssetGroup symbols={assets} size={20} animated={false} />],',
-  '  keywords: [market.name, hub, `${market.name} ${hub}`],',
+  '  keywords: [market.name, `${market.name} Market`, hub],',
   '}',
 ].join('\n');
 
@@ -604,9 +608,15 @@ const snippetFor = (options: Options) => {
     '  open={pickerOpen}',
     '  setOpen={setPickerOpen}',
     '  title={HUB_PICKER.title}',
-    `  groups={[{ label: HUB_PICKER.${
-      options.side === 'earn' ? 'earnHubs' : 'hubs'
-    }, options: hubs }]}`,
+    '  groups={[',
+    `    { label: HUB_PICKER.${options.side === 'earn' ? 'earnHubs' : 'hubs'}, options: hubs },`,
+    '    {',
+    '      label: HUB_PICKER.unavailableHubs,',
+    '      tooltip: HUB_PICKER.unavailableHubsTooltip,',
+    '      options: unavailableHubs,',
+    '    },',
+    '  ]}',
+    ...(options.side === 'earn' ? ['  searchPlaceholder={searchEarnHubsPlaceholder()}'] : []),
     '  onSelect={(hub) => {',
     '    setHub(hub);',
     '    setPickerOpen(false);',

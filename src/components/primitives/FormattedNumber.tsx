@@ -72,6 +72,8 @@ function CompactNumber({ value, visibleDecimals, roundDown }: CompactNumberProps
 
 export const flushPercentSx = { '& > .MuiTypography-root': { ml: 0 } };
 
+export const flushSymbolsSx = { '& > .MuiTypography-root': { ml: 0, mr: 0 } };
+
 export type FormattedNumberProps = TypographyProps<ElementType, { component?: ElementType }> & {
   value: string | number;
   symbol?: string;
@@ -119,6 +121,10 @@ export function FormattedNumber({
     formattedNumber = Math.trunc(Number(formattedNumber) * 10 ** decimals) / 10 ** decimals;
   }
 
+  const isUsd = symbol?.toLowerCase() === 'usd' && !percent;
+  const negativeUsd = isUsd && formattedNumber < 0;
+  if (negativeUsd) formattedNumber = Math.abs(formattedNumber);
+
   return (
     <Typography
       {...rest}
@@ -141,7 +147,8 @@ export function FormattedNumber({
           {'<'}
         </Typography>
       )}
-      {symbol?.toLowerCase() === 'usd' && !percent && (
+      {negativeUsd && '-'}
+      {isUsd && (
         <Typography
           component="span"
           sx={{ mr: 0.5 }}

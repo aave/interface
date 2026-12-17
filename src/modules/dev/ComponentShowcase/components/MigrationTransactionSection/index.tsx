@@ -16,7 +16,6 @@ import {
   MIGRATION_TX_BUTTONS,
   MIGRATION_TX_ROWS,
   migrationTxTitle,
-  SPONSORED_BY_AAVE,
 } from 'src/modules/v4Migration/utils/copy';
 import { endIconSizeSx } from 'src/utils/buttonStyles';
 
@@ -105,7 +104,7 @@ const METADATA: Record<Side, TransactionCardRow[]> = {
     {
       id: 'fee',
       ...MIGRATION_TX_ROWS.networkFee,
-      value: SPONSORED_BY_AAVE,
+      value: '0.000812 ETH',
     },
     {
       id: 'block',
@@ -122,7 +121,7 @@ const METADATA: Record<Side, TransactionCardRow[]> = {
     {
       id: 'fee',
       ...MIGRATION_TX_ROWS.networkFee,
-      value: SPONSORED_BY_AAVE,
+      value: '0.000812 ETH',
     },
   ],
 };
@@ -190,7 +189,7 @@ const snippetFor = (side: Side, status: TxStatus) =>
     ...(done(status)
       ? [
           '  metadata={[',
-          "    { id: 'fee', ...MIGRATION_TX_ROWS.networkFee, value: SPONSORED_BY_AAVE },",
+          "    { id: 'fee', ...MIGRATION_TX_ROWS.networkFee, value: <FormattedNumber … /> },",
           '    …',
           '  ]}',
         ]

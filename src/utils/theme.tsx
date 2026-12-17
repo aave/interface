@@ -1370,11 +1370,13 @@ export function getThemedComponents(theme: AppTheme) {
       },
       MuiCssBaseline: {
         styleOverrides: {
+          html: { overscrollBehaviorY: 'contain' },
           body: {
             fontFamily: FONT,
             fontWeight: 400,
             fontSize: pxToRem(14),
             minWidth: '375px',
+            overscrollBehaviorY: 'contain',
             backgroundColor: figVars['bg-1'],
             '> div:first-of-type': {
               minHeight: '100dvh',

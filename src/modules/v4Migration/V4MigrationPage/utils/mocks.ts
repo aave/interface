@@ -1,3 +1,5 @@
+import { RewardsBreakdown } from 'src/components/RewardsBreakdownCard';
+
 import { BorrowMigrationPosition, EarnMigrationPosition, MigrationAsset } from './types';
 
 const USDC: MigrationAsset = {
@@ -49,17 +51,34 @@ const BASE_WETH: MigrationAsset = {
   address: '0x4200000000000000000000000000000000000006',
 };
 
+export const DESIGN_REWARDS: RewardsBreakdown = {
+  baseApy: 0.0358,
+  chainId: 1,
+  rewards: [
+    {
+      id: 'usdc-supply',
+      name: 'USDC',
+      iconSymbol: 'USDC',
+      apy: 0.0068,
+      endDate: new Date('2026-12-31T12:00:00Z'),
+    },
+  ],
+};
+
 export const EARN_POSITIONS: EarnMigrationPosition[] = [
   {
     id: 'earn-ethereum-usdc',
     asset: USDC,
+    marketName: 'Main',
     supplied: { amount: '425.5', usd: '425.5' },
     supplyApy: { current: 0.0384, after: 0.0426 },
+    rewards: DESIGN_REWARDS,
     projectedEarningsUSD: { current: 100, after: 200 },
   },
   {
     id: 'earn-avalanche-avax',
     asset: AVAX,
+    marketName: 'Core',
     supplied: { amount: '8.25', usd: '198' },
     supplyApy: { current: 0.0162, after: 0.0214 },
     projectedEarningsUSD: { current: 3.21, after: 4.24 },
@@ -67,6 +86,7 @@ export const EARN_POSITIONS: EarnMigrationPosition[] = [
   {
     id: 'earn-ethereum-usdt',
     asset: USDT,
+    marketName: 'Core',
     supplied: { amount: '180.75', usd: '180.75' },
     supplyApy: { current: 0.0357, after: 0.0403 },
     projectedEarningsUSD: { current: 6.45, after: 7.28 },
@@ -79,9 +99,12 @@ export const BORROW_POSITIONS: BorrowMigrationPosition[] = [
     chainId: 1,
     marketName: 'Prime',
     netBalanceUSD: 6120,
-    collateral: [WETH, WBTC],
+    collateral: [
+      { ...WETH, usd: 6400, collateralFactorRange: { lowest: 0.84, highest: 0.84 } },
+      { ...WBTC, usd: 3400, collateralFactorRange: { lowest: 0.85, highest: 0.85 } },
+    ],
     collateralUSD: 9800,
-    borrowed: [USDT],
+    borrowed: [{ ...USDT, usd: 3680 }],
     borrowedUSD: 3680,
     borrowApy: { current: 0.0125, after: 0.0041 },
     healthFactor: { current: '4.45', after: '12.23' },
@@ -91,9 +114,12 @@ export const BORROW_POSITIONS: BorrowMigrationPosition[] = [
     chainId: 43114,
     marketName: 'Core',
     netBalanceUSD: 3120,
-    collateral: [BTCB],
+    collateral: [{ ...BTCB, usd: 5200 }],
     collateralUSD: 5200,
-    borrowed: [GHO, AVALANCHE_USDC],
+    borrowed: [
+      { ...GHO, usd: 1280 },
+      { ...AVALANCHE_USDC, usd: 800 },
+    ],
     borrowedUSD: 2080,
     borrowApy: { current: 0.0412, after: 0.0348 },
     healthFactor: { current: '4.45', after: '6.23' },
@@ -103,9 +129,9 @@ export const BORROW_POSITIONS: BorrowMigrationPosition[] = [
     chainId: 8453,
     marketName: 'Core',
     netBalanceUSD: 20120,
-    collateral: [WEETH],
+    collateral: [{ ...WEETH, usd: 98000 }],
     collateralUSD: 98000,
-    borrowed: [BASE_WETH],
+    borrowed: [{ ...BASE_WETH, usd: 77880 }],
     borrowedUSD: 77880,
     healthFactor: { current: '1.25', after: '1.23' },
   },

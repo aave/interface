@@ -2,12 +2,18 @@ import { Trans } from '@lingui/macro';
 import { Box, Typography } from '@mui/material';
 import { TABLE_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { NoData } from 'src/components/primitives/NoData';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
 
+import { NO_ELIGIBLE_POSITIONS } from '../../../utils/copy';
+import { tokenDecimals } from '../../../utils/previewCells';
+import { V4MigrationRewards } from '../../../V4MigrationRewards';
 import { EarnMigrationPosition } from '../../utils/types';
 import { PositionsColumn, PositionsTable } from '../PositionsTable';
 import { NumberChange } from '../ValueChange';
+
+const RATE_SX = { display: 'flex', alignItems: 'center', gap: '0.5rem' } as const;
 
 const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
   {
@@ -42,6 +48,17 @@ const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
     },
   },
   {
+    key: 'market',
+    title: <Trans>Market</Trans>,
+    flex: 1.13,
+    getSortValue: (position) => position.marketName,
+    render: (position) => (
+      <Typography variant="h5" color="fg-1" noWrap>
+        {position.marketName}
+      </Typography>
+    ),
+  },
+  {
     key: 'supplied',
     title: <Trans>Supplied</Trans>,
     getSortValue: (position) => Number(position.supplied.usd),
@@ -57,6 +74,7 @@ const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
         <FormattedNumber
           value={position.supplied.amount}
           symbol={position.asset.symbol}
+          visibleDecimals={tokenDecimals(position.supplied.amount)}
           variant="h5"
           color="fg-1"
         />
@@ -67,14 +85,32 @@ const COLUMNS: PositionsColumn<EarnMigrationPosition>[] = [
   {
     key: 'supplyApy',
     title: <Trans>Earn APY</Trans>,
-    getSortValue: (position) => position.supplyApy.after,
-    render: (position) => <NumberChange value={position.supplyApy} percent />,
+    getSortValue: (position) =>
+      position.supplyApy?.after ?? position.supplyApy?.current ?? -Infinity,
+    render: ({ supplyApy, rewards }) =>
+      supplyApy ? (
+        <Box sx={RATE_SX}>
+          <NumberChange value={supplyApy} percent better="higher" />
+          {rewards && supplyApy.after !== undefined ? (
+            <V4MigrationRewards side="bottom" {...rewards} />
+          ) : null}
+        </Box>
+      ) : (
+        <NoData />
+      ),
   },
   {
     key: 'projectedEarnings',
     title: <Trans>Change in earning</Trans>,
-    getSortValue: (position) => position.projectedEarningsUSD.after,
-    render: (position) => <NumberChange value={position.projectedEarningsUSD} symbol="USD" />,
+    eligibleOnly: true,
+    getSortValue: (position) =>
+      position.projectedEarningsUSD?.after ?? position.projectedEarningsUSD?.current ?? -Infinity,
+    render: (position) =>
+      position.projectedEarningsUSD ? (
+        <NumberChange value={position.projectedEarningsUSD} symbol="USD" better="higher" />
+      ) : (
+        <NoData />
+      ),
   },
 ];
 
@@ -86,6 +122,7 @@ interface EarnPositionsTableProps {
 export const EarnPositionsTable = ({ positions, onMigrate }: EarnPositionsTableProps) => (
   <PositionsTable
     title={<Trans>Earn</Trans>}
+    empty={NO_ELIGIBLE_POSITIONS.earn}
     positions={positions}
     columns={COLUMNS}
     sortSource="V4 Migration Earn"

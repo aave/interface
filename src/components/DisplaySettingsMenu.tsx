@@ -12,6 +12,7 @@ import {
 import { Fragment, ReactNode, useState } from 'react';
 import { ManageIcon } from 'src/components/icons/ManageIcon';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
+import { figVars } from 'src/utils/figmaColors';
 
 export interface DisplaySetting {
   key: string;
@@ -28,6 +29,11 @@ interface DisplaySettingsMenuProps {
   onReset: () => void;
   /** Disables Reset while every setting is already at its default. */
   isDefault: boolean;
+  /**
+   * `inline` sits in a line of text, such as a section's heading: a bare icon for the trigger and
+   * quieter, tighter rows.
+   */
+  variant?: 'button' | 'inline';
 }
 
 // Panel geometry mirrors Aave Pro's Display dropdown.
@@ -35,7 +41,13 @@ const PANEL_INSET = '0.3125rem';
 const ROW_INSET = '0.375rem';
 
 /** Icon button opening a "Display" panel of switches, with a Reset on its heading. */
-export const DisplaySettingsMenu = ({ sections, onReset, isDefault }: DisplaySettingsMenuProps) => {
+export const DisplaySettingsMenu = ({
+  sections,
+  onReset,
+  isDefault,
+  variant = 'button',
+}: DisplaySettingsMenuProps) => {
+  const inline = variant === 'inline';
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
   const open = Boolean(anchorEl);
   const visibleSections = sections.filter((section) => section.length > 0);
@@ -44,22 +56,40 @@ export const DisplaySettingsMenu = ({ sections, onReset, isDefault }: DisplaySet
 
   return (
     <>
-      <Button
-        variant="outlined"
-        onClick={(event) => setAnchorEl(event.currentTarget)}
-        aria-label={t`Display settings`}
-        aria-haspopup="true"
-        aria-expanded={open}
-        sx={{
-          width: '36px',
-          px: 0,
-          flexShrink: 0,
-          color: open ? 'fg-1' : 'fg-3',
-          '&:hover': { color: 'fg-1' },
-        }}
-      >
-        <ManageIcon sx={{ fontSize: 20 }} />
-      </Button>
+      {inline ? (
+        <ButtonBase
+          onClick={(event) => setAnchorEl(event.currentTarget)}
+          aria-label={t`Display settings`}
+          aria-haspopup="true"
+          aria-expanded={open}
+          sx={{
+            flexShrink: 0,
+            borderRadius: '0.25rem',
+            color: open ? 'fg-1' : 'fg-3',
+            '&:hover, &.Mui-focusVisible': { color: 'fg-1' },
+            '& path': { strokeWidth: 1.25 },
+          }}
+        >
+          <ManageIcon sx={{ fontSize: 20 }} />
+        </ButtonBase>
+      ) : (
+        <Button
+          variant="outlined"
+          onClick={(event) => setAnchorEl(event.currentTarget)}
+          aria-label={t`Display settings`}
+          aria-haspopup="true"
+          aria-expanded={open}
+          sx={{
+            width: '36px',
+            px: 0,
+            flexShrink: 0,
+            color: open ? 'fg-1' : 'fg-3',
+            '&:hover': { color: 'fg-1' },
+          }}
+        >
+          <ManageIcon sx={{ fontSize: 20 }} />
+        </Button>
+      )}
 
       <Popover
         open={open}
@@ -75,6 +105,12 @@ export const DisplaySettingsMenu = ({ sections, onReset, isDefault }: DisplaySet
               mt: '8px',
               p: PANEL_INSET,
               borderRadius: '0.75rem',
+              ...(inline && {
+                border: 0,
+                bgcolor: 'bg-3',
+                backgroundImage: 'none',
+                boxShadow: `0 0 0 1px ${figVars['shadow-stroke-1']}, 0 16px 32px 0 ${figVars['shadow-high']}`,
+              }),
             },
           },
         }}
@@ -126,13 +162,16 @@ export const DisplaySettingsMenu = ({ sections, onReset, isDefault }: DisplaySet
                 }
                 label={
                   <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                    <Typography variant="buttonM" color="fg-1">
+                    <Typography
+                      variant={inline ? 'base' : 'buttonM'}
+                      color={inline ? 'fg-3' : 'fg-1'}
+                    >
                       {setting.label}
                     </Typography>
                     {setting.tooltip && (
                       // Keeps the info icon's click from also toggling the switch via the label.
                       <Box onClick={(event) => event.preventDefault()}>
-                        <TextWithTooltip iconMargin={2}>
+                        <TextWithTooltip iconMargin={2} iconSize={inline ? 16 : undefined}>
                           <>{setting.tooltip}</>
                         </TextWithTooltip>
                       </Box>
@@ -145,6 +184,12 @@ export const DisplaySettingsMenu = ({ sections, onReset, isDefault }: DisplaySet
                   justifyContent: 'space-between',
                   gap: 4,
                   p: '0.5rem',
+                  ...(inline && {
+                    height: '2rem',
+                    px: ROW_INSET,
+                    py: 0,
+                    '& + &': { mt: PANEL_INSET },
+                  }),
                 }}
               />
             ))}

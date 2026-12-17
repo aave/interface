@@ -34,6 +34,7 @@ import { useConnectGate } from 'src/hooks/useConnectGate';
 import { useModalContext } from 'src/hooks/useModal';
 import { useSwapOrdersTracking } from 'src/hooks/useSwapOrdersTracking';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
+import { V4MigrationNavButton } from 'src/modules/v4Migration/V4MigrationNavButton';
 import { useRootStore } from 'src/store/root';
 import { endIconSizeSx, iconButtonSx } from 'src/utils/buttonStyles';
 import { figVars } from 'src/utils/figmaColors';
@@ -213,21 +214,16 @@ export function AppHeader() {
     <HideOnScroll>
       <Box
         component="header"
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        sx={(theme) => ({
+        sx={{
           height: HEADER_HEIGHT,
-          position: 'sticky',
-          top: 0,
-          transition: theme.transitions.create('top'),
-          zIndex: theme.zIndex.appBar,
+          position: 'relative',
           bgcolor: 'bg-3',
           ...darkScheme({ backgroundColor: figVars['bg-1'] }),
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
           boxShadow: `inset 0px -1px 0px ${figVars['border-0']}`,
-        })}
+        }}
       >
         <Container
           sx={{
@@ -346,6 +342,8 @@ export function AppHeader() {
               </Button>
             )}
           </NoSsr>
+
+          <NoSsr>{!mobile && <V4MigrationNavButton collapsed={collapsed} />}</NoSsr>
 
           <NoSsr>
             <StyledBadge

@@ -81,12 +81,13 @@ import { ChevronDownIcon } from 'src/components/icons/ChevronDownIcon';
 import { ChevronRightIcon } from 'src/components/icons/ChevronRightIcon';
 import { ChevronUpDownIcon } from 'src/components/icons/ChevronUpDownIcon';
 import { CloseIcon } from 'src/components/icons/CloseIcon';
+import { DeFiSaverIcon } from 'src/components/icons/DeFiSaverIcon';
 import { DotsHorizontalIcon } from 'src/components/icons/DotsHorizontalIcon';
 import { HeyIcon } from 'src/components/icons/HeyIcon';
 import { IncentivesIcon } from 'src/components/icons/IncentivesIcon';
 import { LensIcon } from 'src/components/icons/LensIcon';
-import { MinusIcon } from 'src/components/icons/MinusIcon';
 import { PercentIcon } from 'src/components/icons/PercentIcon';
+import { PlusMinusIcon } from 'src/components/icons/PlusMinusIcon';
 import { SearchIcon } from 'src/components/icons/SearchIcon';
 import { SettingsIcon } from 'src/components/icons/SettingsIcon';
 import { StarIcon } from 'src/components/icons/StarIcon';
@@ -120,12 +121,13 @@ const GROUPS: Group[] = [
       { name: 'ChevronRightIcon', node: <ChevronRightIcon sx={{ fontSize: SIZE }} /> },
       { name: 'ChevronUpDownIcon', node: <ChevronUpDownIcon sx={{ fontSize: SIZE }} /> },
       { name: 'CloseIcon', node: <CloseIcon sx={{ fontSize: SIZE }} /> },
+      { name: 'DeFiSaverIcon', node: <DeFiSaverIcon sx={{ fontSize: SIZE }} /> },
       { name: 'DotsHorizontalIcon', node: <DotsHorizontalIcon sx={{ fontSize: SIZE }} /> },
       { name: 'HeyIcon', node: <HeyIcon sx={{ fontSize: SIZE }} /> },
       { name: 'IncentivesIcon', node: <IncentivesIcon sx={{ fontSize: SIZE }} /> },
       { name: 'LensIcon', node: <LensIcon color="currentColor" /> },
-      { name: 'MinusIcon', node: <MinusIcon sx={{ fontSize: SIZE }} /> },
       { name: 'PercentIcon', node: <PercentIcon sx={{ fontSize: SIZE }} /> },
+      { name: 'PlusMinusIcon', node: <PlusMinusIcon open={false} sx={{ fontSize: SIZE }} /> },
       { name: 'SearchIcon', node: <SearchIcon sx={{ fontSize: SIZE }} /> },
       { name: 'SettingsIcon', node: <SettingsIcon sx={{ fontSize: SIZE }} /> },
       { name: 'StarIcon', node: <StarIcon sx={{ fontSize: SIZE }} /> },

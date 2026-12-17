@@ -19,6 +19,8 @@ const enableDevPages =
     process.env.VERCEL_ENV === 'preview' ||
     process.env.NODE_ENV === 'development');
 if (enableDevPages) pageExtensions.push('dev.tsx');
+// The same switch, for development-only figures inside pages that also ship to production.
+const devEnv = { NEXT_PUBLIC_DEV_TOOLS: String(enableDevPages) };
 
 /** @type {import('next').NextConfig} */
 module.exports = withSentryConfig(
@@ -52,6 +54,7 @@ module.exports = withSentryConfig(
     ...(process.env.STATIC_EXPORT === 'true' ? { output: 'export' } : {}),
     trailingSlash: true,
     pageExtensions,
+    env: devEnv,
     // NOTE: Needed for SAFE testing locally
     // async headers() {
     //   return [

@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import AnalyticsConsent from 'src/components/Analytics/AnalyticsConsent';
 import { AndroidIcon } from 'src/components/icons/AndroidIcon';
 // import { useModalContext } from 'src/hooks/useModal';
@@ -8,8 +8,21 @@ import { FORK_ENABLED, getSupportedChainIds } from 'src/utils/marketsAndNetworks
 
 import { AppFooter } from './AppFooter';
 import { AppHeader } from './AppHeader';
+import { HEADER_HEIGHT } from './headerLayout';
 import { LowHealthFactorBanner } from './LowHealthFactorBanner';
 import TopBarNotify from './TopBarNotify';
+
+const CHROME_SX = {
+  position: 'fixed',
+  top: 0,
+  left: 0,
+  right: 0,
+  zIndex: 'appBar',
+  pointerEvents: 'none',
+  '& > *': { pointerEvents: 'auto' },
+} as const;
+
+const BANNER_SX = { position: 'relative', zIndex: 1 } as const;
 
 // Shown on every supported chain. Bump bannerVersion to re-show it to users who dismissed it.
 const globalCampaign = {
@@ -43,12 +56,28 @@ const routeCampaigns = {
 
 export function MainLayout({ children }: { children: ReactNode }) {
   const campaignConfigs = getCampaignConfigs();
+  const chromeRef = useRef<HTMLDivElement>(null);
+  const [chromeHeight, setChromeHeight] = useState(HEADER_HEIGHT);
+
+  useLayoutEffect(() => {
+    const chrome = chromeRef.current;
+    if (!chrome) return;
+    const measure = () => setChromeHeight(chrome.getBoundingClientRect().height);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(chrome);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
-      <TopBarNotify campaigns={campaignConfigs} routeCampaigns={routeCampaigns} />
-
-      <AppHeader />
+      <Box ref={chromeRef} className="mui-fixed" sx={CHROME_SX}>
+        <Box sx={BANNER_SX}>
+          <TopBarNotify campaigns={campaignConfigs} routeCampaigns={routeCampaigns} />
+        </Box>
+        <AppHeader />
+      </Box>
+      <Box sx={{ height: chromeHeight, flexShrink: 0 }} />
       <LowHealthFactorBanner />
       <Box component="main" sx={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
         {children}

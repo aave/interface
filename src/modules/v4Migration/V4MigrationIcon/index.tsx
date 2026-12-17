@@ -12,6 +12,9 @@ const LOGO_EDGE_PATH =
 
 const BADGE = { cx: '42.2427', cy: '38.8706', transform: 'rotate(8 32.2427 28.8706)' };
 
+// The full-strength purple reads too loud next to the grey tile.
+const BADGE_OPACITY = 0.75;
+
 const OPAQUE = '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0';
 const BLACK_25 = '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0';
 const WHITE_50 = '0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0';
@@ -82,7 +85,7 @@ export const V4MigrationIcon = memo(() => {
             strokeOpacity="0.09"
           />
         </g>
-        <circle {...BADGE} r="9" fill={url('badge-fill')} />
+        <circle {...BADGE} r="9" fill={url('badge-fill')} fillOpacity={BADGE_OPACITY} />
         <path
           d="M37.2525 41.1031L44.2072 39.2396M42.0554 42.922L44.2072 39.2396L40.5025 37.1265"
           stroke={onAccent}
