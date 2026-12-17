@@ -6,11 +6,11 @@ import { gql, request } from 'graphql-request';
  * documents and the hooks' names follow the SDK's (`@aave/react`), so moving to it is a change of
  * imports.
  *
- * TODO: default to the production API (https://api.v3.aave.com/graphql) once it has these queries.
+ * The migration queries are only on the internal route: the public V3 API (api.v3.aave.com) does
+ * not expose them.
  */
 const MIGRATION_API_URL =
-  process.env.NEXT_PUBLIC_AAVE_MIGRATION_API_URL ||
-  'https://api.origin.staging.aave.com/v3/graphql';
+  process.env.NEXT_PUBLIC_AAVE_MIGRATION_API_URL || 'https://api.aave.com/internal/v3/graphql';
 
 const SUPPLY_FIELDS = gql`
   fragment MigrationSupply on MigrationSupply {
