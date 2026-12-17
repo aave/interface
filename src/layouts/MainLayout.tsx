@@ -1,6 +1,7 @@
 import { Box } from '@mui/material';
 import React, { ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import AnalyticsConsent from 'src/components/Analytics/AnalyticsConsent';
+import { AndroidIcon } from 'src/components/icons/AndroidIcon';
 // import { useModalContext } from 'src/hooks/useModal';
 import { SupportModal } from 'src/layouts/SupportModal';
 import { FORK_ENABLED, getSupportedChainIds } from 'src/utils/marketsAndNetworksConfig';
@@ -8,6 +9,7 @@ import { FORK_ENABLED, getSupportedChainIds } from 'src/utils/marketsAndNetworks
 import { AppFooter } from './AppFooter';
 import { AppHeader } from './AppHeader';
 import { HEADER_HEIGHT } from './headerLayout';
+import { LowHealthFactorBanner } from './LowHealthFactorBanner';
 import TopBarNotify from './TopBarNotify';
 
 const CHROME_SX = {
@@ -24,14 +26,15 @@ const BANNER_SX = { position: 'relative', zIndex: 1 } as const;
 
 // Shown on every supported chain. Bump bannerVersion to re-show it to users who dismissed it.
 const globalCampaign = {
-  notifyText: 'The Aave mobile app is now available on Android.',
+  notifyText: 'The Aave mobile app is now available on iOS and Android',
+  customIcon: <AndroidIcon />,
   buttonText: 'Get the app',
   buttonAction: {
     type: 'url' as const,
     value: 'https://aave.com/app',
     target: '_blank' as const,
   },
-  bannerVersion: 'aave-app-android-v1',
+  bannerVersion: 'aave-app-ios-android-v1',
 };
 
 const getCampaignConfigs = () =>
@@ -75,6 +78,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
         <AppHeader />
       </Box>
       <Box sx={{ height: chromeHeight, flexShrink: 0 }} />
+      <LowHealthFactorBanner />
       <Box component="main" sx={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
         {children}
       </Box>

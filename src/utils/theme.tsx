@@ -1481,6 +1481,7 @@ export const createAppTheme = () => {
 
 // --- Display-P3 override layer -------------------------------------------------------------
 
+// MUI composes some tokens from other vars (Skeleton's bg is `rgba(var(...) / 0.13)`), which P3 can't parse.
 const isColorValue = (v: string) =>
   (v.startsWith('#') || v.startsWith('rgb')) && !v.includes('var(');
 

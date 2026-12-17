@@ -37,8 +37,9 @@ export function HighCostsLimitOrderWarning({
     const networkFeeFormatted = state.networkFeeAmountInSellFormatted || '0';
     const networkFeeUsd = Number(networkFeeFormatted) * sellPriceUnitUsd;
 
-    // Partner fee in "surplus" token; convert to USD using contextual unit price
-    const invertedSide = state.processedSide;
+    // Market quotes fold the partner fee into the sell token. Limit previews estimate it on the
+    // surplus token: the buy token for sell orders, the sell token for buy orders.
+    const invertedSide = state.orderType === OrderType.MARKET ? 'buy' : state.processedSide;
     const partnerFeeFormatted = state.partnerFeeAmountFormatted || '0';
     let partnerFeeUsd = 0;
     if (invertedSide === 'buy') {
@@ -63,6 +64,7 @@ export function HighCostsLimitOrderWarning({
     state.buyAmountUSD,
     state.partnerFeeAmountFormatted,
     state.processedSide,
+    state.orderType,
   ]);
 
   // Disable actions across ALL swap types when costs exceed 100%

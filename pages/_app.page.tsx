@@ -29,6 +29,7 @@ import { Web3ContextProvider } from 'src/libs/web3-data-provider/Web3Provider';
 import { useRootStore } from 'src/store/root';
 import { SharedDependenciesProvider } from 'src/ui-config/SharedDependenciesProvider';
 import { wagmiConfig } from 'src/ui-config/wagmiConfig';
+import { SDK_ENVIRONMENT } from 'src/utils/sdkEnvironment';
 import { WagmiProvider } from 'wagmi';
 
 import createEmotionCache from '../src/createEmotionCache';
@@ -42,6 +43,12 @@ const SwapModal = dynamic(() =>
 const CollateralSwapModal = dynamic(() =>
   import('src/components/transactions/Swap/modals/CollateralSwapModal').then(
     (module) => module.CollateralSwapModal
+  )
+);
+
+const LeverageModal = dynamic(() =>
+  import('src/components/transactions/Swap/modals/LeverageModal').then(
+    (module) => module.LeverageModal
   )
 );
 
@@ -116,7 +123,7 @@ type NextPageWithLayout = NextPage & {
   getLayout?: (page: React.ReactElement) => React.ReactNode;
 };
 
-export const client = AaveClient.create();
+export const client = AaveClient.create({ environment: SDK_ENVIRONMENT });
 
 interface MyAppProps extends AppProps {
   emotionCache?: EmotionCache;
@@ -194,6 +201,7 @@ export default function MyApp(props: MyAppProps) {
                                     {/* Swap Modals */}
                                     <SwapModal />
                                     <CollateralSwapModal />
+                                    <LeverageModal />
                                     <DebtSwapModal />
                                     <CancelCowOrderModal />
                                     <CowOrderToast />

@@ -1,5 +1,5 @@
 import { TimeWindow } from '@aave/react';
-import { Box, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { Annotation, HtmlLabel } from '@visx/annotation';
 import { AxisBottom, AxisLeft } from '@visx/axis';
 import { curveMonotoneX } from '@visx/curve';
@@ -10,7 +10,7 @@ import { scaleLinear, scaleTime } from '@visx/scale';
 import { Bar, Line, LinePath } from '@visx/shape';
 import { defaultStyles, TooltipWithBounds, withTooltip } from '@visx/tooltip';
 import { WithTooltipProvidedProps } from '@visx/tooltip/lib/enhancers/withTooltip';
-import { bisector, extent, max } from 'd3-array';
+import { bisector, extent } from 'd3-array';
 import { timeFormat } from 'd3-time-format';
 import React, { Fragment, ReactNode, useCallback, useMemo } from 'react';
 
@@ -157,20 +157,10 @@ export const ApyGraph = withTooltip<AreaProps, FormattedReserveHistoryItem>(
       [showTooltip, dateScale, data, margin]
     );
 
+    // The dashed line marks the average; its value shows above the chart.
     let avgLine: ReactNode = null;
-    let avgLabel: ReactNode = null;
     if (avg > 0) {
-      const avgFormatted = (avg * 100).toFixed(2);
-      const avgArray = data.map((d) => {
-        return {
-          ...d,
-          ['value']: avg,
-        };
-      });
-
-      const annotationX = (dateScale(getDate(avgArray[0])) ?? 0) + 78;
-      const annotationY = (yValueScale(max(data, (d) => getData(d, 'value')) ?? 0) ?? 0) + 3;
-
+      const avgArray = data.map((d) => ({ ...d, value: avg }));
       avgLine = (
         <LinePath
           key="avg"
@@ -179,28 +169,6 @@ export const ApyGraph = withTooltip<AreaProps, FormattedReserveHistoryItem>(
           x={(d) => dateScale(getDate(d)) ?? 0}
           y={(d) => yValueScale(getData(d, 'value')) ?? 0}
         />
-      );
-      avgLabel = (
-        <Annotation x={annotationX} y={annotationY}>
-          <HtmlLabel showAnchorLine={false}>
-            <Stack
-              alignItems="center"
-              direction="row"
-              justifyContent="center"
-              sx={{
-                mx: 2,
-                my: 0.5,
-                fontSize: 12,
-                background: theme.palette.divider,
-                borderRadius: '99px',
-              }}
-            >
-              <Typography sx={{ m: 1 }} noWrap variant="subheader2">
-                Avg {avgFormatted}%
-              </Typography>
-            </Stack>
-          </HtmlLabel>
-        </Annotation>
       );
     }
 
@@ -227,8 +195,6 @@ export const ApyGraph = withTooltip<AreaProps, FormattedReserveHistoryItem>(
               y={(d) => yValueScale(getData(d, field.name)) ?? 0}
               curve={curveMonotoneX}
             />
-
-            {avgLabel}
 
             <AxisBottom
               top={innerHeight - margin.bottom / 4}

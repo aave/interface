@@ -2,7 +2,6 @@ import { ProtocolAction } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
 import { Box, Button, Divider } from '@mui/material';
 import { BorrowableOnlyInEModeTooltip } from 'src/components/infoTooltips/BorrowableOnlyInEModeTooltip';
-import { KernelAirdropTooltip } from 'src/components/infoTooltips/KernelAirdropTooltip';
 import { SpkAirdropTooltip } from 'src/components/infoTooltips/SpkAirdropTooltip';
 import { SuperFestTooltip } from 'src/components/infoTooltips/SuperFestTooltip';
 import { VariableAPYTooltip } from 'src/components/infoTooltips/VariableAPYTooltip';
@@ -20,6 +19,7 @@ import { FormattedNumber } from '../../components/primitives/FormattedNumber';
 import { Link, ROUTES } from '../../components/primitives/Link';
 import { Row } from '../../components/primitives/Row';
 import { ListMobileItemWrapper } from '../dashboard/lists/ListMobileItemWrapper';
+import { InstantBorrowLiquidity } from './InstantBorrowLiquidity';
 import { ReserveWithProtocolIncentives } from './MarketAssetsList';
 import { showBorrowingDisabledNote } from './utils/borrowingDisabled';
 import { V4Rate } from './V4Rate';
@@ -66,7 +66,6 @@ export const MarketAssetsListMobileItem = ({ ...reserve }: ReserveWithProtocolIn
       showExternalIncentivesTooltips={{
         superFestRewards: externalIncentivesTooltipsSupplySide.superFestRewards,
         spkAirdrop: externalIncentivesTooltipsSupplySide.spkAirdrop,
-        kernelPoints: externalIncentivesTooltipsSupplySide.kernelPoints,
       }}
     >
       <Row caption={<Trans>Total supplied</Trans>} captionVariant="description" mb={3}>
@@ -93,7 +92,6 @@ export const MarketAssetsListMobileItem = ({ ...reserve }: ReserveWithProtocolIn
               <>
                 {externalIncentivesTooltipsSupplySide.superFestRewards && <SuperFestTooltip />}
                 {externalIncentivesTooltipsSupplySide.spkAirdrop && <SpkAirdropTooltip />}
-                {externalIncentivesTooltipsSupplySide.kernelPoints && <KernelAirdropTooltip />}
               </>
             }
             market={currentMarket}
@@ -159,6 +157,16 @@ export const MarketAssetsListMobileItem = ({ ...reserve }: ReserveWithProtocolIn
             {borrowableOnlyInEModeLabels.length > 0 && <BorrowableOnlyInEModeTooltip />}
           </Box>
           <V4Rate value={reserve.v4Rates?.borrowApy} />
+        </Box>
+      </Row>
+      <Row
+        caption={<Trans>Instant borrow liquidity</Trans>}
+        captionVariant="description"
+        mb="1.5rem"
+        align="flex-start"
+      >
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+          <InstantBorrowLiquidity reserve={reserve} data={reserve.instantBorrowLiquidity} />
         </Box>
       </Row>
       <Button

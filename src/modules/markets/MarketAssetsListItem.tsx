@@ -3,7 +3,6 @@ import { Trans } from '@lingui/macro';
 import { Box, Button, Typography } from '@mui/material';
 import { useRouter } from 'next/router';
 import { BorrowableOnlyInEModeTooltip } from 'src/components/infoTooltips/BorrowableOnlyInEModeTooltip';
-import { KernelAirdropTooltip } from 'src/components/infoTooltips/KernelAirdropTooltip';
 import { OffboardingTooltip } from 'src/components/infoTooltips/OffboardingToolTip';
 import { RenFILToolTip } from 'src/components/infoTooltips/RenFILToolTip';
 import { SpkAirdropTooltip } from 'src/components/infoTooltips/SpkAirdropTooltip';
@@ -26,6 +25,7 @@ import { ListItem } from '../../components/lists/ListItem';
 import { FormattedNumber } from '../../components/primitives/FormattedNumber';
 import { Link, ROUTES } from '../../components/primitives/Link';
 import { TokenIcon } from '../../components/primitives/TokenIcon';
+import { InstantBorrowLiquidity } from './InstantBorrowLiquidity';
 import { ReserveWithProtocolIncentives } from './MarketAssetsList';
 import { showBorrowingDisabledNote } from './utils/borrowingDisabled';
 import { V4Rate } from './V4Rate';
@@ -116,7 +116,6 @@ export const MarketAssetsListItem = ({ ...reserve }: ReserveWithProtocolIncentiv
             <>
               {externalIncentivesTooltipsSupplySide.superFestRewards && <SuperFestTooltip />}
               {externalIncentivesTooltipsSupplySide.spkAirdrop && <SpkAirdropTooltip />}
-              {externalIncentivesTooltipsSupplySide.kernelPoints && <KernelAirdropTooltip />}
             </>
           }
           market={currentMarket}
@@ -163,6 +162,10 @@ export const MarketAssetsListItem = ({ ...reserve }: ReserveWithProtocolIncentiv
         {showBorrowingDisabledNote(reserve) && <ReserveSubheader value={'Disabled'} />}
         {borrowableOnlyInEModeLabels.length > 0 && <BorrowableOnlyInEModeTooltip />}
         <V4Rate value={reserve.v4Rates?.borrowApy} />
+      </ListColumn>
+
+      <ListColumn>
+        <InstantBorrowLiquidity reserve={reserve} data={reserve.instantBorrowLiquidity} />
       </ListColumn>
 
       <ListColumn align="right" minWidth={95} maxWidth={95}>

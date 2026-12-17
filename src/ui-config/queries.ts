@@ -17,6 +17,12 @@ export const queryKeysFactory = {
     marketData.market,
   ],
   user: (user: string) => [user],
+  reserveOracle: (chainId: number, market: string, underlyingToken: string) => [
+    'reserveOracle',
+    chainId,
+    market,
+    underlyingToken,
+  ],
   powers: (user: string, chainId: number, blockHash?: string) => [
     ...queryKeysFactory.governance,
     ...queryKeysFactory.user(user),
@@ -134,7 +140,11 @@ export const queryKeysFactory = {
     srcToken: string,
     destToken: string,
     user: string,
-    market?: string
+    market?: string,
+    selectedSlippage?: string,
+    leverageMultiplier?: string,
+    swapType?: string,
+    side?: string
   ) => [
     ...queryKeysFactory.user(user),
     chainId,
@@ -144,7 +154,16 @@ export const queryKeysFactory = {
     srcToken,
     destToken,
     market,
+    selectedSlippage,
+    leverageMultiplier,
+    swapType,
+    side,
     'swapQuote',
+  ],
+  swapHealthFactorPreview: (user: string, inputs: unknown[]) => [
+    ...queryKeysFactory.user(user),
+    ...inputs,
+    'swapHealthFactorPreview',
   ],
   gasPrices: (chainId: number) => [chainId, 'gasPrices'],
   poolReservesIncentiveDataHumanized: (marketData: MarketDataType) => [

@@ -7,7 +7,9 @@ import { isFeatureEnabled } from 'src/utils/marketsAndNetworksConfig';
 
 import { BasicModal } from '../../primitives/BasicModal';
 import { ModalWrapper } from '../FlowCommons/ModalWrapper';
+import { useSwapEligibility } from '../Swap/hooks/useSwapEligibility';
 import { WithdrawAndSwapModalContent } from '../Swap/modals/request/WithdrawAndSwapModalContent';
+import { SwapType } from '../Swap/types';
 import { WithdrawModalContent } from './WithdrawModalContent';
 import { WithdrawType, WithdrawTypeSelector } from './WithdrawTypeSelector';
 
@@ -19,7 +21,11 @@ export const WithdrawModal = () => {
   const [withdrawType, setWithdrawType] = useState(WithdrawType.WITHDRAW);
   const currentMarketData = useRootStore((store) => store.currentMarketData);
 
-  const isWithdrawAndSwapPossible = isFeatureEnabled.withdrawAndSwitch(currentMarketData);
+  const withdrawSwap = useSwapEligibility(SwapType.WithdrawAndSwap);
+  const isWithdrawAndSwapPossible =
+    isFeatureEnabled.withdrawAndSwitch(currentMarketData) &&
+    withdrawSwap.canOpen(args.underlyingAsset ?? '');
+  const currentWithdrawType = isWithdrawAndSwapPossible ? withdrawType : WithdrawType.WITHDRAW;
 
   const handleClose = () => {
     setWithdrawType(WithdrawType.WITHDRAW);
@@ -39,11 +45,11 @@ export const WithdrawModal = () => {
               <>
                 {isWithdrawAndSwapPossible && !mainTxState.txHash && (
                   <WithdrawTypeSelector
-                    withdrawType={withdrawType}
+                    withdrawType={currentWithdrawType}
                     setWithdrawType={setWithdrawType}
                   />
                 )}
-                {withdrawType === WithdrawType.WITHDRAW && (
+                {currentWithdrawType === WithdrawType.WITHDRAW && (
                   <WithdrawModalContent
                     {...params}
                     unwrap={withdrawUnWrapped}
@@ -51,7 +57,7 @@ export const WithdrawModal = () => {
                     user={user}
                   />
                 )}
-                {withdrawType === WithdrawType.WITHDRAW_AND_SWAP && (
+                {currentWithdrawType === WithdrawType.WITHDRAW_AND_SWAP && (
                   <>
                     <WithdrawAndSwapModalContent underlyingAsset={args.underlyingAsset} />
                   </>
