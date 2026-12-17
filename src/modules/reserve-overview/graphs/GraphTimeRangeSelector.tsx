@@ -2,7 +2,7 @@ import { TimeWindow } from '@aave/react';
 import { Box, ButtonBase } from '@mui/material';
 import { motion } from 'src/utils/motion';
 
-const TIME_RANGES: { value: TimeWindow; label: string }[] = [
+export const TIME_RANGES: { value: TimeWindow; label: string }[] = [
   { value: TimeWindow.LastDay, label: '1D' },
   { value: TimeWindow.LastWeek, label: '1W' },
   { value: TimeWindow.LastMonth, label: '1M' },
@@ -21,7 +21,7 @@ export const GraphTimeRangeSelector = ({
   timeRange,
   onTimeRangeChanged,
 }: GraphTimeRangeSelectorProps) => (
-  <Box role="group" aria-label="Date range" sx={{ display: 'flex', mr: '0.5rem' }}>
+  <Box role="group" aria-label="Date range" sx={{ display: 'flex', mx: '-0.5rem', my: '-0.25rem' }}>
     {TIME_RANGES.map(({ value, label }) => {
       const selected = value === timeRange;
       return (
@@ -32,10 +32,11 @@ export const GraphTimeRangeSelector = ({
           onClick={() => onTimeRangeChanged(value)}
           sx={{
             typography: 'caption',
-            px: '0.5625rem',
+            px: '0.5rem',
             py: '0.25rem',
             borderRadius: '0.25rem',
-            color: selected ? 'fg-1' : 'fg-5',
+            fontWeight: selected ? 500 : 400,
+            color: selected ? 'fg-1' : 'fg-4',
             transition: `color ${motion.duration.hover}ms ${motion.easing.standard}`,
             '&:hover': { color: 'fg-1' },
           }}

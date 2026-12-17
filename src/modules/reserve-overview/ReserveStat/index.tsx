@@ -8,12 +8,18 @@ interface ReserveStatProps {
 }
 
 export const ReserveStat = ({ label, ring, children }: ReserveStatProps) => (
-  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.375rem', minWidth: 0 }}>
+  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.525rem', minWidth: 0 }}>
     <Typography
       variant="description"
       color="fg-3"
       component="div"
-      sx={{ display: 'flex', alignItems: 'center' }}
+      // Labels are 14/18 in the design; `description` alone is 14/20.
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        lineHeight: '1.125rem',
+        '& .MuiTypography-root': { lineHeight: 'inherit' },
+      }}
     >
       {label}
     </Typography>

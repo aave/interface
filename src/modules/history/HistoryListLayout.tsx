@@ -21,6 +21,21 @@ export const HISTORY_ACTION_COLUMN = { maxWidth: 200, minWidth: 140, p: 0 } as c
 export const HISTORY_DETAILS_COLUMN = { isRow: true, flex: 2, p: 0 } as const;
 export const HISTORY_ACTIONS_COLUMN = { align: 'right', maxWidth: 200, p: 0 } as const;
 
+// Every row keeps it, so the ones holding a swap-steps toggle line up with the rest.
+export const HistoryToggleGutter = ({ children, top }: { children?: ReactNode; top?: boolean }) => (
+  <Box
+    sx={{
+      width: 28,
+      flexShrink: 0,
+      display: 'flex',
+      alignItems: 'center',
+      alignSelf: top ? 'flex-start' : 'center',
+    }}
+  >
+    {children}
+  </Box>
+);
+
 /**
  * Section heading above each day's transactions (and its skeleton stand-in): the shared card
  * header band, inset to match the rows under it. Takes its text bare — the band supplies the type.

@@ -78,7 +78,6 @@ export const roundToTokenDecimals = (inputValue: string, tokenDecimals: number) 
 export type ExternalIncentivesTooltipsConfig = {
   superFestRewards: boolean;
   spkAirdrop: boolean;
-  kernelPoints: boolean;
 };
 
 export const showExternalIncentivesTooltip = (
@@ -88,12 +87,10 @@ export const showExternalIncentivesTooltip = (
 ) => {
   const superFestRewardsEnabled = false;
   const spkRewardsEnabled = false;
-  const kernelPointsEnabled = true;
 
   const tooltipsConfig: ExternalIncentivesTooltipsConfig = {
     superFestRewards: false,
     spkAirdrop: false,
-    kernelPoints: false,
   };
 
   if (
@@ -112,18 +109,6 @@ export const showExternalIncentivesTooltip = (
     symbol == 'USDS'
   ) {
     tooltipsConfig.spkAirdrop = true;
-  }
-
-  if (
-    kernelPointsEnabled &&
-    (currentMarket === CustomMarket.proto_mainnet_v3 ||
-      currentMarket === CustomMarket.proto_lido_v3 ||
-      currentMarket === CustomMarket.proto_base_v3 ||
-      currentMarket === CustomMarket.proto_arbitrum_v3) &&
-    protocolAction === ProtocolAction.supply &&
-    (symbol == 'rsETH' || symbol == 'wrsETH')
-  ) {
-    tooltipsConfig.kernelPoints = true;
   }
 
   return tooltipsConfig;

@@ -64,6 +64,9 @@ export const SwapModalContent = ({
     .filter((token) => token.balance !== '0')
     .sort((a, b) => Number(b.balance) - Number(a.balance));
 
+  const selectedInputToken = swappableTokens?.find(
+    (token) => token.addressToSwap.toLowerCase() === underlyingAsset?.toLowerCase()
+  );
   const defaultInputToken = getDefaultInputToken(swappableTokens ?? [], underlyingAsset ?? '');
   const defaultOutputToken = getDefaultOutputToken(swappableTokens ?? []);
 
@@ -85,6 +88,7 @@ export const SwapModalContent = ({
     swapType: SwapType.Swap,
     allowLimitOrders: true,
     suggestedDefaultInputToken: defaultInputToken,
+    selectedInputToken,
     suggestedDefaultOutputToken: defaultOutputToken,
     invalidateAppState,
     sourceTokens: swappableTokens ?? [],

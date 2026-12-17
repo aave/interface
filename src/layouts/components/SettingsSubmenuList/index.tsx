@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/macro';
 import { Box, ListItem, ListItemIcon, ListItemText, MenuItem } from '@mui/material';
 import { ReactNode } from 'react';
+import { ArrowLeftIcon } from 'src/components/icons/ArrowLeftIcon';
 import { CheckIcon } from 'src/components/icons/CheckIcon';
-import { ChevronLeftIcon } from 'src/components/icons/ChevronLeftIcon';
 
 const ICON_SLOT_SX = {
   width: '1.25rem',
@@ -40,7 +40,7 @@ export const SettingsSubmenuList = ({
   <>
     <Box component={component} onClick={onBack} sx={{ ...ROW_SX, color: 'fg-3', mb: '4px' }}>
       <ListItemIcon sx={BACK_ICON_SX}>
-        <ChevronLeftIcon sx={{ fontSize: '1.125rem' }} />
+        <ArrowLeftIcon sx={{ fontSize: '1rem' }} />
       </ListItemIcon>
       {/* Plain ListItemText (not a `base` Typography behind `disableTypography`) so the label
           carries `.MuiListItemText-primary` like every other row — that's the hook the mobile

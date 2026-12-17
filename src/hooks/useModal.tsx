@@ -45,6 +45,7 @@ export enum ModalType {
   // Swaps
   Swap,
   CollateralSwap,
+  Leverage,
   DebtSwap,
   RepayWithCollateral,
   WithdrawAndSwap,
@@ -60,6 +61,7 @@ export interface ModalArgsType {
   uStakeToken?: string;
   underlyingTokenAddress?: string;
   isFrozen?: boolean;
+  repayWithCollateral?: boolean;
   representatives?: Array<{ chainId: ChainId; representative: string }>;
   chainId?: number;
   umbrellaAssetName?: string;
@@ -103,7 +105,8 @@ export interface ModalContextType<T extends ModalArgsType> {
     isFrozen: boolean,
     currentMarket: string,
     name: string,
-    funnel: string
+    funnel: string,
+    repayWithCollateral?: boolean
   ) => void;
   openCollateralChange: (
     underlyingAsset: string,
@@ -137,6 +140,7 @@ export interface ModalContextType<T extends ModalArgsType> {
   openEmode: () => void;
   openFaucet: (underlyingAsset: string) => void;
   openCollateralSwap: (underlyingAsset: string) => void;
+  openLeverage: (underlyingAsset: string) => void;
   openDebtSwitch: (underlyingAsset: string) => void;
   openGovDelegation: () => void;
   openRevokeGovDelegation: () => void;
@@ -251,9 +255,16 @@ export const ModalContextProvider: React.FC<PropsWithChildren> = ({ children }) 
             });
           }
         },
-        openRepay: (underlyingAsset, isFrozen, currentMarket, name, funnel) => {
+        openRepay: (
+          underlyingAsset,
+          isFrozen,
+          currentMarket,
+          name,
+          funnel,
+          repayWithCollateral
+        ) => {
           setType(ModalType.Repay);
-          setArgs({ underlyingAsset, isFrozen });
+          setArgs({ underlyingAsset, isFrozen, repayWithCollateral });
 
           trackEvent(GENERAL.OPEN_MODAL, {
             modal: 'Repay',
@@ -372,6 +383,11 @@ export const ModalContextProvider: React.FC<PropsWithChildren> = ({ children }) 
         openCollateralSwap: (underlyingAsset) => {
           trackEvent(GENERAL.OPEN_MODAL, { modal: 'Collateral Swap' });
           setType(ModalType.CollateralSwap);
+          setArgs({ underlyingAsset });
+        },
+        openLeverage: (underlyingAsset) => {
+          trackEvent(GENERAL.OPEN_MODAL, { modal: 'Leverage' });
+          setType(ModalType.Leverage);
           setArgs({ underlyingAsset });
         },
         openBridge: () => {
