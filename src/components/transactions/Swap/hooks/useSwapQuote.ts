@@ -6,6 +6,7 @@ import {
   tokenSwapQuote,
   withdrawSwapQuote,
 } from '@aave/client/actions';
+import { QuoteAccuracy } from '@aave/graphql';
 import { normalize, normalizeBN } from '@aave/math-utils';
 import {
   AaveClient,
@@ -19,7 +20,7 @@ import {
   userBorrowItemId,
   userSupplyItemId,
 } from '@aave/react';
-import { useQuery } from '@tanstack/react-query';
+import { QueryClient, useQuery, useQueryClient } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { Dispatch, useEffect, useMemo } from 'react';
 import { useModalContext } from 'src/hooks/useModal';
@@ -41,8 +42,12 @@ import { getSwitchProvider } from '../helpers/shared/provider.helpers';
 import {
   BackendRatesType,
   isBackendRates,
+  isFastQuote,
   OrderType,
+  pickShownQuote,
+  placesQuoteId,
   ProviderRatesParams,
+  SwapError,
   SwapParams,
   SwapProvider,
   SwapQuoteType as SwapQuoteType,
@@ -121,19 +126,36 @@ const getSwapMarketPool = (chainId: number, currentMarketData: MarketDataType) =
 export const toSwapTokenInput = (address: string) =>
   isNativeToken(address) ? { native: true as const } : { erc20: evmAddress(address) };
 
+// Long enough for the fast and accurate quotes of one edit to share a price call.
+const USD_PRICE_STALE_TIME = 10_000;
+
 // The backend leaves wallet swap legs unpriced, so USD values still come from CoW's price feed.
 const getUsdPrices = async (
+  queryClient: QueryClient,
   chainId: number,
   srcToken: string,
   destToken: string,
   setError?: (error: Error) => void
 ) => {
   const prices = new CoWProtocolPricesService();
-  const priceAddress = (token: string) =>
-    isNativeToken(token) ? getWrappedNativeAddress(chainId) ?? token : token;
+  const usdPrice = (token: string) => {
+    const address = isNativeToken(token) ? getWrappedNativeAddress(chainId) ?? token : token;
+    return queryClient
+      .fetchQuery({
+        queryKey: queryKeysFactory.swapUsdPrice(chainId, address.toLowerCase()),
+        // Thrown rather than returned, so a missing price is not cached for the next quote.
+        queryFn: async () => {
+          const price = await prices.getTokenUsdPrice(chainId, address);
+          if (!price) throw new Error(`No USD price for ${address}`);
+          return price;
+        },
+        staleTime: USD_PRICE_STALE_TIME,
+      })
+      .catch(() => undefined);
+  };
   const [srcTokenPriceUsd, destTokenPriceUsd] = await Promise.all([
-    prices.getTokenUsdPrice(chainId, priceAddress(srcToken)),
-    prices.getTokenUsdPrice(chainId, priceAddress(destToken)),
+    usdPrice(srcToken),
+    usdPrice(destToken),
   ]);
   if (!srcTokenPriceUsd || !destTokenPriceUsd) {
     const error = new Error('No price found for token, please try another token');
@@ -166,10 +188,12 @@ const fetchPositionSwapQuote = (
   pool: string,
   amount: string,
   fixesDestination: boolean,
+  accuracy: QuoteAccuracy,
   selectedSlippage?: string
 ) => {
   const legs = positionSwapLegs(state, pool);
   const common = {
+    accuracy,
     amount: bigDecimal(amount),
     user: legs.user,
     selectedSlippage: selectedSlippage ? bigDecimal(selectedSlippage) : undefined,
@@ -211,14 +235,18 @@ const fetchPositionSwapQuote = (
  */
 const getBackendPositionSwapRates = async ({
   client,
+  queryClient,
   pool,
   state,
+  accuracy,
   selectedSlippage,
   setError,
 }: {
   client: AaveClient;
+  queryClient: QueryClient;
   pool: string;
   state: SwapState;
+  accuracy: QuoteAccuracy;
   selectedSlippage?: string;
   setError: (error: Error) => void;
 }): Promise<BackendRatesType> => {
@@ -232,8 +260,16 @@ const getBackendPositionSwapRates = async ({
   const srcToken = state.sourceToken.underlyingAddress;
   const destToken = state.destinationToken.underlyingAddress;
   const [result, { srcTokenPriceUsd, destTokenPriceUsd }] = await Promise.all([
-    fetchPositionSwapQuote(client, state, pool, roundedAmount, fixesDestination, selectedSlippage),
-    getUsdPrices(state.chainId, srcToken, destToken, setError),
+    fetchPositionSwapQuote(
+      client,
+      state,
+      pool,
+      roundedAmount,
+      fixesDestination,
+      accuracy,
+      selectedSlippage
+    ),
+    getUsdPrices(queryClient, state.chainId, srcToken, destToken, setError),
   ]);
   if (result.isErr()) {
     setError(result.error);
@@ -272,16 +308,20 @@ const getBackendPositionSwapRates = async ({
  */
 const getBackendLeverageRates = async ({
   client,
+  queryClient,
   pool,
   state,
   multiplier,
+  accuracy,
   selectedSlippage,
   setError,
 }: {
   client: AaveClient;
+  queryClient: QueryClient;
   pool: string;
   state: SwapState;
   multiplier?: number;
+  accuracy: QuoteAccuracy;
   selectedSlippage?: string;
   setError: (error: Error) => void;
 }): Promise<BackendRatesType> => {
@@ -291,6 +331,7 @@ const getBackendLeverageRates = async ({
   const [result, { srcTokenPriceUsd, destTokenPriceUsd }] = await Promise.all([
     leverageQuote(client, {
       market: {
+        accuracy,
         collateralReserve: reserveId({ ...ids, underlyingToken: evmAddress(srcToken) }),
         debtReserve: reserveId({ ...ids, underlyingToken: evmAddress(destToken) }),
         multiplier: multiplier !== undefined ? bigDecimal(multiplier.toString()) : undefined,
@@ -298,7 +339,7 @@ const getBackendLeverageRates = async ({
         selectedSlippage: selectedSlippage ? bigDecimal(selectedSlippage) : undefined,
       },
     }),
-    getUsdPrices(state.chainId, srcToken, destToken, setError),
+    getUsdPrices(queryClient, state.chainId, srcToken, destToken, setError),
   ]);
   if (result.isErr()) {
     setError(result.error);
@@ -333,6 +374,7 @@ const getBackendLeverageRates = async ({
 
 const getBackendTokenSwapRates = async ({
   client,
+  queryClient,
   pool,
   chainId,
   user,
@@ -342,16 +384,20 @@ const getBackendTokenSwapRates = async ({
   destDecimals,
   amount,
   side = 'sell',
+  accuracy,
   selectedSlippage,
   setError,
 }: ProviderRatesParams & {
   client: AaveClient;
+  queryClient: QueryClient;
   pool: string;
+  accuracy: QuoteAccuracy;
   selectedSlippage?: string;
 }): Promise<BackendRatesType> => {
   const [result, prices] = await Promise.allSettled([
     tokenSwapQuote(client, {
       market: {
+        accuracy,
         market: evmAddress(pool),
         chainId: sdkChainId(chainId),
         sell: toSwapTokenInput(srcToken),
@@ -362,7 +408,7 @@ const getBackendTokenSwapRates = async ({
         selectedSlippage: selectedSlippage ? bigDecimal(selectedSlippage) : undefined,
       },
     }),
-    getUsdPrices(chainId, srcToken, destToken),
+    getUsdPrices(queryClient, chainId, srcToken, destToken),
   ]);
   // The quote's error wins over a price error.
   if (result.status === 'rejected') throw result.reason;
@@ -450,17 +496,23 @@ export const useSwapQuote = ({
     [provider, params.swapType]
   );
 
-  const {
-    data: swapQuote,
-    isLoading: ratesLoading,
-    error: ratesError,
-  } = useMultiProviderSwapQuoteQuery({
+  const quoteArgs = {
     provider: provider ?? SwapProvider.NONE,
     params,
     state,
     setState,
     requiresQuoteInverted,
+  };
+  // Only the accurate quote is placed and polled; the fast one shows amounts first.
+  const fast = useMultiProviderSwapQuoteQuery({ ...quoteArgs, accuracy: QuoteAccuracy.Fast });
+  const accurate = useMultiProviderSwapQuoteQuery({
+    ...quoteArgs,
+    accuracy: QuoteAccuracy.Accurate,
   });
+  const { swapQuote, ratesError, ratesLoading } = pickShownQuote(
+    placesQuoteId(state) ? fast : undefined,
+    accurate
+  );
 
   const quoteToState = (quote: SwapQuoteType | null | undefined) => {
     if (!quote) return;
@@ -479,10 +531,11 @@ export const useSwapQuote = ({
       state.outputAmount == nextOutputAmount &&
       state.inputAmountUSD == nextInputAmountUSD &&
       state.outputAmountUSD == nextOutputAmountUSD &&
-      // A backend quote id fixes the order and its slippage, so a new id must reach state.
+      // A new quote id or accuracy changes what gets placed, so it must reach state.
       (!isBackendRates(quote) ||
         (isBackendRates(state.swapRate) &&
-          state.swapRate.backendQuote.quoteId === quote.backendQuote.quoteId))
+          state.swapRate.backendQuote.quoteId === quote.backendQuote.quoteId &&
+          state.swapRate.backendQuote.accuracy === quote.backendQuote.accuracy))
     ) {
       return;
     }
@@ -548,16 +601,21 @@ export const useSwapQuote = ({
     if (swapQuote) {
       if (state.quoteRefreshPaused) return;
 
-      const isAutoRefreshed = Boolean(state.quoteLastUpdatedAt);
-      trackingHandlers?.trackSwapQuote(isAutoRefreshed, swapQuote);
+      // A fast quote is neither tracked nor timed, so the first accurate quote still counts as new.
+      const placeable = !isFastQuote(swapQuote);
+      if (placeable) {
+        trackingHandlers?.trackSwapQuote(Boolean(state.quoteLastUpdatedAt), swapQuote);
+      }
 
       setState({
         provider: swapQuote.provider,
         ...quoteToState(swapQuote),
-        quoteLastUpdatedAt: Date.now(),
-        // Reset pause bookkeeping on new quote
-        quoteTimerPausedAt: null,
-        quoteTimerPausedAccumMs: 0,
+        ...(placeable && {
+          quoteLastUpdatedAt: Date.now(),
+          // Reset pause bookkeeping on new quote
+          quoteTimerPausedAt: null,
+          quoteTimerPausedAccumMs: 0,
+        }),
 
         error: undefined,
         actionsBlocked: {},
@@ -595,18 +653,26 @@ const useMultiProviderSwapQuoteQuery = ({
   setState,
   provider,
   requiresQuoteInverted,
+  accuracy,
 }: {
   params: SwapParams;
   state: SwapState;
   setState: Dispatch<Partial<SwapState>>;
   provider: SwapProvider;
   requiresQuoteInverted: boolean;
+  accuracy: QuoteAccuracy;
 }) => {
+  const isFast = accuracy === QuoteAccuracy.Fast;
+  // Fast failures reach state through pickShownQuote only.
+  const setErrorState = (error: SwapError) => {
+    if (!isFast) setState({ error });
+  };
   const { approvalTxState } = useModalContext();
   const [currentMarket, currentMarketData] = useRootStore(
     useShallow((state) => [state.currentMarket, state.currentMarketData])
   );
   const client = useAaveClient();
+  const queryClient = useQueryClient();
   // Sent only once the user moves off the suggested value, so the quote carries their choice.
   // Limit orders zero the slippage and only use this quote as a price reference.
   const selectedSlippage =
@@ -656,34 +722,28 @@ const useMultiProviderSwapQuoteQuery = ({
   return useQuery<SwapQuoteType | null>({
     queryFn: async () => {
       if (!provider) {
-        setState({
-          error: {
-            rawError: new Error('No swap provider found in the selected chain for this pair'),
-            message: 'No swap provider found in the selected chain for this pair',
-            actionBlocked: true,
-          },
+        setErrorState({
+          rawError: new Error('No swap provider found in the selected chain for this pair'),
+          message: 'No swap provider found in the selected chain for this pair',
+          actionBlocked: true,
         });
         return null;
       }
 
       if (state.sourceToken.addressToSwap === state.destinationToken.addressToSwap) {
-        setState({
-          error: {
-            rawError: new Error('Source and destination tokens cannot be the same'),
-            message: 'Source and destination tokens cannot be the same',
-            actionBlocked: true,
-          },
+        setErrorState({
+          rawError: new Error('Source and destination tokens cannot be the same'),
+          message: 'Source and destination tokens cannot be the same',
+          actionBlocked: true,
         });
         return null;
       }
 
       const setError = (error: Error | TxErrorType) => {
-        setState({
-          error: {
-            rawError: isTxErrorType(error) ? error.rawError : error,
-            message: isTxErrorType(error) ? 'Error in Swap Quote' : error.message,
-            actionBlocked: true,
-          },
+        setErrorState({
+          rawError: isTxErrorType(error) ? error.rawError : error,
+          message: isTxErrorType(error) ? 'Error in Swap Quote' : error.message,
+          actionBlocked: true,
         });
       };
 
@@ -697,9 +757,11 @@ const useMultiProviderSwapQuoteQuery = ({
           if (isLeverage) {
             return await getBackendLeverageRates({
               client,
+              queryClient,
               pool,
               state,
               multiplier: leverageMultiplier,
+              accuracy,
               selectedSlippage,
               setError,
             });
@@ -707,15 +769,19 @@ const useMultiProviderSwapQuoteQuery = ({
           if (params.swapType !== SwapType.Swap) {
             return await getBackendPositionSwapRates({
               client,
+              queryClient,
               pool,
               state,
+              accuracy,
               selectedSlippage,
               setError,
             });
           }
           return await getBackendTokenSwapRates({
             client,
+            queryClient,
             pool,
+            accuracy,
             selectedSlippage,
             swapType: state.swapType,
             chainId: state.chainId,
@@ -772,6 +838,7 @@ const useMultiProviderSwapQuoteQuery = ({
         params.swapType,
         state.side
       ),
+      accuracy,
     ],
     enabled: (() => {
       // Allow fetch when user has entered a positive amount, even if normalization rounded to '0'
@@ -789,6 +856,8 @@ const useMultiProviderSwapQuoteQuery = ({
       const isFlashloanDisabled = hasFlashLoanDisabled(state);
 
       return (
+        // ParaSwap quotes once, as the accurate query; limit orders never place a quote id.
+        (!isFast || (provider === SwapProvider.COW_PROTOCOL && placesQuoteId(state))) &&
         hasPositiveUserAmount &&
         !isSameTokenPair &&
         !isFlashloanDisabled &&
@@ -809,7 +878,9 @@ const useMultiProviderSwapQuoteQuery = ({
       const isInsufficientBalance = hasInsufficientBalance(state);
       const isFlashloanDisabled = hasFlashLoanDisabled(state);
 
-      return !state.actionsLoading &&
+      // The fast quote only bridges the wait for the first accurate one.
+      return !isFast &&
+        !state.actionsLoading &&
         !state.quoteRefreshPaused &&
         !state.mainTxState.success &&
         !state.mainTxState.txHash &&
