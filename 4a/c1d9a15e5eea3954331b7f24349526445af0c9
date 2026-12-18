@@ -1,0 +1,26 @@
+src/modules/v4Migration/hooks/useMigration.ts
+  s_c0b11b9a4be07b::t_5f54fc84a6ed82 13,187
+  s_c0b11b9a4be07b::t_9be9e8d47af220 186,188-192
+  s_c0b11b9a4be07b::t_07d73d383b1fb7 193
+src/modules/v4Migration/hooks/useMigrationApi.ts
+  s_c0b11b9a4be07b::t_ad3a8a56f431ec 373,607
+  s_c0b11b9a4be07b::t_9be9e8d47af220 608,668-671,675,680-685,758-759
+  s_c0b11b9a4be07b::t_5f54fc84a6ed82 667,672-674,676-677,756-757
+  s_c0b11b9a4be07b::t_71013ba4101df8 678-679
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4ac1d9a15e5eea3954331b7f24349526445af0c9",
+  "prompts": {},
+  "sessions": {
+    "s_c0b11b9a4be07b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "989ae892-2792-484c-a30c-fcf078040e07",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
