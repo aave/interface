@@ -43,8 +43,16 @@ export const UmbrellaAssetsListContainer = () => {
       const term = searchTerm.toLowerCase().trim();
       return res.name.toLowerCase().includes(term) || res.iconSymbol.toLowerCase().includes(term);
     })
-    // "In Wallet": only assets the user holds in their wallet (raw underlying token balance)
-    .filter((res) => !inWalletOnly || Number(res.formattedBalances.underlyingTokenBalance) > 0)
+    // "In Wallet": only assets the user can act on. For stata-backed stake tokens the raw
+    // underlying is the waToken, so also count the asset and aToken balances (totalAvailableToStake),
+    // and keep rows where the user already has a stake position or unclaimed rewards.
+    .filter(
+      (res) =>
+        !inWalletOnly ||
+        Number(res.formattedBalances.totalAvailableToStake) > 0 ||
+        res.balances.stakeTokenBalance !== '0' ||
+        res.formattedRewards.some((reward) => Number(reward.accrued) > 0)
+    )
     // Category filter (shares the markets page's dynamic CoinGecko categorization)
     .filter((res) =>
       matchesSelectedCategories(
