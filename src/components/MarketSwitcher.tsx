@@ -243,7 +243,7 @@ const MARKET_DESCRIPTIONS: Partial<Record<CustomMarket, React.ReactNode>> = {
 
 // Trailing "this leaves the app" marker, shared by the external-market rows and the V4 links.
 const EXTERNAL_LINK_ICON = (
-  <ArrowUpRightIcon sx={{ fontSize: '16px', color: 'fg-3', ml: 0.5, flexShrink: 0 }} />
+  <ArrowUpRightIcon sx={{ fontSize: '16px', color: 'fg-3', ml: 1, flexShrink: 0 }} />
 );
 
 export const AAVE_PRO_URL = 'https://pro.aave.com/';
