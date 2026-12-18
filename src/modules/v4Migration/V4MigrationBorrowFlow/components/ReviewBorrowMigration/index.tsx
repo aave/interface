@@ -111,7 +111,7 @@ const assetCells = (
     v4:
       landed === undefined || added === undefined ? undefined : !includeExisting ? (
         tokens(symbol, added, icon)
-      ) : held > 0 ? (
+      ) : holding ? (
         // The symbol is spelled once, on the value after, so both fit the column.
         <Box component="span" sx={V4_ASSET_SX}>
           <TokenIcon symbol={icon} sx={{ fontSize: '1.25rem' }} />
