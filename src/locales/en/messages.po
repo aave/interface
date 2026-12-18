@@ -2040,10 +2040,12 @@ msgid "These assets are temporarily restricted. Supplying and borrowing are unav
 msgstr "These assets are temporarily restricted. Supplying and borrowing are unavailable, but you can still repay and withdraw."
 
 #: src/components/transactions/Swap/details/LeverageDetails.tsx
+#: src/modules/dashboard/DashboardLeverageButton.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
+#: src/modules/reserve-overview/ReserveLeverageCard.tsx
 msgid "Leverage"
 msgstr "Leverage"
 
@@ -3350,6 +3352,10 @@ msgstr "Enabling E-Mode"
 msgid "An asset of this position is paused or frozen on Aave V4 right now."
 msgstr "An asset of this position is paused or frozen on Aave V4 right now."
 
+#: src/modules/reserve-overview/ReserveLeverageCard.tsx
+msgid "Use your existing supplied collateral to increase or decrease your exposure in a single transaction."
+msgstr "Use your existing supplied collateral to increase or decrease your exposure in a single transaction."
+
 #: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
 msgid "This position cannot be leveraged further with this debt asset."
 msgstr "This position cannot be leveraged further with this debt asset."
@@ -3695,6 +3701,10 @@ msgstr "Aave aToken"
 #: src/components/transactions/Withdraw/WithdrawError.tsx
 msgid "You can not withdraw this amount because it will cause collateral call"
 msgstr "You can not withdraw this amount because it will cause collateral call"
+
+#: src/modules/reserve-overview/ReserveLeverageCard.tsx
+msgid "Leverage your collateral exposure"
+msgstr "Leverage your collateral exposure"
 
 #: src/components/infoTooltips/AvailableTooltip.tsx
 msgid "This is the total amount available for you to borrow. You can borrow based on your collateral and until the borrow cap is reached."
@@ -4968,6 +4978,10 @@ msgstr "This asset has reached its borrow cap. Nothing is available to be borrow
 #: src/modules/governance/DelegatedInfoPanel.tsx
 msgid "Set up delegation"
 msgstr "Set up delegation"
+
+#: src/modules/reserve-overview/ReserveLeverageCard.tsx
+msgid "NEW"
+msgstr "NEW"
 
 #: src/modules/governance/DelegatedInfoPanel.tsx
 msgid "{title}"
