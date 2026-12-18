@@ -17,7 +17,14 @@ import { ChevronUpDownIcon } from 'src/components/icons/ChevronUpDownIcon';
 import { ScaleFade } from 'src/components/primitives/transitions/ScaleFade';
 
 import { colorToP3 } from './colorToP3';
-import { type FigmaColorName, figSurfaceShadow, figVars, onAccent, pickFigma } from './figmaColors';
+import {
+  type FigmaColorName,
+  CARD_SURFACE_SX,
+  figSurfaceShadow,
+  figVars,
+  onAccent,
+  pickFigma,
+} from './figmaColors';
 import { insetHighlightActive, insetHighlightBase } from './insetHighlight';
 import { motion } from './motion';
 
@@ -1076,11 +1083,7 @@ export function getThemedComponents(theme: AppTheme) {
             // the standalone asset tables. Only differs from `card` in dark mode, so a table left on
             // `card` by mistake is invisible in light and wrong in dark.
             props: { variant: 'table' },
-            style: {
-              backgroundColor: figVars['table-bg'],
-              borderRadius: '10px',
-              boxShadow: figSurfaceShadow('shadow-stroke-1'),
-            },
+            style: CARD_SURFACE_SX,
           },
         ],
       },
@@ -1367,11 +1370,13 @@ export function getThemedComponents(theme: AppTheme) {
       },
       MuiCssBaseline: {
         styleOverrides: {
+          html: { overscrollBehaviorY: 'contain' },
           body: {
             fontFamily: FONT,
             fontWeight: 400,
             fontSize: pxToRem(14),
             minWidth: '375px',
+            overscrollBehaviorY: 'contain',
             backgroundColor: figVars['bg-1'],
             '> div:first-of-type': {
               minHeight: '100dvh',

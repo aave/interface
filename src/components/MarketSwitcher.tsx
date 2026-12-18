@@ -27,6 +27,7 @@ import { figVars, onAccent } from 'src/utils/figmaColors';
 import { insetHighlightActive, insetHighlightBase } from 'src/utils/insetHighlight';
 import { motion } from 'src/utils/motion';
 import { darkScheme } from 'src/utils/theme';
+import { getAddress } from 'viem';
 import { useShallow } from 'zustand/shallow';
 
 import {
@@ -149,7 +150,6 @@ const MARKET_CATEGORY: Record<string, MarketCategory> = {
   Avalanche: 'other',
   'BNB Chain': 'other',
   Gnosis: 'other',
-  Aptos: 'other',
   // Legacy markets
   EtherFi: 'legacy',
   ZKsync: 'legacy',
@@ -157,6 +157,7 @@ const MARKET_CATEGORY: Record<string, MarketCategory> = {
   Metis: 'legacy',
   Scroll: 'legacy',
   Sonic: 'legacy',
+  Aptos: 'legacy',
 };
 
 const getMarketCategory = (marketId: CustomMarket): MarketCategory => {
@@ -179,17 +180,17 @@ const MARKET_ORDER_BY_TITLE: { [title: string]: number } = {
   'X Layer': 10,
   Polygon: 11,
   Gnosis: 12,
-  Aptos: 13,
-  Linea: 14,
-  OP: 15,
-  MegaETH: 16,
-  Celo: 17,
-  Scroll: 18,
-  ZKsync: 19,
-  Soneium: 20,
-  Metis: 21,
-  EtherFi: 22,
-  Sonic: 23,
+  Linea: 13,
+  OP: 14,
+  MegaETH: 15,
+  Celo: 16,
+  Scroll: 17,
+  ZKsync: 18,
+  Soneium: 19,
+  Metis: 20,
+  EtherFi: 21,
+  Sonic: 22,
+  Aptos: 23,
 };
 
 const getMarketOrder = (marketId: CustomMarket): number => {
@@ -242,7 +243,7 @@ const MARKET_DESCRIPTIONS: Partial<Record<CustomMarket, React.ReactNode>> = {
 
 // Trailing "this leaves the app" marker, shared by the external-market rows and the V4 links.
 const EXTERNAL_LINK_ICON = (
-  <ArrowUpRightIcon sx={{ fontSize: '16px', color: 'fg-3', ml: 0.5, flexShrink: 0 }} />
+  <ArrowUpRightIcon sx={{ fontSize: '16px', color: 'fg-3', ml: 1, flexShrink: 0 }} />
 );
 
 export const AAVE_PRO_URL = 'https://pro.aave.com/';
@@ -250,6 +251,18 @@ export const AAVE_PRO_URL = 'https://pro.aave.com/';
 // Aave Pro's hub page. Pro's hub ids are base64 of `<chainId>::<hubAddress>`.
 const getAaveProHubUrl = (chainId: number, hubAddress: string) =>
   `${AAVE_PRO_URL}explore/hub/${encodeURIComponent(btoa(`${chainId}::${hubAddress}`))}`;
+
+// A user's position on a spoke in Aave Pro. Its id is base64 of `<chainId>::<spoke>::<user>`, with
+// both addresses checksummed.
+export const getAaveProPositionUrl = (chainId: number, spokeAddress: string, user: string) =>
+  `${AAVE_PRO_URL}position/${encodeURIComponent(
+    btoa(`${chainId}::${getAddress(spokeAddress)}::${getAddress(user)}`)
+  )}`;
+
+// An asset's earn page on a hub in Aave Pro, where a position supplied to earn is managed. `hubId`
+// is the V4 API's own id for the hub.
+export const getAaveProEarnUrl = (chainId: number, hubId: string, token: string) =>
+  `${AAVE_PRO_URL}explore/earn/${chainId}/${encodeURIComponent(hubId)}/${token.toLowerCase()}`;
 
 type V4Link = {
   id: string;

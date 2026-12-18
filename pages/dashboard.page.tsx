@@ -13,6 +13,7 @@ import { MainLayout } from '../src/layouts/MainLayout';
 import { useWeb3Context } from '../src/libs/hooks/useWeb3Context';
 import { DashboardContentWrapper } from '../src/modules/dashboard/DashboardContentWrapper';
 import { DashboardTopPanel } from '../src/modules/dashboard/DashboardTopPanel';
+import { V4MigrationDashboardBanner } from '../src/modules/v4Migration/V4MigrationDashboardBanner';
 
 export default function Dashboard() {
   const { currentAccount } = useWeb3Context();
@@ -34,6 +35,8 @@ export default function Dashboard() {
       <DashboardTopPanel />
 
       <ContentContainer>
+        <V4MigrationDashboardBanner />
+
         {currentAccount && (
           <Box
             sx={{

@@ -4,7 +4,14 @@ import { useAaveClient } from '@aave/react';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeysFactory } from 'src/ui-config/queries';
 
-import { BackendRatesType, isBackendRates, isSwapQuote, SwapState, SwapType } from '../types';
+import {
+  BackendRatesType,
+  isBackendRates,
+  isFastQuote,
+  isSwapQuote,
+  SwapState,
+  SwapType,
+} from '../types';
 
 /** The backend's health factor after a quoted position swap, for the route it will run. */
 export type SwapHealthFactorPreview = {
@@ -69,7 +76,8 @@ export const useSwapHealthFactorPreview = (
       if (result.isErr()) throw result.error;
       return result.value;
     },
-    enabled: !!action && !state.ratesLoading,
+    // A fast quote is replaced within seconds, so only the accurate one is previewed.
+    enabled: !!action && !state.ratesLoading && !isFastQuote(state.swapRate),
     staleTime: Infinity,
     retry: 0,
     refetchOnWindowFocus: false,

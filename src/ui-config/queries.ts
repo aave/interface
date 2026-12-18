@@ -162,6 +162,7 @@ export const queryKeysFactory = {
     side,
     'swapQuote',
   ],
+  swapUsdPrice: (chainId: number, token: string) => [chainId, token, 'swapUsdPrice'],
   swapHealthFactorPreview: (user: string, inputs: unknown[]) => [
     ...queryKeysFactory.user(user),
     ...inputs,

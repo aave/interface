@@ -7,6 +7,7 @@ import { AAVE_PRO_URL } from 'src/components/MarketSwitcher';
 import { Link } from 'src/components/primitives/Link';
 import { useConnectGate } from 'src/hooks/useConnectGate';
 import { useModalContext } from 'src/hooks/useModal';
+import { V4MigrationNavButton } from 'src/modules/v4Migration/V4MigrationNavButton';
 import { useRootStore } from 'src/store/root';
 import { figVars } from 'src/utils/figmaColors';
 import { isFeatureEnabled, PROD_ENV } from 'src/utils/marketsAndNetworksConfig';
@@ -167,6 +168,7 @@ export const MobileMenu = ({ open, setOpen }: MobileMenuProps) => {
                 >
                   <ListItemText>Aave V4</ListItemText>
                 </ListItem>
+                <V4MigrationNavButton menuItem onClick={() => setOpen(false)} />
                 <ListItem sx={{ color: 'fg-1' }} onClick={handleOpenReadMode}>
                   <ListItemText>
                     <Trans>Watch Wallet</Trans>

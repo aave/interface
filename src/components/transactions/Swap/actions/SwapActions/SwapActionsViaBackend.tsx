@@ -43,7 +43,7 @@ import {
   areActionsBlocked,
   ExpiryToSecondsMap,
   isBackendRates,
-  isMarketQuoteOutdated,
+  isQuotePending,
   isShieldBlocked,
   isSwapQuote,
   OrderType,
@@ -184,7 +184,7 @@ export const SwapActionsViaBackend = ({
   });
 
   const action = async () => {
-    if (!isBackendRates(state.swapRate) || !walletClient || isMarketQuoteOutdated(state)) return;
+    if (!isBackendRates(state.swapRate) || !walletClient || isQuotePending(state)) return;
     const quote = state.swapRate.backendQuote;
     if (!isSwapQuote(quote)) return;
 
@@ -257,7 +257,7 @@ export const SwapActionsViaBackend = ({
         handleClick: action,
       }}
       // A quote for the amount before an edit would place that amount.
-      fetchingData={state.actionsLoading || isMarketQuoteOutdated(state)}
+      fetchingData={state.actionsLoading || isQuotePending(state)}
       blocked={areActionsBlocked(state)}
       blockedText={isShieldBlocked(state) ? <Trans>Blocked by Shield</Trans> : undefined}
     />
