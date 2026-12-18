@@ -59,6 +59,8 @@ export type MarketDataType = {
   };
   permitDisabled?: boolean; // intended to be used for testnets
   isFork?: boolean;
+  // App data reads RPC even when the backend lists the market, because its values differ from the chain.
+  appDataFromRpc?: boolean;
   permissionComponent?: ReactNode;
   subgraphUrl?: string;
   logo?: string;
@@ -688,6 +690,8 @@ export const marketsData: {
     market: CustomMarket.proto_zksync_v3,
     chainId: ChainId.zksync,
     v3: true,
+    // The backend reports no isolation mode; ZK and sUSDe are isolated on chain.
+    appDataFromRpc: true,
     addresses: {
       LENDING_POOL_ADDRESS_PROVIDER: AaveV3ZkSync.POOL_ADDRESSES_PROVIDER,
       LENDING_POOL: AaveV3ZkSync.POOL,
@@ -778,6 +782,8 @@ export const marketsData: {
     market: CustomMarket.proto_metis_v3,
     chainId: ChainId.metis_andromeda,
     v3: true,
+    // The backend reports no isolation mode; METIS is isolated on chain.
+    appDataFromRpc: true,
     enabledFeatures: {
       incentives: true,
     },

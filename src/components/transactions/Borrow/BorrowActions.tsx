@@ -12,6 +12,7 @@ import { BoxProps } from '@mui/material';
 import { useQueryClient } from '@tanstack/react-query';
 import { parseUnits } from 'ethers/lib/utils';
 import React, { useCallback, useEffect, useState } from 'react';
+import { refreshPoolData } from 'src/hooks/app-data-provider/refreshPoolData';
 import { ComputedReserveData } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
@@ -132,7 +133,7 @@ export const BorrowActions = React.memo(
             .toString(),
         });
 
-        queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
+        refreshPoolData(queryClient, response.hash, ProtocolAction.borrow);
         queryClient.invalidateQueries({ queryKey: queryKeysFactory.gho });
       } catch (error) {
         const parsedError = getErrorTextFromError(error, TxAction.GAS_ESTIMATION, false);

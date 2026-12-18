@@ -10,17 +10,22 @@ import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
 import { formatEmodes } from '../../store/poolSelectors';
 import {
   ExtendedFormattedUser as _ExtendedFormattedUser,
-  useExtendedUserSummaryAndIncentives,
+  useExtendedUserSummariesAndIncentives,
 } from '../pool/useExtendedUserSummaryAndIncentives';
 import {
   FormattedReservesAndIncentives,
-  usePoolFormattedReserves,
+  usePoolsFormattedReserves,
 } from '../pool/usePoolFormattedReserves';
-import { usePoolReservesHumanized } from '../pool/usePoolReserves';
+import { usePoolsReservesHumanized } from '../pool/usePoolReserves';
 import { usePoolSupportsMulticall } from '../pool/usePoolSupportsMulticall';
-import { useUserPoolReservesHumanized } from '../pool/useUserPoolReserves';
+import { useUserPoolsReservesHumanized } from '../pool/useUserPoolReserves';
 import { FormattedUserReserves } from '../pool/useUserSummaryAndIncentives';
-import { useMarketsData } from './useMarketsData';
+import {
+  SDK_MARKET_REFERENCE_CURRENCY_DECIMALS,
+  SDK_MARKET_REFERENCE_PRICE_IN_USD,
+} from './sdkLegacyReserves';
+import { useBackendAppData } from './useBackendAppData';
+import { hasSettled, lastFetchFailed, useMarketsData } from './useMarketsData';
 
 /**
  * removes the marketPrefix from a symbol
@@ -55,6 +60,8 @@ export interface AppDataContextType {
   borrowReserves: ReserveWithId[];
   eModeCategories: EmodeMarketCategory[];
   userState?: MarketUserState;
+  /** The legacy fields below come from the backend; RPC otherwise */
+  servedByBackend: boolean;
   /** Legacy fields (deprecated) kept temporarily for incremental migration */
   reserves: ComputedReserveData[];
   eModes: Record<number, EmodeCategory>;
@@ -77,11 +84,14 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   const currentMarketData = useRootStore((state) => state.currentMarketData);
 
-  const { data, isPending } = useMarketsData({
+  const marketsQuery = useMarketsData({
     client,
     marketData: currentMarketData,
     account: currentAccount,
   });
+  const { data } = marketsQuery;
+  const marketsSettled = hasSettled(marketsQuery);
+  const marketsFailed = lastFetchFailed(marketsQuery);
 
   const marketAddress = currentMarketData.addresses.LENDING_POOL.toLowerCase();
 
@@ -120,28 +130,72 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const eModeCategories = sdkMarket?.eModeCategories ?? [];
   const marketUserState = sdkMarket?.userState ?? undefined;
 
-  const { data: reservesData, isPending: reservesDataLoading } =
-    usePoolReservesHumanized(currentMarketData);
-  const { data: formattedPoolReserves, isPending: formattedPoolReservesLoading } =
-    usePoolFormattedReserves(currentMarketData);
-  const baseCurrencyData = reservesData?.baseCurrencyData;
-  // user hooks
+  const backendHasMarket =
+    !!sdkMarket && !currentMarketData.isFork && !currentMarketData.appDataFromRpc;
+  const backend = useBackendAppData({
+    market: sdkMarket,
+    marketData: currentMarketData,
+    account: currentAccount || undefined,
+    enabled: backendHasMarket,
+  });
+  // When the latest tx on this market was mined, while the backend has not indexed it yet.
+  const awaitingSince = useRootStore((state) => {
+    const pending = state.marketsAwaitingIndexing[state.currentMarket];
+    return pending && pending.count > 0 ? pending.since : 0;
+  });
+  const awaitingIndexing = awaitingSince > 0;
+  // Markets the backend doesn't return (v2, forks, some testnets) read from RPC, and so does
+  // any market while one of the backend path's reads fails.
+  const servedByBackend = backendHasMarket && !marketsFailed && !backend.failed;
+  // After a tx, RPC already has it and the backend may not: read RPC until the backend catches up.
+  const readRpc = !servedByBackend || awaitingIndexing;
+  // Markets that read RPC whatever the backend returns start their reads at once.
+  const rpcOnly =
+    !currentMarketData.v3 || !!currentMarketData.isFork || !!currentMarketData.appDataFromRpc;
+  const rpcMarkets = rpcOnly || (marketsSettled && readRpc) ? [currentMarketData] : [];
 
-  const eModes = formattedPoolReserves ? formatEmodes(formattedPoolReserves) : {};
+  const reservesQuery = usePoolsReservesHumanized(rpcMarkets)[0];
+  const formattedReservesQuery = usePoolsFormattedReserves(rpcMarkets)[0];
+  const userReservesQuery = useUserPoolsReservesHumanized(rpcMarkets)[0];
+  const userSummaryQuery = useExtendedUserSummariesAndIncentives(rpcMarkets)[0];
+  const formattedPoolReserves = formattedReservesQuery?.data;
 
   const { data: poolSupportsMulticall } = usePoolSupportsMulticall(currentMarketData);
 
-  const { data: userReservesData, isPending: userReservesDataLoading } =
-    useUserPoolReservesHumanized(currentMarketData);
-  const { data: userSummary, isPending: userSummaryLoading } =
-    useExtendedUserSummaryAndIncentives(currentMarketData);
-  const userReserves = userReservesData?.userReserves;
+  const rpcLoading = (query?: { isPending: boolean }) => !query || query.isPending;
+  const rpcPending =
+    (!rpcOnly && !marketsSettled) ||
+    rpcLoading(reservesQuery) ||
+    rpcLoading(formattedReservesQuery) ||
+    (!!currentAccount && (rpcLoading(userReservesQuery) || rpcLoading(userSummaryQuery)));
+  // The backend values stay on screen until RPC values read after the tx load, so a tx shows
+  // no skeletons and no RPC values cached from before it.
+  const rpcHasTx =
+    !rpcPending &&
+    (reservesQuery?.dataUpdatedAt ?? 0) >= awaitingSince &&
+    (!currentAccount || (userReservesQuery?.dataUpdatedAt ?? 0) >= awaitingSince);
+  const showBackend = servedByBackend && (!awaitingIndexing || !rpcHasTx);
+  const loading = showBackend ? backend.reservesLoading || backend.userLoading : rpcPending;
 
-  // loading
-  const isReservesLoading = reservesDataLoading || formattedPoolReservesLoading;
-  const isUserDataLoading = userReservesDataLoading || userSummaryLoading;
-
-  const loading = isPending || isReservesLoading || (!!currentAccount && isUserDataLoading);
+  const legacy = showBackend
+    ? {
+        reserves: backend.reserves || [],
+        eModes: backend.eModes,
+        user: backend.user,
+        userReserves: backend.userReserves,
+        marketReferencePriceInUsd: SDK_MARKET_REFERENCE_PRICE_IN_USD,
+        marketReferenceCurrencyDecimals: SDK_MARKET_REFERENCE_CURRENCY_DECIMALS,
+      }
+    : {
+        reserves: formattedPoolReserves || [],
+        eModes: formattedPoolReserves ? formatEmodes(formattedPoolReserves) : {},
+        user: userSummaryQuery?.data,
+        userReserves: userReservesQuery?.data?.userReserves || [],
+        marketReferencePriceInUsd:
+          reservesQuery?.data?.baseCurrencyData.marketReferenceCurrencyPriceInUsd || '0',
+        marketReferenceCurrencyDecimals:
+          reservesQuery?.data?.baseCurrencyData.marketReferenceCurrencyDecimals || 0,
+      };
 
   return (
     <AppDataContext.Provider
@@ -153,14 +207,10 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
         borrowReserves,
         eModeCategories,
         userState: marketUserState,
+        servedByBackend: showBackend,
         // Legacy fields (to be removed once consumers migrate)
-        reserves: formattedPoolReserves || [],
-        eModes,
+        ...legacy,
         poolSupportsMulticall: poolSupportsMulticall ?? false,
-        user: userSummary,
-        userReserves: userReserves || [],
-        marketReferencePriceInUsd: baseCurrencyData?.marketReferenceCurrencyPriceInUsd || '0',
-        marketReferenceCurrencyDecimals: baseCurrencyData?.marketReferenceCurrencyDecimals || 0,
       }}
     >
       {children}

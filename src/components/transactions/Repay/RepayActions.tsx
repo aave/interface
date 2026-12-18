@@ -6,6 +6,7 @@ import { BoxProps } from '@mui/material';
 import { useQueryClient } from '@tanstack/react-query';
 import { parseUnits } from 'ethers/lib/utils';
 import { useEffect, useState } from 'react';
+import { refreshPoolData } from 'src/hooks/app-data-provider/refreshPoolData';
 import { ComputedReserveData } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { SignedParams, useApprovalTx } from 'src/hooks/useApprovalTx';
 import { usePoolApprovedAmount } from 'src/hooks/useApprovedAmount';
@@ -232,7 +233,7 @@ export const RepayActions = ({
           .toString(),
       });
 
-      queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
+      refreshPoolData(queryClient, response.hash, action);
       queryClient.invalidateQueries({ queryKey: queryKeysFactory.gho });
     } catch (error) {
       const parsedError = getErrorTextFromError(error, TxAction.GAS_ESTIMATION, false);

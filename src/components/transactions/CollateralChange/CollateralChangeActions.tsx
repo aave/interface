@@ -5,12 +5,12 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Contract } from 'ethers';
 import React from 'react';
 import { useTransactionHandler } from 'src/helpers/useTransactionHandler';
+import { refreshPoolData } from 'src/hooks/app-data-provider/refreshPoolData';
 import { ComputedReserveData } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 import { getErrorTextFromError, TxAction } from 'src/ui-config/errorMapping';
-import { queryKeysFactory } from 'src/ui-config/queries';
 import { useShallow } from 'zustand/shallow';
 
 import { TxActionsWrapper } from '../TxActionsWrapper';
@@ -108,7 +108,7 @@ export const CollateralChangeActions = ({
         success: true,
       });
 
-      queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
+      refreshPoolData(queryClient, response.hash);
     } catch (error) {
       const parsedError = getErrorTextFromError(error, TxAction.GAS_ESTIMATION, false);
       setTxError(parsedError);

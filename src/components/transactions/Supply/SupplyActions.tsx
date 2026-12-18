@@ -11,6 +11,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Contract, PopulatedTransaction } from 'ethers';
 import { parseUnits, splitSignature } from 'ethers/lib/utils';
 import React, { useEffect, useState } from 'react';
+import { refreshPoolData } from 'src/hooks/app-data-provider/refreshPoolData';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { SignedParams, useApprovalTx } from 'src/hooks/useApprovalTx';
 import { usePoolApprovedAmount } from 'src/hooks/useApprovedAmount';
@@ -19,7 +20,6 @@ import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 import { ApprovalMethod } from 'src/store/walletSlice';
 import { getErrorTextFromError, TxAction } from 'src/ui-config/errorMapping';
-import { queryKeysFactory } from 'src/ui-config/queries';
 import { useShallow } from 'zustand/shallow';
 
 import { TxActionsWrapper } from '../TxActionsWrapper';
@@ -283,7 +283,7 @@ export const SupplyActions = React.memo(
           })(),
         });
 
-        queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
+        refreshPoolData(queryClient, response.hash, action);
       } catch (error) {
         const parsedError = getErrorTextFromError(error, TxAction.GAS_ESTIMATION, false);
         setTxError(parsedError);

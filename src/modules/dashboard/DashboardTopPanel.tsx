@@ -23,6 +23,7 @@ import { useShallow } from 'zustand/shallow';
 import { HealthFactorNumber } from '../../components/HealthFactorNumber';
 import { NoData } from '../../components/primitives/NoData';
 import { useAppDataContext } from '../../hooks/app-data-provider/useAppDataProvider';
+import { useClaimableRewardsData } from '../../hooks/app-data-provider/useClaimableRewardsData';
 import { useEnhancedUserYield } from '../../hooks/useEnhancedUserYield';
 import { LiquidationRiskParametresInfoModal } from './LiquidationRiskParametresModal/LiquidationRiskParametresModal';
 
@@ -41,6 +42,7 @@ interface MeritReward {
 
 export const DashboardTopPanel = () => {
   const { user, reserves, loading } = useAppDataContext();
+  const { user: claimsUser } = useClaimableRewardsData();
   const { currentAccount } = useWeb3Context();
   const { netAPY: enhancedNetAPY, hasEnhancedData } = useEnhancedUserYield();
   const [open, setOpen] = useState(false);
@@ -79,10 +81,11 @@ export const DashboardTopPanel = () => {
       return total + Number(reward.amount.usd || 0);
     }, 0) || 0;
 
-  const { claimableRewardsUsd: baseClaimableRewardsUsd, assets } = user
-    ? Object.keys(user.calculatedUserIncentives).reduce(
+  const { claimableRewardsUsd: baseClaimableRewardsUsd, assets } = claimsUser
+    ? Object.keys(claimsUser.calculatedUserIncentives).reduce(
         (acc, rewardTokenAddress) => {
-          const incentive: UserIncentiveData = user.calculatedUserIncentives[rewardTokenAddress];
+          const incentive: UserIncentiveData =
+            claimsUser.calculatedUserIncentives[rewardTokenAddress];
           const rewardBalance = normalize(
             incentive.claimableRewards,
             incentive.rewardTokenDecimals
