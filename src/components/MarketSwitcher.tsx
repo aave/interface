@@ -150,7 +150,6 @@ const MARKET_CATEGORY: Record<string, MarketCategory> = {
   Avalanche: 'other',
   'BNB Chain': 'other',
   Gnosis: 'other',
-  Aptos: 'other',
   // Legacy markets
   EtherFi: 'legacy',
   ZKsync: 'legacy',
@@ -158,6 +157,7 @@ const MARKET_CATEGORY: Record<string, MarketCategory> = {
   Metis: 'legacy',
   Scroll: 'legacy',
   Sonic: 'legacy',
+  Aptos: 'legacy',
 };
 
 const getMarketCategory = (marketId: CustomMarket): MarketCategory => {
@@ -180,17 +180,17 @@ const MARKET_ORDER_BY_TITLE: { [title: string]: number } = {
   'X Layer': 10,
   Polygon: 11,
   Gnosis: 12,
-  Aptos: 13,
-  Linea: 14,
-  OP: 15,
-  MegaETH: 16,
-  Celo: 17,
-  Scroll: 18,
-  ZKsync: 19,
-  Soneium: 20,
-  Metis: 21,
-  EtherFi: 22,
-  Sonic: 23,
+  Linea: 13,
+  OP: 14,
+  MegaETH: 15,
+  Celo: 16,
+  Scroll: 17,
+  ZKsync: 18,
+  Soneium: 19,
+  Metis: 20,
+  EtherFi: 21,
+  Sonic: 22,
+  Aptos: 23,
 };
 
 const getMarketOrder = (marketId: CustomMarket): number => {
