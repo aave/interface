@@ -1,0 +1,26 @@
+src/modules/v4Migration/V4MigrationBorrowFlow/components/ReviewBorrowMigration/index.tsx
+  s_814caa096d1daa::t_bcb2ff96446c58 316
+  s_814caa096d1daa::t_afbc7b35b4e826 190,199,208,367,374,389,412,467,501,607,617
+  s_814caa096d1daa::t_1f00d1c60cbadc 74,77-78
+  s_814caa096d1daa::t_e9cb0cbc9b8355 154
+  s_814caa096d1daa::t_280629939cc1a6 613-616,618
+  s_814caa096d1daa::t_0bec1dcefd81c1 333
+  s_814caa096d1daa::t_a19830ef22001a 91,97-98,104,110
+  s_814caa096d1daa::t_6713bba9624fa4 136-138,150-153,155-162,165-167,177-183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bee5a146a30d2d3501ed808f8c9b803f9f0f91c8",
+  "prompts": {},
+  "sessions": {
+    "s_814caa096d1daa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a77606a-b044-454c-8af9-35fdc53915f0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
