@@ -1,0 +1,29 @@
+src/modules/v4Migration/V4MigrationPreview/index.tsx
+  s_814caa096d1daa::t_73cfff9e0c3150 186-194
+  s_814caa096d1daa::t_f6efd5bc80f0ec 62,68-72
+  s_814caa096d1daa::t_544356b5eac755 229-238
+  s_814caa096d1daa::t_f549390d76f3cd 60
+  s_814caa096d1daa::t_2be6bdb2f2e851 56-59,61
+  s_814caa096d1daa::t_a2852f468d2ba7 261-296,306
+  s_814caa096d1daa::t_4b70382ee4fc81 2
+  s_814caa096d1daa::t_31216fdc58a398 73
+  s_814caa096d1daa::t_71004c389a29d0 114-115
+  s_814caa096d1daa::t_9379709ffca53c 315-333
+  s_814caa096d1daa::t_1a430811eb93d1 352-359
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa3cfc535b7fad9e57ed810024141a1ce53587c3",
+  "prompts": {},
+  "sessions": {
+    "s_814caa096d1daa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a77606a-b044-454c-8af9-35fdc53915f0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
