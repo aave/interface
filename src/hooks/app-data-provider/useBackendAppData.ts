@@ -40,7 +40,8 @@ export const useBackendAppData = ({
   enabled,
 }: UseBackendAppDataParams) => {
   const servedMarkets = enabled ? [marketData] : [];
-  const eModesQuery = usePoolsEModes(servedMarkets, {
+  // Both paths need getEModes, so it starts at once instead of after the backend answers.
+  const eModesQuery = usePoolsEModes(marketData.v3 ? [marketData] : [], {
     staleTime: EMODES_STALE_TIME,
     refetchInterval: false,
   })[0];
@@ -108,7 +109,7 @@ export const useBackendAppData = ({
     // Any read this path needs failing sends the market back to RPC.
     failed:
       lastFetchFailed(positionsQuery) ||
-      (lastFetchFailed(eModesQuery) && !eModesQuery?.data) ||
+      (enabled && lastFetchFailed(eModesQuery) && !eModesQuery?.data) ||
       (lastFetchFailed(rpcUserReservesQuery) && userEmodeCategoryId === undefined),
   };
 };
