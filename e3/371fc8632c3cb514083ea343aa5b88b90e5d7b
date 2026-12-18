@@ -1,0 +1,19 @@
+src/components/MarketSwitcher.tsx
+  s_bacb35ba99b706::t_33e39fc759e4ff 160,183-193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e3371fc8632c3cb514083ea343aa5b88b90e5d7b",
+  "prompts": {},
+  "sessions": {
+    "s_bacb35ba99b706": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1e00621-4d61-4f64-aa23-b3979629e652",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
