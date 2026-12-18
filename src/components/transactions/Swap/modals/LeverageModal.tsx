@@ -14,7 +14,7 @@ export const LeverageModal = () => {
     type,
     close,
   } = useModalContext() as ModalContextType<{
-    underlyingAsset: string;
+    underlyingAsset?: string;
   }>;
 
   return (
