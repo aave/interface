@@ -149,7 +149,10 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const servedByBackend = backendHasMarket && !marketsFailed && !backend.failed;
   // After a tx, RPC already has it and the backend may not: read RPC until the backend catches up.
   const readRpc = !servedByBackend || awaitingIndexing;
-  const rpcMarkets = !marketsSettled || !readRpc ? [] : [currentMarketData];
+  // Markets that read RPC whatever the backend returns start their reads at once.
+  const rpcOnly =
+    !currentMarketData.v3 || !!currentMarketData.isFork || !!currentMarketData.appDataFromRpc;
+  const rpcMarkets = rpcOnly || (marketsSettled && readRpc) ? [currentMarketData] : [];
 
   const reservesQuery = usePoolsReservesHumanized(rpcMarkets)[0];
   const formattedReservesQuery = usePoolsFormattedReserves(rpcMarkets)[0];
@@ -161,7 +164,7 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   const rpcLoading = (query?: { isPending: boolean }) => !query || query.isPending;
   const rpcPending =
-    !marketsSettled ||
+    (!rpcOnly && !marketsSettled) ||
     rpcLoading(reservesQuery) ||
     rpcLoading(formattedReservesQuery) ||
     (!!currentAccount && (rpcLoading(userReservesQuery) || rpcLoading(userSummaryQuery)));
