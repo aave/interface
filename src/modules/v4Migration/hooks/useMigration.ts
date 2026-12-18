@@ -10,6 +10,7 @@ import {
   MigratePositionRequest,
   migrationOpportunitiesKey,
   MigrationTypedData,
+  transactionTrack,
 } from './useMigrationApi';
 
 /** What moves: an amount of one supply that backs no debt, or a share of a whole borrow position. */
@@ -181,6 +182,14 @@ export const useMigration = () => {
                 chainId: request.market.chainId,
               });
               if (receipt.status !== 'success') throw new Error('Migration transaction reverted');
+
+              // Reported as soon as the transaction succeeds, before anything else can hold it up.
+              // Not awaited: the migration is mined whatever the tracking call does.
+              if (plan.trackingId) {
+                transactionTrack({ trackingId: plan.trackingId, txHash: hash }).catch((error) =>
+                  console.error('Migration tracking failed', error)
+                );
+              }
 
               // The date is a nicety: a failed block read must not turn a mined migration into
               // an error.
