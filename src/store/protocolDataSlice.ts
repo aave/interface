@@ -26,8 +26,11 @@ export interface ProtocolDataSlice {
   jsonRpcProvider: (chainId?: number) => providers.Provider;
   setCurrentMarket: (market: CustomMarket, omitQueryParameterUpdate?: boolean) => void;
   tryPermit: ({ reserveAddress, isWrappedBaseAsset }: TypePermitParams) => boolean;
-  /** Per market, how many mined txs the backend has not indexed yet; app data reads RPC meanwhile. */
-  marketsAwaitingIndexing: Partial<Record<CustomMarket, number>>;
+  /**
+   * Per market, how many mined txs the backend has not indexed yet, and when the latest was mined;
+   * app data reads RPC meanwhile.
+   */
+  marketsAwaitingIndexing: Partial<Record<CustomMarket, { count: number; since: number }>>;
   setAwaitingIndexing: (market: CustomMarket, awaiting: boolean) => void;
 }
 
@@ -48,8 +51,11 @@ export const createProtocolDataSlice: StateCreator<
     marketsAwaitingIndexing: {},
     setAwaitingIndexing: (market, awaiting) => {
       const pending = get().marketsAwaitingIndexing;
-      const count = Math.max(0, (pending[market] ?? 0) + (awaiting ? 1 : -1));
-      set({ marketsAwaitingIndexing: { ...pending, [market]: count } });
+      const current = pending[market] ?? { count: 0, since: 0 };
+      const next = awaiting
+        ? { count: current.count + 1, since: Date.now() }
+        : { count: Math.max(0, current.count - 1), since: current.since };
+      set({ marketsAwaitingIndexing: { ...pending, [market]: next } });
     },
     setCurrentMarket: (market, omitQueryParameterUpdate) => {
       if (!availableMarkets.includes(market as CustomMarket)) return;

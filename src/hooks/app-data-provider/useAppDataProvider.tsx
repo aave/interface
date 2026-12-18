@@ -138,9 +138,12 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
     account: currentAccount || undefined,
     enabled: backendHasMarket,
   });
-  const awaitingIndexing = useRootStore(
-    (state) => (state.marketsAwaitingIndexing[state.currentMarket] ?? 0) > 0
-  );
+  // When the latest tx on this market was mined, while the backend has not indexed it yet.
+  const awaitingSince = useRootStore((state) => {
+    const pending = state.marketsAwaitingIndexing[state.currentMarket];
+    return pending && pending.count > 0 ? pending.since : 0;
+  });
+  const awaitingIndexing = awaitingSince > 0;
   // Markets the backend doesn't return (v2, forks, some testnets) read from RPC, and so does
   // any market while one of the backend path's reads fails.
   const servedByBackend = backendHasMarket && !marketsFailed && !backend.failed;
@@ -162,8 +165,13 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
     rpcLoading(reservesQuery) ||
     rpcLoading(formattedReservesQuery) ||
     (!!currentAccount && (rpcLoading(userReservesQuery) || rpcLoading(userSummaryQuery)));
-  // The backend values stay on screen until the RPC ones load, so a tx shows no skeletons.
-  const showBackend = servedByBackend && (!awaitingIndexing || rpcPending);
+  // The backend values stay on screen until RPC values read after the tx load, so a tx shows
+  // no skeletons and no RPC values cached from before it.
+  const rpcHasTx =
+    !rpcPending &&
+    (reservesQuery?.dataUpdatedAt ?? 0) >= awaitingSince &&
+    (!currentAccount || (userReservesQuery?.dataUpdatedAt ?? 0) >= awaitingSince);
+  const showBackend = servedByBackend && (!awaitingIndexing || !rpcHasTx);
   const loading = showBackend ? backend.reservesLoading || backend.userLoading : rpcPending;
 
   const legacy = showBackend
