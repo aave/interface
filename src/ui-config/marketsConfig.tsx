@@ -444,8 +444,6 @@ export const marketsData: {
     market: CustomMarket.proto_horizon_v3,
     chainId: ChainId.mainnet,
     v3: true,
-    // The backend's JAAA price lags the oracle.
-    appDataFromRpc: true,
     logo: '/icons/markets/horizon.svg',
     addresses: {
       LENDING_POOL_ADDRESS_PROVIDER: '0x5D39E06b825C1F2B80bf2756a73e28eFAA128ba0',
