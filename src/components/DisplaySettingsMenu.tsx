@@ -106,6 +106,7 @@ export const DisplaySettingsMenu = ({
               p: PANEL_INSET,
               borderRadius: '0.75rem',
               ...(inline && {
+                width: '17.125rem',
                 border: 0,
                 bgcolor: 'bg-3',
                 backgroundImage: 'none',
