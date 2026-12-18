@@ -1,0 +1,19 @@
+src/modules/v4Migration/V4MigrationBorrowFlow/components/ReviewBorrowMigration/index.tsx
+  s_814caa096d1daa::t_af3bca472aa145 114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6b8d14df18e550da9c8d3209eb0b04250d33a094",
+  "prompts": {},
+  "sessions": {
+    "s_814caa096d1daa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a77606a-b044-454c-8af9-35fdc53915f0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}

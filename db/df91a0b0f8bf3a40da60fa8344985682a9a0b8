@@ -1,0 +1,20 @@
+src/modules/v4Migration/hooks/useMigrationApi.ts
+  s_8db743a108d261::t_516c7c943e6789 9-10
+  s_8db743a108d261::t_ff0a2267051580 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dbdf91a0b0f8bf3a40da60fa8344985682a9a0b8",
+  "prompts": {},
+  "sessions": {
+    "s_8db743a108d261": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea317560-4ba1-5cb1-bb43-33ade0db7e68",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}

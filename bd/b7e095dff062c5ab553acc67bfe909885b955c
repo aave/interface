@@ -1,0 +1,31 @@
+src/components/AssetsFilterBar.tsx
+  s_25a91a11babc41::t_122bb6f20b485c 83,85
+src/modules/markets/MarketAssetsList.tsx
+  s_25a91a11babc41::t_122bb6f20b485c 61
+src/modules/markets/MarketAssetsListContainer.tsx
+  s_25a91a11babc41::t_c64b2667283f50 195,219,232
+src/locales/el/messages.js
+  s_25a91a11babc41::t_5c72fc0f341187 1
+src/locales/en/messages.js
+  s_25a91a11babc41::t_317f5c0f8f58eb 1
+src/locales/es/messages.js
+  s_25a91a11babc41::t_8453f43f3e41a8 1
+src/locales/fr/messages.js
+  s_25a91a11babc41::t_fba76553ecdd79 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bdb7e095dff062c5ab553acc67bfe909885b955c",
+  "prompts": {},
+  "sessions": {
+    "s_25a91a11babc41": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "75169dc7-e20a-43de-a41e-99cbbf25cabd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}

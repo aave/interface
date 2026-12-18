@@ -1,0 +1,20 @@
+src/modules/markets/utils/v4Rates.ts
+  s_25a91a11babc41::t_ff4f5ed5d3b9e4 12-15
+  s_25a91a11babc41::t_2f076cf6f330eb 8-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1ec71453b93f5fcd8cbfb04f3da21e1becc1489e",
+  "prompts": {},
+  "sessions": {
+    "s_25a91a11babc41": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "75169dc7-e20a-43de-a41e-99cbbf25cabd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
