@@ -41,8 +41,8 @@ const waitUntilIndexed = async (hash: string, operation: OperationType) => {
 };
 
 /**
- * Refreshes pool reads after a mined tx. RPC reads see it at once; backend reads are refetched
- * again after the backend indexes it.
+ * Refreshes pool reads after a mined tx. RPC reads see it at once, so app data reads RPC until
+ * the backend has indexed the tx and been refetched.
  */
 export const refreshPoolData = async (
   queryClient: QueryClient,
@@ -50,16 +50,23 @@ export const refreshPoolData = async (
   action?: ProtocolAction
 ) => {
   queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
-  const { currentMarketData } = useRootStore.getState();
+  const { currentMarket, currentMarketData, setAwaitingIndexing } = useRootStore.getState();
   // The backend indexes no v2 market and no fork.
   if (!currentMarketData.v3 || currentMarketData.isFork) return;
   const refetchBackend = () =>
     queryClient.invalidateQueries({ queryKey: queryKeysFactory.sdkPool });
-  const operation = action ? OPERATION_BY_ACTION[action] : undefined;
-  if (hash && operation) {
-    await waitUntilIndexed(hash, operation);
-    refetchBackend();
-    return;
+  setAwaitingIndexing(currentMarket, true);
+  try {
+    const operation = action ? OPERATION_BY_ACTION[action] : undefined;
+    if (hash && operation) {
+      await waitUntilIndexed(hash, operation);
+      await refetchBackend();
+      return;
+    }
+    setTimeout(refetchBackend, UNCONFIRMED_REFETCH_DELAYS_MS[0]);
+    await sleep(UNCONFIRMED_REFETCH_DELAYS_MS[1]);
+    await refetchBackend();
+  } finally {
+    setAwaitingIndexing(currentMarket, false);
   }
-  UNCONFIRMED_REFETCH_DELAYS_MS.forEach((delay) => setTimeout(refetchBackend, delay));
 };

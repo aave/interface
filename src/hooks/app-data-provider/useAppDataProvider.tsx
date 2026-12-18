@@ -130,17 +130,23 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const eModeCategories = sdkMarket?.eModeCategories ?? [];
   const marketUserState = sdkMarket?.userState ?? undefined;
 
-  const backendHasMarket = !!sdkMarket && !currentMarketData.isFork;
+  const backendHasMarket =
+    !!sdkMarket && !currentMarketData.isFork && !currentMarketData.appDataFromRpc;
   const backend = useBackendAppData({
     market: sdkMarket,
     marketData: currentMarketData,
     account: currentAccount || undefined,
     enabled: backendHasMarket,
   });
+  const awaitingIndexing = useRootStore(
+    (state) => (state.marketsAwaitingIndexing[state.currentMarket] ?? 0) > 0
+  );
   // Markets the backend doesn't return (v2, forks, some testnets) read from RPC, and so does
   // any market while one of the backend path's reads fails.
   const servedByBackend = backendHasMarket && !marketsFailed && !backend.failed;
-  const rpcMarkets = !marketsSettled || servedByBackend ? [] : [currentMarketData];
+  // After a tx, RPC already has it and the backend may not: read RPC until the backend catches up.
+  const readRpc = !servedByBackend || awaitingIndexing;
+  const rpcMarkets = !marketsSettled || !readRpc ? [] : [currentMarketData];
 
   const reservesQuery = usePoolsReservesHumanized(rpcMarkets)[0];
   const formattedReservesQuery = usePoolsFormattedReserves(rpcMarkets)[0];
@@ -151,14 +157,16 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const { data: poolSupportsMulticall } = usePoolSupportsMulticall(currentMarketData);
 
   const rpcLoading = (query?: { isPending: boolean }) => !query || query.isPending;
-  const loading = servedByBackend
-    ? backend.reservesLoading || backend.userLoading
-    : !marketsSettled ||
-      rpcLoading(reservesQuery) ||
-      rpcLoading(formattedReservesQuery) ||
-      (!!currentAccount && (rpcLoading(userReservesQuery) || rpcLoading(userSummaryQuery)));
+  const rpcPending =
+    !marketsSettled ||
+    rpcLoading(reservesQuery) ||
+    rpcLoading(formattedReservesQuery) ||
+    (!!currentAccount && (rpcLoading(userReservesQuery) || rpcLoading(userSummaryQuery)));
+  // The backend values stay on screen until the RPC ones load, so a tx shows no skeletons.
+  const showBackend = servedByBackend && (!awaitingIndexing || rpcPending);
+  const loading = showBackend ? backend.reservesLoading || backend.userLoading : rpcPending;
 
-  const legacy = servedByBackend
+  const legacy = showBackend
     ? {
         reserves: backend.reserves || [],
         eModes: backend.eModes,
@@ -188,7 +196,7 @@ export const AppDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
         borrowReserves,
         eModeCategories,
         userState: marketUserState,
-        servedByBackend,
+        servedByBackend: showBackend,
         // Legacy fields (to be removed once consumers migrate)
         ...legacy,
         poolSupportsMulticall: poolSupportsMulticall ?? false,

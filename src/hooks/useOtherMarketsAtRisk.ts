@@ -1,60 +1,32 @@
 import { chainId, evmAddress } from '@aave/client';
-import { userBorrows, userMarketState, userSupplies } from '@aave/client/actions';
+import { userMarketState } from '@aave/client/actions';
 import { useQuery } from '@tanstack/react-query';
 import { client } from 'pages/_app.page';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 import { AtRiskMarket, isHealthFactorAtRisk } from 'src/utils/healthFactorWarning';
-import { availableMarkets, CustomMarket, marketsData } from 'src/utils/marketsAndNetworksConfig';
+import { CustomMarket, marketsData } from 'src/utils/marketsAndNetworksConfig';
+
+import { backendMarketCandidates, useAllUserPositions } from './app-data-provider/useMarketsData';
 
 const marketKey = (chain: number, address: string) => `${chain}-${address.toLowerCase()}`;
 
-// V3 markets the SDK can serve: forks and external markets are skipped
-const crossMarketCandidates = availableMarkets.filter((id) => {
-  const market = marketsData[id];
-  return market.v3 && !market.isFork && !market.externalUrl;
-});
-
 const marketIdByKey = new Map(
-  crossMarketCandidates.map((id) => [
+  backendMarketCandidates.map((id) => [
     marketKey(marketsData[id].chainId, marketsData[id].addresses.LENDING_POOL),
     id,
   ])
 );
 
-const marketInputs = crossMarketCandidates.map((id) => ({
-  chainId: chainId(marketsData[id].chainId),
-  address: evmAddress(marketsData[id].addresses.LENDING_POOL),
-}));
+type MarketPositions = { key: string; collateral: string[]; debt: string[] };
 
-const fetchAtRiskMarkets = async (user: string): Promise<AtRiskMarket<CustomMarket>[]> => {
+const fetchAtRiskMarkets = async (
+  user: string,
+  debtMarkets: MarketPositions[]
+): Promise<AtRiskMarket<CustomMarket>[]> => {
   const account = evmAddress(user);
-  const [borrows, collaterals] = await Promise.all([
-    userBorrows(client, { markets: marketInputs, user: account }),
-    userSupplies(client, { markets: marketInputs, user: account, collateralsOnly: true }),
-  ]);
-  if (borrows.isErr()) throw borrows.error;
-  if (collaterals.isErr()) throw collaterals.error;
-
-  const positions = new Map<string, { collateral: string[]; debt: string[] }>();
-  const positionFor = (chain: number, address: string) => {
-    const key = marketKey(chain, address);
-    if (!positions.has(key)) positions.set(key, { collateral: [], debt: [] });
-    return positions.get(key) as { collateral: string[]; debt: string[] };
-  };
-  borrows.value.forEach((b) =>
-    positionFor(b.market.chain.chainId, b.market.address).debt.push(b.currency.symbol)
-  );
-  collaterals.value.forEach((s) =>
-    positionFor(s.market.chain.chainId, s.market.address).collateral.push(s.currency.symbol)
-  );
-
-  // HF is only needed (and fetched) for markets where the user has debt
-  const debtMarkets = [...positions.entries()].filter(
-    ([key, p]) => p.debt.length && marketIdByKey.has(key)
-  );
   const states = await Promise.all(
-    debtMarkets.map(([key]) => {
+    debtMarkets.map(({ key }) => {
       const market = marketsData[marketIdByKey.get(key) as CustomMarket];
       return userMarketState(client, {
         market: evmAddress(market.addresses.LENDING_POOL),
@@ -64,11 +36,11 @@ const fetchAtRiskMarkets = async (user: string): Promise<AtRiskMarket<CustomMark
     })
   );
 
-  return debtMarkets.flatMap(([key, position], i) => {
+  return debtMarkets.flatMap((position, i) => {
     const state = states[i];
     // One failing market should not hide warnings for the others
     if (state.isErr() || state.value.healthFactor == null) return [];
-    const marketId = marketIdByKey.get(key) as CustomMarket;
+    const marketId = marketIdByKey.get(position.key) as CustomMarket;
     const healthFactor = Number(state.value.healthFactor);
     const atRisk = isHealthFactorAtRisk({
       healthFactor,
@@ -86,11 +58,31 @@ const fetchAtRiskMarkets = async (user: string): Promise<AtRiskMarket<CustomMark
 export const useOtherMarketsAtRisk = () => {
   const { currentAccount } = useWeb3Context();
   const currentMarketData = useRootStore((store) => store.currentMarketData);
+  const positions = useAllUserPositions(client, currentAccount, true).data;
+
+  const byMarket = new Map<string, MarketPositions>();
+  const positionFor = (chain: number, address: string) => {
+    const key = marketKey(chain, address);
+    if (!byMarket.has(key)) byMarket.set(key, { key, collateral: [], debt: [] });
+    return byMarket.get(key) as MarketPositions;
+  };
+  positions?.borrows.forEach((b) =>
+    positionFor(b.market.chain.chainId, b.market.address).debt.push(b.currency.symbol)
+  );
+  positions?.supplies
+    .filter((s) => s.isCollateral)
+    .forEach((s) =>
+      positionFor(s.market.chain.chainId, s.market.address).collateral.push(s.currency.symbol)
+    );
+  // HF is only needed (and fetched) for markets where the user has debt
+  const debtMarkets = [...byMarket.values()].filter(
+    (p) => p.debt.length && marketIdByKey.has(p.key)
+  );
 
   const { data } = useQuery({
-    queryKey: ['otherMarketsAtRisk', currentAccount],
-    queryFn: () => fetchAtRiskMarkets(currentAccount),
-    enabled: !!currentAccount && marketInputs.length > 0,
+    queryKey: ['otherMarketsAtRisk', currentAccount, debtMarkets],
+    queryFn: () => fetchAtRiskMarkets(currentAccount, debtMarkets),
+    enabled: !!currentAccount && !!positions,
     staleTime: 60_000,
     refetchInterval: 60_000,
   });

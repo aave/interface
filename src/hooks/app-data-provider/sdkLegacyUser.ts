@@ -37,7 +37,8 @@ export const sdkUserEmodeCategoryId = (market: Market): number | undefined => {
 export const sdkLegacyUserReserves = (
   reserves: { id: string; underlyingAsset: string }[],
   supplies: MarketUserReserveSupplyPosition[],
-  borrows: MarketUserReserveBorrowPosition[]
+  borrows: MarketUserReserveBorrowPosition[],
+  user: string
 ): UserReserveDataHumanized[] =>
   reserves.map((reserve) => {
     const supply = supplies.find(
@@ -47,7 +48,11 @@ export const sdkLegacyUserReserves = (
       (position) => position.currency.address.toLowerCase() === reserve.underlyingAsset
     );
     return {
-      id: `${reserve.id}-user`,
+      // The RPC format, `${chainId}-${user}-${underlyingAsset}-${poolAddressesProvider}`.
+      id: reserve.id.replace(
+        reserve.underlyingAsset,
+        `${user.toLowerCase()}-${reserve.underlyingAsset}`
+      ),
       underlyingAsset: reserve.underlyingAsset,
       scaledATokenBalance: supply?.balance.amount.raw ?? '0',
       usageAsCollateralEnabledOnUser: supply?.isCollateral ?? false,
@@ -76,6 +81,7 @@ export const sdkLegacyUser = ({
   eModes,
   supplies,
   borrows,
+  user,
   userEmodeCategoryId,
   marketTitle,
   currentTimestamp,
@@ -84,6 +90,7 @@ export const sdkLegacyUser = ({
   eModes: Record<number, EmodeCategory>;
   supplies: MarketUserReserveSupplyPosition[];
   borrows: MarketUserReserveBorrowPosition[];
+  user: string;
   userEmodeCategoryId: number;
   marketTitle: string;
   currentTimestamp: number;
@@ -92,7 +99,7 @@ export const sdkLegacyUser = ({
     currentTimestamp,
     marketReferencePriceInUsd: SDK_MARKET_REFERENCE_PRICE_IN_USD,
     marketReferenceCurrencyDecimals: SDK_MARKET_REFERENCE_CURRENCY_DECIMALS,
-    userReserves: sdkLegacyUserReserves(reserves, supplies, borrows),
+    userReserves: sdkLegacyUserReserves(reserves, supplies, borrows, user),
     formattedReserves: getEmodeAdjustedReserves(reserves, userEmodeCategoryId, eModes),
     userEmodeCategoryId,
   });

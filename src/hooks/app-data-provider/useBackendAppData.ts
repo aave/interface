@@ -81,20 +81,21 @@ export const useBackendAppData = ({
             eModes,
             supplies: positions.supplies,
             borrows: positions.borrows,
+            user: account as string,
             userEmodeCategoryId,
             marketTitle: marketData.market,
             currentTimestamp: dayjs().unix(),
           })
         : undefined,
-    [reserves, positions, userEmodeCategoryId, eModes, marketData.market]
+    [reserves, positions, account, userEmodeCategoryId, eModes, marketData.market]
   );
 
   const userReserves = useMemo(
     () =>
-      reserves && positions
-        ? sdkLegacyUserReserves(reserves, positions.supplies, positions.borrows)
+      reserves && positions && account
+        ? sdkLegacyUserReserves(reserves, positions.supplies, positions.borrows, account)
         : [],
-    [reserves, positions]
+    [reserves, positions, account]
   );
 
   return {
