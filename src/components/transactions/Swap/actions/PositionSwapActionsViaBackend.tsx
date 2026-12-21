@@ -110,7 +110,7 @@ export const PositionSwapActionsViaBackend = ({
   setState: Dispatch<Partial<SwapState>>;
   trackingHandlers: TrackAnalyticsHandlers;
 }) => {
-  const { mainTxState, loadingTxns, setMainTxState, approvalTxState } = useModalContext();
+  const { mainTxState, setMainTxState, approvalTxState } = useModalContext();
   const { data: walletClient } = useWalletClient({ chainId: state.chainId });
   const canSignPermit = useCanSignPermit(state);
   const onError = useBackendOrderErrorHandler(setState);
@@ -304,7 +304,8 @@ export const PositionSwapActionsViaBackend = ({
       mainTxState={mainTxState}
       approvalTxState={approvalTxState}
       isWrongNetwork={state.isWrongNetwork}
-      preparingTransactions={loadingTxns}
+      // This flow prepares nothing up front; the modal's shared loadingTxns belongs to other flows.
+      preparingTransactions={false}
       handleAction={action}
       requiresAmount
       amount={state.processedSide === 'sell' ? state.sellAmountFormatted : state.buyAmountFormatted}
