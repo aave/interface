@@ -107,7 +107,7 @@ export class GovernanceService {
       propositionPower: normalize(
         valueToBigNumber(aaveTokenPower.propositionPower.toString())
           .plus(stkAaveTokenPower.propositionPower.toString())
-          .plus(aAaveTokenPower.votingPower.toString())
+          .plus(aAaveTokenPower.propositionPower.toString())
           .toString(),
         18
       ),
