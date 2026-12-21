@@ -1,0 +1,52 @@
+src/locales/es/messages.js
+  s_326913bc5a1f61::t_bce75e2d6296b0 1
+pages/dashboard.page.tsx
+  s_326913bc5a1f61::t_259b8abd64b94f 47
+  s_326913bc5a1f61::t_8a2494352849ad 15,55-60
+src/locales/en/messages.js
+  s_326913bc5a1f61::t_bce75e2d6296b0 1
+src/components/transactions/Swap/hooks/useLeverageCollaterals.ts
+  s_326913bc5a1f61::t_ae7aa4b96d19fc 1-51
+pages/reserve-overview.page.tsx
+  s_326913bc5a1f61::t_b40a0277c8048a 155
+  s_326913bc5a1f61::t_1223f02c8ef7b3 19
+src/locales/en/messages.po
+  s_326913bc5a1f61::t_bce75e2d6296b0 2043,2048,3355-3358,3705-3708,4982-4984
+  s_326913bc5a1f61::t_018618983afc5b 4985
+src/hooks/useModal.tsx
+  s_326913bc5a1f61::t_33aff9512d13f7 143-144
+src/components/transactions/Swap/modals/request/LeverageModalContent.tsx
+  s_326913bc5a1f61::t_92553efda4d08e 65-73
+  s_326913bc5a1f61::t_0baf02637bd332 56-62,64,102
+  s_326913bc5a1f61::t_33aff9512d13f7 9,11,16-17,21-23,25,43-54,95-98
+  s_326913bc5a1f61::t_1223f02c8ef7b3 74-76
+src/modules/dashboard/DashboardLeverageButton.tsx
+  s_326913bc5a1f61::t_8a2494352849ad 1-27,29-45
+  s_326913bc5a1f61::t_b552d02b5b05d9 28
+src/components/transactions/Swap/modals/LeverageModal.tsx
+  s_326913bc5a1f61::t_33aff9512d13f7 17
+src/modules/reserve-overview/ReserveLeverageCard.tsx
+  s_326913bc5a1f61::t_259b8abd64b94f 36
+  s_326913bc5a1f61::t_4de884cc3af912 40-41,61-62
+  s_326913bc5a1f61::t_b552d02b5b05d9 1-35,37-39,42-60,63-107
+src/locales/el/messages.js
+  s_326913bc5a1f61::t_bce75e2d6296b0 1
+src/locales/fr/messages.js
+  s_326913bc5a1f61::t_bce75e2d6296b0 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a940aeb0ac45ad548ed169b003c6a0c34bddd63",
+  "prompts": {},
+  "sessions": {
+    "s_326913bc5a1f61": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee892cee-8082-5309-91ae-e33fc9495ca6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
