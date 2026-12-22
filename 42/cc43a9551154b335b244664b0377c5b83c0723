@@ -1,0 +1,27 @@
+src/locales/en/messages.po
+  s_f4f05344186c63::t_c53066a23a7482 3013
+src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
+  s_f4f05344186c63::t_c53066a23a7482 17,96-101
+src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetExtraActions.tsx
+  s_f4f05344186c63::t_c53066a23a7482 1-56
+src/modules/dashboard/lists/ListItemExtraActions.tsx
+  s_f4f05344186c63::t_c53066a23a7482 4,15-16,29,77
+src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListItem.tsx
+  s_f4f05344186c63::t_c53066a23a7482 16,36,103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42cc43a9551154b335b244664b0377c5b83c0723",
+  "prompts": {},
+  "sessions": {
+    "s_f4f05344186c63": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c73796e8-a873-547b-bc3e-ddbf74869dee",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
