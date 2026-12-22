@@ -5,18 +5,14 @@ type SkipType = {
   get: () => boolean;
 };
 
-// A row that offers Leverage keeps Withdraw in its "…" menu; other rows show the button.
-const openSuppliedWithdraw = (shortName: string, isCollateral?: boolean) => {
-  cy.getDashBoardSuppliedRow(shortName, isCollateral).then(($row) => {
-    const extraActions = $row.find('[data-cy=suppliedExtraActionsButton]');
-    if (extraActions.length) {
-      cy.wrap(extraActions).click();
-      cy.get('[data-cy=withdrawButton]:visible').click();
-    } else {
-      cy.wrap($row).find('button:contains("Withdraw")').click();
-    }
-  });
+// Position rows keep every action other than Supply / Borrow in their "…" menu.
+const clickExtraAction = (row: Cypress.Chainable<JQuery<HTMLElement>>, action: string) => {
+  row.find('[data-cy$=ExtraActionsButton]').click();
+  cy.get(`[data-cy=${action}]:visible`).click();
 };
+
+const openSuppliedWithdraw = (shortName: string, isCollateral?: boolean) =>
+  clickExtraAction(cy.getDashBoardSuppliedRow(shortName, isCollateral), 'withdrawButton');
 
 /**
  * This skip all test steps if previous one was failed
@@ -220,7 +216,7 @@ export const repay = (
     skipSetup({ skip, updateSkipStatus });
     it(`Open ${_shortName} repay popup view`, () => {
       cy.doSwitchToDashboardBorrowView();
-      cy.getDashBoardBorrowedRow(_shortName, apyType).find(`button:contains("Repay")`).click();
+      clickExtraAction(cy.getDashBoardBorrowedRow(_shortName, apyType), 'repayButton');
       cy.get(`[data-cy=Modal] h2:contains("Repay ${_shortName}")`).should('be.visible');
     });
     it(`Choose ${repayOption} repay option`, () => {
@@ -544,12 +540,12 @@ export const swap = (
     skipSetup({ skip, updateSkipStatus });
     it(`Open Switch modal for ${_shortNameFrom}`, () => {
       isBorrowed ? cy.doSwitchToDashboardBorrowView() : cy.doSwitchToDashboardSupplyView();
-      (isBorrowed
-        ? cy.getDashBoardBorrowedRow(_shortNameFrom, _apySwitchType)
-        : cy.getDashBoardSuppliedRow(_shortNameFrom, isCollateralFromAsset)
-      )
-        .find(`[data-cy=swapButton]`)
-        .click();
+      clickExtraAction(
+        isBorrowed
+          ? cy.getDashBoardBorrowedRow(_shortNameFrom, _apySwitchType)
+          : cy.getDashBoardSuppliedRow(_shortNameFrom, isCollateralFromAsset),
+        'swapButton'
+      );
       cy.get(
         `[data-cy=Modal] h2:contains(${
           isBorrowed ? 'Switch borrow position' : `Switch ${_shortNameFrom}`

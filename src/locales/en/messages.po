@@ -439,7 +439,6 @@ msgstr "Max LTV"
 #: src/components/transactions/Repay/RepayModal.tsx
 #: src/components/transactions/Swap/modals/request/RepayWithCollateralModalContent.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
-#: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 msgid "Repay"
@@ -2041,8 +2040,7 @@ msgstr "These assets are temporarily restricted. Supplying and borrowing are una
 
 #: src/components/transactions/Swap/details/LeverageDetails.tsx
 #: src/modules/dashboard/DashboardLeverageButton.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 #: src/modules/reserve-overview/ReserveLeverageCard.tsx
@@ -2429,9 +2427,7 @@ msgstr "Protocol APY"
 #: src/components/transactions/Withdraw/WithdrawAndUnwrapActions.tsx
 #: src/components/transactions/Withdraw/WithdrawModal.tsx
 #: src/components/transactions/Withdraw/WithdrawTypeSelector.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 #: src/modules/reserve-overview/Gho/SavingsGho.tsx
@@ -2597,6 +2593,10 @@ msgstr "How much of this position moves to V4. Collateral and debt move in the s
 #: src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
 msgid "Confirm in your wallet"
 msgstr "Confirm in your wallet"
+
+#: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
+msgid "Swap debt"
+msgstr "Swap debt"
 
 #: src/modules/governance/proposal/VotingResults.tsx
 #: src/modules/governance/proposal/VotingResults.tsx
@@ -3456,6 +3456,10 @@ msgstr "Manage E-Mode"
 msgid "Disable testnet"
 msgstr "Disable testnet"
 
+#: src/modules/dashboard/DashboardSwapButton.tsx
+msgid "Swap Supply"
+msgstr "Swap Supply"
+
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "Max slashing"
@@ -3555,6 +3559,10 @@ msgstr "Provider"
 #: src/modules/markets/MarketAssetsListMobileItem.tsx
 msgid "Borrow APY, variable"
 msgstr "Borrow APY, variable"
+
+#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
+msgid "Swap supply"
+msgstr "Swap supply"
 
 #: src/components/infoTooltips/SuperFestTooltip.tsx
 msgid "This asset is eligible for rewards through SuperFest. Aave Labs does not guarantee the program and accepts no liability."
@@ -3664,8 +3672,7 @@ msgstr "Migration preview"
 #: pages/dashboard.page.tsx
 #: src/components/transactions/FunCheckout/FunSupplyButton.tsx
 #: src/components/transactions/Supply/SupplyModal.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
@@ -5265,6 +5272,10 @@ msgstr "The oracle price hasn't been updated within its expected interval. The d
 msgid "The amount that can still be supplied before the supply cap is reached."
 msgstr "The amount that can still be supplied before the supply cap is reached."
 
+#: src/modules/dashboard/DashboardSwapButton.tsx
+msgid "Swap Debt"
+msgstr "Swap Debt"
+
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 #: src/modules/dashboard/DashboardEModeButton.tsx
 msgid "E-Mode"
@@ -5602,10 +5613,6 @@ msgstr "Max Cap Limit"
 #: src/components/transactions/Swap/actions/SwapActions/SwapActionsViaParaswap.tsx
 #: src/components/transactions/Swap/actions/SwapActions/SwapActionsViaParaswap.tsx
 #: src/layouts/MobileMenu.tsx
-#: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
-#: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 msgid "Swap"

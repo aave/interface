@@ -7,6 +7,8 @@ import { LIST_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
 import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
+import { isDebtSwapBlockedByEMode } from 'src/components/transactions/Swap/hooks/useSwappablePositions';
+import { SwapType } from 'src/components/transactions/Swap/types';
 import { AssetCapsProvider } from 'src/hooks/useAssetCaps';
 import { useRootStore } from 'src/store/root';
 import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
@@ -28,6 +30,7 @@ import {
 } from '../../../../utils/dashboardSortUtils';
 import { DashboardContentNoData } from '../../DashboardContentNoData';
 import { DashboardEModeButton } from '../../DashboardEModeButton';
+import { DashboardSwapButton } from '../../DashboardSwapButton';
 import { isAssetHidden } from '../constants';
 import { ListButtonsColumn } from '../ListButtonsColumn';
 import { ListLoader } from '../ListLoader';
@@ -110,11 +113,7 @@ export const BorrowedPositionsList = () => {
     true
   ).filter((reserve) => !isAssetHidden(currentMarketData.market, reserve.underlyingAsset));
 
-  const disableEModeSwitch =
-    user.isInEmode &&
-    reserves.filter((reserve) =>
-      reserve.eModes.find((e) => e.id === user.userEmodeCategoryId && e.borrowingEnabled)
-    ).length < 2;
+  const disableEModeSwitch = isDebtSwapBlockedByEMode(user, reserves);
 
   const RenderHeader: React.FC = () => {
     return (
@@ -151,7 +150,7 @@ export const BorrowedPositionsList = () => {
           <Trans>Your borrows</Trans>
         </Typography>
       }
-      localStorageName="borrowedAssetsDashboardTableCollapse"
+      headerAction={<DashboardSwapButton swapType={SwapType.DebtSwap} />}
       subTitleComponent={
         showEModeButton ? (
           <DashboardEModeButton userEmodeCategoryId={user ? user.userEmodeCategoryId : 0} />

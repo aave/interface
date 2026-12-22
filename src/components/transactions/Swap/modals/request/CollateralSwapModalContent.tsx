@@ -15,10 +15,16 @@ import { useShallow } from 'zustand/shallow';
 import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
 import { useSwapEligibility } from '../../hooks/useSwapEligibility';
+import {
+  preferTokensOutside,
+  sortByUsdValue,
+  useSwappablePositions,
+} from '../../hooks/useSwappablePositions';
 import { SwappableToken, SwapParams, SwapType, TokenType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
-export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsset: string }) => {
+/** Opened without a position, the user picks it among the swappable ones, from the largest. */
+export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsset?: string }) => {
   const { user, reserves } = useAppDataContext();
   const [account, chainId, currentMarketName] = useRootStore(
     useShallow((store) => [store.account, store.currentChainId, store.currentMarket])
@@ -37,7 +43,11 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
   });
 
   const eligibility = useSwapEligibility(SwapType.CollateralSwap);
-  const tokensFrom = eligibility.sources(getTokensFrom(user, baseTokens, chainId));
+  const { canSwap } = useSwappablePositions(SwapType.CollateralSwap);
+  const suppliedTokens = eligibility.sources(getTokensFrom(user, baseTokens, chainId));
+  const tokensFrom = underlyingAsset
+    ? suppliedTokens
+    : sortByUsdValue(suppliedTokens.filter((token) => canSwap(token.underlyingAddress)));
 
   const userSelectedInputToken = tokensFrom.find(
     (token) => token.underlyingAddress.toLowerCase() === underlyingAsset?.toLowerCase()
@@ -48,8 +58,9 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
   // The swap inputs filter this list again whenever the user picks another source.
   const tokensTo = getTokensTo(user, reserves, baseTokens, currentMarketName, chainId);
 
+  const reachableTokens = eligibility.destinations(tokensTo, defaultInputToken);
   const defaultOutputToken = getDefaultOutputToken(
-    eligibility.destinations(tokensTo, defaultInputToken),
+    underlyingAsset ? reachableTokens : preferTokensOutside(reachableTokens, tokensFrom),
     defaultInputToken
   );
 
@@ -76,7 +87,9 @@ export const CollateralSwapModalContent = ({ underlyingAsset }: { underlyingAsse
   const params: Partial<SwapParams> = {
     swapType: SwapType.CollateralSwap,
     allowLimitOrders: true,
-    forcedInputToken: defaultInputToken,
+    forcedInputToken: underlyingAsset ? defaultInputToken : undefined,
+    selectedInputToken: underlyingAsset ? undefined : defaultInputToken,
+    suggestedDefaultInputToken: defaultInputToken,
     suggestedDefaultOutputToken: defaultOutputToken,
     invalidateAppState,
     sourceTokens: tokensFrom,
