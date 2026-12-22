@@ -1,0 +1,65 @@
+src/locales/fr/messages.js
+  s_f4f05344186c63::t_7df4978e448ff2 1
+src/components/transactions/Swap/hooks/useSwappablePositions.ts
+  s_f4f05344186c63::t_3772dac46a4bed 1-5,7-46,51-85
+  s_f4f05344186c63::t_00cbcf5adbe7a1 6,47-50
+src/components/lists/ListWrapper.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 15-16,40,167-168,181
+  s_f4f05344186c63::t_f2da13c57b6b34 182
+src/components/transactions/Swap/modals/CollateralSwapModal.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 17
+src/locales/el/messages.js
+  s_f4f05344186c63::t_7df4978e448ff2 1
+src/modules/dashboard/lists/constants.ts
+  s_f4f05344186c63::t_00cbcf5adbe7a1 3-5
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 3,17,27-28,124-130
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 15,25-26,28,100-104
+src/components/transactions/Swap/modals/DebtSwapModal.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 16
+src/locales/en/messages.js
+  s_f4f05344186c63::t_7df4978e448ff2 1
+src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 3,5-6,10,26,71-101,105,125,134,190-191,193-198,209,254-256,258-264
+src/hooks/useModal.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 142,145
+src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsList.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 10-11,33,116,153
+src/modules/dashboard/DashboardSwapButton.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 1-47
+src/modules/dashboard/lists/ListItemExtraActions.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 1-88
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 1-120
+src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
+  s_f4f05344186c63::t_00cbcf5adbe7a1 30
+  s_f4f05344186c63::t_3772dac46a4bed 9,29,179
+src/locales/es/messages.js
+  s_f4f05344186c63::t_7df4978e448ff2 1
+cypress/support/steps/main.steps.ts
+  s_f4f05344186c63::t_3772dac46a4bed 8-11,14-16,219,543-548
+src/locales/en/messages.po
+  s_f4f05344186c63::t_7df4978e448ff2 2043,2430,2597-2600,3459-3462,3563-3566,3675,5275-5277
+  s_f4f05344186c63::t_d1f9605e7476f3 5278
+src/components/transactions/Swap/modals/request/CollateralSwapModalContent.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 18-22,26-27,46-50,61,63,90-92
+src/components/transactions/Swap/modals/request/DebtSwapModalContent.tsx
+  s_f4f05344186c63::t_3772dac46a4bed 26-30,34-35,43-44,47-52,61,63,79-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "deecda408ac7a7f590e8d86cc6cf7ee3a0a9a98e",
+  "prompts": {},
+  "sessions": {
+    "s_f4f05344186c63": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c73796e8-a873-547b-bc3e-ddbf74869dee",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
