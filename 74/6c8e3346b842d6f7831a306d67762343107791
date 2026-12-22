@@ -1,0 +1,25 @@
+src/components/transactions/Swap/actions/SwapActions/SwapActionsViaBackend.tsx
+  s_28c610490c0d65::t_6cf0a526c1528f 245-246
+  s_28c610490c0d65::t_b0ea908dc28c7b 160
+src/hooks/useModal.tsx
+  s_28c610490c0d65::t_709c6d6810a7ce 479
+src/components/transactions/Swap/actions/PositionSwapActionsViaBackend.tsx
+  s_28c610490c0d65::t_556c4146dd190c 307-308
+  s_28c610490c0d65::t_888c44fd246cc0 113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "746c8e3346b842d6f7831a306d67762343107791",
+  "prompts": {},
+  "sessions": {
+    "s_28c610490c0d65": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3921e01f-b052-40cd-8b91-60203f6f63cc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Justin D'Errico <justin.derrico1991@gmail.com>"
+    }
+  }
+}

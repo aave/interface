@@ -1,0 +1,19 @@
+src/services/GovernanceService.ts
+  s_42d77364d8d148::t_b784733819180f 110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "469cf5584f19dd4a642ae5657d3e203381c7cc0e",
+  "prompts": {},
+  "sessions": {
+    "s_42d77364d8d148": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8aa40354-57fd-4f39-8a88-e6ede25ee235",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sam Mason de Caires <sam.m@aave.com>"
+    }
+  }
+}
