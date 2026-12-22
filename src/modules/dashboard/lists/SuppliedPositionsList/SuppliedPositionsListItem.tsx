@@ -3,6 +3,7 @@ import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvide
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
 import { useModalContext } from 'src/hooks/useModal';
 import { useRootStore } from 'src/store/root';
+import { canBeEnabledAsCollateral } from 'src/utils/canBeEnabledAsCollateral';
 import { DashboardReserve } from 'src/utils/dashboardSortUtils';
 import { showExternalIncentivesTooltip } from 'src/utils/utils';
 
@@ -27,19 +28,7 @@ export const SuppliedPositionsListItem = ({
   const { debtCeiling } = useAssetCaps();
   const currentMarket = useRootStore((store) => store.currentMarket);
 
-  // Check if asset has non-zero liquidation threshold (base or in user's e-mode)
-  const userEMode = reserve.eModes?.find((e) => e.id === user?.userEmodeCategoryId);
-  const hasLiquidationThreshold =
-    reserve.reserveLiquidationThreshold !== '0' ||
-    !!(user?.isInEmode && userEMode?.collateralEnabled);
-
-  const canBeEnabledAsCollateral = user
-    ? !debtCeiling.isMaxed &&
-      hasLiquidationThreshold &&
-      ((!reserve.isIsolated && !user.isInIsolationMode) ||
-        user.isolatedReserve?.underlyingAsset === reserve.underlyingAsset ||
-        (reserve.isIsolated && user.totalCollateralMarketReferenceCurrency === '0'))
-    : false;
+  const canBeCollateral = canBeEnabledAsCollateral(reserve, user, debtCeiling.isMaxed);
 
   return (
     <ListItemWrapper
@@ -51,7 +40,7 @@ export const SuppliedPositionsListItem = ({
       frozen={reserve.isFrozen}
       paused={isPaused}
       data-cy={`dashboardSuppliedListItem_${reserve.symbol.toUpperCase()}_${
-        canBeEnabledAsCollateral && usageAsCollateralEnabledOnUser ? 'Collateral' : 'NoCollateral'
+        canBeCollateral && usageAsCollateralEnabledOnUser ? 'Collateral' : 'NoCollateral'
       }`}
       showSupplyCapTooltips
       showDebtCeilingTooltips
@@ -82,7 +71,7 @@ export const SuppliedPositionsListItem = ({
           disabled={reserve.isPaused}
           isIsolated={isIsolated}
           usageAsCollateralEnabledOnUser={usageAsCollateralEnabledOnUser}
-          canBeEnabledAsCollateral={canBeEnabledAsCollateral}
+          canBeEnabledAsCollateral={canBeCollateral}
           onToggleSwitch={() => {
             openCollateralChange(
               underlyingAsset,

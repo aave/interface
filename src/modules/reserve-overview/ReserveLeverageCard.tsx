@@ -1,18 +1,18 @@
-import { ChevronDoubleUpIcon } from '@heroicons/react/outline';
 import { Trans } from '@lingui/macro';
-import { Box, Button, Paper, SvgIcon, Typography } from '@mui/material';
+import { Box, Button, Divider, Paper, Typography } from '@mui/material';
+import { LeverageIcon } from 'src/components/icons/LeverageIcon';
 import { useLeverageCollaterals } from 'src/components/transactions/Swap/hooks/useLeverageCollaterals';
 import { SwapClosedTooltip } from 'src/components/transactions/Swap/shared/SwapClosedTooltip';
 import { ComputedReserveData } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
-import { cardPaddingSx } from 'src/utils/cardStyles';
 import { GENERAL } from 'src/utils/events';
+import { figVars } from 'src/utils/figmaColors';
 import { useShallow } from 'zustand/shallow';
 
 /**
- * The asset page's invitation to leverage, shown under "Your Position" when the wallet supplies
+ * The asset page's invitation to leverage, shown under the position cards when the wallet supplies
  * this asset as collateral in a market where leverage runs.
  */
 export const ReserveLeverageCard = ({ reserve }: { reserve: ComputedReserveData }) => {
@@ -28,49 +28,53 @@ export const ReserveLeverageCard = ({ reserve }: { reserve: ComputedReserveData 
   const reason = closedReason(reserve.underlyingAsset);
 
   return (
-    <Paper variant="card" sx={{ ...cardPaddingSx, position: 'relative', mt: '2rem' }}>
+    <Paper
+      variant="card"
+      sx={{
+        position: 'relative',
+        mt: '2rem',
+        p: { xs: '1rem', xsm: '1.25rem' },
+        boxShadow: `0px 2px 24px 0px ${figVars['migration-banner-shadow']}, 0px 0px 0px 1px ${figVars['shadow-stroke-1']}`,
+      }}
+    >
       <Box
         sx={{
           position: 'absolute',
           top: '-0.5rem',
           right: { xs: '-0.25rem', xsm: '-0.5rem' },
           px: '0.5rem',
-          py: '0.125rem',
-          borderRadius: '999px',
-          bgcolor: 'purple-1',
+          py: '0.3125rem',
+          borderRadius: '30px',
+          background: `linear-gradient(to left, ${figVars['purple-1']}, ${figVars['purple-2']})`,
           color: 'common.white',
-          fontSize: '0.625rem',
+          fontSize: '0.75rem',
           fontWeight: 600,
-          lineHeight: '1rem',
-          letterSpacing: '0.02em',
+          lineHeight: '0.875rem',
         }}
       >
         <Trans>NEW</Trans>
       </Box>
 
-      <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
+      <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
         <Box
           sx={{
             flexShrink: 0,
-            width: '2rem',
-            height: '2rem',
-            borderRadius: '0.5rem',
+            width: '2.75rem',
+            height: '2.75rem',
+            borderRadius: '0.825rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            bgcolor: 'purple-3',
-            color: 'purple-1',
+            bgcolor: `color-mix(in srgb, ${figVars['purple-1']} 8%, transparent)`,
           }}
         >
-          <SvgIcon sx={{ fontSize: 16 }}>
-            <ChevronDoubleUpIcon />
-          </SvgIcon>
+          <LeverageIcon sx={{ fontSize: 24 }} />
         </Box>
         <Box>
-          <Typography variant="subheader1" component="h3" color="fg-1">
+          <Typography variant="h4" component="h3" color="fg-1">
             <Trans>Leverage your collateral exposure</Trans>
           </Typography>
-          <Typography variant="caption" component="p" color="fg-2" sx={{ mt: '0.25rem' }}>
+          <Typography variant="description" component="p" color="fg-3" sx={{ mt: '0.5rem' }}>
             <Trans>
               Use your existing supplied collateral to increase or decrease your exposure in a
               single transaction.
@@ -79,29 +83,29 @@ export const ReserveLeverageCard = ({ reserve }: { reserve: ComputedReserveData 
         </Box>
       </Box>
 
-      <Box sx={{ mt: '1.25rem' }}>
-        <SwapClosedTooltip reason={reason} symbol={reserve.symbol} fullWidth>
-          <Button
-            fullWidth
-            variant="outlined"
-            size="medium"
-            disabled={!canLeverage(reserve.underlyingAsset)}
-            onClick={() => {
-              trackEvent(GENERAL.OPEN_MODAL, {
-                modal: 'Leverage',
-                market: currentMarket,
-                assetName: reserve.name,
-                asset: reserve.underlyingAsset,
-                source: 'reserve-cta',
-              });
-              openLeverage(reserve.underlyingAsset);
-            }}
-            data-cy="reserveLeverageButton"
-          >
-            <Trans>Leverage</Trans>
-          </Button>
-        </SwapClosedTooltip>
-      </Box>
+      <Divider sx={{ my: '1.25rem' }} />
+
+      <SwapClosedTooltip reason={reason} symbol={reserve.symbol} fullWidth>
+        <Button
+          fullWidth
+          variant="tertiary"
+          size="medium"
+          disabled={!canLeverage(reserve.underlyingAsset)}
+          onClick={() => {
+            trackEvent(GENERAL.OPEN_MODAL, {
+              modal: 'Leverage',
+              market: currentMarket,
+              assetName: reserve.name,
+              asset: reserve.underlyingAsset,
+              source: 'reserve-cta',
+            });
+            openLeverage(reserve.underlyingAsset);
+          }}
+          data-cy="reserveLeverageButton"
+        >
+          <Trans>Leverage</Trans>
+        </Button>
+      </SwapClosedTooltip>
     </Paper>
   );
 };

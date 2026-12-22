@@ -18,6 +18,8 @@ import { useShallow } from 'zustand/shallow';
 
 import { useModalContext } from './useModal';
 
+const ALERTS_SX = { mt: '1.5rem', '&:empty': { display: 'none' } };
+
 interface ReserveActionStateProps {
   balance: string;
   maxAmountToSupply: string;
@@ -69,8 +71,8 @@ export const useReserveActionState = ({
       isolationModeBorrowDisabled ||
       eModeBorrowDisabled ||
       maxAmountToBorrow === '0',
-    alerts: (
-      <Stack gap={3} sx={{ mt: '1.5rem', '&:empty': { display: 'none' } }}>
+    supplyAlerts: (
+      <Stack gap={3} sx={ALERTS_SX}>
         {balance === '0' && !isGho && (
           <>
             {currentNetworkConfig.isTestnet ? (
@@ -115,6 +117,16 @@ export const useReserveActionState = ({
           </>
         )}
 
+        {maxAmountToSupply === '0' &&
+          supplyCap?.determineWarningDisplay({ supplyCap, icon: false, sx: { mb: 0 } })}
+        {reserve.isIsolated &&
+          balance !== '0' &&
+          user?.totalCollateralUSD !== '0' &&
+          debtCeiling?.determineWarningDisplay({ debtCeiling, icon: false, sx: { mb: 0 } })}
+      </Stack>
+    ),
+    borrowAlerts: (
+      <Stack gap={3} sx={ALERTS_SX}>
         {(balance !== '0' || isGho) && user?.totalCollateralMarketReferenceCurrency === '0' && (
           <Alert sx={{ width: '100%', mb: 0 }} severity="info" data-size="small">
             <Trans>To borrow you need to supply any asset to be used as collateral.</Trans>
@@ -159,14 +171,8 @@ export const useReserveActionState = ({
           </Alert>
         )}
 
-        {maxAmountToSupply === '0' &&
-          supplyCap?.determineWarningDisplay({ supplyCap, icon: false, sx: { mb: 0 } })}
         {maxAmountToBorrow === '0' &&
           borrowCap?.determineWarningDisplay({ borrowCap, icon: false, sx: { mb: 0 } })}
-        {reserve.isIsolated &&
-          balance !== '0' &&
-          user?.totalCollateralUSD !== '0' &&
-          debtCeiling?.determineWarningDisplay({ debtCeiling, icon: false, sx: { mb: 0 } })}
       </Stack>
     ),
   };

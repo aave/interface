@@ -5,6 +5,7 @@ import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvide
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
 import { useRootStore } from 'src/store/root';
 import { mobileCardActionsSx } from 'src/utils/buttonStyles';
+import { canBeEnabledAsCollateral } from 'src/utils/canBeEnabledAsCollateral';
 import { DashboardReserve } from 'src/utils/dashboardSortUtils';
 import { showExternalIncentivesTooltip } from 'src/utils/utils';
 
@@ -38,19 +39,7 @@ export const SuppliedPositionsListMobileItem = ({
     isPaused,
   } = reserve;
 
-  // Check if asset has non-zero liquidation threshold (base or in user's e-mode)
-  const userEMode = reserve.eModes?.find((e) => e.id === user?.userEmodeCategoryId);
-  const hasLiquidationThreshold =
-    reserve.reserveLiquidationThreshold !== '0' ||
-    !!(user?.isInEmode && userEMode?.collateralEnabled);
-
-  const canBeEnabledAsCollateral = user
-    ? !debtCeiling.isMaxed &&
-      hasLiquidationThreshold &&
-      ((!reserve.isIsolated && !user.isInIsolationMode) ||
-        user.isolatedReserve?.underlyingAsset === reserve.underlyingAsset ||
-        (reserve.isIsolated && user.totalCollateralMarketReferenceCurrency === '0'))
-    : false;
+  const canBeCollateral = canBeEnabledAsCollateral(reserve, user, debtCeiling.isMaxed);
 
   const handleCollateralChange = () =>
     openCollateralChange(
@@ -60,7 +49,7 @@ export const SuppliedPositionsListMobileItem = ({
       'dashboard',
       usageAsCollateralEnabledOnUser
     );
-  const rowOpensCollateralChange = canBeEnabledAsCollateral && !isPaused && !isIsolated;
+  const rowOpensCollateralChange = canBeCollateral && !isPaused && !isIsolated;
 
   return (
     <ListMobileItemWrapper
@@ -116,7 +105,7 @@ export const SuppliedPositionsListMobileItem = ({
           disabled={reserve.isPaused}
           isIsolated={isIsolated}
           usageAsCollateralEnabledOnUser={usageAsCollateralEnabledOnUser}
-          canBeEnabledAsCollateral={canBeEnabledAsCollateral}
+          canBeEnabledAsCollateral={canBeCollateral}
           onToggleSwitch={handleCollateralChange}
         />
       </Row>
