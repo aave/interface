@@ -38,7 +38,7 @@ runs:
         retention-days: 10
         overwrite: true
     - name: store cypress static build
-      if: github.event.number && inputs.PR_INFO == 'true'
+      if: github.workflow == 'Build PR From Fork' && inputs.PR_INFO == 'true'
       uses: actions/upload-artifact@v4
       with:
         name: out_cypress
