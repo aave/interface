@@ -4,18 +4,16 @@ import { Button } from '@mui/material';
 import { useModalContext } from 'src/hooks/useModal';
 import { useRootStore } from 'src/store/root';
 import { DashboardReserve } from 'src/utils/dashboardSortUtils';
-import { DASHBOARD } from 'src/utils/events';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
 import { showExternalIncentivesTooltip } from 'src/utils/utils';
-import { useShallow } from 'zustand/shallow';
 
 import { CapsHint } from '../../../../components/caps/CapsHint';
 import { CapType } from '../../../../components/caps/helper';
-import { Link, ROUTES } from '../../../../components/primitives/Link';
 import { ListAPRColumn, ListGhoAPRColumn } from '../ListAPRColumn';
 import { ListButtonsColumn } from '../ListButtonsColumn';
 import { ListItemWrapper } from '../ListItemWrapper';
 import { ListValueColumn } from '../ListValueColumn';
+import { BorrowAssetExtraActions } from './BorrowAssetExtraActions';
 
 export const BorrowAssetsListItem = ({
   symbol,
@@ -35,9 +33,7 @@ export const BorrowAssetsListItem = ({
 
   const disableBorrow = isFreezed || Number(availableBorrows) <= 0;
 
-  const [trackEvent, currentMarket] = useRootStore(
-    useShallow((store) => [store.trackEvent, store.currentMarket])
-  );
+  const currentMarket = useRootStore((store) => store.currentMarket);
 
   const isGho = displayGhoForMintableMarket({
     symbol,
@@ -104,22 +100,7 @@ export const BorrowAssetsListItem = ({
         >
           <Trans>Borrow</Trans>
         </Button>
-        <Button
-          size="small"
-          variant="tertiary"
-          component={Link}
-          href={ROUTES.reserveOverview(underlyingAsset, currentMarket)}
-          onClick={() => {
-            trackEvent(DASHBOARD.DETAILS_NAVIGATION, {
-              type: 'Button',
-              market: currentMarket,
-              assetName: name,
-              asset: underlyingAsset,
-            });
-          }}
-        >
-          <Trans>Details</Trans>
-        </Button>
+        <BorrowAssetExtraActions symbol={symbol} name={name} underlyingAsset={underlyingAsset} />
       </ListButtonsColumn>
     </ListItemWrapper>
   );

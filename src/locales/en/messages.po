@@ -3010,8 +3010,7 @@ msgstr "Net balance moving"
 msgid "Send cancel"
 msgstr "Send cancel"
 
-#: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListItem.tsx
-#: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
+#: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetExtraActions.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsListItem.tsx
 #: src/modules/markets/MarketAssetsListItem.tsx
 msgid "Details"

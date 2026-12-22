@@ -1,6 +1,7 @@
 import { Button, ListItemText, Menu, MenuItem } from '@mui/material';
 import { ReactNode, useState } from 'react';
 import { DotsHorizontalIcon } from 'src/components/icons/DotsHorizontalIcon';
+import { Link } from 'src/components/primitives/Link';
 import { SwapClosedReason } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
 import { SwapClosedTooltip } from 'src/components/transactions/Swap/shared/SwapClosedTooltip';
 import { iconButtonSx } from 'src/utils/buttonStyles';
@@ -11,6 +12,8 @@ export interface ExtraAction {
   disabled: boolean;
   /** Explains a disabled swap action on hover. */
   closedReason?: SwapClosedReason;
+  /** Makes the item a link; `onClick` still runs. */
+  href?: string;
   onClick: () => void;
   'data-cy': string;
 }
@@ -23,7 +26,7 @@ interface ListItemExtraActionsProps {
   'data-cy': string;
 }
 
-/** The "…" button of a position row, with every action other than the main one. */
+/** The "…" button of a dashboard row, with every action other than the main one. */
 export const ListItemExtraActions = ({
   id,
   symbol,
@@ -71,6 +74,7 @@ export const ListItemExtraActions = ({
             <MenuItem
               sx={{ gap: 2 }}
               disabled={action.disabled}
+              {...(action.href && { component: Link, href: action.href })}
               onClick={() => {
                 setAnchorEl(null);
                 action.onClick();
