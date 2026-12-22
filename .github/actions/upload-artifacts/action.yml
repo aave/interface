@@ -37,6 +37,14 @@ runs:
         path: out/
         retention-days: 10
         overwrite: true
+    - name: store cypress static build
+      if: github.event.number && inputs.PR_INFO == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: out_cypress
+        path: out/
+        retention-days: 10
+        overwrite: true
     - name: store nextjs build
       if: inputs.NEXTJS_BUILD == 'true'
       uses: actions/upload-artifact@v4
