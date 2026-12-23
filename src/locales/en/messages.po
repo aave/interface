@@ -266,6 +266,10 @@ msgstr "Liquidation <0/> threshold"
 msgid "Light"
 msgstr "Light"
 
+#: src/components/transactions/Swap/warnings/postInputs/LiquidationCriticalWarning.tsx
+msgid "Your health factor after this leverage will be critically low and may result in liquidation. Please choose a different asset or reduce the leverage to stay safe."
+msgstr "Your health factor after this leverage will be critically low and may result in liquidation. Please choose a different asset or reduce the leverage to stay safe."
+
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 msgid "Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to help manage risks involved."
 msgstr "Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to help manage risks involved."
@@ -5897,6 +5901,10 @@ msgstr "Position APY"
 #: src/modules/faucet/FaucetTopPanel.tsx
 msgid "{0} Faucet"
 msgstr "{0} Faucet"
+
+#: src/components/transactions/Swap/warnings/postInputs/LowHealthFactorWarning.tsx
+msgid "Your health factor will drop to {healthFactor}. This is critically low and puts your position at risk of liquidation."
+msgstr "Your health factor will drop to {healthFactor}. This is critically low and puts your position at risk of liquidation."
 
 #: pages/governance/index.governance.tsx
 #: src/modules/governance/UserGovernanceInfo.tsx

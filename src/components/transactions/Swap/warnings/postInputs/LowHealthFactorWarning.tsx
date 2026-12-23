@@ -1,9 +1,12 @@
+import { valueToBigNumber } from '@aave/math-utils';
 import { Trans } from '@lingui/macro';
 import { Alert, Box, Checkbox } from '@mui/material';
+import { BigNumber } from 'bignumber.js';
 import { Dispatch, useEffect, useState } from 'react';
+import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 
-import { ActionsBlockedReason, SwapParams, SwapState } from '../../types';
-import { shouldRequireConfirmationHFlow } from '../helpers';
+import { ActionsBlockedReason, SwapParams, SwapState, SwapType } from '../../types';
+import { shouldRequireConfirmationHFlow, shouldWarnLeverageHF } from '../helpers';
 
 export function LowHealthFactorWarning({
   state,
@@ -13,10 +16,14 @@ export function LowHealthFactorWarning({
   state: SwapState;
   setState: Dispatch<Partial<SwapState>>;
 }) {
+  const { user } = useAppDataContext();
   const [lowHFConfirmed, setLowHFConfirmed] = useState<boolean>(false);
   const requireConfirmationHFlow = state.isHFLow
     ? shouldRequireConfirmationHFlow(Number(state.hfAfterSwap))
     : false;
+  const isLeverage = state.swapType === SwapType.Leverage;
+  const warnsLeverage =
+    isLeverage && shouldWarnLeverageHF(Number(state.hfAfterSwap), user?.userEmodeCategoryId ?? 0);
 
   useEffect(() => {
     if (requireConfirmationHFlow && !lowHFConfirmed) {
@@ -34,16 +41,30 @@ export function LowHealthFactorWarning({
     }
   }, [requireConfirmationHFlow, lowHFConfirmed, state.quoteLastUpdatedAt]);
 
-  if (state.isLiquidatable || !requireConfirmationHFlow) {
+  if (
+    state.isLiquidatable ||
+    (isLeverage && state.hfPreviewLoading) ||
+    !(requireConfirmationHFlow || warnsLeverage)
+  ) {
     return null;
   }
 
+  // Rounded down like the health factor row, so both show the same number.
+  const healthFactor = valueToBigNumber(state.hfAfterSwap).toFixed(2, BigNumber.ROUND_DOWN);
+
   return (
     <Alert severity="warning" data-size="small" sx={{ width: '100%', mt: 2, mb: 2 }}>
-      <Trans>
-        Low health factor after swap. Your position will carry a higher risk of liquidation.
-      </Trans>
-      {!state.actionsBlocked[ActionsBlockedReason.IS_LIQUIDATABLE] && (
+      {isLeverage ? (
+        <Trans>
+          Your health factor will drop to {healthFactor}. This is critically low and puts your
+          position at risk of liquidation.
+        </Trans>
+      ) : (
+        <Trans>
+          Low health factor after swap. Your position will carry a higher risk of liquidation.
+        </Trans>
+      )}
+      {requireConfirmationHFlow && !state.actionsBlocked[ActionsBlockedReason.IS_LIQUIDATABLE] && (
         <Box
           sx={{
             display: 'flex',

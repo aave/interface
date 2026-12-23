@@ -53,8 +53,11 @@ const previewInputs = (state: SwapState) => [
   state.side,
   state.sourceToken?.underlyingAddress,
   state.destinationToken?.underlyingAddress,
-  // The leverage quote writes its amounts back, so the multiplier keys it instead.
-  state.swapType === SwapType.Leverage ? state.leverageMultiplier : state.debouncedInputAmount,
+  // The leverage quote writes its amounts back, so its multiplier keys it instead: the chosen one
+  // changes before the quote does, which would file the old quote's preview under it.
+  state.swapType === SwapType.Leverage
+    ? isBackendRates(state.swapRate) && state.swapRate.leverage?.multiplier
+    : state.debouncedInputAmount,
   state.swapType === SwapType.Leverage ? '' : state.debouncedOutputAmount,
 ];
 
