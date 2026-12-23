@@ -121,6 +121,10 @@ msgstr "To"
 msgid "FAQ"
 msgstr "FAQ"
 
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+msgid "Fees"
+msgstr "Fees"
+
 #: src/ui-config/errorMapping.tsx
 msgid "Stable borrowing is not enabled"
 msgstr "Stable borrowing is not enabled"
@@ -1613,6 +1617,10 @@ msgstr "Who can change the oracle or its feeds."
 msgid "GHO is a native decentralized, collateral-backed digital asset pegged to USD. It is created by users via borrowing against multiple collateral. When user repays their GHO borrow position, the protocol burns that user's GHO. All the interest payments accrued by minters of GHO would be directly transferred to the AaveDAO treasury."
 msgstr "GHO is a native decentralized, collateral-backed digital asset pegged to USD. It is created by users via borrowing against multiple collateral. When user repays their GHO borrow position, the protocol burns that user's GHO. All the interest payments accrued by minters of GHO would be directly transferred to the AaveDAO treasury."
 
+#: src/components/transactions/Swap/details/CowCostsDetails.tsx
+msgid "Provider fee"
+msgstr "Provider fee"
+
 #: src/components/transactions/Emode/EmodeActions.tsx
 msgid "Switch E-Mode"
 msgstr "Switch E-Mode"
@@ -1642,6 +1650,10 @@ msgstr "Show <$100k supply"
 #: src/modules/v4Migration/V4MigrationHubCard/index.tsx
 msgid "Total deposits"
 msgstr "Total deposits"
+
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+msgid "Slippage tolerance"
+msgstr "Slippage tolerance"
 
 #: src/components/transactions/Swap/actions/PositionSwapActionsViaBackend.tsx
 msgid "Leverage {0}"
@@ -2225,6 +2237,10 @@ msgstr "Activating Cooldown"
 #: src/components/transactions/Swap/actions/ActionsSkeleton.tsx
 msgid "Comparing best rates..."
 msgstr "Comparing best rates..."
+
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+msgid "Max Price Difference"
+msgstr "Max Price Difference"
 
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "This will require two separate transactions: one to change E-Mode and one to supply."
@@ -4545,6 +4561,7 @@ msgstr "Migrate to V4"
 msgid "Claim {0}"
 msgstr "Claim {0}"
 
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
 #: src/components/transactions/Swap/inputs/shared/SwitchRates.tsx
 msgid "Price impact"
 msgstr "Price impact"
@@ -4750,6 +4767,10 @@ msgstr "Your {name} wallet is empty. Purchase or transfer assets or use <0>{0}</
 #: src/components/transactions/Swap/actions/CollateralSwap/CollateralSwapActionsViaParaswapAdapters.tsx
 msgid "Checking approval"
 msgstr "Checking approval"
+
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+msgid "The difference between the USD value you send and receive, including price impact, fees and slippage tolerance"
+msgstr "The difference between the USD value you send and receive, including price impact, fees and slippage tolerance"
 
 #: src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
 msgid "Last price {age} ago"

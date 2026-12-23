@@ -20,8 +20,10 @@ import {
   getNetApyAfterLeverage,
   getTotalsAfterLeverage,
 } from '../helpers/leverage/position.helpers';
-import { ProtocolSwapParams, ProtocolSwapState } from '../types';
+import { getLeveragePriceDifference } from '../helpers/leverage/priceDifference.helpers';
+import { isBackendRates, ProtocolSwapParams, ProtocolSwapState } from '../types';
 import { CowCostsDetails } from './CowCostsDetails';
+import { LeveragePriceDifference } from './LeveragePriceDifference';
 
 /** Collateral over equity; undefined without equity to lever. */
 const positionLeverage = (collateralUSD: string, debtUSD: string) => {
@@ -49,28 +51,33 @@ export const LeverageDetails = ({
   const { data: meritIncentives } = useUserMeritIncentives(currentAccount);
   const collateral = state.sourceReserve;
   const debt = state.destinationReserve;
-  const addedCollateralUSD = state.buyAmountUSD ?? '0';
-  const addedDebtUSD = state.sellAmountUSD ?? '0';
+
+  // Read off the quote: the amounts in state follow it a render later, so rows could mix two quotes.
+  const rates = isBackendRates(state.swapRate) ? state.swapRate : undefined;
+  const boughtAmount = rates?.backendQuote.finalBuy.amount.value ?? '0';
+  const soldAmount = rates?.backendQuote.finalSell.amount.value ?? '0';
+  const addedCollateralUSD = valueToBigNumber(boughtAmount)
+    .multipliedBy(rates?.srcTokenPriceUsd ?? 0)
+    .toString();
+  const addedDebtUSD = valueToBigNumber(soldAmount)
+    .multipliedBy(rates?.destTokenPriceUsd ?? 0)
+    .toString();
 
   const collateralAfter = valueToBigNumber(collateral.underlyingBalance).plus(
-    valueToBigNumber(state.buyAmountFormatted ?? '0')
+    valueToBigNumber(boughtAmount)
   );
-  const debtAfter = valueToBigNumber(debt.variableBorrows).plus(
-    valueToBigNumber(state.sellAmountFormatted ?? '0')
-  );
+  const debtAfter = valueToBigNumber(debt.variableBorrows).plus(valueToBigNumber(soldAmount));
 
   // Oracle prices, like the user's totals; the order's own USD values come from the quote.
   const addedCollateral = {
     underlyingAsset: collateral.underlyingAsset,
-    amountUSD: valueToBigNumber(state.buyAmountFormatted ?? '0')
+    amountUSD: valueToBigNumber(boughtAmount)
       .multipliedBy(collateral.reserve.priceInUSD)
       .toString(),
   };
   const addedDebt = {
     underlyingAsset: debt.underlyingAsset,
-    amountUSD: valueToBigNumber(state.sellAmountFormatted ?? '0')
-      .multipliedBy(debt.reserve.priceInUSD)
-      .toString(),
+    amountUSD: valueToBigNumber(soldAmount).multipliedBy(debt.reserve.priceInUSD).toString(),
   };
   const totalsAfter = user && getTotalsAfterLeverage(user, addedCollateral, addedDebt);
 
@@ -87,6 +94,9 @@ export const LeverageDetails = ({
           market,
         })
       : undefined;
+
+  const priceDifference =
+    rates && !state.ratesLoading ? getLeveragePriceDifference(rates) : undefined;
 
   const totalCollateralUSD = user?.totalCollateralUSD ?? '0';
   const totalDebtUSD = user?.totalBorrowsUSD ?? '0';
@@ -145,18 +155,15 @@ export const LeverageDetails = ({
         {tokenAmount(
           collateral.reserve.symbol,
           collateral.reserve.iconSymbol,
-          state.buyAmountFormatted ?? '0',
+          boughtAmount,
           addedCollateralUSD
         )}
       </Row>
 
+      <LeveragePriceDifference difference={priceDifference} loading={<DetailsSkeletonLine />} />
+
       <Row caption={<Trans>Borrowing</Trans>} captionVariant="description" mb={4}>
-        {tokenAmount(
-          debt.reserve.symbol,
-          debt.reserve.iconSymbol,
-          state.sellAmountFormatted ?? '0',
-          addedDebtUSD
-        )}
+        {tokenAmount(debt.reserve.symbol, debt.reserve.iconSymbol, soldAmount, addedDebtUSD)}
       </Row>
 
       {user && (
