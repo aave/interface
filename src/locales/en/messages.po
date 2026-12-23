@@ -1228,7 +1228,6 @@ msgstr "Market price"
 
 #: src/components/TokenAmountInput/index.tsx
 #: src/components/transactions/AmountBalanceRow/index.tsx
-#: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
 msgid "Max"
 msgstr "Max"
 

@@ -1,16 +1,13 @@
 import { Trans } from '@lingui/macro';
-import { Alert, Box, Button, Skeleton, Slider, Typography } from '@mui/material';
-import { Dispatch, SyntheticEvent, useEffect, useRef, useState } from 'react';
+import { Alert, Box, Skeleton, Slider, Typography } from '@mui/material';
+import { Dispatch, ReactNode, SyntheticEvent, useEffect, useRef, useState } from 'react';
 
 import { isBackendRates, SwapState } from '../../types';
 
-const PRESET_MULTIPLIERS = [1.5, 2, 3];
 // The quote's maxSafeMultiplier is the liquidation edge; the selector stops short of it.
 const SAFETY_BUFFER = 0.9;
 // Every arrow key press commits a value, so a held key waits for the last one.
 const KEYBOARD_DEBOUNCE_MS = 400;
-// A small outlined button's height.
-const BUTTON_HEIGHT = 30;
 
 // Two decimals, so the next stop up clears the unrounded value the backend checks against.
 const usableMin = (minMultiplier: number) => Math.round(minMultiplier * 100) / 100;
@@ -25,6 +22,18 @@ const SelectorTitle = () => (
   </Typography>
 );
 
+/** The two ends of the slider, under its track. */
+const RangeLabels = ({ min, max }: { min: ReactNode; max: ReactNode }) => (
+  <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+    <Typography component="div" variant="caption" color="fg-2" data-cy="leverageMultiplierMin">
+      {min}
+    </Typography>
+    <Typography component="div" variant="caption" color="fg-2" data-cy="leverageMultiplierMax">
+      {max}
+    </Typography>
+  </Box>
+);
+
 // The selector's shape until the first quote brings the range, so nothing shifts when it does.
 const PendingSelector = () => (
   <Box sx={{ mb: 4 }} aria-busy="true" data-cy="leverageMultiplierPending">
@@ -35,11 +44,7 @@ const PendingSelector = () => (
     <Box sx={{ px: 2, py: '13px' }}>
       <Skeleton variant="rounded" height={4} />
     </Box>
-    <Box sx={{ display: 'flex', gap: 1.5 }}>
-      {[...PRESET_MULTIPLIERS, 'max'].map((key) => (
-        <Skeleton key={key} variant="rounded" height={BUTTON_HEIGHT} sx={{ flex: 1 }} />
-      ))}
-    </Box>
+    <RangeLabels min={<Skeleton width={32} />} max={<Skeleton width={32} />} />
   </Box>
 );
 
@@ -97,7 +102,7 @@ export const LeverageMultiplierSelector = ({
   const toMultiplier = (value: number) =>
     range && value > range.min ? Math.min(value, range.max) : undefined;
 
-  const choose = (value: number, delay = 0) => {
+  const choose = (value: number, delay: number) => {
     quoteDelay.current = delay;
     setState({ leverageMultiplier: toMultiplier(value), quoteRefreshPaused: false });
   };
@@ -113,7 +118,6 @@ export const LeverageMultiplierSelector = ({
 
   const cannotLeverage = range.max <= Math.max(1, range.min);
   const shown = dragValue === undefined ? chosen : toMultiplier(dragValue);
-  const presets = PRESET_MULTIPLIERS.filter((preset) => preset > range.min && preset < range.max);
 
   return (
     <Box sx={{ mb: 4 }}>
@@ -145,21 +149,7 @@ export const LeverageMultiplierSelector = ({
               data-cy="leverageMultiplierSlider"
             />
           </Box>
-          <Box sx={{ display: 'flex', gap: 1.5 }}>
-            {[...presets, range.max].map((preset, index) => (
-              <Button
-                key={preset}
-                size="small"
-                fullWidth
-                variant={chosen === preset ? 'contained' : 'outlined'}
-                onClick={() => choose(preset)}
-                disabled={state.actionsLoading || state.mainTxState.loading}
-                data-cy={`leverageMultiplier_${index === presets.length ? 'max' : preset}`}
-              >
-                {index === presets.length ? <Trans>Max</Trans> : formatMultiplier(preset)}
-              </Button>
-            ))}
-          </Box>
+          <RangeLabels min={formatMultiplier(range.min)} max={formatMultiplier(range.max)} />
         </>
       )}
     </Box>

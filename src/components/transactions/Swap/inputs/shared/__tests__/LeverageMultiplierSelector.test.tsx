@@ -95,13 +95,15 @@ describe('LeverageMultiplierSelector', () => {
     expect(quoted).toEqual([1.52]);
   });
 
-  it('requests one quote right away for a preset', () => {
+  it('shows the range under the slider and reaches its maximum', () => {
     setup();
+    const text = (id: string) => document.querySelector(`[data-cy=${id}]`)?.textContent;
+    expect(text('leverageMultiplierMin')).toBe('1.00x');
+    expect(text('leverageMultiplierMax')).toBe('5.00x');
+    expect(screen.queryByRole('button', { name: /x$|max/i })).toBeNull();
 
-    fireEvent.click(screen.getByText('2.00x'));
-    wait(0);
-    expect(quoted).toEqual([2]);
-    wait(1000);
-    expect(quoted).toEqual([2]);
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '5' } });
+    wait(400);
+    expect(quoted).toEqual([5]);
   });
 });
