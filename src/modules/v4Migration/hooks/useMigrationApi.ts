@@ -370,6 +370,7 @@ const MIGRATE_POSITION_QUERY = gql`
         data
         value
         chainId
+        trackingId
       }
       ... on MigrationFlashLoanUnavailable {
         token
@@ -603,6 +604,8 @@ export type MigrationExecutionPlan =
       data: string;
       value: string;
       chainId: number;
+      /** A unique nonce to pass to `transactionTrack` once the transaction succeeds. */
+      trackingId: string | null;
     }
   | {
       __typename: 'MigrationFlashLoanUnavailable';
@@ -661,8 +664,25 @@ export interface MigratePositionRequest {
   signed?: { plan: string; signatures: string[]; safeSignature?: string };
 }
 
-const call = async <T>(document: string, variables: { request: object }, signal?: AbortSignal) =>
-  (await request<{ value: T }>({ url: MIGRATION_API_URL, document, variables, signal })).value;
+const TRANSACTION_TRACK_MUTATION = gql`
+  mutation TransactionTrack($input: TransactionTrackInput!) {
+    value: transactionTrack(input: $input) {
+      txHash
+    }
+  }
+`;
+
+export interface TransactionTrackInput {
+  trackingId: string;
+  txHash: string;
+}
+
+// The queries take their arguments as `request`, the tracking mutation as `input`.
+const call = async <T>(
+  document: string,
+  variables: { request: object } | { input: object },
+  signal?: AbortSignal
+) => (await request<{ value: T }>({ url: MIGRATION_API_URL, document, variables, signal })).value;
 
 const OPPORTUNITIES_KEY = ['v4Migration', 'opportunities'] as const;
 
@@ -733,3 +753,7 @@ export const useMigrationRateImpacts = ({
  */
 export const migratePosition = (variables: MigratePositionRequest) =>
   call<MigrationExecutionPlan>(MIGRATE_POSITION_QUERY, { request: variables });
+
+/** Tells the backend a migration transaction succeeded. */
+export const transactionTrack = (input: TransactionTrackInput) =>
+  call<{ txHash: string }>(TRANSACTION_TRACK_MUTATION, { input });

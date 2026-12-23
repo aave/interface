@@ -152,8 +152,12 @@ export default function ReserveOverview() {
             <AssetCapsProvider asset={reserveLegacy}>
               <ReserveActions reserve={reserveLegacy} />
             </AssetCapsProvider>
-            {reserveLegacy && <ReserveLeverageCard reserve={reserveLegacy} />}
-            <V4MigrationAssetCard underlyingAsset={reserveLegacy.underlyingAsset} />
+            {reserveLegacy && (
+              <>
+                <ReserveLeverageCard reserve={reserveLegacy} />
+                <V4MigrationAssetCard underlyingAsset={reserveLegacy.underlyingAsset} />
+              </>
+            )}
           </Box>
         </Box>
       </ContentContainer>

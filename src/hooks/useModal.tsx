@@ -477,6 +477,7 @@ export const ModalContextProvider: React.FC<PropsWithChildren> = ({ children }) 
           setMainTxState({});
           setApprovalTxState({});
           setGasLimit('');
+          setLoadingTxns(false);
           setTxError(undefined);
           setSwitchNetworkError(undefined);
         },

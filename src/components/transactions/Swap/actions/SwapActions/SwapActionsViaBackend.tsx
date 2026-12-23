@@ -43,7 +43,7 @@ import {
   areActionsBlocked,
   ExpiryToSecondsMap,
   isBackendRates,
-  isMarketQuoteOutdated,
+  isQuotePending,
   isShieldBlocked,
   isSwapQuote,
   OrderType,
@@ -157,8 +157,7 @@ export const SwapActionsViaBackend = ({
   setState: Dispatch<Partial<SwapState>>;
   trackingHandlers: TrackAnalyticsHandlers;
 }) => {
-  const { mainTxState, loadingTxns, setMainTxState, setTxError, approvalTxState } =
-    useModalContext();
+  const { mainTxState, setMainTxState, setTxError, approvalTxState } = useModalContext();
   const { data: walletClient } = useWalletClient({ chainId: state.chainId });
   const canSignPermit = useCanSignPermit(state);
   const onError = useBackendOrderErrorHandler(setState);
@@ -184,7 +183,7 @@ export const SwapActionsViaBackend = ({
   });
 
   const action = async () => {
-    if (!isBackendRates(state.swapRate) || !walletClient || isMarketQuoteOutdated(state)) return;
+    if (!isBackendRates(state.swapRate) || !walletClient || isQuotePending(state)) return;
     const quote = state.swapRate.backendQuote;
     if (!isSwapQuote(quote)) return;
 
@@ -243,7 +242,8 @@ export const SwapActionsViaBackend = ({
       mainTxState={mainTxState}
       approvalTxState={approvalTxState}
       isWrongNetwork={state.isWrongNetwork}
-      preparingTransactions={loadingTxns}
+      // This flow prepares nothing up front; the modal's shared loadingTxns belongs to other flows.
+      preparingTransactions={false}
       handleAction={action}
       requiresAmount
       amount={state.processedSide === 'sell' ? state.sellAmountFormatted : state.buyAmountFormatted}
@@ -257,7 +257,7 @@ export const SwapActionsViaBackend = ({
         handleClick: action,
       }}
       // A quote for the amount before an edit would place that amount.
-      fetchingData={state.actionsLoading || isMarketQuoteOutdated(state)}
+      fetchingData={state.actionsLoading || isQuotePending(state)}
       blocked={areActionsBlocked(state)}
       blockedText={isShieldBlocked(state) ? <Trans>Blocked by Shield</Trans> : undefined}
     />
