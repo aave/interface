@@ -11,7 +11,7 @@ import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Row } from 'src/components/primitives/Row';
 import { ExternalTokenIcon } from 'src/components/primitives/TokenIcon';
 
-import { isBackendRates, OrderType, SwapState } from '../types';
+import { isBackendRates, OrderType, SwapState, SwapType } from '../types';
 
 export const CowCostsDetails = ({ state }: { state: SwapState }) => {
   const [costBreakdownExpanded, setCostBreakdownExpanded] = useState(false);
@@ -69,8 +69,14 @@ export const CowCostsDetails = ({ state }: { state: SwapState }) => {
     partnerFeeToken = state.buyAmountToken;
   }
 
+  // Only leverage itemises the provider fee; the other flows leave it out of their total too.
+  const providerFeeFormatted =
+    state.swapType === SwapType.Leverage ? backendQuote.costs.providerFee.amount.value : '0';
+  const providerFeeUsd = Number(providerFeeFormatted) * sellTokenPriceUnitUsd;
+  const providerFeeToken = state.sellAmountToken;
+
   const totalCostsInUsd =
-    networkFeeUsd + partnerFeeUsd + (isFlashloanUsed ? flashloanFeeUsd ?? 0 : 0); // + costs.slippageInUsd;
+    networkFeeUsd + partnerFeeUsd + (isFlashloanUsed ? flashloanFeeUsd ?? 0 : 0) + providerFeeUsd; // + costs.slippageInUsd;
 
   return (
     <Accordion
@@ -246,6 +252,43 @@ export const CowCostsDetails = ({ state }: { state: SwapState }) => {
             />
           </Box>
         </Row>
+        {providerFeeUsd > 0 && (
+          <Row
+            mx={2}
+            mb={2}
+            caption={<Trans>Provider fee</Trans>}
+            captionVariant="caption"
+            align="flex-start"
+          >
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'flex-end',
+                justifyContent: 'center',
+              }}
+            >
+              <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                <ExternalTokenIcon
+                  symbol={providerFeeToken.symbol}
+                  logoURI={providerFeeToken.logoURI}
+                  height="16px"
+                  width="16px"
+                  sx={{ mr: 2, ml: 4, fontSize: '16px' }}
+                />
+                <FormattedNumber value={providerFeeFormatted} variant="subheader2" compact />
+              </Box>
+              <FormattedNumber
+                value={providerFeeUsd}
+                variant="helperText"
+                compact
+                symbol="USD"
+                symbolsColor="fg-2"
+                color="fg-2"
+              />
+            </Box>
+          </Row>
+        )}
       </AccordionDetails>
     </Accordion>
   );

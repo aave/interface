@@ -10,11 +10,11 @@ import { showExternalIncentivesTooltip } from 'src/utils/utils';
 import { CapsHint } from '../../../../components/caps/CapsHint';
 import { CapType } from '../../../../components/caps/helper';
 import { IncentivesCard } from '../../../../components/incentives/IncentivesCard';
-import { Link, ROUTES } from '../../../../components/primitives/Link';
 import { Row } from '../../../../components/primitives/Row';
 import { useModalContext } from '../../../../hooks/useModal';
 import { ListMobileItemWrapper } from '../ListMobileItemWrapper';
 import { ListValueRow } from '../ListValueRow';
+import { BorrowAssetExtraActions } from './BorrowAssetExtraActions';
 
 export const BorrowAssetsListMobileItem = ({
   symbol,
@@ -93,14 +93,12 @@ export const BorrowAssetsListMobileItem = ({
         >
           <Trans>Borrow</Trans>
         </Button>
-        <Button
-          variant="tertiary"
-          component={Link}
-          href={ROUTES.reserveOverview(underlyingAsset, currentMarket)}
-          fullWidth
-        >
-          <Trans>Details</Trans>
-        </Button>
+        <BorrowAssetExtraActions
+          symbol={symbol}
+          name={name}
+          underlyingAsset={underlyingAsset}
+          size="medium"
+        />
       </Box>
     </ListMobileItemWrapper>
   );

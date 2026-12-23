@@ -121,6 +121,10 @@ msgstr "To"
 msgid "FAQ"
 msgstr "FAQ"
 
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+msgid "Fees"
+msgstr "Fees"
+
 #: src/ui-config/errorMapping.tsx
 msgid "Stable borrowing is not enabled"
 msgstr "Stable borrowing is not enabled"
@@ -265,6 +269,10 @@ msgstr "Liquidation <0/> threshold"
 #: src/layouts/components/ThemeSwitcher/index.tsx
 msgid "Light"
 msgstr "Light"
+
+#: src/components/transactions/Swap/warnings/postInputs/LiquidationCriticalWarning.tsx
+msgid "Your health factor after this leverage will be critically low and may result in liquidation. Please choose a different asset or reduce the leverage to stay safe."
+msgstr "Your health factor after this leverage will be critically low and may result in liquidation. Please choose a different asset or reduce the leverage to stay safe."
 
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 msgid "Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to help manage risks involved."
@@ -416,6 +424,10 @@ msgid "No asset can be swapped with this position right now."
 msgstr "No asset can be swapped with this position right now."
 
 #: src/components/transactions/Swap/details/LeverageDetails.tsx
+msgid "Total collateral after"
+msgstr "Total collateral after"
+
+#: src/components/transactions/Swap/details/LeverageDetails.tsx
 msgid "Borrowing"
 msgstr "Borrowing"
 
@@ -439,9 +451,9 @@ msgstr "Max LTV"
 #: src/components/transactions/Repay/RepayModal.tsx
 #: src/components/transactions/Swap/modals/request/RepayWithCollateralModalContent.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
-#: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
+#: src/modules/reserve-overview/YourLoansCard.tsx
 msgid "Repay"
 msgstr "Repay"
 
@@ -898,6 +910,10 @@ msgstr "Balance to revoke"
 msgid "Utilization Rate"
 msgstr "Utilization Rate"
 
+#: src/modules/reserve-overview/YourSuppliesCard.tsx
+msgid "Available to Supply"
+msgstr "Available to Supply"
+
 #: src/modules/reserve-overview/ReserveFactorOverview.tsx
 msgid "View contract"
 msgstr "View contract"
@@ -1220,7 +1236,6 @@ msgstr "Market price"
 
 #: src/components/TokenAmountInput/index.tsx
 #: src/components/transactions/AmountBalanceRow/index.tsx
-#: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
 msgid "Max"
 msgstr "Max"
 
@@ -1602,6 +1617,10 @@ msgstr "Who can change the oracle or its feeds."
 msgid "GHO is a native decentralized, collateral-backed digital asset pegged to USD. It is created by users via borrowing against multiple collateral. When user repays their GHO borrow position, the protocol burns that user's GHO. All the interest payments accrued by minters of GHO would be directly transferred to the AaveDAO treasury."
 msgstr "GHO is a native decentralized, collateral-backed digital asset pegged to USD. It is created by users via borrowing against multiple collateral. When user repays their GHO borrow position, the protocol burns that user's GHO. All the interest payments accrued by minters of GHO would be directly transferred to the AaveDAO treasury."
 
+#: src/components/transactions/Swap/details/CowCostsDetails.tsx
+msgid "Provider fee"
+msgstr "Provider fee"
+
 #: src/components/transactions/Emode/EmodeActions.tsx
 msgid "Switch E-Mode"
 msgstr "Switch E-Mode"
@@ -1632,6 +1651,10 @@ msgstr "Show <$100k supply"
 msgid "Total deposits"
 msgstr "Total deposits"
 
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+msgid "Slippage tolerance"
+msgstr "Slippage tolerance"
+
 #: src/components/transactions/Swap/actions/PositionSwapActionsViaBackend.tsx
 msgid "Leverage {0}"
 msgstr "Leverage {0}"
@@ -1648,6 +1671,11 @@ msgstr "Read-only mode. Connect to a wallet to perform transactions."
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Earn Hubs"
 msgstr "Earn Hubs"
+
+#: src/modules/reserve-overview/ReserveActions.tsx
+#: src/modules/reserve-overview/YourSuppliesCard.tsx
+msgid "Your Supplies"
+msgstr "Your Supplies"
 
 #: src/modules/governance/FormattedProposalTime.tsx
 msgid "ends"
@@ -1816,6 +1844,10 @@ msgstr "This asset is planned to be offboarded due to an Aave Protocol Governanc
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
 msgid "Cooldown period"
 msgstr "Cooldown period"
+
+#: src/modules/reserve-overview/YourLoansCard.tsx
+msgid "Available to Borrow"
+msgstr "Available to Borrow"
 
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Collateral backing {symbol} borrows from the {hubName} Hub"
@@ -2040,10 +2072,11 @@ msgid "These assets are temporarily restricted. Supplying and borrowing are unav
 msgstr "These assets are temporarily restricted. Supplying and borrowing are unavailable, but you can still repay and withdraw."
 
 #: src/components/transactions/Swap/details/LeverageDetails.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+#: src/modules/dashboard/DashboardLeverageButton.tsx
+#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
+#: src/modules/reserve-overview/ReserveLeverageCard.tsx
 msgid "Leverage"
 msgstr "Leverage"
 
@@ -2204,6 +2237,10 @@ msgstr "Activating Cooldown"
 #: src/components/transactions/Swap/actions/ActionsSkeleton.tsx
 msgid "Comparing best rates..."
 msgstr "Comparing best rates..."
+
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+msgid "Max Price Difference"
+msgstr "Max Price Difference"
 
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "This will require two separate transactions: one to change E-Mode and one to supply."
@@ -2411,6 +2448,10 @@ msgstr "Payloads executed"
 msgid "Deposit GHO"
 msgstr "Deposit GHO"
 
+#: src/modules/reserve-overview/ReserveActions.tsx
+msgid "Since this asset is frozen, it can't be supplied or borrowed. You can still withdraw or repay an existing position."
+msgstr "Since this asset is frozen, it can't be supplied or borrowed. You can still withdraw or repay an existing position."
+
 #: src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
 msgid "Website"
 msgstr "Website"
@@ -2427,12 +2468,11 @@ msgstr "Protocol APY"
 #: src/components/transactions/Withdraw/WithdrawAndUnwrapActions.tsx
 #: src/components/transactions/Withdraw/WithdrawModal.tsx
 #: src/components/transactions/Withdraw/WithdrawTypeSelector.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 #: src/modules/reserve-overview/Gho/SavingsGho.tsx
+#: src/modules/reserve-overview/YourSuppliesCard.tsx
 #: src/modules/sGho/SGhoLoggedOutPreview.tsx
 #: src/modules/sGho/SGhoWithdrawRow.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
@@ -2595,6 +2635,10 @@ msgstr "How much of this position moves to V4. Collateral and debt move in the s
 #: src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
 msgid "Confirm in your wallet"
 msgstr "Confirm in your wallet"
+
+#: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
+msgid "Swap debt"
+msgstr "Swap debt"
 
 #: src/modules/governance/proposal/VotingResults.tsx
 #: src/modules/governance/proposal/VotingResults.tsx
@@ -2851,8 +2895,8 @@ msgstr "received"
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
-#: src/modules/reserve-overview/ReserveActions.tsx
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
+#: src/modules/reserve-overview/YourLoansCard.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/V4MigrationPage/components/BorrowPositionsTable/index.tsx
 msgid "Borrow"
@@ -2944,10 +2988,6 @@ msgstr "Double your yield by <0><1>verifying your humanity through Self</1></0>.
 msgid "Show assets with small balance"
 msgstr "Show assets with small balance"
 
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
-msgid "Borrow balance after"
-msgstr "Borrow balance after"
-
 #: pages/500.page.tsx
 msgid "Reload the page"
 msgstr "Reload the page"
@@ -2989,8 +3029,7 @@ msgstr "Net balance moving"
 msgid "Send cancel"
 msgstr "Send cancel"
 
-#: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListItem.tsx
-#: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
+#: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetExtraActions.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsListItem.tsx
 #: src/modules/markets/MarketAssetsListItem.tsx
 msgid "Details"
@@ -3350,6 +3389,10 @@ msgstr "Enabling E-Mode"
 msgid "An asset of this position is paused or frozen on Aave V4 right now."
 msgstr "An asset of this position is paused or frozen on Aave V4 right now."
 
+#: src/modules/reserve-overview/ReserveLeverageCard.tsx
+msgid "Use your existing supplied collateral to increase or decrease your exposure in a single transaction."
+msgstr "Use your existing supplied collateral to increase or decrease your exposure in a single transaction."
+
 #: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
 msgid "This position cannot be leveraged further with this debt asset."
 msgstr "This position cannot be leveraged further with this debt asset."
@@ -3450,6 +3493,11 @@ msgstr "Manage E-Mode"
 msgid "Disable testnet"
 msgstr "Disable testnet"
 
+#: src/modules/dashboard/DashboardSwapButton.tsx
+#: src/modules/reserve-overview/YourSuppliesCard.tsx
+msgid "Swap Supply"
+msgstr "Swap Supply"
+
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "Max slashing"
@@ -3515,6 +3563,10 @@ msgstr "Vote NAY"
 msgid "Buy Crypto With Fiat"
 msgstr "Buy Crypto With Fiat"
 
+#: src/components/transactions/Swap/details/LeverageDetails.tsx
+msgid "Total borrow after"
+msgstr "Total borrow after"
+
 #: src/ui-config/errorMapping.tsx
 msgid "Array parameters that should be equal length are not"
 msgstr "Array parameters that should be equal length are not"
@@ -3549,6 +3601,10 @@ msgstr "Provider"
 #: src/modules/markets/MarketAssetsListMobileItem.tsx
 msgid "Borrow APY, variable"
 msgstr "Borrow APY, variable"
+
+#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
+msgid "Swap supply"
+msgstr "Swap supply"
 
 #: src/components/infoTooltips/SuperFestTooltip.tsx
 msgid "This asset is eligible for rewards through SuperFest. Aave Labs does not guarantee the program and accepts no liability."
@@ -3658,8 +3714,7 @@ msgstr "Migration preview"
 #: pages/dashboard.page.tsx
 #: src/components/transactions/FunCheckout/FunSupplyButton.tsx
 #: src/components/transactions/Supply/SupplyModal.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
+#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
@@ -3696,6 +3751,10 @@ msgstr "Aave aToken"
 msgid "You can not withdraw this amount because it will cause collateral call"
 msgstr "You can not withdraw this amount because it will cause collateral call"
 
+#: src/modules/reserve-overview/ReserveLeverageCard.tsx
+msgid "Leverage your collateral exposure"
+msgstr "Leverage your collateral exposure"
+
 #: src/components/infoTooltips/AvailableTooltip.tsx
 msgid "This is the total amount available for you to borrow. You can borrow based on your collateral and until the borrow cap is reached."
 msgstr "This is the total amount available for you to borrow. You can borrow based on your collateral and until the borrow cap is reached."
@@ -3715,6 +3774,10 @@ msgstr "Borrowing is unavailable because you’ve enabled Efficiency Mode (E-Mod
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "No eligible Earn positions"
 msgstr "No eligible Earn positions"
+
+#: src/modules/reserve-overview/YourSuppliesCard.tsx
+msgid "The yearly rate your supply earns right now, including incentives. It changes with market conditions."
+msgstr "The yearly rate your supply earns right now, including incentives. It changes with market conditions."
 
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "Something went wrong fetching bridge message, please try again later."
@@ -3831,6 +3894,10 @@ msgstr "Data couldn't be loaded."
 #: src/components/transactions/Swap/warnings/postInputs/HighPriceImpactWarning.tsx
 msgid "Please review the swap values before confirming."
 msgstr "Please review the swap values before confirming."
+
+#: src/modules/reserve-overview/YourSuppliesCard.tsx
+msgid "Enabled as Collateral"
+msgstr "Enabled as Collateral"
 
 #: src/components/transactions/Swap/errors/shared/SupplyCapBlockingError.tsx
 msgid "Supply cap reached for {symbol}. Reduce the amount or choose a different asset."
@@ -4181,10 +4248,6 @@ msgstr "Backing Collateral"
 msgid "Net APY"
 msgstr "Net APY"
 
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
-msgid "Collateral after"
-msgstr "Collateral after"
-
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 msgid "Average supply APY over the selected time period, matching the chart below."
 msgstr "Average supply APY over the selected time period, matching the chart below."
@@ -4498,6 +4561,7 @@ msgstr "Migrate to V4"
 msgid "Claim {0}"
 msgstr "Claim {0}"
 
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
 #: src/components/transactions/Swap/inputs/shared/SwitchRates.tsx
 msgid "Price impact"
 msgstr "Price impact"
@@ -4584,6 +4648,11 @@ msgstr "LTV"
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Your annualized return for this position after combining deposit yield and borrow costs"
 msgstr "Your annualized return for this position after combining deposit yield and borrow costs"
+
+#: src/modules/reserve-overview/ReserveActions.tsx
+#: src/modules/reserve-overview/YourLoansCard.tsx
+msgid "Your Loans"
+msgstr "Your Loans"
 
 #: src/modules/reserve-overview/ReserveOracleCard/index.tsx
 msgid "When the Pendle principal token this oracle prices matures."
@@ -4698,6 +4767,10 @@ msgstr "Your {name} wallet is empty. Purchase or transfer assets or use <0>{0}</
 #: src/components/transactions/Swap/actions/CollateralSwap/CollateralSwapActionsViaParaswapAdapters.tsx
 msgid "Checking approval"
 msgstr "Checking approval"
+
+#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+msgid "The difference between the USD value you send and receive, including price impact, fees and slippage tolerance"
+msgstr "The difference between the USD value you send and receive, including price impact, fees and slippage tolerance"
 
 #: src/modules/reserve-overview/ReserveOracleCard/OracleParts.tsx
 msgid "Last price {age} ago"
@@ -4842,6 +4915,7 @@ msgstr "Your health factor and loan to value determine the assurance of your col
 msgid "AToken supply is not zero"
 msgstr "AToken supply is not zero"
 
+#: src/modules/reserve-overview/YourLoansCard.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Borrow APY"
 msgstr "Borrow APY"
@@ -4923,7 +4997,6 @@ msgstr "The rate this position would get on Aave V4 right now is too far below i
 
 #: src/components/caps/CapsHint.tsx
 #: src/components/transactions/Supply/SupplyModalContent.tsx
-#: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Available to supply"
 msgstr "Available to supply"
 
@@ -4968,6 +5041,10 @@ msgstr "This asset has reached its borrow cap. Nothing is available to be borrow
 #: src/modules/governance/DelegatedInfoPanel.tsx
 msgid "Set up delegation"
 msgstr "Set up delegation"
+
+#: src/modules/reserve-overview/ReserveLeverageCard.tsx
+msgid "NEW"
+msgstr "NEW"
 
 #: src/modules/governance/DelegatedInfoPanel.tsx
 msgid "{title}"
@@ -5114,6 +5191,10 @@ msgstr "{symbol} can't be used as collateral on Aave V4 right now."
 msgid "Try adjusting your search or filters."
 msgstr "Try adjusting your search or filters."
 
+#: src/modules/reserve-overview/YourSuppliesCard.tsx
+msgid "Your APY"
+msgstr "Your APY"
+
 #: src/components/ConnectWalletPaperStaking.tsx
 msgid "Please connect your wallet to see your supplies, borrowings, and open positions."
 msgstr "Please connect your wallet to see your supplies, borrowings, and open positions."
@@ -5251,6 +5332,11 @@ msgstr "The oracle price hasn't been updated within its expected interval. The d
 msgid "The amount that can still be supplied before the supply cap is reached."
 msgstr "The amount that can still be supplied before the supply cap is reached."
 
+#: src/modules/dashboard/DashboardSwapButton.tsx
+#: src/modules/reserve-overview/YourLoansCard.tsx
+msgid "Swap Debt"
+msgstr "Swap Debt"
+
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 #: src/modules/dashboard/DashboardEModeButton.tsx
 msgid "E-Mode"
@@ -5360,7 +5446,6 @@ msgstr "{hiddenCount, plural, one {Show # more configuration} other {Show # more
 #: src/components/caps/CapsHint.tsx
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
-#: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Available to borrow"
 msgstr "Available to borrow"
 
@@ -5433,10 +5518,6 @@ msgstr "Withdrawn Successfully"
 #: src/components/transactions/MigrateV3/MigrateV3ModalContent.tsx
 msgid "Go to V3 Dashboard"
 msgstr "Go to V3 Dashboard"
-
-#: src/modules/reserve-overview/ReserveActions.tsx
-msgid "Since this asset is frozen, the only available actions are withdraw and repay which can be accessed from the <0>Dashboard</0>"
-msgstr "Since this asset is frozen, the only available actions are withdraw and repay which can be accessed from the <0>Dashboard</0>"
 
 #: src/modules/reserve-overview/graphs/InterestRateModelGraph.tsx
 msgid "Borrow amount to reach {0}% utilization"
@@ -5588,10 +5669,6 @@ msgstr "Max Cap Limit"
 #: src/components/transactions/Swap/actions/SwapActions/SwapActionsViaParaswap.tsx
 #: src/components/transactions/Swap/actions/SwapActions/SwapActionsViaParaswap.tsx
 #: src/layouts/MobileMenu.tsx
-#: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
-#: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
-#: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 msgid "Swap"
@@ -5844,6 +5921,10 @@ msgstr "Position APY"
 #: src/modules/faucet/FaucetTopPanel.tsx
 msgid "{0} Faucet"
 msgstr "{0} Faucet"
+
+#: src/components/transactions/Swap/warnings/postInputs/LowHealthFactorWarning.tsx
+msgid "Your health factor will drop to {healthFactor}. This is critically low and puts your position at risk of liquidation."
+msgstr "Your health factor will drop to {healthFactor}. This is critically low and puts your position at risk of liquidation."
 
 #: pages/governance/index.governance.tsx
 #: src/modules/governance/UserGovernanceInfo.tsx

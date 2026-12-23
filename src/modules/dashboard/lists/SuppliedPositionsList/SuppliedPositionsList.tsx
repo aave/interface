@@ -6,6 +6,7 @@ import { LIST_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
 import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
+import { SwapType } from 'src/components/transactions/Swap/types';
 import { AssetCapsProvider } from 'src/hooks/useAssetCaps';
 import { useRootStore } from 'src/store/root';
 import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
@@ -25,7 +26,8 @@ import { amountToUsd } from '../../../../utils/utils';
 import { ListTopInfoItem } from '../../../dashboard/lists/ListTopInfoItem';
 import { DashboardContentNoData } from '../../DashboardContentNoData';
 import { DashboardListTopPanel } from '../../DashboardListTopPanel';
-import { isAssetHidden } from '../constants';
+import { DashboardSwapButton } from '../../DashboardSwapButton';
+import { isAssetHidden, SMALL_BALANCE_THRESHOLD } from '../constants';
 import { ListButtonsColumn } from '../ListButtonsColumn';
 import { ListLoader } from '../ListLoader';
 import { SuppliedPositionsListItem } from './SuppliedPositionsListItem';
@@ -60,8 +62,6 @@ const head = [
     sortKey: 'usageAsCollateralEnabledOnUser',
   },
 ];
-
-export const SMALL_BALANCE_THRESHOLD = 0.001;
 
 export const SuppliedPositionsList = () => {
   const { user, loading, marketReferencePriceInUsd } = useAppDataContext();
@@ -176,7 +176,7 @@ export const SuppliedPositionsList = () => {
           <Trans>Your supplies</Trans>
         </Typography>
       }
-      localStorageName="suppliedAssetsDashboardTableCollapse"
+      headerAction={<DashboardSwapButton swapType={SwapType.CollateralSwap} />}
       noData={!sortedReserves.length}
       subChildrenComponent={
         !!userHasSmallBalanceAssets && (

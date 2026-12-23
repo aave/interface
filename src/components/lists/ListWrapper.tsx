@@ -12,6 +12,8 @@ interface ListWrapperProps {
   titleComponent: ReactNode;
   localStorageName?: string;
   subTitleComponent?: ReactNode;
+  /** Button at the end of the title row, for lists without a collapse button. */
+  headerAction?: ReactNode;
   subChildrenComponent?: ReactNode;
   /**
    * Second header row. Must render NOTHING at all when it has no content (return null / a falsy
@@ -35,6 +37,7 @@ export const ListWrapper = ({
   localStorageName,
   titleComponent,
   subTitleComponent,
+  headerAction,
   subChildrenComponent,
   topInfo,
   withTopMargin,
@@ -58,17 +61,12 @@ export const ListWrapper = ({
             type: 'Available Borrow Assets',
           });
           break;
-        case 'borrowedAssetsDashboardTableCollapse':
-          trackEvent(DASHBOARD.TILE_VISBILITY, { visibility: 'Hidden', type: 'Borrowed Assets' });
-          break;
         case 'supplyAssetsDashboardTableCollapse':
           trackEvent(DASHBOARD.TILE_VISBILITY, {
             visibility: 'Hidden',
             type: 'Available Supply Assets',
           });
           break;
-        case 'suppliedAssetsDashboardTableCollapse':
-          trackEvent(DASHBOARD.TILE_VISBILITY, { visibility: 'Hidden', type: 'Supplied Assets' });
         default:
           return null;
       }
@@ -80,17 +78,12 @@ export const ListWrapper = ({
             type: 'Available Borrow Assets',
           });
           break;
-        case 'borrowedAssetsDashboardTableCollapse':
-          trackEvent(DASHBOARD.TILE_VISBILITY, { visibility: 'Show', type: 'Borrowed Assets' });
-          break;
         case 'supplyAssetsDashboardTableCollapse':
           trackEvent(DASHBOARD.TILE_VISBILITY, {
             visibility: 'Show',
             type: 'Available Supply Assets',
           });
           break;
-        case 'suppliedAssetsDashboardTableCollapse':
-          trackEvent(DASHBOARD.TILE_VISBILITY, { visibility: 'Show', type: 'Supplied Assets' });
         default:
           return null;
       }
@@ -171,8 +164,8 @@ export const ListWrapper = ({
                 sx={{
                   display: 'flex',
                   alignItems: 'center',
-                  ...(showCollapseButton && {
-                    // Below xsm the Hide button takes the first row, so the subtitle sorts after
+                  ...((showCollapseButton || headerAction) && {
+                    // Below xsm the trailing button takes the first row, so the subtitle sorts after
                     // it and claims a full line of its own.
                     order: { xs: 1, xsm: 0 },
                     flexBasis: { xs: '100%', xsm: 'auto' },
@@ -184,6 +177,8 @@ export const ListWrapper = ({
                 {subTitleComponent}
               </Box>
             )}
+
+            {headerAction && <Box sx={{ ml: 'auto', flexShrink: 0 }}>{headerAction}</Box>}
 
             {showCollapseButton && (
               <Button

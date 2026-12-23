@@ -13,7 +13,7 @@ export const DebtSwapModal = () => {
     close,
     args: { underlyingAsset },
   } = useModalContext() as ModalContextType<{
-    underlyingAsset: string;
+    underlyingAsset?: string;
   }>;
   const { currentAccount } = useWeb3Context();
 
