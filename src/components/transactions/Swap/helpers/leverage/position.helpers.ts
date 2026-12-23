@@ -1,5 +1,6 @@
 import { valueToBigNumber } from '@aave/math-utils';
 import { ExtendedFormattedUser } from 'src/hooks/app-data-provider/useAppDataProvider';
+import { calculateUserYield } from 'src/hooks/pool/useUserYield';
 
 type AddedLeg = { underlyingAsset: string; amountUSD: string };
 
@@ -38,3 +39,54 @@ export const getTotalsAfterLeverage = (
       debt
     ),
 });
+
+type YieldParams = Parameters<typeof calculateUserYield>;
+
+/**
+ * The dashboard's net APY for the whole position once a leverage is added, at today's rates.
+ * Undefined when no equity is left to earn on.
+ */
+export const getNetApyAfterLeverage = ({
+  reserves,
+  user,
+  collateral,
+  debt,
+  meritIncentives,
+  market,
+}: {
+  reserves: YieldParams[0];
+  user: YieldParams[1];
+  collateral: AddedLeg;
+  debt: AddedLeg;
+  meritIncentives: YieldParams[2];
+  market: string;
+}) => {
+  const added = (leg: AddedLeg, underlyingAsset: string) =>
+    leg.underlyingAsset.toLowerCase() === underlyingAsset.toLowerCase() ? leg.amountUSD : '0';
+  const netWorthUSD = valueToBigNumber(user.netWorthUSD)
+    .plus(collateral.amountUSD)
+    .minus(debt.amountUSD);
+  if (netWorthUSD.lte(0)) return undefined;
+
+  return calculateUserYield(
+    reserves,
+    {
+      totalLiquidityUSD: valueToBigNumber(user.totalLiquidityUSD)
+        .plus(collateral.amountUSD)
+        .toString(),
+      totalBorrowsUSD: valueToBigNumber(user.totalBorrowsUSD).plus(debt.amountUSD).toString(),
+      netWorthUSD: netWorthUSD.toString(),
+      userReservesData: user.userReservesData.map((userReserve) => ({
+        reserve: userReserve.reserve,
+        underlyingBalanceUSD: valueToBigNumber(userReserve.underlyingBalanceUSD)
+          .plus(added(collateral, userReserve.reserve.underlyingAsset))
+          .toString(),
+        variableBorrowsUSD: valueToBigNumber(userReserve.variableBorrowsUSD)
+          .plus(added(debt, userReserve.reserve.underlyingAsset))
+          .toString(),
+      })),
+    },
+    meritIncentives,
+    market
+  ).netAPY;
+};

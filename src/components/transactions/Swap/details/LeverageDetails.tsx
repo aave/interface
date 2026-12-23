@@ -6,13 +6,20 @@ import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Row } from 'src/components/primitives/Row';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
+import { useEnhancedUserYield } from 'src/hooks/useEnhancedUserYield';
+import { useUserMeritIncentives } from 'src/hooks/useUserMeritIncentives';
+import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
+import { useRootStore } from 'src/store/root';
 
 import {
   DetailsHFLine,
   DetailsIncentivesLine,
   TxModalDetails,
 } from '../../FlowCommons/TxModalDetails';
-import { getTotalsAfterLeverage } from '../helpers/leverage/position.helpers';
+import {
+  getNetApyAfterLeverage,
+  getTotalsAfterLeverage,
+} from '../helpers/leverage/position.helpers';
 import { ProtocolSwapParams, ProtocolSwapState } from '../types';
 import { CowCostsDetails } from './CowCostsDetails';
 
@@ -22,26 +29,6 @@ const positionLeverage = (collateralUSD: string, debtUSD: string) => {
   const equity = collateral.minus(valueToBigNumber(debtUSD));
   if (collateral.lte(0) || equity.lte(0)) return undefined;
   return collateral.div(equity);
-};
-
-/** Supply yield less borrow cost of the added exposure, over the collateral bought. */
-const netApyOfAddedExposure = ({
-  collateralUSD,
-  supplyApy,
-  debtUSD,
-  borrowApy,
-}: {
-  collateralUSD: string;
-  supplyApy: string;
-  debtUSD: string;
-  borrowApy: string;
-}) => {
-  const collateral = valueToBigNumber(collateralUSD);
-  if (collateral.lte(0)) return undefined;
-  return collateral
-    .multipliedBy(valueToBigNumber(supplyApy))
-    .minus(valueToBigNumber(debtUSD).multipliedBy(valueToBigNumber(borrowApy)))
-    .div(collateral);
 };
 
 const DetailsSkeletonLine = () => (
@@ -55,7 +42,11 @@ export const LeverageDetails = ({
   params: ProtocolSwapParams;
   state: ProtocolSwapState;
 }) => {
-  const { user } = useAppDataContext();
+  const { user, reserves } = useAppDataContext();
+  const { currentAccount } = useWeb3Context();
+  const market = useRootStore((store) => store.currentMarketData.market);
+  const { netAPY } = useEnhancedUserYield();
+  const { data: meritIncentives } = useUserMeritIncentives(currentAccount);
   const collateral = state.sourceReserve;
   const debt = state.destinationReserve;
   const addedCollateralUSD = state.buyAmountUSD ?? '0';
@@ -68,32 +59,34 @@ export const LeverageDetails = ({
     valueToBigNumber(state.sellAmountFormatted ?? '0')
   );
 
-  // Weighted by the amounts bought and drawn, not a bare difference of rates.
-  const netApy = netApyOfAddedExposure({
-    collateralUSD: addedCollateralUSD,
-    supplyApy: collateral.reserve.supplyAPY,
-    debtUSD: addedDebtUSD,
-    borrowApy: debt.reserve.variableBorrowAPY,
-  });
-
   // Oracle prices, like the user's totals; the order's own USD values come from the quote.
-  const totalsAfter =
-    user &&
-    getTotalsAfterLeverage(
-      user,
-      {
-        underlyingAsset: collateral.underlyingAsset,
-        amountUSD: valueToBigNumber(state.buyAmountFormatted ?? '0')
-          .multipliedBy(collateral.reserve.priceInUSD)
-          .toString(),
-      },
-      {
-        underlyingAsset: debt.underlyingAsset,
-        amountUSD: valueToBigNumber(state.sellAmountFormatted ?? '0')
-          .multipliedBy(debt.reserve.priceInUSD)
-          .toString(),
-      }
-    );
+  const addedCollateral = {
+    underlyingAsset: collateral.underlyingAsset,
+    amountUSD: valueToBigNumber(state.buyAmountFormatted ?? '0')
+      .multipliedBy(collateral.reserve.priceInUSD)
+      .toString(),
+  };
+  const addedDebt = {
+    underlyingAsset: debt.underlyingAsset,
+    amountUSD: valueToBigNumber(state.sellAmountFormatted ?? '0')
+      .multipliedBy(debt.reserve.priceInUSD)
+      .toString(),
+  };
+  const totalsAfter = user && getTotalsAfterLeverage(user, addedCollateral, addedDebt);
+
+  // The dashboard's own figure, and the same calculation with the leverage added.
+  const netApyBefore = user && Number(user.netWorthUSD) > 0 ? netAPY : undefined;
+  const netApyAfter =
+    user && valueToBigNumber(addedCollateral.amountUSD).gt(0)
+      ? getNetApyAfterLeverage({
+          reserves,
+          user,
+          collateral: addedCollateral,
+          debt: addedDebt,
+          meritIncentives,
+          market,
+        })
+      : undefined;
 
   const totalCollateralUSD = user?.totalCollateralUSD ?? '0';
   const totalDebtUSD = user?.totalBorrowsUSD ?? '0';
@@ -197,11 +190,26 @@ export const LeverageDetails = ({
         </Row>
       )}
 
-      <Row caption={<Trans>Net APY</Trans>} captionVariant="description" mb={4}>
-        {state.ratesLoading || !netApy ? (
+      <Row
+        caption={<Trans>Net APY</Trans>}
+        captionVariant="description"
+        mb={4}
+        data-cy="leverageNetApy"
+      >
+        {state.ratesLoading || netApyAfter === undefined ? (
           <DetailsSkeletonLine />
         ) : (
-          <FormattedNumber value={netApy.toString()} variant="h5" percent />
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            {netApyBefore !== undefined && (
+              <>
+                <FormattedNumber value={netApyBefore} variant="h5" visibleDecimals={2} percent />
+                <SvgIcon color="primary" sx={{ fontSize: '14px', mx: 1 }}>
+                  <ArrowNarrowRightIcon />
+                </SvgIcon>
+              </>
+            )}
+            <FormattedNumber value={netApyAfter} variant="h5" visibleDecimals={2} percent />
+          </Box>
         )}
       </Row>
 
