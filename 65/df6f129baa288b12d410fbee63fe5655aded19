@@ -1,0 +1,21 @@
+src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+  s_f4f05344186c63::t_f621a60c71a978 2-3,25-36,47,105,152
+src/components/transactions/Swap/inputs/shared/__tests__/LeverageMultiplierSelector.test.tsx
+  s_f4f05344186c63::t_f621a60c71a978 98,100-103,105-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65df6f129baa288b12d410fbee63fe5655aded19",
+  "prompts": {},
+  "sessions": {
+    "s_f4f05344186c63": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c73796e8-a873-547b-bc3e-ddbf74869dee",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
