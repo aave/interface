@@ -420,6 +420,10 @@ msgid "No asset can be swapped with this position right now."
 msgstr "No asset can be swapped with this position right now."
 
 #: src/components/transactions/Swap/details/LeverageDetails.tsx
+msgid "Total collateral after"
+msgstr "Total collateral after"
+
+#: src/components/transactions/Swap/details/LeverageDetails.tsx
 msgid "Borrowing"
 msgstr "Borrowing"
 
@@ -2968,10 +2972,6 @@ msgstr "Double your yield by <0><1>verifying your humanity through Self</1></0>.
 msgid "Show assets with small balance"
 msgstr "Show assets with small balance"
 
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
-msgid "Borrow balance after"
-msgstr "Borrow balance after"
-
 #: pages/500.page.tsx
 msgid "Reload the page"
 msgstr "Reload the page"
@@ -3546,6 +3546,10 @@ msgstr "Vote NAY"
 #: src/ui-config/menu-items/index.tsx
 msgid "Buy Crypto With Fiat"
 msgstr "Buy Crypto With Fiat"
+
+#: src/components/transactions/Swap/details/LeverageDetails.tsx
+msgid "Total borrow after"
+msgstr "Total borrow after"
 
 #: src/ui-config/errorMapping.tsx
 msgid "Array parameters that should be equal length are not"
@@ -4227,10 +4231,6 @@ msgstr "Backing Collateral"
 #: src/modules/umbrella/UmbrellaHeader.tsx
 msgid "Net APY"
 msgstr "Net APY"
-
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
-msgid "Collateral after"
-msgstr "Collateral after"
 
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 msgid "Average supply APY over the selected time period, matching the chart below."

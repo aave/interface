@@ -12,6 +12,7 @@ import {
   DetailsIncentivesLine,
   TxModalDetails,
 } from '../../FlowCommons/TxModalDetails';
+import { getTotalsAfterLeverage } from '../helpers/leverage/position.helpers';
 import { ProtocolSwapParams, ProtocolSwapState } from '../types';
 import { CowCostsDetails } from './CowCostsDetails';
 
@@ -75,6 +76,25 @@ export const LeverageDetails = ({
     borrowApy: debt.reserve.variableBorrowAPY,
   });
 
+  // Oracle prices, like the user's totals; the order's own USD values come from the quote.
+  const totalsAfter =
+    user &&
+    getTotalsAfterLeverage(
+      user,
+      {
+        underlyingAsset: collateral.underlyingAsset,
+        amountUSD: valueToBigNumber(state.buyAmountFormatted ?? '0')
+          .multipliedBy(collateral.reserve.priceInUSD)
+          .toString(),
+      },
+      {
+        underlyingAsset: debt.underlyingAsset,
+        amountUSD: valueToBigNumber(state.sellAmountFormatted ?? '0')
+          .multipliedBy(debt.reserve.priceInUSD)
+          .toString(),
+      }
+    );
+
   const totalCollateralUSD = user?.totalCollateralUSD ?? '0';
   const totalDebtUSD = user?.totalBorrowsUSD ?? '0';
   const leverageBefore = positionLeverage(totalCollateralUSD, totalDebtUSD);
@@ -113,12 +133,13 @@ export const LeverageDetails = ({
     </Box>
   );
 
-  const balanceAfter = (symbol: string, iconSymbol: string, amount: string, priceInUSD: string) =>
-    tokenAmount(
-      symbol,
-      iconSymbol,
-      amount,
-      valueToBigNumber(amount).multipliedBy(priceInUSD).toString()
+  const totalAfter = (symbol: string, iconSymbol: string, amount: string, usd: string) =>
+    totalsAfter?.isSinglePair ? (
+      tokenAmount(symbol, iconSymbol, amount, usd)
+    ) : state.ratesLoading ? (
+      <DetailsSkeletonLine />
+    ) : (
+      <FormattedNumber value={usd} variant="h5" compact symbol="USD" />
     );
 
   return (
@@ -190,23 +211,37 @@ export const LeverageDetails = ({
         loading={state.ratesLoading}
       />
 
-      <Row caption={<Trans>Collateral after</Trans>} captionVariant="description" mb={4}>
-        {balanceAfter(
-          collateral.reserve.symbol,
-          collateral.reserve.iconSymbol,
-          collateralAfter.toString(),
-          collateral.reserve.priceInUSD
-        )}
-      </Row>
+      {totalsAfter && (
+        <>
+          <Row
+            caption={<Trans>Total collateral after</Trans>}
+            captionVariant="description"
+            mb={4}
+            data-cy="leverageTotalCollateralAfter"
+          >
+            {totalAfter(
+              collateral.reserve.symbol,
+              collateral.reserve.iconSymbol,
+              collateralAfter.toString(),
+              totalsAfter.collateralUSD
+            )}
+          </Row>
 
-      <Row caption={<Trans>Borrow balance after</Trans>} captionVariant="description" mb={4}>
-        {balanceAfter(
-          debt.reserve.symbol,
-          debt.reserve.iconSymbol,
-          debtAfter.toString(),
-          debt.reserve.priceInUSD
-        )}
-      </Row>
+          <Row
+            caption={<Trans>Total borrow after</Trans>}
+            captionVariant="description"
+            mb={4}
+            data-cy="leverageTotalBorrowAfter"
+          >
+            {totalAfter(
+              debt.reserve.symbol,
+              debt.reserve.iconSymbol,
+              debtAfter.toString(),
+              totalsAfter.debtUSD
+            )}
+          </Row>
+        </>
+      )}
 
       <CowCostsDetails state={state} />
     </TxModalDetails>
