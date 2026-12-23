@@ -1,0 +1,41 @@
+src/components/transactions/Swap/details/LeverageDetails.tsx
+  s_f4f05344186c63::t_9bdb58c7856bf6 23-24,26,98,100,163
+  s_f4f05344186c63::t_7ec08f75a03320 55-64,67,74,99,158
+  s_f4f05344186c63::t_3c02f73b74e420 69,80,166
+  s_f4f05344186c63::t_2911fa84d83379 54,164
+src/locales/en/messages.po
+  s_f4f05344186c63::t_b7484e84f1baac 124-127,1620-1623,1654-1657,2241-2244,4564,4771-4773
+  s_f4f05344186c63::t_3dc026986897ee 4774
+src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+  s_f4f05344186c63::t_9bdb58c7856bf6 1-78
+src/components/transactions/Swap/helpers/leverage/__tests__/priceDifference.helpers.test.ts
+  s_f4f05344186c63::t_3f23ecfd9e64b4 1-59
+src/components/transactions/Swap/helpers/leverage/priceDifference.helpers.ts
+  s_f4f05344186c63::t_3f23ecfd9e64b4 1-48
+src/components/transactions/Swap/details/CowCostsDetails.tsx
+  s_f4f05344186c63::t_9bdb58c7856bf6 14,72-77,79,255-291
+src/locales/el/messages.js
+  s_f4f05344186c63::t_b7484e84f1baac 1
+src/locales/en/messages.js
+  s_f4f05344186c63::t_b7484e84f1baac 1
+src/locales/es/messages.js
+  s_f4f05344186c63::t_b7484e84f1baac 1
+src/locales/fr/messages.js
+  s_f4f05344186c63::t_b7484e84f1baac 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6320edfa59e4d6c178cdb444e8bad044c50c6377",
+  "prompts": {},
+  "sessions": {
+    "s_f4f05344186c63": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c73796e8-a873-547b-bc3e-ddbf74869dee",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
