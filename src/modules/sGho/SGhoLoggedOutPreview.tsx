@@ -43,7 +43,7 @@ export const SGhoLoggedOutPreview = ({ apy }: SGhoLoggedOutPreviewProps) => {
           <Typography variant="caption" color="fg-2" sx={{ display: 'block' }}>
             <Trans>APY</Trans>
           </Typography>
-          <FormattedNumber value={apy} percent variant="h4" visibleDecimals={1} roundDown />
+          <FormattedNumber value={apy} percent variant="h4" visibleDecimals={2} roundDown />
         </Box>
         <Button
           variant="contained"

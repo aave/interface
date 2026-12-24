@@ -143,7 +143,7 @@ export const SavingsGhoBanner = ({
           variant="h3"
           color="fg-1"
           value={apy}
-          visibleDecimals={1}
+          visibleDecimals={2}
           roundDown
         />
       </BannerStat>
@@ -192,7 +192,7 @@ const GhoSavingsBannerMobile = ({ hasLegacyPosition }: { hasLegacyPosition: bool
               variant="h3"
               color="fg-1"
               value={apy}
-              visibleDecimals={1}
+              visibleDecimals={2}
               roundDown
             />
           </BannerStat>

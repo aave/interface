@@ -58,7 +58,7 @@ export const SGHOHeader: React.FC = () => {
       }
     >
       <PageHeaderStat label={<Trans>Current APY</Trans>} loading={loading}>
-        <FormattedNumber value={apy} variant="statValue" visibleDecimals={1} percent roundDown />
+        <FormattedNumber value={apy} variant="statValue" visibleDecimals={2} percent roundDown />
       </PageHeaderStat>
 
       <PageHeaderStat label={<Trans>Total Deposited</Trans>} loading={loading}>
