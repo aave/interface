@@ -1,0 +1,29 @@
+src/modules/markets/Gho/GhoBanner.tsx
+  s_3237bccf8627b6::t_c1a6195c72771a 146,195
+src/modules/sGho/SGhoLoggedOutPreview.tsx
+  s_3237bccf8627b6::t_c1a6195c72771a 46
+src/modules/sGho/__tests__/formatSGhoApy.test.ts
+  s_3237bccf8627b6::t_c1a6195c72771a 4-6,9-11
+src/modules/sGho/formatSGhoApy.ts
+  s_3237bccf8627b6::t_c1a6195c72771a 3,5
+src/modules/sGho/SGhoDepositRow.tsx
+  s_3237bccf8627b6::t_c1a6195c72771a 50
+src/modules/sGho/SGhoHeader.tsx
+  s_3237bccf8627b6::t_c1a6195c72771a 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b335f931ccf4b0a63fe4a9156e3055e3b875e849",
+  "prompts": {},
+  "sessions": {
+    "s_3237bccf8627b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05a20685-1be6-5d16-9f63-199a5f31cb20",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
