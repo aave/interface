@@ -101,7 +101,7 @@ export const SavingsGhoBanner = ({
 
   const { vault, loading: vaultLoading } = useSGhoVaultContext();
   const totalDepositedUSD = vault?.totalAssets.usd ?? '0';
-  const targetRate = vault?.targetRate ? +vault.targetRate.value : 0;
+  const apy = vault?.apy ? +vault.apy.value : 0;
   const detectedLegacyPosition = useHasLegacyStkGhoPosition();
   const hasLegacyPosition = hasLegacyPositionOverride ?? detectedLegacyPosition;
 
@@ -138,7 +138,14 @@ export const SavingsGhoBanner = ({
         <FormattedNumber symbol="USD" compact variant="h3" color="fg-1" value={totalDepositedUSD} />
       </BannerStat>
       <BannerStat label={<Trans>APY</Trans>} loading={vaultLoading}>
-        <FormattedNumber percent variant="h3" color="fg-1" value={targetRate} />
+        <FormattedNumber
+          percent
+          variant="h3"
+          color="fg-1"
+          value={apy}
+          visibleDecimals={1}
+          roundDown
+        />
       </BannerStat>
       <Stack direction="row" gap="0.62rem">
         <Button variant="tertiary" component={Link} size="medium" href={ROUTES.sGHO}>
@@ -152,7 +159,7 @@ export const SavingsGhoBanner = ({
 const GhoSavingsBannerMobile = ({ hasLegacyPosition }: { hasLegacyPosition: boolean }) => {
   const { vault, loading: vaultLoading } = useSGhoVaultContext();
   const totalDepositedUSD = vault?.totalAssets.usd ?? '0';
-  const targetRate = vault?.targetRate ? +vault.targetRate.value : 0;
+  const apy = vault?.apy ? +vault.apy.value : 0;
 
   return (
     <Stack
@@ -180,7 +187,14 @@ const GhoSavingsBannerMobile = ({ hasLegacyPosition }: { hasLegacyPosition: bool
             />
           </BannerStat>
           <BannerStat label={<Trans>APY</Trans>} loading={vaultLoading}>
-            <FormattedNumber percent variant="h3" color="fg-1" value={targetRate} />
+            <FormattedNumber
+              percent
+              variant="h3"
+              color="fg-1"
+              value={apy}
+              visibleDecimals={1}
+              roundDown
+            />
           </BannerStat>
         </Stack>
         <Stack direction="row" gap="0.62rem">

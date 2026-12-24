@@ -1,10 +1,36 @@
-import { type SghoVault, SghoVaultQuery } from '@aave/graphql';
+import {
+  type PercentValue,
+  type SghoVault,
+  type SghoVaultRequest,
+  SghoVaultFragment,
+} from '@aave/graphql';
 import { evmAddress } from '@aave/react';
 import { useCallback } from 'react';
 import { useSavingsMarketData } from 'src/hooks/useSavingsMarketData';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { ZERO_ADDRESS } from 'src/modules/governance/utils/formatProposal';
-import { useQuery } from 'urql';
+import { gql, useQuery } from 'urql';
+
+type SGhoVaultWithApy = SghoVault & {
+  /** The target rate (an APR) compounded every second. */
+  apy: PercentValue;
+};
+
+/**
+ * The SDK's `SghoVaultQuery` plus `apy`, which the SDK's fragment doesn't select yet. Once it does,
+ * this can go back to `SghoVaultQuery`.
+ */
+const SGhoVaultWithApyQuery = gql<{ value: SGhoVaultWithApy }, { request: SghoVaultRequest }>`
+  query SghoVault($request: SghoVaultRequest!) {
+    value: sghoVault(request: $request) {
+      ...SghoVault
+      apy {
+        ...PercentValue
+      }
+    }
+  }
+  ${SghoVaultFragment}
+`;
 
 /**
  * Fetches the sGHO vault state for the current user on the savings target chain.
@@ -23,7 +49,7 @@ export const useSGhoVaultContext = () => {
   const user = currentAccount ? evmAddress(currentAccount) : evmAddress(ZERO_ADDRESS);
 
   const [{ data, fetching }, reexecuteQuery] = useQuery({
-    query: SghoVaultQuery,
+    query: SGhoVaultWithApyQuery,
     variables: {
       request: { chainId: sdkChainId, user },
     },
@@ -34,7 +60,7 @@ export const useSGhoVaultContext = () => {
   }, [reexecuteQuery]);
 
   return {
-    vault: data?.value as SghoVault | undefined,
+    vault: data?.value,
     loading: fetching && !data,
     refreshing: fetching && !!data,
     refresh,

@@ -4,9 +4,10 @@ import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { figVars } from 'src/utils/figmaColors';
 
 import { StakeActionBox } from '../staking/StakeActionBox';
+import { formatSGhoApy } from './formatSGhoApy';
 
 interface SGhoLoggedOutPreviewProps {
-  rate: number;
+  apy: number;
 }
 
 /**
@@ -15,7 +16,7 @@ interface SGhoLoggedOutPreviewProps {
  * placeholder values, so the user can see what they'd be getting before they
  * connect. Actual connect prompt lives in the sidebar.
  */
-export const SGhoLoggedOutPreview = ({ rate }: SGhoLoggedOutPreviewProps) => {
+export const SGhoLoggedOutPreview = ({ apy }: SGhoLoggedOutPreviewProps) => {
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -23,7 +24,7 @@ export const SGhoLoggedOutPreview = ({ rate }: SGhoLoggedOutPreviewProps) => {
           <Trans>Deposit GHO</Trans>
         </Typography>
         <Typography color="fg-2">
-          <Trans>Deposit GHO and earn up to {(rate * 100).toFixed(2)}% APR</Trans>
+          <Trans>Deposit GHO and earn up to {formatSGhoApy(apy)}% APY</Trans>
         </Typography>
       </Box>
 
@@ -40,9 +41,9 @@ export const SGhoLoggedOutPreview = ({ rate }: SGhoLoggedOutPreviewProps) => {
       >
         <Box>
           <Typography variant="caption" color="fg-2" sx={{ display: 'block' }}>
-            <Trans>Staking APR</Trans>
+            <Trans>APY</Trans>
           </Typography>
-          <FormattedNumber value={rate} percent variant="h4" visibleDecimals={2} />
+          <FormattedNumber value={apy} percent variant="h4" visibleDecimals={1} roundDown />
         </Box>
         <Button
           variant="contained"

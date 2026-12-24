@@ -7,14 +7,14 @@ import { figVars } from 'src/utils/figmaColors';
 
 interface SGhoDepositRowProps {
   walletBalance: string;
-  rate: number;
+  apy: number;
   onDeposit?: () => void;
   onGetGho?: () => void;
 }
 
 export const SGhoDepositRow = ({
   walletBalance,
-  rate,
+  apy,
   onDeposit,
   onGetGho,
 }: SGhoDepositRowProps) => {
@@ -45,9 +45,9 @@ export const SGhoDepositRow = ({
       <Box sx={depositRowActionsSx}>
         <Box sx={{ textAlign: 'left' }}>
           <Typography variant="caption" color="fg-2" sx={{ display: 'block' }}>
-            <Trans>Staking APR</Trans>
+            <Trans>APY</Trans>
           </Typography>
-          <FormattedNumber value={rate} percent variant="h4" visibleDecimals={2} />
+          <FormattedNumber value={apy} percent variant="h4" visibleDecimals={1} roundDown />
         </Box>
 
         {hasGho ? (
