@@ -350,7 +350,6 @@ msgid "Liquidity Limited"
 msgstr "Liquidity Limited"
 
 #: src/modules/sGho/SGhoHeader.tsx
-#: src/modules/sGho/SGhoSavingsRate.tsx
 #: src/modules/stkGho/StkGhoSavingsRate.tsx
 msgid "Total Deposited"
 msgstr "Total Deposited"
@@ -725,7 +724,6 @@ msgstr "Search assets"
 
 #: src/components/transactions/SavingsGho/SavingsGhoModalDepositContent.tsx
 #: src/modules/reserve-overview/Gho/SavingsGho.tsx
-#: src/modules/sGho/SGhoSavingsRate.tsx
 #: src/modules/stkGho/StkGhoDepositRow.tsx
 msgid "APR"
 msgstr "APR"
@@ -2241,6 +2239,10 @@ msgstr "If the health factor goes below 1, the liquidation of your collateral mi
 msgid "Updated {age} ago"
 msgstr "Updated {age} ago"
 
+#: src/modules/sGho/SGhoHeader.tsx
+msgid "Current APY"
+msgstr "Current APY"
+
 #: src/ui-config/errorMapping.tsx
 msgid "You cancelled the transaction."
 msgstr "You cancelled the transaction."
@@ -2335,10 +2337,6 @@ msgstr "Curator"
 #: src/components/SecondsToString.tsx
 msgid "{m}m"
 msgstr "{m}m"
-
-#: src/modules/sGho/SGhoHeader.tsx
-msgid "Deposit GHO into Savings GHO (sGHO) and earn {aprPercent}% APR on your GHO holdings."
-msgstr "Deposit GHO into Savings GHO (sGHO) and earn {aprPercent}% APR on your GHO holdings."
 
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 msgid "borrowed"
@@ -2494,6 +2492,10 @@ msgstr "Borrow apy"
 #: src/components/transactions/Bridge/BridgeFeeTokenSelector.tsx
 msgid "Fee"
 msgstr "Fee"
+
+#: src/modules/sGho/SGhoHeader.tsx
+msgid "Deposit GHO into Savings GHO (sGHO) and earn {apyPercent}% APY on your GHO holdings."
+msgstr "Deposit GHO into Savings GHO (sGHO) and earn {apyPercent}% APY on your GHO holdings."
 
 #: src/modules/umbrella/helpers/Helpers.tsx
 msgid "Participating in staking {symbol} gives annualized rewards. Your wallet balance is the sum of your aTokens and underlying assets. The breakdown to stake is below"
@@ -2673,8 +2675,6 @@ msgstr "{hiddenEmodeCount, plural, one {Show # other E-Mode category} other {Sho
 
 #: src/components/transactions/Stake/StakeModalContent.tsx
 #: src/components/transactions/StakeRewardClaimRestake/StakeRewardClaimRestakeModalContent.tsx
-#: src/modules/sGho/SGhoDepositRow.tsx
-#: src/modules/sGho/SGhoLoggedOutPreview.tsx
 #: src/modules/staking/StakingPanel.tsx
 #: src/modules/staking/StakingPanelNoWallet.tsx
 msgid "Staking APR"
@@ -3162,6 +3162,10 @@ msgstr "CF"
 msgid "tokens"
 msgstr "tokens"
 
+#: src/modules/sGho/SGhoLoggedOutPreview.tsx
+msgid "Deposit GHO and earn up to {0}% APY"
+msgstr "Deposit GHO and earn up to {0}% APY"
+
 #: src/components/transactions/StakeRewardClaimRestake/StakeRewardClaimRestakeModalContent.tsx
 msgid "restaked"
 msgstr "restaked"
@@ -3407,10 +3411,6 @@ msgstr "Add {0} to wallet to track your balance."
 #: src/components/transactions/Swap/actions/ActionsSkeleton.tsx
 msgid "Loading..."
 msgstr "Loading..."
-
-#: src/modules/sGho/SGhoLoggedOutPreview.tsx
-msgid "Deposit GHO and earn up to {0}% APR"
-msgstr "Deposit GHO and earn up to {0}% APR"
 
 #: src/components/transactions/CancelCowOrder/CancelCowOrderModalContent.tsx
 msgid "This is an off-chain operation. Keep in mind that a solver may already have filled your order."
@@ -4314,10 +4314,6 @@ msgstr "Safety Module"
 msgid "Back"
 msgstr "Back"
 
-#: src/modules/sGho/SGhoHeader.tsx
-msgid "Estimated weekly rewards based on your current sGHO balance and APR. Actual rewards may vary depending on market conditions."
-msgstr "Estimated weekly rewards based on your current sGHO balance and APR. Actual rewards may vary depending on market conditions."
-
 #: src/modules/dashboard/lists/SlippageList.tsx
 msgid "Select slippage tolerance"
 msgstr "Select slippage tolerance"
@@ -4884,10 +4880,6 @@ msgstr "The order couldn't be filled."
 msgid "Received Successfully"
 msgstr "Received Successfully"
 
-#: src/modules/sGho/SGhoSavingsRate.tsx
-msgid "Savings Rate"
-msgstr "Savings Rate"
-
 #: src/components/transactions/Swap/details/LeverageDetails.tsx
 msgid "Buying"
 msgstr "Buying"
@@ -5178,6 +5170,10 @@ msgstr "With"
 msgid "No further approvals needed for future repays"
 msgstr "No further approvals needed for future repays"
 
+#: src/modules/sGho/SGhoHeader.tsx
+msgid "Estimated weekly rewards based on your current sGHO balance and APY. Actual rewards may vary depending on market conditions."
+msgstr "Estimated weekly rewards based on your current sGHO balance and APY. Actual rewards may vary depending on market conditions."
+
 #: src/layouts/MoreMenu.tsx
 msgid "Migrate to Aave V3"
 msgstr "Migrate to Aave V3"
@@ -5221,6 +5217,8 @@ msgstr "Selected supply assets"
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
+#: src/modules/sGho/SGhoDepositRow.tsx
+#: src/modules/sGho/SGhoLoggedOutPreview.tsx
 #: src/modules/stkGho/StkGhoSavingsRate.tsx
 #: src/modules/umbrella/helpers/ApyTooltip.tsx
 #: src/modules/umbrella/StakingApyItem.tsx
@@ -5442,10 +5440,6 @@ msgstr "Since this asset is frozen, the only available actions are withdraw and 
 msgid "Borrow amount to reach {0}% utilization"
 msgstr "Borrow amount to reach {0}% utilization"
 
-#: src/modules/sGho/SGhoHeader.tsx
-msgid "Current APR"
-msgstr "Current APR"
-
 #: src/components/transactions/CancelCowOrder/CancelAdapterOrderActions.tsx
 #: src/components/transactions/CancelCowOrder/CancelBackendOrderActions.tsx
 #: src/components/transactions/CancelCowOrder/CancelCowOrderModalContent.tsx
@@ -5467,10 +5461,6 @@ msgstr "Merit Program rewards can be claimed"
 #: src/modules/governance/proposal/ProposalOverview.tsx
 msgid "Proposal ID"
 msgstr "Proposal ID"
-
-#: src/modules/sGho/SGhoSavingsRate.tsx
-msgid "APY, fixed rate"
-msgstr "APY, fixed rate"
 
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
 msgid "{symbol} can be borrowed against supported collateral assets. Available collateral and risk parameters vary by market and E-Mode configuration."

@@ -11,6 +11,8 @@ import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { useSGhoVaultContext } from 'src/modules/sGho/SGhoVaultContext';
 import { useRootStore } from 'src/store/root';
 
+import { formatSGhoApy } from './formatSGhoApy';
+
 export const SGHOHeader: React.FC = () => {
   const trackEvent = useRootStore((store) => store.trackEvent);
   const { vault, loading } = useSGhoVaultContext();
@@ -21,8 +23,8 @@ export const SGHOHeader: React.FC = () => {
     });
   }, [trackEvent]);
 
-  const apr = vault?.targetRate ? +vault.targetRate.value : 0;
-  const aprPercent = (apr * 100).toFixed(2);
+  const apy = vault?.apy ? +vault.apy.value : 0;
+  const apyPercent = formatSGhoApy(apy);
   const totalDepositedUSD = vault?.totalAssets?.usd ?? '0';
 
   const totalAssetsValue = vault?.totalAssets ? +vault.totalAssets.amount.value : 0;
@@ -32,7 +34,9 @@ export const SGHOHeader: React.FC = () => {
   const sharePrice =
     totalSupplyValue > 0 && totalAssetsValue > 0 ? totalAssetsUsdValue / totalSupplyValue : 1;
 
-  // Weekly rewards estimate: (user balance × APR) / 52
+  // Weekly rewards estimate: (user balance × APR) / 52. Uses the target rate (an APR) because
+  // APY / 52 would count a full year of compounding in every week.
+  const apr = vault?.targetRate ? +vault.targetRate.value : 0;
   const userBalance = vault?.user?.balance.amount.value ?? '0';
   const balanceBN = new BigNumber(userBalance);
   const aprBN = new BigNumber(apr);
@@ -49,12 +53,12 @@ export const SGHOHeader: React.FC = () => {
       titleIcon={<TokenIcon symbol="sgho" sx={{ width: 32, height: 32 }} />}
       description={
         <Trans>
-          Deposit GHO into Savings GHO (sGHO) and earn {aprPercent}% APR on your GHO holdings.
+          Deposit GHO into Savings GHO (sGHO) and earn {apyPercent}% APY on your GHO holdings.
         </Trans>
       }
     >
-      <PageHeaderStat label={<Trans>Current APR</Trans>} loading={loading}>
-        <FormattedNumber value={apr} variant="statValue" visibleDecimals={2} percent />
+      <PageHeaderStat label={<Trans>Current APY</Trans>} loading={loading}>
+        <FormattedNumber value={apy} variant="statValue" visibleDecimals={2} percent roundDown />
       </PageHeaderStat>
 
       <PageHeaderStat label={<Trans>Total Deposited</Trans>} loading={loading}>
@@ -74,7 +78,7 @@ export const SGHOHeader: React.FC = () => {
         label={
           <TextWithTooltip text={<Trans>Weekly Rewards</Trans>} variant="inherit">
             <Trans>
-              Estimated weekly rewards based on your current sGHO balance and APR. Actual rewards
+              Estimated weekly rewards based on your current sGHO balance and APY. Actual rewards
               may vary depending on market conditions.
             </Trans>
           </TextWithTooltip>

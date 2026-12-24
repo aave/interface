@@ -37,7 +37,7 @@ export const EmptyStatesSection = () => (
       </Specimen>
       <Specimen label="Logged-out product preview — SGhoLoggedOutPreview" fullWidth>
         <Box sx={{ width: '100%', maxWidth: 440 }}>
-          <SGhoLoggedOutPreview rate={0.075} />
+          <SGhoLoggedOutPreview apy={0.075} />
         </Box>
       </Specimen>
     </Group>
