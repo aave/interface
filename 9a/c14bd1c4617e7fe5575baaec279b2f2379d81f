@@ -1,0 +1,40 @@
+src/modules/sGho/SGhoCard.tsx
+  s_3237bccf8627b6::t_72654acc6ea6aa 29,62
+src/modules/sGho/SGhoDepositPanel.tsx
+  s_3237bccf8627b6::t_72654acc6ea6aa 14,25,36,48
+src/modules/dev/ComponentShowcase/components/EmptyStatesSection/index.tsx
+  s_3237bccf8627b6::t_72654acc6ea6aa 40
+src/modules/sGho/SGhoHeader.tsx
+  s_3237bccf8627b6::t_72654acc6ea6aa 14-15,26-27,37-39,56,60-61,81
+src/locales/en/messages.po
+  s_3237bccf8627b6::t_dcd5a028da1b3f 2242-2245,2496-2499,3165-3168,5173-5176,5220-5221
+src/modules/sGho/__tests__/formatSGhoApy.test.ts
+  s_3237bccf8627b6::t_dcd5a028da1b3f 1-13
+src/modules/sGho/SGhoLoggedOutPreview.tsx
+  s_3237bccf8627b6::t_72654acc6ea6aa 7,10,19,27,44,46
+src/modules/markets/Gho/GhoBanner.tsx
+  s_3237bccf8627b6::t_72654acc6ea6aa 104,141-148,162,190-197
+src/modules/sGho/formatSGhoApy.ts
+  s_3237bccf8627b6::t_72654acc6ea6aa 1-5
+src/modules/sGho/SGhoVaultContext.tsx
+  s_3237bccf8627b6::t_72654acc6ea6aa 1-6,12-22,24-33,52,63
+  s_3237bccf8627b6::t_dcd5a028da1b3f 23
+src/modules/sGho/SGhoDepositRow.tsx
+  s_3237bccf8627b6::t_72654acc6ea6aa 10,17,48,50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ac14bd1c4617e7fe5575baaec279b2f2379d81f",
+  "prompts": {},
+  "sessions": {
+    "s_3237bccf8627b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05a20685-1be6-5d16-9f63-199a5f31cb20",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Joaquin Battilana <battilanajn@gmail.com>"
+    }
+  }
+}
