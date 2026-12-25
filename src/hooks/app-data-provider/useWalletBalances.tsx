@@ -7,6 +7,7 @@ import { MarketDataType, networkConfigs } from 'src/utils/marketsAndNetworksConf
 
 import { usePoolsReservesHumanized } from '../pool/usePoolReserves';
 import { usePoolsTokensBalance } from '../pool/usePoolTokensBalance';
+import { useAppDataContext } from './useAppDataProvider';
 
 export interface WalletBalance {
   amount: string;
@@ -17,23 +18,45 @@ export interface WalletBalancesMap {
   [address: string]: WalletBalance;
 }
 
-type FormatAggregatedBalanceParams = {
-  reservesHumanized?: ReservesDataHumanized;
-  balances?: UserPoolTokensBalances[];
-  marketData: MarketDataType;
+type PricedReserve = {
+  underlyingAsset: string;
+  decimals: number;
+  priceInMarketReferenceCurrency: string;
+  isWrappedBaseAsset: boolean;
 };
 
-const formatAggregatedBalance = ({
-  reservesHumanized,
-  balances,
-  marketData,
-}: FormatAggregatedBalanceParams) => {
-  const reserves = reservesHumanized?.reservesData || [];
-  const baseCurrencyData = reservesHumanized?.baseCurrencyData || {
+type ReservePrices = {
+  reserves: PricedReserve[];
+  baseCurrencyData: {
+    marketReferenceCurrencyDecimals: number;
+    marketReferenceCurrencyPriceInUsd: string;
+  };
+};
+
+type FormatAggregatedBalanceParams = {
+  prices?: ReservePrices;
+  balances?: UserPoolTokensBalances[];
+};
+
+const pricesFromRpc = (
+  reservesHumanized: ReservesDataHumanized | undefined,
+  marketData: MarketDataType
+): ReservePrices | undefined =>
+  reservesHumanized && {
+    reserves: reservesHumanized.reservesData.map((reserve) => ({
+      ...reserve,
+      isWrappedBaseAsset:
+        reserve.symbol.toLowerCase() ===
+        networkConfigs[marketData.chainId].wrappedBaseAssetSymbol?.toLowerCase(),
+    })),
+    baseCurrencyData: reservesHumanized.baseCurrencyData,
+  };
+
+const formatAggregatedBalance = ({ prices, balances }: FormatAggregatedBalanceParams) => {
+  const reserves = prices?.reserves || [];
+  const baseCurrencyData = prices?.baseCurrencyData || {
     marketReferenceCurrencyDecimals: 0,
     marketReferenceCurrencyPriceInUsd: '0',
-    networkBaseTokenPriceInUsd: '0',
-    networkBaseTokenPriceDecimals: 0,
   };
 
   const walletBalances = balances ?? [];
@@ -42,10 +65,7 @@ const formatAggregatedBalance = ({
   const aggregatedBalance = walletBalances.reduce((acc, reserve) => {
     const poolReserve = reserves.find((poolReserve) => {
       if (reserve.address === API_ETH_MOCK_ADDRESS.toLowerCase()) {
-        return (
-          poolReserve.symbol.toLowerCase() ===
-          networkConfigs[marketData.chainId].wrappedBaseAssetSymbol?.toLowerCase()
-        );
+        return poolReserve.isWrappedBaseAsset;
       }
       return poolReserve.underlyingAsset.toLowerCase() === reserve.address;
     });
@@ -75,16 +95,35 @@ const formatAggregatedBalance = ({
 
 export const usePoolsWalletBalances = (marketDatas: MarketDataType[]) => {
   const user = useRootStore((store) => store.account);
+  const currentMarket = useRootStore((store) => store.currentMarket);
+  const appData = useAppDataContext();
+  // The current market's prices are already in app data when the backend serves it.
+  const fromAppData = (marketData: MarketDataType) =>
+    !!appData.servedByBackend && marketData.market === currentMarket;
+  const appDataPrices: ReservePrices = {
+    reserves: appData.reserves ?? [],
+    baseCurrencyData: {
+      marketReferenceCurrencyDecimals: appData.marketReferenceCurrencyDecimals,
+      marketReferenceCurrencyPriceInUsd: appData.marketReferencePriceInUsd,
+    },
+  };
   const tokensBalanceQueries = usePoolsTokensBalance(marketDatas, user);
-  const poolsBalancesQueries = usePoolsReservesHumanized(marketDatas);
+  const rpcMarketDatas = marketDatas.filter((marketData) => !fromAppData(marketData));
+  const rpcReservesQueries = usePoolsReservesHumanized(rpcMarketDatas);
+  const pricesQueries = marketDatas.map((marketData) => {
+    if (fromAppData(marketData)) {
+      return { isLoading: appData.loading, data: appDataPrices };
+    }
+    const query = rpcReservesQueries[rpcMarketDatas.indexOf(marketData)];
+    return { isLoading: query.isLoading, data: pricesFromRpc(query.data, marketData) };
+  });
   const isLoading =
     tokensBalanceQueries.some((elem) => elem.isLoading) ||
-    poolsBalancesQueries.some((elem) => elem.isLoading);
-  const walletBalances = poolsBalancesQueries.map((query, index) =>
+    pricesQueries.some((elem) => elem.isLoading);
+  const walletBalances = pricesQueries.map((query, index) =>
     formatAggregatedBalance({
-      reservesHumanized: query.data,
+      prices: query.data,
       balances: tokensBalanceQueries[index]?.data,
-      marketData: marketDatas[index],
     })
   );
   return {
