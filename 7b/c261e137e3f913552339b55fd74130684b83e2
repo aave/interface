@@ -1,0 +1,221 @@
+src/components/transactions/Swap/types/tokens.types.ts
+  s_ef73f6f587a843::t_6af1e1f94af22c 40
+  s_ef73f6f587a843::t_846e5e5f32368a 43-45
+  s_ef73f6f587a843::t_0f2db811707516 37
+src/components/transactions/Swap/modals/request/BaseSwapModalContent.tsx
+  s_ef73f6f587a843::t_09fc07fb194014 165
+  s_ef73f6f587a843::t_846e5e5f32368a 1,6,8,12,27-28,36,66,124-128,131,138,155
+  s_ef73f6f587a843::t_82c4c20889f78e 22,129-130,132-137,139-154,156-164
+src/components/DynamicCard/DescriptionItem/__tests__/DescriptionItem.test.tsx
+  s_ef73f6f587a843::t_f596f92898a20d 1-39
+src/components/DynamicCard/index.tsx
+  s_ef73f6f587a843::t_8923da42fcb674 1,42,46
+src/components/BreakdownCard/index.tsx
+  s_ef73f6f587a843::t_ac3524732a92b0 18,44
+  s_ef73f6f587a843::t_3a3169780c7b96 1-17,19-43,45-55
+src/components/transactions/Swap/details/LeverageOverview/index.tsx
+  s_ef73f6f587a843::t_26d38ce8c9087e 179,181-183,185,187-189
+  s_ef73f6f587a843::t_f9adfb97e6d513 1-9,11-27,72-83,85-103,117-120,122,124,126-145,152-155,158-162,165-168,170-176,178,184,190-192
+  s_ef73f6f587a843::t_2e817cea3368a1 10,28-71,84,104-116,121,123,125,146-151,156-157,163-164,169,177,180,186
+src/components/transactions/Swap/warnings/postInputs/LiquidationCriticalWarning.tsx
+  s_ef73f6f587a843::t_ae03d8aa470b89 21,26
+  s_ef73f6f587a843::t_09fc07fb194014 2,27-35
+src/components/transactions/Swap/helpers/leverage/__tests__/costs.helpers.test.ts
+  s_ef73f6f587a843::t_ea0908286f5973 1-38
+src/locales/en/messages.po
+  s_ef73f6f587a843::t_be76e384cc6e53 1094,2135,5182
+  s_ef73f6f587a843::t_0444697d675a41 51-54,128,191,213-216,404-407,439,541-544,612-615,650,676-679,868,930-933,1085-1087,1192-1195,1274,1282-1286,1295-1298,1645-1647,1653-1656,1669,1695-1698,1707,1762-1765,2030-2033,2082,2132-2134,2200-2203,2449-2452,2579-2582,2682,2727,3062-3065,3138-3141,3193,3629-3632,3758,3842-3845,4164-4167,4324-4327,4337,4343-4346,4660,4867,4949-4952,5065,5384,5849-5852,5862
+  s_ef73f6f587a843::t_1a59c7dc93c9b0 1088
+src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+  s_ef73f6f587a843::t_0f2db811707516 1-7,9-12,15-40,74-88,90,93-98,110,158,166,180,195-196
+  s_ef73f6f587a843::t_24976c420de3ce 14
+  s_ef73f6f587a843::t_0280c344d2eac8 13,41-73,89,91-92,102,114,130,132-140,143,145-153,157
+  s_ef73f6f587a843::t_6af1e1f94af22c 8,99-101,103-109,111-113,115-129,131,141-142,144,154-156,159-165,167-179,181-194
+src/components/transactions/Swap/hooks/useFlowSelector.ts
+  s_ef73f6f587a843::t_846e5e5f32368a 22,212
+src/modules/dev/ComponentShowcase/components/TxFinalStatesSection/utils/mocks.tsx
+  s_ef73f6f587a843::t_9119413d424f6a 88
+src/layouts/AppGlobalStyles.tsx
+  s_ef73f6f587a843::t_89df8d4c26c1c9 26
+src/components/transactions/Swap/actions/Leverage/LeverageActions.tsx
+  s_ef73f6f587a843::t_846e5e5f32368a 1,5-14,28-42
+src/locales/es/messages.js
+  s_ef73f6f587a843::t_0444697d675a41 1
+src/modules/dev/ComponentShowcase/components/LeverageSection/components/LeverageModalMock/index.tsx
+  s_ef73f6f587a843::t_c59688995e1b08 4,7,27,48,66-70,72,78,80,104,109
+  s_ef73f6f587a843::t_2c0d6298dab5f7 1-3,6,8-10,12,15-18,20-21,23-26,28-33,35-46,49-65,71,73-77,79,81-103,105,117-120
+  s_ef73f6f587a843::t_26d38ce8c9087e 106
+  s_ef73f6f587a843::t_a510d1651fbb00 47
+  s_ef73f6f587a843::t_b077fae93e6ee8 5,13-14,19,22,34,111
+  s_ef73f6f587a843::t_82c4c20889f78e 11,107-108,110,112-116
+src/components/ValueInput/index.tsx
+  s_ef73f6f587a843::t_8923da42fcb674 1-31,34-57,59-112
+  s_ef73f6f587a843::t_ac3524732a92b0 32-33,58
+src/components/transactions/Swap/inputs/LeverageInputs/components/MaxSlippageItem/__tests__/MaxSlippageItem.test.tsx
+  s_ef73f6f587a843::t_e7d9fe5ec0d394 67
+  s_ef73f6f587a843::t_ea0908286f5973 1-66,68-91
+src/components/transactions/Swap/actions/index.ts
+  s_ef73f6f587a843::t_846e5e5f32368a 14,43
+src/components/transactions/Swap/actions/PositionSwapActionsViaBackend.tsx
+  s_ef73f6f587a843::t_09fc07fb194014 90
+src/components/transactions/Swap/inputs/SwapInputs.tsx
+  s_ef73f6f587a843::t_0f2db811707516 743
+src/components/transactions/Swap/inputs/LeverageInputs/components/AssetPickerItem/index.tsx
+  s_ef73f6f587a843::t_a510d1651fbb00 95
+  s_ef73f6f587a843::t_77fc825e7a5911 18
+  s_ef73f6f587a843::t_6af1e1f94af22c 5,38,86
+  s_ef73f6f587a843::t_3a3169780c7b96 1-4,6-7,9-17,19-37,39,41-85,87-90,94,96-136
+  s_ef73f6f587a843::t_0280c344d2eac8 8,40
+  s_ef73f6f587a843::t_985a34f3a49458 91-93
+src/components/transactions/Swap/inputs/LeverageInputs/components/MaxSlippageItem/index.tsx
+  s_ef73f6f587a843::t_77fc825e7a5911 39
+  s_ef73f6f587a843::t_b077fae93e6ee8 47
+  s_ef73f6f587a843::t_6af1e1f94af22c 3,71-72,74
+  s_ef73f6f587a843::t_026355cc133b62 68-70
+  s_ef73f6f587a843::t_3a3169780c7b96 1-2,4-38,40-45,49-67,73,75-81,84-117
+  s_ef73f6f587a843::t_0280c344d2eac8 46,48,82-83
+src/components/transactions/FlowCommons/TxModalDetails.tsx
+  s_ef73f6f587a843::t_f9adfb97e6d513 39
+src/components/RewardsBreakdownCard/index.tsx
+  s_ef73f6f587a843::t_ac3524732a92b0 5,55
+src/locales/el/messages.js
+  s_ef73f6f587a843::t_0444697d675a41 1
+src/components/transactions/Swap/warnings/postInputs/LowHealthFactorWarning.tsx
+  s_ef73f6f587a843::t_09fc07fb194014 3,52-60
+  s_ef73f6f587a843::t_ae03d8aa470b89 44
+src/modules/reserve-overview/ReserveLeverageCard.tsx
+  s_ef73f6f587a843::t_152841e7da41ae 5,16-17,64-81,83-101,103-130,146-158,160
+  s_ef73f6f587a843::t_5b9b9ba6e5ec3c 18-19,21,25,49
+  s_ef73f6f587a843::t_ea13680b5704de 2,20,22-24,26-40,42-48,53-63
+  s_ef73f6f587a843::t_ae03d8aa470b89 11,102
+  s_ef73f6f587a843::t_89df8d4c26c1c9 41,50-52,82
+src/components/transactions/Swap/inputs/LeverageInputs/components/PriceDifferenceItem/index.tsx
+  s_ef73f6f587a843::t_3a3169780c7b96 1-10,12-15,44-51,54-57,59-70
+  s_ef73f6f587a843::t_0280c344d2eac8 16-43,52-53,58
+  s_ef73f6f587a843::t_a510d1651fbb00 11
+src/components/transactions/Swap/modals/request/LeverageModalContent.tsx
+  s_ef73f6f587a843::t_6af1e1f94af22c 48-49,52-53
+  s_ef73f6f587a843::t_b36f927e3a5634 40-47,50-51,54-57,60,79
+  s_ef73f6f587a843::t_9119413d424f6a 11,68-70
+src/components/transactions/Swap/actions/ActionsBlocked.tsx
+  s_ef73f6f587a843::t_09fc07fb194014 4,18
+  s_ef73f6f587a843::t_846e5e5f32368a 16
+src/components/transactions/Swap/details/LeverageDetails.tsx
+  s_ef73f6f587a843::t_0280c344d2eac8 15,41,81-82,95
+  s_ef73f6f587a843::t_ac3524732a92b0 64-73,97-99
+  s_ef73f6f587a843::t_24976c420de3ce 2,9,20,27,31,57-60,85,87-89,91-94,96,100-125
+  s_ef73f6f587a843::t_26d38ce8c9087e 14,16-19,56,78-80,90
+src/components/transactions/Swap/helpers/leverage/__tests__/multiplierScale.helpers.test.ts
+  s_ef73f6f587a843::t_ea0908286f5973 1-66
+src/components/transactions/Swap/helpers/leverage/multiplierScale.helpers.ts
+  s_ef73f6f587a843::t_074b29109ffa3c 112
+  s_ef73f6f587a843::t_a510d1651fbb00 124,132,136
+  s_ef73f6f587a843::t_21c7909784a414 5-12,14-24,31-111,113-123,125-131,133-135,137-152
+  s_ef73f6f587a843::t_0280c344d2eac8 1-4,25-30
+  s_ef73f6f587a843::t_93a0e1456cc3c6 13
+src/components/transactions/Swap/shared/LeverageFooter/index.tsx
+  s_ef73f6f587a843::t_800b83cd9ee4d9 1-3,5-10,12-78
+  s_ef73f6f587a843::t_ac3524732a92b0 4,11
+src/components/InputRange/index.tsx
+  s_ef73f6f587a843::t_8923da42fcb674 1-2,10,51-52,61-65,80-85,88-89,91-102,105-109,111-113,121,123,128,130-132,135-139,141-156,158-162,165,170,174-175,177-178,182,192,195-197,200,205-225,227-257,262,270,275,280-283,285-286,288-289,291-297,301-315
+  s_ef73f6f587a843::t_ac3524732a92b0 4,86-87,90,181,226,287
+  s_ef73f6f587a843::t_93a0e1456cc3c6 104,110
+  s_ef73f6f587a843::t_861432092a9613 103
+src/components/transactions/Swap/hooks/useSwappablePositions.ts
+  s_ef73f6f587a843::t_880c2befd3a7cc 10
+src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+  s_ef73f6f587a843::t_074b29109ffa3c 2-3,5-10,12-13,22-25,27-28,92-109,114,117-125,127-134
+  s_ef73f6f587a843::t_ac3524732a92b0 4,11,19-20,52-53,84,86-89,115-116
+src/components/transactions/Swap/inputs/shared/__tests__/LeverageMultiplierSelector.test.tsx
+  s_ef73f6f587a843::t_ea0908286f5973 8-10,27-31,49,79,87,92,94-96,102,107-108,110,114-143
+src/components/transactions/Swap/types/state.types.ts
+  s_ef73f6f587a843::t_846e5e5f32368a 190-191,234-251,260,294-309
+  s_ef73f6f587a843::t_24976c420de3ce 252-253,261
+  s_ef73f6f587a843::t_68d510427df312 254-259
+  s_ef73f6f587a843::t_8659626a477700 310-311
+src/components/transactions/Swap/details/CowCostsDetails.tsx
+  s_ef73f6f587a843::t_21c7909784a414 14,73
+src/components/transactions/Swap/actions/InactiveButton/index.tsx
+  s_ef73f6f587a843::t_846e5e5f32368a 7
+  s_ef73f6f587a843::t_09fc07fb194014 1-6,8-21
+src/components/transactions/Swap/helpers/leverage/costs.helpers.ts
+  s_ef73f6f587a843::t_21c7909784a414 1-4,6-14,16-37
+  s_ef73f6f587a843::t_ac3524732a92b0 5
+  s_ef73f6f587a843::t_a510d1651fbb00 15
+src/components/DynamicCard/DescriptionItem/index.tsx
+  s_ef73f6f587a843::t_26d38ce8c9087e 21-27,83,89
+  s_ef73f6f587a843::t_f596f92898a20d 90
+  s_ef73f6f587a843::t_8923da42fcb674 37,49,78
+src/components/transactions/Swap/shared/AmountWithFiat/index.tsx
+  s_ef73f6f587a843::t_3a3169780c7b96 1-47
+src/modules/dev/ComponentShowcase/utils/registry.tsx
+  s_ef73f6f587a843::t_2c0d6298dab5f7 121-128
+  s_ef73f6f587a843::t_7fecbbde6c23c1 120
+src/components/BalanceAssets/index.tsx
+  s_ef73f6f587a843::t_8cb94a5e7c2c3d 12-16,21,27,68-97,107,116,123,147
+src/locales/fr/messages.js
+  s_ef73f6f587a843::t_0444697d675a41 1
+src/modules/dev/ComponentShowcase/components/MigrationAmountSection/index.tsx
+  s_ef73f6f587a843::t_ac3524732a92b0 376
+  s_ef73f6f587a843::t_ec1a3b135079e6 365-366
+  s_ef73f6f587a843::t_6af1e1f94af22c 484
+  s_ef73f6f587a843::t_b2367200c1f70c 387-393,395,398-403,486,496-501,522-526,564
+src/modules/dev/ComponentShowcase/components/LeverageSection/utils/mocks.ts
+  s_ef73f6f587a843::t_c59688995e1b08 5,8-9,62,68,91,97-98,143,146-147,158,194-206,209,211,213,246
+  s_ef73f6f587a843::t_ec1a3b135079e6 1-4,6-7,11-49,51-61,63-67,69-90,92-96,99-142,144-145,148-153,155-157,159,166-170,172-193,207-208,210,212,214-245,247-253
+  s_ef73f6f587a843::t_26d38ce8c9087e 10,50,154,160-165,171
+src/components/HealthFactorNumber.tsx
+  s_ef73f6f587a843::t_6af1e1f94af22c 33
+src/locales/en/messages.js
+  s_ef73f6f587a843::t_0444697d675a41 1
+src/components/transactions/Swap/shared/SwapModalTitle.tsx
+  s_ef73f6f587a843::t_846e5e5f32368a 2
+  s_ef73f6f587a843::t_823bc359c9eb28 7
+src/modules/dev/ComponentShowcase/components/LeverageSection/index.tsx
+  s_ef73f6f587a843::t_a510d1651fbb00 61
+  s_ef73f6f587a843::t_b077fae93e6ee8 1,4,9,17-18,28,36-40,43-44,49,57,147,154,163,212,222,227-228
+  s_ef73f6f587a843::t_2c0d6298dab5f7 2-3,5-8,10-16,19-27,29-34,41-42,45-48,50-56,58-60,62-146,148-153,155-162,164-211,213-221,223-226,229-249
+  s_ef73f6f587a843::t_186c6a5d099251 35
+src/components/InfoLabel/index.tsx
+  s_ef73f6f587a843::t_ac3524732a92b0 2,6
+  s_ef73f6f587a843::t_ae03d8aa470b89 16-17,37
+src/components/transactions/Swap/types/__tests__/leverageLoading.test.ts
+  s_ef73f6f587a843::t_b077fae93e6ee8 2,10-11,16-17,43-56
+  s_ef73f6f587a843::t_c9957306d7925d 1,3-9,12-15,18-42,57-58
+src/components/SelectAssetModal/index.tsx
+  s_ef73f6f587a843::t_8cb94a5e7c2c3d 12
+src/components/transactions/Swap/hooks/useSwapHealthFactorPreview.ts
+  s_ef73f6f587a843::t_846e5e5f32368a 9,58
+src/components/AssetBreakdownCard/index.tsx
+  s_ef73f6f587a843::t_ac3524732a92b0 4,238
+src/components/transactions/Swap/shared/LeverageFooter/__tests__/LeverageFooter.test.tsx
+  s_ef73f6f587a843::t_4d3102f2f75e58 7
+  s_ef73f6f587a843::t_b077fae93e6ee8 4,21,33-37,39,42-45
+  s_ef73f6f587a843::t_c9957306d7925d 1-3,5-6,8-20,22-32,38,40-41,46-75
+src/components/transactions/TxActionsWrapper.tsx
+  s_ef73f6f587a843::t_823bc359c9eb28 44,182,231
+  s_ef73f6f587a843::t_68d510427df312 30-43
+  s_ef73f6f587a843::t_ac3524732a92b0 13,18-25
+src/components/transactions/Swap/actions/ActionsSkeleton.tsx
+  s_ef73f6f587a843::t_846e5e5f32368a 9,15-18,51
+  s_ef73f6f587a843::t_09fc07fb194014 2,6,64
+src/components/transactions/Swap/helpers/leverage/priceDifference.helpers.ts
+  s_ef73f6f587a843::t_21c7909784a414 6-8,17-22,35
+  s_ef73f6f587a843::t_ac3524732a92b0 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7bc261e137e3f913552339b55fd74130684b83e2",
+  "prompts": {},
+  "sessions": {
+    "s_ef73f6f587a843": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfcd09b1-9d37-4801-9b7f-91125ad99833",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
