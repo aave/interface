@@ -18,6 +18,13 @@ const FADE = {
   exit: { opacity: 0 },
 };
 
+const VALUE_FADE = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0, transition: { duration: 0 } },
+  transition: { duration: 0.15 },
+};
+
 export const SKELETON = (
   <Skeleton variant="rectangular" width={40} height={12} sx={{ borderRadius: '0.5rem' }} />
 );
@@ -27,6 +34,7 @@ const DIVIDER_SX = { borderBottom: '1px solid', borderColor: 'border-0' } as con
 interface DescriptionItemProps {
   label?: ReactNode;
   labelTooltip?: ReactNode;
+  iconMargin?: number;
   value: ReactNode;
   prevValue?: ReactNode;
   isLoading?: boolean;
@@ -38,6 +46,7 @@ interface DescriptionItemProps {
 export const DescriptionItem = ({
   label,
   labelTooltip,
+  iconMargin = 2,
   value,
   prevValue,
   isLoading,
@@ -66,19 +75,19 @@ export const DescriptionItem = ({
           {label == null ? (
             SKELETON
           ) : (
-            <InfoLabel label={label} tooltip={labelTooltip} iconMargin={2} />
+            <InfoLabel label={label} tooltip={labelTooltip} iconMargin={iconMargin} />
           )}
         </Box>
         <AnimatePresence mode="popLayout" initial={false}>
           {isLoading ? (
-            <motion.div key="skeleton" {...FADE}>
+            <motion.div key="skeleton" {...VALUE_FADE}>
               {SKELETON}
             </motion.div>
           ) : (
             <motion.div
               key="rendered"
-              {...FADE}
-              style={{ display: 'flex', alignItems: 'center', height: 0 }}
+              {...VALUE_FADE}
+              style={{ display: 'flex', alignItems: 'center', height: '1.125rem' }}
             >
               <Box
                 sx={{

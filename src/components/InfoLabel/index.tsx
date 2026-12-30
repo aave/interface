@@ -1,9 +1,9 @@
 import { Typography } from '@mui/material';
-import { ReactNode } from 'react';
+import { memo, ReactNode } from 'react';
 import { InfoCircleIcon } from 'src/components/icons/InfoCircleIcon';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
 
-export const InfoLabel = ({
+export const InfoLabel = memo(function InfoLabel({
   label,
   tooltip,
   iconMargin,
@@ -13,8 +13,8 @@ export const InfoLabel = ({
   tooltip?: ReactNode;
   iconMargin: number;
   id?: string;
-}) =>
-  tooltip ? (
+}) {
+  return tooltip ? (
     <TextWithTooltip
       id={id}
       text={label}
@@ -34,3 +34,4 @@ export const InfoLabel = ({
       {label}
     </Typography>
   );
+});

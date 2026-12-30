@@ -19,6 +19,7 @@ import {
 import { getCollateralSwapReceivedVia } from '../helpers/shared/provider.helpers';
 import {
   ActionsBlockedReason,
+  healthFactorInputs,
   isProtocolSwapState,
   SwapParams,
   SwapProvider,
@@ -208,6 +209,7 @@ export const healthFactorSensibleSwapFlowSelector = ({
       isHFLow: isHFLow(),
       isLiquidatable,
       hfAfterSwap: Number(hfAfterSwap || '0'),
+      hfInputs: JSON.stringify(healthFactorInputs(state)),
       hfPreviewLoading: false,
       useFlashloan,
       isSwapFlowSelected: true,

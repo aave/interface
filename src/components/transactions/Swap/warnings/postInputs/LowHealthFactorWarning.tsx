@@ -1,6 +1,6 @@
 import { valueToBigNumber } from '@aave/math-utils';
 import { Trans } from '@lingui/macro';
-import { Alert, Box, Checkbox } from '@mui/material';
+import { Alert, AlertTitle, Box, Checkbox } from '@mui/material';
 import { BigNumber } from 'bignumber.js';
 import { Dispatch, useEffect, useState } from 'react';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
@@ -41,13 +41,7 @@ export function LowHealthFactorWarning({
     }
   }, [requireConfirmationHFlow, lowHFConfirmed, state.quoteLastUpdatedAt]);
 
-  if (
-    state.isLiquidatable ||
-    (isLeverage && state.hfPreviewLoading) ||
-    !(requireConfirmationHFlow || warnsLeverage)
-  ) {
-    return null;
-  }
+  if (state.isLiquidatable || !(requireConfirmationHFlow || warnsLeverage)) return null;
 
   // Rounded down like the health factor row, so both show the same number.
   const healthFactor = valueToBigNumber(state.hfAfterSwap).toFixed(2, BigNumber.ROUND_DOWN);
@@ -55,10 +49,15 @@ export function LowHealthFactorWarning({
   return (
     <Alert severity="warning" data-size="small" sx={{ width: '100%', mt: 2, mb: 2 }}>
       {isLeverage ? (
-        <Trans>
-          Your health factor will drop to {healthFactor}. This is critically low and puts your
-          position at risk of liquidation.
-        </Trans>
+        <>
+          <AlertTitle>
+            <Trans>Low health factor</Trans>
+          </AlertTitle>
+          <Trans>
+            Your health factor will drop to {healthFactor}. This is critically low and puts your
+            position at risk of liquidation.
+          </Trans>
+        </>
       ) : (
         <Trans>
           Low health factor after swap. Your position will carry a higher risk of liquidation.

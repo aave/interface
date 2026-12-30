@@ -36,7 +36,7 @@ export interface TxModalDetailsProps {
   showGasStation?: boolean;
 }
 
-const dashedDividerSx = {
+export const dashedDividerSx = {
   height: '1px',
   backgroundImage: `linear-gradient(to right, ${figVars['border-0']} 50%, transparent 50%)`,
   backgroundSize: '0.75rem 1px',

@@ -1,18 +1,21 @@
 import { Trans } from '@lingui/macro';
-import { Button, CircularProgress } from '@mui/material';
+import { CircularProgress } from '@mui/material';
 import React, { useEffect, useRef, useState } from 'react';
 
 import { SwapState } from '../types';
+import { InactiveButton } from './InactiveButton';
 
 export type LoadingType = 'quote' | 'actions' | 'other';
-const stateToLoadingType = (state: SwapState): LoadingType => {
+export const stateToLoadingType = (state: SwapState): LoadingType => {
   if (state.ratesLoading) return 'quote';
   if (state.actionsLoading) return 'actions';
   return 'other';
 };
 
-export const ActionsLoading: React.FC<{ state: SwapState }> = ({ state }) => {
-  const loadingType = stateToLoadingType(state);
+export const ActionsLoading: React.FC<{ type: LoadingType; pinned?: boolean }> = ({
+  type: loadingType,
+  pinned,
+}) => {
   const [quoteTimeElapsed, setQuoteTimeElapsed] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -45,13 +48,7 @@ export const ActionsLoading: React.FC<{ state: SwapState }> = ({ state }) => {
   }, [loadingType]);
 
   return (
-    <Button
-      variant="contained"
-      disabled={true}
-      size="large"
-      sx={{ minHeight: '44px', marginTop: '20px', width: '100%' }}
-      data-cy="actionButton"
-    >
+    <InactiveButton pinned={pinned}>
       <CircularProgress color="inherit" size="16px" sx={{ mr: 2 }} />
       {loadingType === 'quote' ? (
         quoteTimeElapsed ? (
@@ -64,6 +61,6 @@ export const ActionsLoading: React.FC<{ state: SwapState }> = ({ state }) => {
       ) : (
         <Trans>Loading...</Trans>
       )}
-    </Button>
+    </InactiveButton>
   );
 };

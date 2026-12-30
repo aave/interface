@@ -118,6 +118,15 @@ export const SHOWCASE_SECTIONS: ShowcaseSection[] = [
     ),
   },
   {
+    slug: 'leverage',
+    label: 'Leverage',
+    group: 'Transactions',
+    fullBleed: true,
+    Component: dynamic(() =>
+      import('../components/LeverageSection').then((m) => m.LeverageSection)
+    ),
+  },
+  {
     slug: 'migration-banners',
     label: 'Banners',
     group: 'Migration',

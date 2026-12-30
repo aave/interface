@@ -1,10 +1,10 @@
 import { t, Trans } from '@lingui/macro';
 import { Box, ButtonBase, SxProps, Theme, Typography } from '@mui/material';
 import { ReactNode } from 'react';
+import { BREAKDOWN_LIST_SX } from 'src/components/BreakdownCard';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { ToggleGroup, ToggleGroupItem } from 'src/components/ToggleGroup';
-import { darkScheme } from 'src/utils/theme';
 
 /** Fractions, 0.85 for 85%. The same value twice reads as one. */
 export interface CollateralFactorRange {
@@ -73,18 +73,6 @@ const DESCRIPTION_SX = {
   lineHeight: 1.35,
   letterSpacing: 0,
   textWrap: 'pretty',
-} as const;
-
-const LIST_SX = {
-  display: 'flex',
-  flexDirection: 'column',
-  m: 0,
-  px: '0.25rem',
-  py: 0,
-  listStyle: 'none',
-  borderRadius: '0.4375rem',
-  bgcolor: 'bg-3',
-  ...darkScheme({ bgcolor: 'bg-4' }),
 } as const;
 
 const ROW_SX = {
@@ -247,7 +235,7 @@ export const AssetBreakdownCard = ({
           </Typography>
         ) : null}
       </Box>
-      <Box component="ul" sx={LIST_SX}>
+      <Box component="ul" sx={BREAKDOWN_LIST_SX}>
         {assets.slice(0, max).map((asset) => (
           <Box component="li" key={asset.symbol} sx={ROW_SX}>
             <TokenIcon symbol={asset.iconSymbol} sx={{ fontSize: 20, flexShrink: 0 }} />

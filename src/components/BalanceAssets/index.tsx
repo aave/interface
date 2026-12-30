@@ -9,16 +9,22 @@ import {
   AssetListItem,
   AssetListItemSkeleton,
 } from 'src/components/AssetListItem';
-import { FormattedNumber, getCompactDecimals } from 'src/components/primitives/FormattedNumber';
+import {
+  flushPercentSx,
+  FormattedNumber,
+  getCompactDecimals,
+} from 'src/components/primitives/FormattedNumber';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { SearchInput } from 'src/components/SearchInput';
 
 export interface BalanceAsset {
+  id?: string;
   symbol: string;
   name: string;
   iconSymbol?: string;
   balance: string | number;
   balanceUSD: number;
+  apy?: number;
 }
 
 const ROOT_SX = {
@@ -59,23 +65,36 @@ const AssetRow = <T extends BalanceAsset>({
         </>
       }
       right={
-        <>
-          <FormattedNumber
-            component="span"
-            value={balance.toString()}
-            visibleDecimals={getCompactDecimals(balance, price)}
-            symbol={asset.symbol}
-            variant="h5"
-            color="fg-1"
-          />
-          <FormattedNumber
-            component="span"
-            value={asset.balanceUSD}
-            symbol="USD"
-            variant="base"
-            color="fg-3"
-          />
-        </>
+        asset.apy === undefined ? (
+          <>
+            <FormattedNumber
+              component="span"
+              value={balance.toString()}
+              visibleDecimals={getCompactDecimals(balance, price)}
+              symbol={asset.symbol}
+              variant="h5"
+              color="fg-1"
+            />
+            <FormattedNumber
+              component="span"
+              value={asset.balanceUSD}
+              symbol="USD"
+              variant="base"
+              color="fg-3"
+            />
+          </>
+        ) : (
+          <Typography component="span" variant="base" color="fg-1" noWrap>
+            <FormattedNumber
+              component="span"
+              value={asset.apy}
+              percent
+              variant="inherit"
+              sx={flushPercentSx}
+            />{' '}
+            <Trans>APY</Trans>
+          </Typography>
+        )
       }
     />
   );
@@ -85,6 +104,7 @@ interface BalanceAssetsProps<T extends BalanceAsset> {
   supportedAssets: T[];
   supportedLabel?: ReactNode;
   otherAssets?: T[];
+  otherLabel?: ReactNode;
   loading?: boolean;
   onSelect: (asset: T) => void;
 }
@@ -93,13 +113,14 @@ export const BalanceAssets = <T extends BalanceAsset>({
   supportedAssets,
   supportedLabel = <Trans>Supported Assets</Trans>,
   otherAssets = [],
+  otherLabel = <Trans>More Tokens</Trans>,
   loading,
   onSelect,
 }: BalanceAssetsProps<T>) => {
   const [query, setQuery] = useState('');
   const groups = [
     { key: 'supported', label: supportedLabel, assets: supportedAssets },
-    { key: 'other', label: <Trans>More Tokens</Trans>, assets: otherAssets },
+    { key: 'other', label: otherLabel, assets: otherAssets },
   ]
     .map((group) => ({ ...group, assets: group.assets.filter((a) => matchesQuery(a, query)) }))
     .filter((group) => group.assets.length > 0);
@@ -123,7 +144,7 @@ export const BalanceAssets = <T extends BalanceAsset>({
           groups.map((group) => (
             <AssetListGroup key={group.key} label={group.label}>
               {group.assets.map((asset) => (
-                <AssetRow key={asset.symbol} asset={asset} onSelect={onSelect} />
+                <AssetRow key={asset.id ?? asset.symbol} asset={asset} onSelect={onSelect} />
               ))}
             </AssetListGroup>
           ))

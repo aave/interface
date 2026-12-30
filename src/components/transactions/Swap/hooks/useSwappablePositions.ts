@@ -7,7 +7,7 @@ import { isAssetHidden, SMALL_BALANCE_THRESHOLD } from 'src/modules/dashboard/li
 import { useRootStore } from 'src/store/root';
 import { isFeatureEnabled } from 'src/utils/marketsAndNetworksConfig';
 
-import { SwappableToken, SwapType } from '../types';
+import { SwappableToken, SwapType, usdValue } from '../types';
 import { useSwapEligibility } from './useSwapEligibility';
 
 /** In an e-mode with a single borrowable asset there is no other debt to swap to. */
@@ -63,8 +63,6 @@ export const useSwappablePositions = (swapType: SwapType.CollateralSwap | SwapTy
 
   return { marketSupported, eligible, canSwap };
 };
-
-const usdValue = (token: SwappableToken) => Number(token.balance) * Number(token.usdPrice ?? 0);
 
 export const sortByUsdValue = (tokens: SwappableToken[]) =>
   [...tokens].sort((a, b) => usdValue(b) - usdValue(a));

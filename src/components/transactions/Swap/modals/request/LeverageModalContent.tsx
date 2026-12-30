@@ -8,12 +8,11 @@ import { useShallow } from 'zustand/shallow';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
 import { useLeverageCollaterals } from '../../hooks/useLeverageCollaterals';
 import { useSwapEligibility } from '../../hooks/useSwapEligibility';
+import { sortByUsdValue } from '../../hooks/useSwappablePositions';
 import { SwappableToken, SwapParams, SwapType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 import { getTokensFrom as getSuppliedTokens } from './CollateralSwapModalContent';
 import { getTokensTo as getBorrowableTokens } from './DebtSwapModalContent';
-
-const usdValue = (token: SwappableToken) => Number(token.balance) * Number(token.usdPrice ?? 0);
 
 /**
  * Leverages a supplied collateral: a flash loan of the chosen debt asset buys more of it. The
@@ -34,14 +33,31 @@ export const LeverageModalContent = ({ underlyingAsset }: { underlyingAsset?: st
   const baseTokens: TokenInfo[] = reserves.map((reserve) => ({
     address: reserve.underlyingAsset,
     symbol: reserve.symbol,
-    logoURI: `/icons/tokens/${reserve.iconSymbol.toLowerCase()}.svg`,
     chainId: chainIdForTokens,
     name: reserve.name,
     decimals: reserve.decimals,
   }));
+  const findUserReserve = (address?: string) =>
+    user?.userReservesData.find(
+      (userReserve) => userReserve.underlyingAsset.toLowerCase() === address?.toLowerCase()
+    );
+
+  const withUserReserve = (token: SwappableToken): SwappableToken => {
+    const userReserve = findUserReserve(token.underlyingAddress);
+    if (!userReserve) return token;
+    const { reserve } = userReserve;
+    const iconSymbol = reserve.isWrappedBaseAsset ? token.symbol : reserve.iconSymbol;
+    return {
+      ...token,
+      iconSymbol,
+      logoURI: `/icons/tokens/${iconSymbol.toLowerCase()}.svg`,
+      variableBorrows: userReserve.variableBorrows,
+    };
+  };
+
   const eligibility = useSwapEligibility(SwapType.Leverage);
   const { canLeverage } = useLeverageCollaterals();
-  const suppliedTokens = getSuppliedTokens(user, baseTokens, chainId);
+  const suppliedTokens = getSuppliedTokens(user, baseTokens, chainId).map(withUserReserve);
   const collateralTokens = underlyingAsset
     ? // Only the position the user opened the flow from is leveraged.
       eligibility.sources(
@@ -49,9 +65,9 @@ export const LeverageModalContent = ({ underlyingAsset }: { underlyingAsset?: st
           (token) => token.underlyingAddress.toLowerCase() === underlyingAsset.toLowerCase()
         )
       )
-    : eligibility
-        .sources(suppliedTokens.filter((token) => canLeverage(token.underlyingAddress)))
-        .sort((a, b) => usdValue(b) - usdValue(a));
+    : sortByUsdValue(
+        eligibility.sources(suppliedTokens.filter((token) => canLeverage(token.underlyingAddress)))
+      );
   const collateralToken = collateralTokens[0];
   // The swap inputs filter this list again whenever the user picks another collateral.
   const debtTokens = getBorrowableTokens(
@@ -60,7 +76,7 @@ export const LeverageModalContent = ({ underlyingAsset }: { underlyingAsset?: st
     chainIdForTokens,
     currentMarket,
     currentNetworkConfig
-  );
+  ).map(withUserReserve);
   const borrowableTokens = eligibility.destinations(debtTokens, collateralToken);
   const notCollateral = (token: SwappableToken, collaterals: SwappableToken[]) =>
     !collaterals.some(
@@ -84,11 +100,6 @@ export const LeverageModalContent = ({ underlyingAsset }: { underlyingAsset?: st
     });
   };
 
-  const findUserReserve = (address?: string) =>
-    user?.userReservesData.find(
-      (userReserve) => userReserve.underlyingAsset.toLowerCase() === address?.toLowerCase()
-    );
-
   const params: Partial<SwapParams> = {
     swapType: SwapType.Leverage,
     allowLimitOrders: false,
@@ -100,11 +111,7 @@ export const LeverageModalContent = ({ underlyingAsset }: { underlyingAsset?: st
     invalidateAppState,
     sourceTokens: collateralTokens,
     destinationTokens: debtTokens,
-    showSwitchInputAndOutputAssetsButton: false,
-    showOutputBalance: true,
-    outputBalanceTitle: 'Available',
     chainId: chainIdForTokens,
-    titleTokenPostfix: 'position',
     sourceReserve: findUserReserve(collateralToken?.underlyingAddress),
     destinationReserve: findUserReserve(defaultDebtToken?.underlyingAddress),
     resultScreenTokensFromTitle: <Trans>Collateral added</Trans>,
@@ -112,11 +119,6 @@ export const LeverageModalContent = ({ underlyingAsset }: { underlyingAsset?: st
     resultScreenSuccessDescription: (
       <Trans>You&apos;ve successfully leveraged your position.</Trans>
     ),
-
-    inputInputTitleSell: 'Supply',
-    outputInputTitleSell: 'Borrow',
-    inputInputTitleBuy: 'Supply',
-    outputInputTitleBuy: 'Borrow',
   };
 
   return <BaseSwapModalContent params={params} />;

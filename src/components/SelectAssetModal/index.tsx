@@ -9,6 +9,7 @@ interface SelectAssetModalProps<T extends BalanceAsset> {
   supportedAssets: T[];
   supportedLabel?: ReactNode;
   otherAssets?: T[];
+  otherLabel?: ReactNode;
   loading?: boolean;
   onSelect: (asset: T) => void;
 }

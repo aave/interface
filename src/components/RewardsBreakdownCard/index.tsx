@@ -2,11 +2,11 @@ import { ChainId } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
 import { Box, Typography } from '@mui/material';
 import { ReactNode } from 'react';
+import { BREAKDOWN_LIST_SX } from 'src/components/BreakdownCard';
 import { ChainBadge } from 'src/components/ChainBadge';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { figVars } from 'src/utils/figmaColors';
-import { darkScheme } from 'src/utils/theme';
 
 export interface RewardsBreakdownReward {
   id: string;
@@ -52,18 +52,7 @@ const HEAD_SX = {
   pr: '0.325rem',
 } as const;
 
-const LIST_SX = {
-  display: 'flex',
-  flexDirection: 'column',
-  m: 0,
-  px: '0.25rem',
-  py: 0,
-  listStyle: 'none',
-  borderRadius: '0.4375rem',
-  color: 'fg-1',
-  bgcolor: 'bg-3',
-  ...darkScheme({ bgcolor: 'bg-4' }),
-} as const;
+const LIST_SX = { ...BREAKDOWN_LIST_SX, color: 'fg-1' } as const;
 
 const ROW_SX = {
   display: 'flex',

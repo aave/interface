@@ -98,11 +98,6 @@ describe('LowHealthFactorWarning', () => {
     expect(alert()).toBeNull();
   });
 
-  it('waits for the health factor of the chosen multiplier', () => {
-    show(1.1, { hfPreviewLoading: true });
-    expect(alert()).toBeNull();
-  });
-
   it('keeps the other swaps as they were', () => {
     show(1.1, { swapType: SwapType.DebtSwap });
     expect(alert()).toBeNull();

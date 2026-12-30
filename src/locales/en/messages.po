@@ -48,6 +48,10 @@ msgstr "Participating in this {symbol} reserve gives annualized rewards."
 msgid "E-Mode increases your LTV for a selected category of assets, meaning that when E-mode is enabled, you will have higher borrowing power over assets of the same E-mode category which are defined by Aave Governance. You can enter E-Mode from your <0>Dashboard</0>. To learn more about E-Mode and applied restrictions, see the <1>help guide</1> or the <2>Aave V3 Technical Paper</2>."
 msgstr "E-Mode increases your LTV for a selected category of assets, meaning that when E-mode is enabled, you will have higher borrowing power over assets of the same E-mode category which are defined by Aave Governance. You can enter E-Mode from your <0>Dashboard</0>. To learn more about E-Mode and applied restrictions, see the <1>help guide</1> or the <2>Aave V3 Technical Paper</2>."
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "The supplied asset this leverage buys more of"
+msgstr "The supplied asset this leverage buys more of"
+
 #: src/modules/governance/DelegatedInfoPanel.tsx
 msgid "Use your AAVE, stkAAVE, or aAave balance to delegate your voting and proposition powers. You will not be sending any tokens, only the rights to vote and propose changes to the protocol. You can re-delegate or revoke power to self at any time."
 msgstr "Use your AAVE, stkAAVE, or aAave balance to delegate your voting and proposition powers. You will not be sending any tokens, only the rights to vote and propose changes to the protocol. You can re-delegate or revoke power to self at any time."
@@ -121,7 +125,7 @@ msgstr "To"
 msgid "FAQ"
 msgstr "FAQ"
 
-#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/PriceDifferenceItem/index.tsx
 msgid "Fees"
 msgstr "Fees"
 
@@ -184,6 +188,7 @@ msgid "Third-party incentive programs are supported by Merkl. Aave Labs does not
 msgstr "Third-party incentive programs are supported by Merkl. Aave Labs does not guarantee or endorse these programs and accepts no liability in connection with them. Amounts shown are indicative estimates only. Rewards must be manually claimed. T&Cs apply."
 
 #: src/components/transactions/Emode/EmodeModalContent.tsx
+#: src/components/transactions/Swap/warnings/postInputs/LiquidationCriticalWarning.tsx
 msgid "Liquidation risk"
 msgstr "Liquidation risk"
 
@@ -204,6 +209,10 @@ msgstr "Reward Token"
 #: src/modules/migration/MigrationListMobileItem.tsx
 msgid "Collateral change"
 msgstr "Collateral change"
+
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Cost & Fees"
+msgstr "Cost & Fees"
 
 #: src/components/infoTooltips/AvailableTooltip.tsx
 msgid "This is the total amount that you are able to supply to in this reserve. You are able to supply your wallet balance up until the supply cap is reached."
@@ -392,6 +401,10 @@ msgstr "Borrow {symbol}"
 msgid "Total supplied"
 msgstr "Total supplied"
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/PriceDifferenceItem/index.tsx
+msgid "Maximum price difference"
+msgstr "Maximum price difference"
+
 #: src/modules/v4Migration/V4MigrationPage/components/BorrowPositionsTable/index.tsx
 msgid "Net borrow APY"
 msgstr "Net borrow APY"
@@ -423,11 +436,7 @@ msgstr "Supply {symbol}"
 msgid "No asset can be swapped with this position right now."
 msgstr "No asset can be swapped with this position right now."
 
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
-msgid "Total collateral after"
-msgstr "Total collateral after"
-
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
 msgid "Borrowing"
 msgstr "Borrowing"
 
@@ -529,6 +538,10 @@ msgstr "For swapping safety module assets please unstake your position <0>here</
 msgid "High price impact (<0>{0}%</0>)! This route will return {1} due to low liquidity or small order size."
 msgstr "High price impact (<0>{0}%</0>)! This route will return {1} due to low liquidity or small order size."
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "The least collateral the borrowed amount buys, after fees and slippage. It is added to your supply."
+msgstr "The least collateral the borrowed amount buys, after fees and slippage. It is added to your supply."
+
 #: src/components/transactions/Swap/errors/shared/ProviderError.tsx
 msgid "The costs of this order are larger than this position can absorb."
 msgstr "The costs of this order are larger than this position can absorb."
@@ -596,6 +609,10 @@ msgstr "Oracle configuration details aren't currently available for this reserve
 msgid "Allowance required action"
 msgstr "Allowance required action"
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "Debt asset: {0}. Change debt asset"
+msgstr "Debt asset: {0}. Change debt asset"
+
 #: src/layouts/LowHealthFactorBanner.tsx
 msgid "You have several markets with a critically low health factor, including {markets}."
 msgstr "You have several markets with a critically low health factor, including {markets}."
@@ -630,7 +647,7 @@ msgid "All transactions"
 msgstr "All transactions"
 
 #: src/components/transactions/Repay/RepayTypeSelector.tsx
-#: src/components/transactions/Swap/inputs/LeverageInputs.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 #: src/modules/reserve-overview/ReserveBorrowCard/index.tsx
@@ -655,6 +672,10 @@ msgstr "Base APY"
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "You already use {symbol} as collateral in this market, so the migrated amount will be collateral too."
 msgstr "You already use {symbol} as collateral in this market, so the migrated amount will be collateral too."
+
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Swap fee"
+msgstr "Swap fee"
 
 #: src/components/transactions/DelegationTxsWrapper.tsx
 msgid "Signing"
@@ -844,6 +865,7 @@ msgstr "Rewards for legacy Savings GHO have ended. Migrate to continue earning."
 msgid "Be careful - You are very close to liquidation. Consider depositing more collateral or paying down some of your borrowed positions"
 msgstr "Be careful - You are very close to liquidation. Consider depositing more collateral or paying down some of your borrowed positions"
 
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/V4MigrationPositionSummary/index.tsx
 msgid "Health Factor"
@@ -904,6 +926,10 @@ msgstr "Disconnect Wallet"
 #: src/components/transactions/GovDelegation/GovDelegationModalContent.tsx
 msgid "Balance to revoke"
 msgstr "Balance to revoke"
+
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/PriceDifferenceItem/index.tsx
+msgid "Price difference"
+msgstr "Price difference"
 
 #: src/modules/reserve-overview/graphs/InterestRateModelGraph.tsx
 #: src/modules/reserve-overview/ReserveInterestRateCard/index.tsx
@@ -1056,11 +1082,16 @@ msgstr "Choose one of the on-ramp services"
 msgid "Assets with less than $100k supplied are hidden by default."
 msgstr "Assets with less than $100k supplied are hidden by default."
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "Select Collateral"
+msgstr "Select Collateral"
+
 #: src/modules/reserve-overview/BorrowInfo.tsx
 msgid "Maximum amount available to borrow is <0/> {0} (<1/>)."
 msgstr "Maximum amount available to borrow is <0/> {0} (<1/>)."
 
 #: src/components/transactions/Swap/actions/ActionsBlocked.tsx
+#: src/components/transactions/Swap/actions/Leverage/LeverageActions.tsx
 msgid "Check errors"
 msgstr "Check errors"
 
@@ -1158,6 +1189,10 @@ msgstr "Net APY is the combined effect of all supply and borrow positions on net
 msgid "Savings"
 msgstr "Savings"
 
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Your annualized return for this position after combining supply yield and borrow costs"
+msgstr "Your annualized return for this position after combining supply yield and borrow costs"
+
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 #: src/modules/dashboard/DashboardEModeButton.tsx
 msgid "Asset category"
@@ -1236,12 +1271,18 @@ msgstr "Market price"
 
 #: src/components/TokenAmountInput/index.tsx
 #: src/components/transactions/AmountBalanceRow/index.tsx
+#: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
 msgid "Max"
 msgstr "Max"
 
 #: src/modules/governance/proposal/ProposalTimeline.tsx
 msgid "Votes tallied and sent to governance"
 msgstr "Votes tallied and sent to governance"
+
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/MaxSlippageItem/index.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/MaxSlippageItem/index.tsx
+msgid "Slippage"
+msgstr "Slippage"
 
 #: src/components/incentives/MerklIncentivesTooltipContent.tsx
 msgid "Points"
@@ -1250,6 +1291,10 @@ msgstr "Points"
 #: src/components/transactions/Swap/modals/request/CollateralSwapModalContent.tsx
 msgid "Collateral sent"
 msgstr "Collateral sent"
+
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Your total collateral once this order settles"
+msgstr "Your total collateral once this order settles"
 
 #: src/modules/v4Migration/V4MigrationBorrowFlow/components/SelectBorrowMarket/index.tsx
 msgid "No Aave V4 market can take this position right now."
@@ -1597,13 +1642,17 @@ msgstr "Restake"
 msgid "We were unable to complete this transaction"
 msgstr "We were unable to complete this transaction"
 
-#: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
-msgid "Target leverage"
-msgstr "Target leverage"
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Your total collateral relative to your net balance. 2.00x means your exposure is twice your equity"
+msgstr "Your total collateral relative to your net balance. 2.00x means your exposure is twice your equity"
 
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Choose Borrow Market"
 msgstr "Choose Borrow Market"
+
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/MaxSlippageItem/index.tsx
+msgid "The maximum price movement you are willing to accept for this order"
+msgstr "The maximum price movement you are willing to accept for this order"
 
 #: src/components/transactions/CancelCowOrder/CancelCowOrderActions.tsx
 msgid "Sending cancel..."
@@ -1617,7 +1666,7 @@ msgstr "Who can change the oracle or its feeds."
 msgid "GHO is a native decentralized, collateral-backed digital asset pegged to USD. It is created by users via borrowing against multiple collateral. When user repays their GHO borrow position, the protocol burns that user's GHO. All the interest payments accrued by minters of GHO would be directly transferred to the AaveDAO treasury."
 msgstr "GHO is a native decentralized, collateral-backed digital asset pegged to USD. It is created by users via borrowing against multiple collateral. When user repays their GHO borrow position, the protocol burns that user's GHO. All the interest payments accrued by minters of GHO would be directly transferred to the AaveDAO treasury."
 
-#: src/components/transactions/Swap/details/CowCostsDetails.tsx
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
 msgid "Provider fee"
 msgstr "Provider fee"
 
@@ -1643,6 +1692,10 @@ msgstr "This asset is frozen due to an Aave Protocol Governance decision. On the
 msgid "Assets"
 msgstr "Assets"
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "Existing Collateral"
+msgstr "Existing Collateral"
+
 #: src/modules/markets/MarketAssetsListContainer.tsx
 msgid "Show <$100k supply"
 msgstr "Show <$100k supply"
@@ -1651,13 +1704,9 @@ msgstr "Show <$100k supply"
 msgid "Total deposits"
 msgstr "Total deposits"
 
-#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/PriceDifferenceItem/index.tsx
 msgid "Slippage tolerance"
 msgstr "Slippage tolerance"
-
-#: src/components/transactions/Swap/actions/PositionSwapActionsViaBackend.tsx
-msgid "Leverage {0}"
-msgstr "Leverage {0}"
 
 #: src/modules/reserve-overview/ReserveTopDetails.tsx
 msgid "Utilization rate"
@@ -1709,6 +1758,10 @@ msgstr "This position would go past the supply cap on Aave V4."
 #: src/components/AssetCategoryMultiselect.tsx
 msgid "{selectedCount} Categories"
 msgstr "{selectedCount} Categories"
+
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "Select Debt Asset"
+msgstr "Select Debt Asset"
 
 #: src/modules/reserve-overview/ReserveHeaderIconButton.tsx
 msgid "{tooltipText}"
@@ -1974,6 +2027,10 @@ msgstr "Stake"
 msgid "Not enough balance on your wallet"
 msgstr "Not enough balance on your wallet"
 
+#: src/components/transactions/Swap/warnings/postInputs/LowHealthFactorWarning.tsx
+msgid "Low health factor"
+msgstr "Low health factor"
+
 #: src/components/TokenAmountInput/index.tsx
 msgid "Percentage of available balance"
 msgstr "Percentage of available balance"
@@ -2022,6 +2079,7 @@ msgstr "Borrow balance after repay"
 msgid "Supplied assets"
 msgstr "Supplied assets"
 
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
 #: src/modules/v4Migration/utils/copy.tsx
 #: src/modules/v4Migration/V4MigrationHubCard/index.tsx
 msgid "A ratio of your total collateral value to total debt. Below 1.0, your position can be liquidated."
@@ -2071,7 +2129,10 @@ msgstr "Migration powered by DeFi Saver"
 msgid "These assets are temporarily restricted. Supplying and borrowing are unavailable, but you can still repay and withdraw."
 msgstr "These assets are temporarily restricted. Supplying and borrowing are unavailable, but you can still repay and withdraw."
 
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
+#: src/components/transactions/Swap/actions/PositionSwapActionsViaBackend.tsx
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+#: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+#: src/components/transactions/Swap/modals/request/BaseSwapModalContent.tsx
 #: src/modules/dashboard/DashboardLeverageButton.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionActions.tsx
 #: src/modules/history/actions/ActionDetails.tsx
@@ -2135,6 +2196,10 @@ msgstr "Claiming"
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
 msgid "Current LTV"
 msgstr "Current LTV"
+
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "The amount borrowed to reach the chosen multiplier"
+msgstr "The amount borrowed to reach the chosen multiplier"
 
 #: src/components/transactions/Swap/shared/OrderTypeSelector.tsx
 #: src/modules/v4Migration/utils/copy.tsx
@@ -2237,10 +2302,6 @@ msgstr "Activating Cooldown"
 #: src/components/transactions/Swap/actions/ActionsSkeleton.tsx
 msgid "Comparing best rates..."
 msgstr "Comparing best rates..."
-
-#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
-msgid "Max Price Difference"
-msgstr "Max Price Difference"
 
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "This will require two separate transactions: one to change E-Mode and one to supply."
@@ -2385,6 +2446,10 @@ msgstr "borrowed"
 msgid "Inquiry"
 msgstr "Inquiry"
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "Supported Debt Assets"
+msgstr "Supported Debt Assets"
+
 #: src/ui-config/errorMapping.tsx
 msgid "Unbacked mint cap is exceeded"
 msgstr "Unbacked mint cap is exceeded"
@@ -2511,6 +2576,10 @@ msgstr "The weighted average of APY for all borrowed assets, including incentive
 msgid "Please connect your wallet to view transaction history."
 msgstr "Please connect your wallet to view transaction history."
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "The asset borrowed against your supply and swapped into more collateral"
+msgstr "The asset borrowed against your supply and swapped into more collateral"
+
 #: src/modules/governance/proposal/VotersListContainer.tsx
 #: src/modules/governance/proposal/VotersListModal.tsx
 #: src/modules/governance/proposal/VotersListModal.tsx
@@ -2610,6 +2679,7 @@ msgid "Withdrawing"
 msgstr "Withdrawing"
 
 #: src/components/infoTooltips/ExecutionFeeTooltip.tsx
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
 msgid "Execution fee"
 msgstr "Execution fee"
 
@@ -2654,6 +2724,7 @@ msgstr "Include existing V4 position"
 msgid "The highest rate the oracle uses. It grows at most {growth}% a year."
 msgstr "The highest rate the oracle uses. It grows at most {growth}% a year."
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/MaxSlippageItem/index.tsx
 #: src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
 msgid "Auto"
 msgstr "Auto"
@@ -2988,6 +3059,10 @@ msgstr "Double your yield by <0><1>verifying your humanity through Self</1></0>.
 msgid "Show assets with small balance"
 msgstr "Show assets with small balance"
 
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Borrow balance after"
+msgstr "Borrow balance after"
+
 #: pages/500.page.tsx
 msgid "Reload the page"
 msgstr "Reload the page"
@@ -3060,6 +3135,10 @@ msgstr "Pending"
 msgid "The Maximum LTV ratio represents the maximum borrowing power of a specific collateral. For example, if a collateral has an LTV of 75%, the user can borrow up to 0.75 worth of ETH in the principal currency for every 1 ETH worth of collateral."
 msgstr "The Maximum LTV ratio represents the maximum borrowing power of a specific collateral. For example, if a collateral has an LTV of 75%, the user can borrow up to 0.75 worth of ETH in the principal currency for every 1 ETH worth of collateral."
 
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Estimated fees for this transaction"
+msgstr "Estimated fees for this transaction"
+
 #: src/components/transactions/StakeCooldown/StakeCooldownModalContent.tsx
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
 msgid "You'll need to wait {0} before you can unstake your tokens. This cooldown starts when you request to unstake. Once it ends, you can withdraw during the unstake window."
@@ -3111,7 +3190,7 @@ msgstr "Covered debt"
 msgid "The longest the feed goes without an update, and how far the price moves before it updates sooner."
 msgstr "The longest the feed goes without an update, and how far the price moves before it updates sooner."
 
-#: src/components/transactions/Swap/inputs/LeverageInputs.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
 msgid "Debt asset"
 msgstr "Debt asset"
 
@@ -3547,6 +3626,10 @@ msgstr "Available to Migrate"
 msgid "No assets found"
 msgstr "No assets found"
 
+#: src/components/transactions/Swap/inputs/shared/LeverageMultiplierSelector.tsx
+msgid "Your position's total collateral divided by its net equity"
+msgstr "Your position's total collateral divided by its net equity"
+
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "E-Mode change"
 msgstr "E-Mode change"
@@ -3562,10 +3645,6 @@ msgstr "Vote NAY"
 #: src/ui-config/menu-items/index.tsx
 msgid "Buy Crypto With Fiat"
 msgstr "Buy Crypto With Fiat"
-
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
-msgid "Total borrow after"
-msgstr "Total borrow after"
 
 #: src/ui-config/errorMapping.tsx
 msgid "Array parameters that should be equal length are not"
@@ -3676,6 +3755,7 @@ msgid "Addresses"
 msgstr "Addresses"
 
 #: src/components/infoTooltips/NetworkCostTooltip.tsx
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
 msgid "Network costs"
 msgstr "Network costs"
 
@@ -3758,6 +3838,10 @@ msgstr "Leverage your collateral exposure"
 #: src/components/infoTooltips/AvailableTooltip.tsx
 msgid "This is the total amount available for you to borrow. You can borrow based on your collateral and until the borrow cap is reached."
 msgstr "This is the total amount available for you to borrow. You can borrow based on your collateral and until the borrow cap is reached."
+
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "Existing Debt Asset"
+msgstr "Existing Debt Asset"
 
 #: src/modules/governance/VotingPowerInfoPanel.tsx
 msgid "Your voting power is based on your AAVE/stkAAVE balance and received delegations."
@@ -4077,6 +4161,10 @@ msgstr "Your current loan to value based on your collateral supplied."
 msgid "Preview tx and migrate"
 msgstr "Preview tx and migrate"
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "Rate"
+msgstr "Rate"
+
 #: src/components/TokenAmountInput/index.tsx
 #: src/components/transactions/AssetInput.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsList.tsx
@@ -4233,6 +4321,10 @@ msgstr "Unavailable Hubs"
 msgid "Activate Cooldown"
 msgstr "Activate Cooldown"
 
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Your total debt once this order settles"
+msgstr "Your total debt once this order settles"
+
 #: src/modules/v4Migration/V4MigrationBorrowFlow/components/ReviewBorrowMigration/index.tsx
 #: src/modules/v4Migration/V4MigrationEarnFlow/components/ReviewEarnMigration/index.tsx
 msgid "The migration couldn't be started. Please try again."
@@ -4242,11 +4334,15 @@ msgstr "The migration couldn't be started. Please try again."
 msgid "Backing Collateral"
 msgstr "Backing Collateral"
 
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
 #: src/modules/dashboard/DashboardTopPanel.tsx
 #: src/modules/umbrella/UmbrellaHeader.tsx
 msgid "Net APY"
 msgstr "Net APY"
+
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
+msgid "Collateral after"
+msgstr "Collateral after"
 
 #: src/modules/reserve-overview/ReserveSupplyCard/index.tsx
 msgid "Average supply APY over the selected time period, matching the chart below."
@@ -4561,7 +4657,7 @@ msgstr "Migrate to V4"
 msgid "Claim {0}"
 msgstr "Claim {0}"
 
-#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/PriceDifferenceItem/index.tsx
 #: src/components/transactions/Swap/inputs/shared/SwitchRates.tsx
 msgid "Price impact"
 msgstr "Price impact"
@@ -4768,7 +4864,7 @@ msgstr "Your {name} wallet is empty. Purchase or transfer assets or use <0>{0}</
 msgid "Checking approval"
 msgstr "Checking approval"
 
-#: src/components/transactions/Swap/details/LeveragePriceDifference.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/components/PriceDifferenceItem/index.tsx
 msgid "The difference between the USD value you send and receive, including price impact, fees and slippage tolerance"
 msgstr "The difference between the USD value you send and receive, including price impact, fees and slippage tolerance"
 
@@ -4849,6 +4945,10 @@ msgstr "{symbol} can be supplied as collateral"
 #: src/components/transactions/Withdraw/WithdrawError.tsx
 msgid "Assets with zero LTV ({0}) must be withdrawn or disabled as collateral to perform this action"
 msgstr "Assets with zero LTV ({0}) must be withdrawn or disabled as collateral to perform this action"
+
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "The exchange rate for this swap"
+msgstr "The exchange rate for this swap"
 
 #: src/modules/v4Migration/utils/copy.tsx
 msgid "Migrated {symbol}"
@@ -4962,7 +5062,7 @@ msgstr "Received Successfully"
 msgid "Savings Rate"
 msgstr "Savings Rate"
 
-#: src/components/transactions/Swap/details/LeverageDetails.tsx
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
 msgid "Buying"
 msgstr "Buying"
 
@@ -5079,6 +5179,7 @@ msgstr "Switching to {networkName}..."
 msgid "please check that the amount you want to supply is not currently being used for staking. If it is being used for staking, your transaction might fail."
 msgstr "please check that the amount you want to supply is not currently being used for staking. If it is being used for staking, your transaction might fail."
 
+#: src/components/transactions/Swap/actions/Leverage/LeverageActions.tsx
 #: src/components/transactions/Swap/actions/PositionSwapActionsViaBackend.tsx
 msgid "Choose a multiplier"
 msgstr "Choose a multiplier"
@@ -5280,6 +5381,7 @@ msgstr "Dynamic Borrow Cap"
 msgid "Selected supply assets"
 msgstr "Selected supply assets"
 
+#: src/components/BalanceAssets/index.tsx
 #: src/components/incentives/IncentivesTooltipContent.tsx
 #: src/components/incentives/IncentivesTooltipContent.tsx
 #: src/components/incentives/MerklIncentivesTooltipContent.tsx
@@ -5744,6 +5846,10 @@ msgstr "Stablecoin"
 msgid "Stable debt supply is not zero"
 msgstr "Stable debt supply is not zero"
 
+#: src/components/transactions/Swap/inputs/LeverageInputs/index.tsx
+msgid "Collateral: {0}. Change collateral"
+msgstr "Collateral: {0}. Change collateral"
+
 #: src/modules/sGho/SGhoHeader.tsx
 msgid "Savings GHO"
 msgstr "Savings GHO"
@@ -5753,6 +5859,7 @@ msgid "CF {value}"
 msgstr "CF {value}"
 
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
+#: src/components/transactions/Swap/details/LeverageOverview/index.tsx
 msgid "Rewards APR"
 msgstr "Rewards APR"
 
