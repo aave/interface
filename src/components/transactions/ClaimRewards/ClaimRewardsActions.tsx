@@ -8,7 +8,7 @@ import { Trans } from '@lingui/macro';
 import { BigNumber, PopulatedTransaction, utils } from 'ethers';
 import { Reward } from 'src/helpers/types';
 import { useTransactionHandler } from 'src/helpers/useTransactionHandler';
-import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
+import { useClaimableRewardsData } from 'src/hooks/app-data-provider/useClaimableRewardsData';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 import { useShallow } from 'zustand/shallow';
@@ -28,7 +28,7 @@ export const ClaimRewardsActions = ({
   selectedReward,
 }: ClaimRewardsActionsProps) => {
   const claimRewards = useRootStore((state) => state.claimRewards);
-  const { reserves } = useAppDataContext();
+  const { reserves } = useClaimableRewardsData();
 
   const { currentAccount } = useWeb3Context();
 

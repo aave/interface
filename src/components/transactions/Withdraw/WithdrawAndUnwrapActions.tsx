@@ -6,6 +6,7 @@ import { BoxProps } from '@mui/material';
 import { useQueryClient } from '@tanstack/react-query';
 import { constants } from 'ethers';
 import { useEffect, useState } from 'react';
+import { refreshPoolData } from 'src/hooks/app-data-provider/refreshPoolData';
 import { ComputedReserveData } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useApprovalTx } from 'src/hooks/useApprovalTx';
 import { useApprovedAmount } from 'src/hooks/useApprovedAmount';
@@ -151,7 +152,7 @@ export const WithdrawAndUnwrapAction = ({
         success: true,
       });
 
-      queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
+      refreshPoolData(queryClient, response.hash, ProtocolAction.withdraw);
       queryClient.invalidateQueries({
         queryKey: queryKeysFactory.approvedAmount(
           user,

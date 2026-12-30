@@ -12,6 +12,7 @@ import { parseUnits } from 'ethers/lib/utils';
 import { useEffect } from 'react';
 import { TxActionsWrapper } from 'src/components/transactions/TxActionsWrapper';
 import { APPROVAL_GAS_LIMIT, checkRequiresApproval } from 'src/components/transactions/utils';
+import { refreshPoolData } from 'src/hooks/app-data-provider/refreshPoolData';
 import { ComputedReserveData } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { MergedStakeData } from 'src/hooks/stake/useUmbrellaSummary';
 import { useApprovalTx } from 'src/hooks/useApprovalTx';
@@ -179,7 +180,7 @@ export const UnStakeActions = ({
       });
 
       queryClient.invalidateQueries({ queryKey: queryKeysFactory.umbrella });
-      queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
+      refreshPoolData(queryClient, tx.hash);
     } catch (error) {
       const parsedError = getErrorTextFromError(error, TxAction.GAS_ESTIMATION, false);
       setTxError(parsedError);

@@ -3,13 +3,13 @@ import { SignatureLike } from '@ethersproject/bytes';
 import { TransactionResponse } from '@ethersproject/providers';
 import { useQueryClient } from '@tanstack/react-query';
 import { DependencyList, useEffect, useRef, useState } from 'react';
+import { refreshPoolData } from 'src/hooks/app-data-provider/refreshPoolData';
 import { SIGNATURE_AMOUNT_MARGIN } from 'src/hooks/paraswap/common';
 import { useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
 import { ApprovalMethod } from 'src/store/walletSlice';
 import { getErrorTextFromError, TxAction } from 'src/ui-config/errorMapping';
-import { queryKeysFactory } from 'src/ui-config/queries';
 import { useShallow } from 'zustand/shallow';
 
 import { MOCK_SIGNED_HASH } from './useTransactionHandler';
@@ -124,7 +124,7 @@ export const useParaSwapTransactionHandler = ({
           txState: 'success',
           action: protocolAction || ProtocolAction.default,
         });
-        queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
+        refreshPoolData(queryClient, txnResult.hash);
       } catch (e) {
         // TODO: what to do with this error?
         try {

@@ -25,7 +25,7 @@ export interface UserYield {
   netAPY: number;
 }
 
-const formatUserYield = memoize(
+export const formatUserYield = memoize(
   (
     formattedPoolReserves: FormattedReservesAndIncentives[],
     user: FormatUserSummaryAndIncentivesResponse,

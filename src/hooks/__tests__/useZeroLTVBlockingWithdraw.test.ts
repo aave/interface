@@ -3,7 +3,6 @@ import { FormattedUserReserves } from 'src/hooks/pool/useUserSummaryAndIncentive
 import { getZeroLTVBlockingReserves, isBlockedByZeroLTV } from '../useZeroLTVBlockingWithdraw';
 
 jest.mock('src/hooks/app-data-provider/useAppDataProvider', () => ({}));
-jest.mock('src/hooks/pool/useExtendedUserSummaryAndIncentives', () => ({}));
 jest.mock('src/store/root', () => ({}));
 
 /**

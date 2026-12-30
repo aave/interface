@@ -7,6 +7,7 @@ import { SignatureLike } from '@ethersproject/bytes';
 import { TransactionResponse } from '@ethersproject/providers';
 import { useQueryClient } from '@tanstack/react-query';
 import { DependencyList, useEffect, useRef, useState } from 'react';
+import { refreshPoolData } from 'src/hooks/app-data-provider/refreshPoolData';
 import { useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
@@ -126,7 +127,7 @@ export const useTransactionHandler = ({
           ...eventTxInfo,
         });
 
-        queryClient.invalidateQueries({ queryKey: queryKeysFactory.pool });
+        refreshPoolData(queryClient, txnResult.hash, approval ? undefined : protocolAction);
         queryClient.invalidateQueries({ queryKey: queryKeysFactory.gho });
         queryClient.invalidateQueries({ queryKey: queryKeysFactory.staking });
       } catch (e) {
