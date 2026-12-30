@@ -87,7 +87,7 @@ const actionTexts = (state: SwapState) => {
       };
     case SwapType.Leverage:
       return {
-        action: <Trans>Leverage {state.sourceToken.symbol}</Trans>,
+        action: <Trans>Leverage</Trans>,
         inProgress: <Trans>Leveraging {state.sourceToken.symbol}</Trans>,
       };
     default:

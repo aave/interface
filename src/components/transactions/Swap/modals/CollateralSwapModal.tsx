@@ -14,7 +14,7 @@ export const CollateralSwapModal = () => {
     type,
     close,
   } = useModalContext() as ModalContextType<{
-    underlyingAsset: string;
+    underlyingAsset?: string;
   }>;
 
   return (

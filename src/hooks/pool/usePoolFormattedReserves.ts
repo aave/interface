@@ -10,7 +10,7 @@ import memoize from 'micro-memoize';
 import { reserveSortFn } from 'src/store/poolSelectors';
 import { MarketDataType } from 'src/ui-config/marketsConfig';
 import { fetchIconSymbolAndName, IconMapInterface } from 'src/ui-config/reservePatches';
-import { getNetworkConfig, NetworkConfig } from 'src/utils/marketsAndNetworksConfig';
+import { getNetworkConfig } from 'src/utils/marketsAndNetworksConfig';
 
 import { selectBaseCurrencyData, selectReserves } from './selectors';
 import { usePoolsEModes } from './usePoolEModes';
@@ -30,7 +30,7 @@ const formatReserves = memoize(
     reservesData: ReservesDataHumanized,
     incentivesData: ReservesIncentiveDataHumanized[],
     poolsEModesData: EmodeDataHumanized[],
-    networkConfig: NetworkConfig
+    wrappedBaseAssetSymbol?: string
   ) => {
     const reserves = selectReserves(reservesData);
     const baseCurrencyData = selectBaseCurrencyData(reservesData);
@@ -45,11 +45,11 @@ const formatReserves = memoize(
       .map((r) => ({
         ...r,
         ...fetchIconSymbolAndName(r),
-        isWrappedBaseAsset:
-          r.symbol.toLowerCase() === networkConfig.wrappedBaseAssetSymbol?.toLowerCase(),
+        isWrappedBaseAsset: r.symbol.toLowerCase() === wrappedBaseAssetSymbol?.toLowerCase(),
       }))
       .sort(reserveSortFn);
-  }
+  },
+  { maxSize: 10 }
 );
 
 export const usePoolsFormattedReserves = (
@@ -63,13 +63,13 @@ export const usePoolsFormattedReserves = (
     const marketData = marketsData[index];
     const poolReservesIncentivesQuery = poolsReservesIncentivesQueries[index];
     const poolEModesQuery = poolsEModesQueries[index];
-    const networkConfig = getNetworkConfig(marketData.chainId);
+    const { wrappedBaseAssetSymbol } = getNetworkConfig(marketData.chainId);
     const selector = (
       reservesData: ReservesDataHumanized,
       incentivesData: ReservesIncentiveDataHumanized[],
       poolsEModesData: EmodeDataHumanized[]
     ) => {
-      return formatReserves(reservesData, incentivesData, poolsEModesData, networkConfig);
+      return formatReserves(reservesData, incentivesData, poolsEModesData, wrappedBaseAssetSymbol);
     };
     return combineQueries(
       [poolReservesQuery, poolReservesIncentivesQuery, poolEModesQuery] as const,

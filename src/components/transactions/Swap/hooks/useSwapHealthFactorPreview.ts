@@ -6,6 +6,7 @@ import { queryKeysFactory } from 'src/ui-config/queries';
 
 import {
   BackendRatesType,
+  healthFactorInputs,
   isBackendRates,
   isFastQuote,
   isSwapQuote,
@@ -46,18 +47,6 @@ const previewAction = (
   }
 };
 
-// What the user asked for; a refreshed quote for the same inputs reuses the last preview.
-const previewInputs = (state: SwapState) => [
-  state.chainId,
-  state.swapType,
-  state.side,
-  state.sourceToken?.underlyingAddress,
-  state.destinationToken?.underlyingAddress,
-  // The leverage quote writes its amounts back, so the multiplier keys it instead.
-  state.swapType === SwapType.Leverage ? state.leverageMultiplier : state.debouncedInputAmount,
-  state.swapType === SwapType.Leverage ? '' : state.debouncedOutputAmount,
-];
-
 /** Undefined unless the swap is a position swap quoted by the backend. */
 export const useSwapHealthFactorPreview = (
   state: SwapState
@@ -66,7 +55,7 @@ export const useSwapHealthFactorPreview = (
   const quote = isBackendRates(state.swapRate) ? state.swapRate.backendQuote : undefined;
   const quoteId = quote?.quoteId;
   const action = quote ? previewAction(state.swapType, quote) : undefined;
-  const inputsKey = queryKeysFactory.swapHealthFactorPreview(state.user, previewInputs(state));
+  const inputsKey = queryKeysFactory.swapHealthFactorPreview(state.user, healthFactorInputs(state));
 
   const query = useQuery({
     queryKey: [...inputsKey, quoteId],

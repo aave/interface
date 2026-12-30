@@ -362,7 +362,8 @@ const INPUT_RANGE_PROPS: PropRow[] = [
   {
     name: 'value',
     type: 'number',
-    description: 'The current value. The box and the thumb both show it.',
+    description:
+      'The current value. The box and the thumb both show it. Leave it out while there is nothing to pick from: the box shows "—" and the range is off.',
   },
   {
     name: 'onValueChange',
@@ -372,7 +373,7 @@ const INPUT_RANGE_PROPS: PropRow[] = [
   },
   {
     name: 'onValueCommit',
-    type: '(value: number) => void',
+    type: '(value: number, viaKeyboard?: boolean) => void',
     description:
       'Called once a change settles: on release, per keyboard step, or on a typed commit. Use it for requests.',
   },
@@ -383,11 +384,23 @@ const INPUT_RANGE_PROPS: PropRow[] = [
   },
   {
     name: 'stops',
-    type: 'number[]',
+    type: 'number[] | { value, label }[]',
     description:
-      'Labels under the track, e.g. [0, 25, 50, 75, 100]. The ends line up with the track ends; the rest centre on their positions.',
+      'Labels under the track, e.g. [0, 25, 50, 75, 100]. The ends line up with the track ends; the rest centre on their positions. Give a label to show something other than the value.',
+  },
+  {
+    name: 'scale',
+    type: '{ toPosition, toValue, nudge }',
+    description:
+      'For a range that is not linear, such as the leverage multiplier: where a value sits along the track (0 to 1), the value at a position, and the value a number of arrow key steps away.',
   },
   { name: 'unit', type: 'string', description: 'Suffix for the box and the labels, e.g. "%".' },
+  { name: 'description', type: 'ReactNode', description: 'A note under the labels.' },
+  {
+    name: 'loading',
+    type: 'boolean',
+    description: 'Skeletons in place of the box, the track and the labels.',
+  },
   { name: 'disabled', type: 'boolean', description: 'Fades the block to 40% and turns it off.' },
 ];
 
@@ -468,9 +481,9 @@ const SELECT_ASSET_MODAL_PROPS: PropRow[] = [
   { name: 'title', type: 'ReactNode', description: 'The heading, e.g. "Choose Asset".' },
   {
     name: 'supportedAssets',
-    type: '{ symbol, name, iconSymbol?, balance, balanceUSD }[]',
+    type: '{ symbol, name, iconSymbol?, balance, balanceUSD, apy?, id? }[]',
     description:
-      'The main list. Each row shows the icon, name over symbol, and the balance over its USD value. Search matches name and symbol.',
+      'The main list. Each row shows the icon, name over symbol, and the balance over its USD value, or the apy when there is one. Search matches name and symbol. Pass an id when two assets share a symbol.',
   },
   {
     name: 'supportedLabel',
@@ -480,7 +493,12 @@ const SELECT_ASSET_MODAL_PROPS: PropRow[] = [
   {
     name: 'otherAssets',
     type: 'same as supportedAssets',
-    description: 'An optional second group under "More Tokens".',
+    description: 'An optional second group.',
+  },
+  {
+    name: 'otherLabel',
+    type: 'ReactNode',
+    description: 'The heading above that group. Defaults to "More Tokens".',
   },
   { name: 'loading', type: 'boolean', description: 'Skeleton rows in place of the lists.' },
   {
@@ -500,6 +518,11 @@ const DESCRIPTION_ITEM_PROPS: PropRow[] = [
     name: 'labelTooltip',
     type: 'ReactNode',
     description: 'Adds the ⓘ after the label, which opens this.',
+  },
+  {
+    name: 'iconMargin',
+    type: 'number',
+    description: 'The gap before the ⓘ, in theme spacing. Defaults to 2, which is 0.5rem.',
   },
   {
     name: 'value',
@@ -538,7 +561,7 @@ const DYNAMIC_CARD_PARTS: PropRow[] = [
   },
   {
     name: 'DynamicCard.Inner',
-    type: 'children',
+    type: 'children, sx',
     description:
       'One card surface. Rows fade in and out while its height animates; DescriptionItems get a divider between them.',
   },

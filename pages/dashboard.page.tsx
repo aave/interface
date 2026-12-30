@@ -12,6 +12,7 @@ import { CONTENT_TOP_PADDING, ContentContainer } from '../src/components/Content
 import { MainLayout } from '../src/layouts/MainLayout';
 import { useWeb3Context } from '../src/libs/hooks/useWeb3Context';
 import { DashboardContentWrapper } from '../src/modules/dashboard/DashboardContentWrapper';
+import { DashboardLeverageButton } from '../src/modules/dashboard/DashboardLeverageButton';
 import { DashboardTopPanel } from '../src/modules/dashboard/DashboardTopPanel';
 import { V4MigrationDashboardBanner } from '../src/modules/v4Migration/V4MigrationDashboardBanner';
 
@@ -43,6 +44,7 @@ export default function Dashboard() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
+              flexWrap: 'wrap',
               gap: '1rem',
               mb: '1.5rem',
             }}
@@ -50,9 +52,12 @@ export default function Dashboard() {
             <Typography variant="h2" sx={{ color: 'fg-1' }}>
               <Trans>Your Positions</Trans>
             </Typography>
-            <Button variant="outlined" component={Link} size="medium" href={ROUTES.history}>
-              <Trans>View transactions</Trans>
-            </Button>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <DashboardLeverageButton />
+              <Button variant="outlined" component={Link} size="medium" href={ROUTES.history}>
+                <Trans>View transactions</Trans>
+              </Button>
+            </Box>
           </Box>
         )}
 

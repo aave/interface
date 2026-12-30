@@ -30,7 +30,7 @@ export const HealthFactorNumber = ({
     <Box sx={{ display: 'inline-flex', alignItems: 'center' }} data-cy={'HealthFactorTopPannel'}>
       {withHeart && <HeartIcon sx={{ color, mr: heartGap }} />}
       {isInfinite ? (
-        <Typography variant="h5" color={color}>
+        <Typography variant="h5" sx={{ color, ...rest.sx }}>
           ∞
         </Typography>
       ) : (

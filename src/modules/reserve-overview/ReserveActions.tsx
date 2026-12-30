@@ -1,23 +1,18 @@
 import { API_ETH_MOCK_ADDRESS } from '@aave/contract-helpers';
 import { BigNumberValue, USD_DECIMALS, valueToBigNumber } from '@aave/math-utils';
 import { Trans } from '@lingui/macro';
-import { Alert, Box, Button, Divider, Paper, Skeleton, Stack, Typography } from '@mui/material';
-import React, { ReactNode, useState } from 'react';
-import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { Alert, Divider, Typography } from '@mui/material';
+import { useState } from 'react';
 import { StyledTxModalToggleButton } from 'src/components/StyledToggleButton';
 import { StyledTxModalToggleGroup } from 'src/components/StyledToggleButtonGroup';
-import { FunSupplyButton } from 'src/components/transactions/FunCheckout/FunSupplyButton';
 import { ConnectWalletButton } from 'src/components/WalletConnection/ConnectWalletButton';
 import {
   ComputedReserveData,
   useAppDataContext,
 } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useWalletBalances } from 'src/hooks/app-data-provider/useWalletBalances';
-import { useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
-import { cardPaddingSx } from 'src/utils/cardStyles';
-import { GENERAL } from 'src/utils/events';
 import {
   assetCanBeBorrowedByUser,
   getMaxAmountAvailableToBorrow,
@@ -26,10 +21,10 @@ import { getMaxAmountAvailableToSupply } from 'src/utils/getMaxAmountAvailableTo
 import { amountToUsd } from 'src/utils/utils';
 import { useShallow } from 'zustand/shallow';
 
-import { CapType } from '../../components/caps/helper';
-import { AvailableTooltip } from '../../components/infoTooltips/AvailableTooltip';
-import { Link, ROUTES } from '../../components/primitives/Link';
 import { useReserveActionState } from '../../hooks/useReserveActionState';
+import { ReservePositionCard, ReservePositionCardSkeleton } from './ReservePositionCard';
+import { YourLoansCard } from './YourLoansCard';
+import { YourSuppliesCard } from './YourSuppliesCard';
 
 const amountToUSD = (
   amount: BigNumberValue,
@@ -48,24 +43,24 @@ interface ReserveActionsProps {
 }
 
 export const ReserveActions = ({ reserve }: ReserveActionsProps) => {
-  const [selectedAsset, setSelectedAsset] = useState<string>(reserve.symbol);
+  const [nativeSelected, setNativeSelected] = useState(false);
 
   const { currentAccount } = useWeb3Context();
-  const { openBorrow } = useModalContext();
-  const [currentMarket, currentNetworkConfig, currentMarketData, minRemainingBaseTokenBalance] =
-    useRootStore(
-      useShallow((store) => [
-        store.currentMarket,
-        store.currentNetworkConfig,
-        store.currentMarketData,
-        store.poolComputed.minRemainingBaseTokenBalance,
-      ])
-    );
+  const [currentNetworkConfig, currentMarketData, minRemainingBaseTokenBalance] = useRootStore(
+    useShallow((store) => [
+      store.currentNetworkConfig,
+      store.currentMarketData,
+      store.poolComputed.minRemainingBaseTokenBalance,
+    ])
+  );
   const { user, loading: loadingReserves, marketReferencePriceInUsd } = useAppDataContext();
   const { walletBalances, loading: loadingWalletBalance } = useWalletBalances(currentMarketData);
   const { baseAssetSymbol } = currentNetworkConfig;
+  // Derived from the reserve, so it stays right when the page moves on to another asset.
+  const isNativeAsset = reserve.isWrappedBaseAsset && nativeSelected;
+  const selectedAsset = isNativeAsset ? baseAssetSymbol : reserve.symbol;
   let balance = walletBalances[reserve.underlyingAsset];
-  if (reserve.isWrappedBaseAsset && selectedAsset === baseAssetSymbol) {
+  if (isNativeAsset) {
     balance = walletBalances[API_ETH_MOCK_ADDRESS.toLowerCase()];
   }
 
@@ -95,12 +90,13 @@ export const ReserveActions = ({ reserve }: ReserveActionsProps) => {
     marketReferencePriceInUsd
   ).toString();
 
-  const { disableSupplyButton, disableBorrowButton, alerts } = useReserveActionState({
-    balance: balance?.amount || '0',
-    maxAmountToSupply: maxAmountToSupply.toString(),
-    maxAmountToBorrow: maxAmountToBorrow.toString(),
-    reserve,
-  });
+  const { disableSupplyButton, disableBorrowButton, supplyAlerts, borrowAlerts } =
+    useReserveActionState({
+      balance: balance?.amount || '0',
+      maxAmountToSupply: maxAmountToSupply.toString(),
+      maxAmountToBorrow: maxAmountToBorrow.toString(),
+      reserve,
+    });
 
   if (!currentAccount) {
     return <ConnectWallet />;
@@ -110,66 +106,59 @@ export const ReserveActions = ({ reserve }: ReserveActionsProps) => {
     return <ActionsSkeleton />;
   }
 
+  const userReserve = user?.userReservesData.find(
+    (r) => r.underlyingAsset === reserve.underlyingAsset
+  );
+
   // The native supply flow on this page can supply the wrapped base asset's
   // underlying as native ETH (mock address) when the toggle selects it.
-  const supplyUnderlyingAsset =
-    reserve.isWrappedBaseAsset && selectedAsset === baseAssetSymbol
-      ? API_ETH_MOCK_ADDRESS.toLowerCase()
-      : reserve.underlyingAsset;
+  const supplyUnderlyingAsset = isNativeAsset
+    ? API_ETH_MOCK_ADDRESS.toLowerCase()
+    : reserve.underlyingAsset;
 
-  // Collateral flag shown in the funkit checkout — mirror the dashboard list by
-  // using the user's actual per-position toggle, falling back to reserve-level
-  // eligibility when they hold no position yet. Matched on the real underlying
-  // (not the wrapped-base-asset's native-mock address) so an existing position
-  // is found.
-  const collateralEnabled =
-    user?.userReservesData.find((r) => r.reserve.underlyingAsset === reserve.underlyingAsset)
-      ?.usageAsCollateralEnabledOnUser ?? reserve.usageAsCollateralEnabled;
+  const isBlocked = reserve.isFrozen || reserve.isPaused;
+  const hasDebt = Number(userReserve?.variableBorrows ?? 0) > 0;
+  // An asset nobody can borrow has no loans to talk about, unless the user already has one.
+  const showLoans =
+    hasDebt ||
+    (!isBlocked && (reserve.borrowingEnabled || assetCanBeBorrowedByUser(reserve, user)));
 
   return (
-    <PaperWrapper>
-      {reserve.isWrappedBaseAsset && (
-        <Box sx={{ mt: '1.5rem' }}>
-          <WrappedBaseAssetSelector
-            assetSymbol={reserve.symbol}
-            baseAssetSymbol={baseAssetSymbol}
-            selectedAsset={selectedAsset}
-            setSelectedAsset={setSelectedAsset}
-          />
-        </Box>
-      )}
-      {reserve.isFrozen || reserve.isPaused ? (
-        <Box sx={{ mt: '1.5rem' }}>{reserve.isPaused ? <PauseWarning /> : <FrozenWarning />}</Box>
-      ) : (
-        <>
-          <Stack divider={<Divider />}>
-            <SupplyAction
-              reserve={reserve}
-              value={maxAmountToSupply.toString()}
-              usdValue={maxAmountToSupplyUsd}
-              symbol={selectedAsset}
-              disable={disableSupplyButton}
-              underlyingAsset={supplyUnderlyingAsset}
-              collateralEnabled={collateralEnabled}
-              walletBalance={balance?.amount || '0'}
+    <>
+      <YourSuppliesCard
+        reserve={reserve}
+        symbol={selectedAsset}
+        supplyUnderlyingAsset={supplyUnderlyingAsset}
+        availableToSupply={isBlocked ? '0' : maxAmountToSupply}
+        availableToSupplyUsd={isBlocked ? '0' : maxAmountToSupplyUsd}
+        walletBalance={balance?.amount || '0'}
+        disableSupply={disableSupplyButton}
+        warning={
+          reserve.isPaused ? <PauseWarning /> : reserve.isFrozen ? <FrozenWarning /> : undefined
+        }
+        assetSelector={
+          reserve.isWrappedBaseAsset && (
+            <WrappedBaseAssetSelector
+              assetSymbol={reserve.symbol}
+              baseAssetSymbol={baseAssetSymbol}
+              selectedAsset={selectedAsset}
+              setSelectedAsset={(asset) => setNativeSelected(asset === baseAssetSymbol)}
             />
-            {assetCanBeBorrowedByUser(reserve, user) && (
-              <BorrowAction
-                reserve={reserve}
-                value={maxAmountToBorrow.toString()}
-                usdValue={maxAmountToBorrowUsd}
-                symbol={selectedAsset}
-                disable={disableBorrowButton}
-                onActionClicked={() => {
-                  openBorrow(reserve.underlyingAsset, currentMarket, reserve.name, 'reserve', true);
-                }}
-              />
-            )}
-          </Stack>
-          {alerts}
-        </>
+          )
+        }
+        alerts={!isBlocked && supplyAlerts}
+      />
+      {showLoans && (
+        <YourLoansCard
+          reserve={reserve}
+          symbol={selectedAsset}
+          availableToBorrow={isBlocked ? '0' : maxAmountToBorrow}
+          availableToBorrowUsd={isBlocked ? '0' : maxAmountToBorrowUsd}
+          disableBorrow={disableBorrowButton}
+          alerts={!isBlocked && borrowAlerts}
+        />
       )}
-    </PaperWrapper>
+    </>
   );
 };
 
@@ -185,219 +174,29 @@ const FrozenWarning = () => {
   return (
     <Alert sx={{ width: '100%', mb: 0 }} severity="error">
       <Trans>
-        Since this asset is frozen, the only available actions are withdraw and repay which can be
-        accessed from the <Link href={ROUTES.dashboard}>Dashboard</Link>
+        Since this asset is frozen, it can&apos;t be supplied or borrowed. You can still withdraw or
+        repay an existing position.
       </Trans>
     </Alert>
   );
 };
 
-const POSITION_ROW_SX = { py: '1.25rem', '&:last-child': { pb: 0 } };
-
-const ActionsSkeleton = () => {
-  const RowSkeleton = (
-    <Box sx={POSITION_ROW_SX}>
-      <Skeleton width={150} height={20} />
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="center"
-        sx={{ mt: '0.75rem' }}
-      >
-        <Box>
-          <Skeleton width={120} height={22} />
-          <Skeleton width={60} height={20} sx={{ mt: '0.25rem' }} />
-        </Box>
-        <Skeleton height={36} width={76} />
-      </Stack>
-    </Box>
-  );
-
-  return (
-    <PaperWrapper>
-      <Stack divider={<Divider />}>
-        {RowSkeleton}
-        {RowSkeleton}
-      </Stack>
-    </PaperWrapper>
-  );
-};
-
-const PaperWrapper = ({ children }: { children: ReactNode }) => {
-  return (
-    <Paper variant="card" sx={{ ...cardPaddingSx, pt: { xs: '1rem', xsm: '1.25rem' } }}>
-      <Typography variant="h5" component="h2">
-        <Trans>Your Position</Trans>
-      </Typography>
-      <Divider sx={{ mt: '1.25rem' }} />
-
-      {children}
-    </Paper>
-  );
-};
+const ActionsSkeleton = () => (
+  <>
+    <ReservePositionCardSkeleton title={<Trans>Your Supplies</Trans>} />
+    <ReservePositionCardSkeleton title={<Trans>Your Loans</Trans>} />
+  </>
+);
 
 const ConnectWallet = () => {
   return (
-    <PaperWrapper>
+    <ReservePositionCard title={<Trans>Your Position</Trans>}>
+      <Divider sx={{ mt: '1.25rem' }} />
       <Typography sx={{ mt: '1.5rem', mb: 6 }} color="fg-2">
         <Trans>Please connect a wallet to view your personal information here.</Trans>
       </Typography>
       <ConnectWalletButton />
-    </PaperWrapper>
-  );
-};
-
-interface ActionProps {
-  value: string;
-  usdValue: string;
-  symbol: string;
-  disable: boolean;
-  onActionClicked: () => void;
-  reserve: ComputedReserveData;
-}
-
-const SupplyAction = ({
-  reserve,
-  value,
-  usdValue,
-  symbol,
-  disable,
-  underlyingAsset,
-  collateralEnabled,
-  walletBalance,
-}: Omit<ActionProps, 'onActionClicked'> & {
-  underlyingAsset: string;
-  collateralEnabled: boolean;
-  walletBalance: string;
-}) => {
-  return (
-    <PositionRow
-      reserve={reserve}
-      label={<Trans>Available to supply</Trans>}
-      capType={CapType.supplyCap}
-      tooltip="Available to supply: your info"
-      value={value}
-      usdValue={usdValue}
-      symbol={symbol}
-      action={
-        <FunSupplyButton
-          sx={{ height: '36px', flexShrink: 0 }}
-          disabled={disable}
-          fullWidth={false}
-          variant="contained"
-          size="medium"
-          data-cy="supplyButton"
-          underlyingAsset={underlyingAsset}
-          name={reserve.name}
-          symbol={symbol}
-          iconSymbol={reserve.iconSymbol}
-          supplyAPY={reserve.supplyAPY}
-          collateralEnabled={collateralEnabled}
-          walletBalance={walletBalance}
-          funnel="reserve"
-          isReserve
-        />
-      }
-    />
-  );
-};
-
-const BorrowAction = ({
-  reserve,
-  value,
-  usdValue,
-  symbol,
-  disable,
-  onActionClicked,
-}: ActionProps) => {
-  return (
-    <PositionRow
-      reserve={reserve}
-      label={<Trans>Available to borrow</Trans>}
-      capType={CapType.borrowCap}
-      tooltip="Available to borrow: your info"
-      value={value}
-      usdValue={usdValue}
-      symbol={symbol}
-      action={
-        <Button
-          sx={{ height: '36px', flexShrink: 0 }}
-          onClick={onActionClicked}
-          disabled={disable}
-          fullWidth={false}
-          variant="contained"
-          data-cy="borrowButton"
-        >
-          <Trans>Borrow </Trans>
-        </Button>
-      }
-    />
-  );
-};
-
-interface PositionRowProps {
-  reserve: ComputedReserveData;
-  label: ReactNode;
-  capType: CapType;
-  tooltip: string;
-  value: string;
-  usdValue: string;
-  symbol: string;
-  action: ReactNode;
-}
-
-const PositionRow = ({
-  reserve,
-  label,
-  capType,
-  tooltip,
-  value,
-  usdValue,
-  symbol,
-  action,
-}: PositionRowProps) => {
-  return (
-    <Box sx={POSITION_ROW_SX}>
-      <AvailableTooltip
-        variant="description"
-        textColor="fg-3"
-        text={label}
-        capType={capType}
-        event={{
-          eventName: GENERAL.TOOL_TIP,
-          eventParams: {
-            tooltip,
-            asset: reserve.underlyingAsset,
-            assetName: reserve.name,
-          },
-        }}
-      />
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="center"
-        gap="1rem"
-        sx={{ mt: '0.75rem' }}
-      >
-        <Box sx={{ minWidth: 0 }}>
-          <Stack direction="row" alignItems="baseline" gap="0.5rem" sx={{ minWidth: 0 }}>
-            <FormattedNumber value={value} variant="h3" color="fg-1" />
-            <Typography variant="h3" color="fg-3" noWrap>
-              {symbol}
-            </Typography>
-          </Stack>
-          <FormattedNumber
-            value={usdValue}
-            variant="description"
-            color="fg-3"
-            symbolsColor="fg-3"
-            symbol="USD"
-            sx={{ display: 'flex', mt: '0.25rem' }}
-          />
-        </Box>
-        {action}
-      </Stack>
-    </Box>
+    </ReservePositionCard>
   );
 };
 
@@ -417,7 +216,7 @@ const WrappedBaseAssetSelector = ({
       color="primary"
       value={selectedAsset}
       exclusive
-      onChange={(_, value) => setSelectedAsset(value)}
+      onChange={(_, value) => value && setSelectedAsset(value)}
       sx={{ mb: 4 }}
     >
       <StyledTxModalToggleButton value={assetSymbol}>

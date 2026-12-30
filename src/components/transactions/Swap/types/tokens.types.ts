@@ -34,9 +34,14 @@ export type SwappableToken = {
   usdPrice?: string;
   supplyAPY?: string;
   variableBorrowAPY?: string;
+  variableBorrows?: string;
   tokenType?: TokenType;
   logoURI?: string;
+  iconSymbol?: string;
 };
+
+export const usdValue = (token: SwappableToken) =>
+  Number(token.balance) * Number(token.usdPrice ?? 0);
 
 export const swappableTokenToTokenInfo = (token: SwappableToken): TokenInfo => {
   return {

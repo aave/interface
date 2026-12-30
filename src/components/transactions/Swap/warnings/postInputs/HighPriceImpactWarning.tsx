@@ -75,10 +75,12 @@ export function HighPriceImpactWarning({
             mt: '0.13rem',
           }}
         >
-          <Trans>
-            I confirm the swap knowing that I could lose up to{' '}
-            <strong>{(lostValue * 100).toFixed(0)}%</strong> on this swap.
-          </Trans>
+          <span>
+            <Trans>
+              I confirm the swap knowing that I could lose up to{' '}
+              <strong>{(lostValue * 100).toFixed(0)}%</strong> on this swap.
+            </Trans>
+          </span>
           <Checkbox
             checked={highPriceImpactConfirmed}
             onChange={() => {

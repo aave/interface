@@ -139,9 +139,10 @@ export interface ModalContextType<T extends ModalArgsType> {
   openClaimRewards: () => void;
   openEmode: () => void;
   openFaucet: (underlyingAsset: string) => void;
-  openCollateralSwap: (underlyingAsset: string) => void;
-  openLeverage: (underlyingAsset: string) => void;
-  openDebtSwitch: (underlyingAsset: string) => void;
+  openCollateralSwap: (underlyingAsset?: string) => void;
+  /** Without an asset the user picks the collateral in the modal. */
+  openLeverage: (underlyingAsset?: string) => void;
+  openDebtSwitch: (underlyingAsset?: string) => void;
   openGovDelegation: () => void;
   openRevokeGovDelegation: () => void;
   openV3Migration: () => void;

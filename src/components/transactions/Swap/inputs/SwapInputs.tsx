@@ -740,9 +740,7 @@ export const SwapInputs = ({
   };
 
   if (params.swapType === SwapType.Leverage) {
-    return (
-      <LeverageInputs params={params} state={state} swapState={swapState} setState={setState} />
-    );
+    return <LeverageInputs state={state} swapState={swapState} setState={setState} />;
   } else if (state.orderType === OrderType.MARKET) {
     return (
       <MarketOrderInputs

@@ -16,6 +16,7 @@ import { MainLayout } from 'src/layouts/MainLayout';
 import { isAssetHidden } from 'src/modules/dashboard/lists/constants';
 import { ReserveActions } from 'src/modules/reserve-overview/ReserveActions';
 import { ReserveConfigurationWrapper } from 'src/modules/reserve-overview/ReserveConfigurationWrapper';
+import { ReserveLeverageCard } from 'src/modules/reserve-overview/ReserveLeverageCard';
 import { ReserveTopDetailsWrapper } from 'src/modules/reserve-overview/ReserveTopDetailsWrapper';
 import { V4MigrationAssetCard } from 'src/modules/v4Migration/V4MigrationAssetCard';
 import { useRootStore } from 'src/store/root';
@@ -152,7 +153,10 @@ export default function ReserveOverview() {
               <ReserveActions reserve={reserveLegacy} />
             </AssetCapsProvider>
             {reserveLegacy && (
-              <V4MigrationAssetCard underlyingAsset={reserveLegacy.underlyingAsset} />
+              <>
+                <ReserveLeverageCard reserve={reserveLegacy} />
+                <V4MigrationAssetCard underlyingAsset={reserveLegacy.underlyingAsset} />
+              </>
             )}
           </Box>
         </Box>

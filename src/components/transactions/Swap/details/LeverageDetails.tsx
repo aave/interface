@@ -1,214 +1,127 @@
 import { valueToBigNumber } from '@aave/math-utils';
-import { ArrowNarrowRightIcon } from '@heroicons/react/outline';
-import { Trans } from '@lingui/macro';
-import { Box, Skeleton, SvgIcon, Typography } from '@mui/material';
-import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
-import { Row } from 'src/components/primitives/Row';
-import { TokenIcon } from 'src/components/primitives/TokenIcon';
+import { IncentivesButton } from 'src/components/incentives/IncentivesButton';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
+import { useEnhancedUserYield } from 'src/hooks/useEnhancedUserYield';
+import { useUserMeritIncentives } from 'src/hooks/useUserMeritIncentives';
+import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
+import { useRootStore } from 'src/store/root';
 
+import { getLeverageCosts } from '../helpers/leverage/costs.helpers';
 import {
-  DetailsHFLine,
-  DetailsIncentivesLine,
-  TxModalDetails,
-} from '../../FlowCommons/TxModalDetails';
-import { ProtocolSwapParams, ProtocolSwapState } from '../types';
-import { CowCostsDetails } from './CowCostsDetails';
+  getNetApyAfterLeverage,
+  getTotalsAfterLeverage,
+} from '../helpers/leverage/position.helpers';
+import {
+  chosenLeverageRates,
+  isLeverageHealthFactorLoading,
+  isLeverageQuoteLoading,
+  ProtocolSwapState,
+} from '../types';
+import { LeverageOverview } from './LeverageOverview';
 
 /** Collateral over equity; undefined without equity to lever. */
 const positionLeverage = (collateralUSD: string, debtUSD: string) => {
   const collateral = valueToBigNumber(collateralUSD);
   const equity = collateral.minus(valueToBigNumber(debtUSD));
   if (collateral.lte(0) || equity.lte(0)) return undefined;
-  return collateral.div(equity);
+  return collateral.div(equity).toNumber();
 };
-
-/** Supply yield less borrow cost of the added exposure, over the collateral bought. */
-const netApyOfAddedExposure = ({
-  collateralUSD,
-  supplyApy,
-  debtUSD,
-  borrowApy,
-}: {
-  collateralUSD: string;
-  supplyApy: string;
-  debtUSD: string;
-  borrowApy: string;
-}) => {
-  const collateral = valueToBigNumber(collateralUSD);
-  if (collateral.lte(0)) return undefined;
-  return collateral
-    .multipliedBy(valueToBigNumber(supplyApy))
-    .minus(valueToBigNumber(debtUSD).multipliedBy(valueToBigNumber(borrowApy)))
-    .div(collateral);
-};
-
-const DetailsSkeletonLine = () => (
-  <Skeleton variant="rectangular" height={20} width={100} sx={{ borderRadius: '4px' }} />
-);
 
 /** Source is the collateral the order buys and supplies, destination the debt it draws. */
-export const LeverageDetails = ({
-  state,
-}: {
-  params: ProtocolSwapParams;
-  state: ProtocolSwapState;
-}) => {
-  const { user } = useAppDataContext();
+export const LeverageDetails = ({ state }: { state: ProtocolSwapState }) => {
+  const { user, reserves } = useAppDataContext();
+  const { currentAccount } = useWeb3Context();
+  const market = useRootStore((store) => store.currentMarketData.market);
+  const { netAPY } = useEnhancedUserYield();
+  const { data: meritIncentives } = useUserMeritIncentives(currentAccount);
   const collateral = state.sourceReserve;
   const debt = state.destinationReserve;
-  const addedCollateralUSD = state.buyAmountUSD ?? '0';
-  const addedDebtUSD = state.sellAmountUSD ?? '0';
 
-  const collateralAfter = valueToBigNumber(collateral.underlyingBalance).plus(
-    valueToBigNumber(state.buyAmountFormatted ?? '0')
-  );
-  const debtAfter = valueToBigNumber(debt.variableBorrows).plus(
-    valueToBigNumber(state.sellAmountFormatted ?? '0')
-  );
+  // Read off the quote: the amounts in state follow it a render later, so rows could mix two quotes.
+  const rates = chosenLeverageRates(state);
+  const boughtAmount = rates?.backendQuote.finalBuy.amount.value ?? '0';
+  const soldAmount = rates?.backendQuote.finalSell.amount.value ?? '0';
 
-  // Weighted by the amounts bought and drawn, not a bare difference of rates.
-  const netApy = netApyOfAddedExposure({
-    collateralUSD: addedCollateralUSD,
-    supplyApy: collateral.reserve.supplyAPY,
-    debtUSD: addedDebtUSD,
-    borrowApy: debt.reserve.variableBorrowAPY,
-  });
+  // Oracle prices, like the user's totals; the order's own USD values come from the quote.
+  const addedCollateral = {
+    underlyingAsset: collateral.underlyingAsset,
+    amountUSD: valueToBigNumber(boughtAmount)
+      .multipliedBy(collateral.reserve.priceInUSD)
+      .toString(),
+  };
+  const addedDebt = {
+    underlyingAsset: debt.underlyingAsset,
+    amountUSD: valueToBigNumber(soldAmount).multipliedBy(debt.reserve.priceInUSD).toString(),
+  };
+  const totalsAfter = user && rates && getTotalsAfterLeverage(user, addedCollateral, addedDebt);
+  const amountAfter = (held: string, added: string) =>
+    totalsAfter?.isSinglePair
+      ? valueToBigNumber(held).plus(valueToBigNumber(added)).toString()
+      : undefined;
+
+  // The dashboard's own figure, and the same calculation with the leverage added.
+  const netApyAfter =
+    user &&
+    rates &&
+    getNetApyAfterLeverage({
+      reserves,
+      user,
+      collateral: addedCollateral,
+      debt: addedDebt,
+      meritIncentives,
+      market,
+    });
 
   const totalCollateralUSD = user?.totalCollateralUSD ?? '0';
   const totalDebtUSD = user?.totalBorrowsUSD ?? '0';
   const leverageBefore = positionLeverage(totalCollateralUSD, totalDebtUSD);
-  const leverageAfter = positionLeverage(
-    valueToBigNumber(totalCollateralUSD).plus(addedCollateralUSD).toString(),
-    valueToBigNumber(totalDebtUSD).plus(addedDebtUSD).toString()
-  );
-
-  const tokenAmount = (symbol: string, iconSymbol: string, amount: string, usd: string) => (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-end',
-        justifyContent: 'center',
-      }}
-    >
-      {state.ratesLoading ? (
-        <DetailsSkeletonLine />
-      ) : (
-        <>
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <TokenIcon symbol={iconSymbol} sx={{ mr: 2, ml: 4, fontSize: '16px' }} />
-            <FormattedNumber value={amount} variant="h5" compact symbol={symbol} />
-          </Box>
-          <FormattedNumber
-            value={usd}
-            variant="helperText"
-            compact
-            symbol="USD"
-            symbolsColor="fg-2"
-            color="fg-2"
-          />
-        </>
-      )}
-    </Box>
-  );
-
-  const balanceAfter = (symbol: string, iconSymbol: string, amount: string, priceInUSD: string) =>
-    tokenAmount(
-      symbol,
-      iconSymbol,
-      amount,
-      valueToBigNumber(amount).multipliedBy(priceInUSD).toString()
+  const leverageAfter =
+    rates &&
+    positionLeverage(
+      valueToBigNumber(totalCollateralUSD).plus(rates.srcSpotUSD).toString(),
+      valueToBigNumber(totalDebtUSD).plus(rates.destSpotUSD).toString()
     );
 
+  const incentives = collateral.reserve.aIncentivesData;
+
   return (
-    <TxModalDetails
-      gasLimit={state.gasLimit}
-      chainId={state.chainId}
-      showGasStation={state.showGasStation}
-    >
-      <Row caption={<Trans>Buying</Trans>} captionVariant="description" mb={4}>
-        {tokenAmount(
-          collateral.reserve.symbol,
-          collateral.reserve.iconSymbol,
-          state.buyAmountFormatted ?? '0',
-          addedCollateralUSD
-        )}
-      </Row>
-
-      <Row caption={<Trans>Borrowing</Trans>} captionVariant="description" mb={4}>
-        {tokenAmount(
-          debt.reserve.symbol,
-          debt.reserve.iconSymbol,
-          state.sellAmountFormatted ?? '0',
-          addedDebtUSD
-        )}
-      </Row>
-
-      {user && (
-        <DetailsHFLine
-          healthFactor={user.healthFactor}
-          futureHealthFactor={state.hfAfterSwap?.toString() ?? user.healthFactor}
-          visibleHfChange={!!state.buyAmountFormatted}
-          loading={state.ratesLoading || state.hfPreviewLoading}
-        />
-      )}
-
-      {leverageBefore && (
-        <Row caption={<Trans>Leverage</Trans>} captionVariant="description" mb={4}>
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            {state.ratesLoading ? (
-              <DetailsSkeletonLine />
-            ) : (
-              <>
-                <Typography variant="h5">{`${leverageBefore.toFixed(2)}x`}</Typography>
-                {leverageAfter && (
-                  <>
-                    <SvgIcon color="primary" sx={{ fontSize: '14px', mx: 1 }}>
-                      <ArrowNarrowRightIcon />
-                    </SvgIcon>
-                    <Typography variant="h5">{`${leverageAfter.toFixed(2)}x`}</Typography>
-                  </>
-                )}
-              </>
-            )}
-          </Box>
-        </Row>
-      )}
-
-      <Row caption={<Trans>Net APY</Trans>} captionVariant="description" mb={4}>
-        {state.ratesLoading || !netApy ? (
-          <DetailsSkeletonLine />
-        ) : (
-          <FormattedNumber value={netApy.toString()} variant="h5" percent />
-        )}
-      </Row>
-
-      <DetailsIncentivesLine
-        incentives={collateral.reserve.aIncentivesData}
-        symbol={collateral.reserve.symbol}
-        loading={state.ratesLoading}
-      />
-
-      <Row caption={<Trans>Collateral after</Trans>} captionVariant="description" mb={4}>
-        {balanceAfter(
-          collateral.reserve.symbol,
-          collateral.reserve.iconSymbol,
-          collateralAfter.toString(),
-          collateral.reserve.priceInUSD
-        )}
-      </Row>
-
-      <Row caption={<Trans>Borrow balance after</Trans>} captionVariant="description" mb={4}>
-        {balanceAfter(
-          debt.reserve.symbol,
-          debt.reserve.iconSymbol,
-          debtAfter.toString(),
-          debt.reserve.priceInUSD
-        )}
-      </Row>
-
-      <CowCostsDetails state={state} />
-    </TxModalDetails>
+    <LeverageOverview
+      loading={isLeverageQuoteLoading(state)}
+      healthFactorLoading={isLeverageHealthFactorLoading(state)}
+      costs={rates && getLeverageCosts(rates)}
+      healthFactor={
+        user && {
+          current: user.healthFactor,
+          after: rates ? state.hfAfterSwap.toString() : null,
+        }
+      }
+      netApy={
+        user && Number(user.netWorthUSD) > 0 ? { current: netAPY, after: netApyAfter } : undefined
+      }
+      leverage={
+        leverageBefore === undefined ? undefined : { current: leverageBefore, after: leverageAfter }
+      }
+      rewards={
+        incentives?.some(({ incentiveAPR }) => incentiveAPR !== '0') && (
+          <IncentivesButton incentives={incentives} symbol={collateral.reserve.symbol} />
+        )
+      }
+      collateralAfter={
+        totalsAfter && {
+          usd: totalsAfter.collateralUSD,
+          symbol: collateral.reserve.symbol,
+          iconSymbol: collateral.reserve.iconSymbol,
+          amount: amountAfter(collateral.underlyingBalance, boughtAmount),
+        }
+      }
+      debtAfter={
+        totalsAfter && {
+          usd: totalsAfter.debtUSD,
+          symbol: debt.reserve.symbol,
+          iconSymbol: debt.reserve.iconSymbol,
+          amount: amountAfter(debt.variableBorrows, soldAmount),
+        }
+      }
+    />
   );
 };

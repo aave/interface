@@ -1,50 +1,37 @@
 import { Trans } from '@lingui/macro';
-import { Alert, Box, Button, Skeleton, Slider, Typography } from '@mui/material';
-import { Dispatch, useEffect } from 'react';
+import { Box } from '@mui/material';
+import { Dispatch, useEffect, useMemo, useRef, useState } from 'react';
+import { InputRange } from 'src/components/InputRange';
 
+import {
+  buildScale,
+  formatMultiplier,
+  stepFrom,
+  toPosition,
+  usableRange,
+  valueAtPosition,
+} from '../../helpers/leverage/multiplierScale.helpers';
 import { isBackendRates, SwapState } from '../../types';
 
-const PRESET_MULTIPLIERS = [1.5, 2, 3];
-// The quote's maxSafeMultiplier is the liquidation edge; the selector stops short of it.
-const SAFETY_BUFFER = 0.9;
-const DEBOUNCE_MS = 400;
-// A small outlined button's height.
-const BUTTON_HEIGHT = 30;
+// Every arrow key press commits a value, so a held key waits for the last one.
+const KEYBOARD_DEBOUNCE_MS = 400;
 
-// Two decimals, so the next stop up clears the unrounded value the backend checks against.
-const usableMin = (minMultiplier: number) => Math.round(minMultiplier * 100) / 100;
-const usableMax = (maxSafeMultiplier: number) =>
-  Math.floor(maxSafeMultiplier * SAFETY_BUFFER * 100) / 100;
+const LABEL = <Trans>Leverage</Trans>;
+const TOOLTIP = <Trans>Your position&apos;s total collateral divided by its net equity</Trans>;
 
-const formatMultiplier = (value: number) => `${value.toFixed(2)}x`;
-
-const SelectorTitle = () => (
-  <Typography variant="h5" color="fg-2">
-    <Trans>Target leverage</Trans>
-  </Typography>
-);
-
-// The selector's shape until the first quote brings the range, so nothing shifts when it does.
-const PendingSelector = () => (
-  <Box sx={{ mb: 4 }} aria-busy="true" data-cy="leverageMultiplierPending">
-    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-      <SelectorTitle />
-      <Skeleton width={48} />
+const MaxLabel = ({ max }: { max: number }) => (
+  <>
+    <Box component="span" sx={{ display: { xs: 'none', xsm: 'inline' } }}>
+      <Trans>Max</Trans>{' '}
     </Box>
-    <Box sx={{ px: 2, py: '13px' }}>
-      <Skeleton variant="rounded" height={4} />
-    </Box>
-    <Box sx={{ display: 'flex', gap: 1.5 }}>
-      {[...PRESET_MULTIPLIERS, 'max'].map((key) => (
-        <Skeleton key={key} variant="rounded" height={BUTTON_HEIGHT} sx={{ flex: 1 }} />
-      ))}
-    </Box>
-  </Box>
+    {formatMultiplier(max)}
+  </>
 );
 
 /**
  * Picks the target multiplier of the whole position. The range comes from the latest leverage
  * quote and is kept through a failed one; at or below the current multiplier nothing is chosen.
+ * A drag only moves the slider: the quote is requested for the value it is released on.
  */
 export const LeverageMultiplierSelector = ({
   state,
@@ -57,16 +44,18 @@ export const LeverageMultiplierSelector = ({
   const quoted = rates?.leverage;
   const range = state.leverageRange;
   const chosen = state.leverageMultiplier;
+  const [dragValue, setDragValue] = useState<number>();
+  const quoteDelay = useRef(0);
 
   useEffect(() => {
     if (!quoted) return;
-    const min = usableMin(quoted.minMultiplier);
-    const max = usableMax(quoted.maxSafeMultiplier);
-    if (range?.min !== min || range?.max !== max) setState({ leverageRange: { min, max } });
+    const next = usableRange(quoted);
+    if (range?.min !== next.min || range?.max !== next.max) setState({ leverageRange: next });
   }, [quoted]);
 
   // Another debt asset has another range.
   useEffect(() => {
+    setDragValue(undefined);
     setState({
       leverageRange: undefined,
       leverageMultiplier: undefined,
@@ -84,70 +73,64 @@ export const LeverageMultiplierSelector = ({
   useEffect(() => {
     const timeout = setTimeout(
       () => setState({ debouncedLeverageMultiplier: chosen }),
-      DEBOUNCE_MS
+      quoteDelay.current
     );
     return () => clearTimeout(timeout);
   }, [chosen]);
 
-  const choose = (value: number) => {
-    if (!range) return;
-    setState({
-      leverageMultiplier: value > range.min ? Math.min(value, range.max) : undefined,
-      quoteRefreshPaused: false,
-    });
+  const toMultiplier = (value: number) =>
+    range && value > range.min ? Math.min(value, range.max) : undefined;
+
+  const release = (value: number, viaKeyboard?: boolean) => {
+    setDragValue(undefined);
+    const next = toMultiplier(value);
+    if (next === chosen) return;
+    quoteDelay.current = viaKeyboard ? KEYBOARD_DEBOUNCE_MS : 0;
+    setState({ leverageMultiplier: next, quoteRefreshPaused: false });
   };
 
-  if (!range) return state.error ? null : <PendingSelector />;
+  const cannotLeverage = !!range && range.max <= Math.max(1, range.min);
+  const min = range?.min ?? 1;
+  const max = range && !cannotLeverage ? range.max : min + 1;
+  const { scale, stops } = useMemo(() => {
+    const multipliers = buildScale(max, min);
+    return {
+      scale: {
+        toPosition: (value: number) => toPosition(multipliers, value),
+        toValue: (position: number) => valueAtPosition(multipliers, position),
+        nudge: (value: number, steps: number) => stepFrom(multipliers, value, steps),
+      },
+      stops: [
+        { value: min, label: formatMultiplier(min) },
+        ...multipliers.ticks.map((value) => ({ value, label: formatMultiplier(value) })),
+        { value: max, label: <MaxLabel max={max} /> },
+      ],
+    };
+  }, [min, max]);
 
-  const cannotLeverage = range.max <= Math.max(1, range.min);
-  const presets = PRESET_MULTIPLIERS.filter((preset) => preset > range.min && preset < range.max);
+  const shown = dragValue === undefined ? chosen : toMultiplier(dragValue);
 
   return (
-    <Box sx={{ mb: 4 }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <SelectorTitle />
-        <Typography variant="h5" color="fg-1" data-cy="leverageMultiplierValue">
-          {formatMultiplier(range.min)}
-          {chosen !== undefined && ` → ${formatMultiplier(chosen)}`}
-        </Typography>
-      </Box>
-
-      {cannotLeverage ? (
-        <Alert severity="info" data-size="small" sx={{ mt: 2 }}>
+    <InputRange
+      label={LABEL}
+      tooltip={TOOLTIP}
+      value={range && (shown ?? min)}
+      min={min}
+      max={max}
+      step={0.01}
+      scale={scale}
+      stops={!range ? [] : cannotLeverage ? stops.slice(0, 1) : stops}
+      unit="x"
+      description={
+        cannotLeverage && (
           <Trans>This position cannot be leveraged further with this debt asset.</Trans>
-        </Alert>
-      ) : (
-        <>
-          <Box sx={{ px: 2 }}>
-            <Slider
-              value={chosen ?? range.min}
-              min={range.min}
-              max={range.max}
-              step={0.01}
-              valueLabelDisplay="auto"
-              valueLabelFormat={formatMultiplier}
-              onChange={(_, value) => choose(value as number)}
-              disabled={state.actionsLoading || state.mainTxState.loading}
-              data-cy="leverageMultiplierSlider"
-            />
-          </Box>
-          <Box sx={{ display: 'flex', gap: 1.5 }}>
-            {[...presets, range.max].map((preset, index) => (
-              <Button
-                key={preset}
-                size="small"
-                fullWidth
-                variant={chosen === preset ? 'contained' : 'outlined'}
-                onClick={() => choose(preset)}
-                disabled={state.actionsLoading || state.mainTxState.loading}
-                data-cy={`leverageMultiplier_${index === presets.length ? 'max' : preset}`}
-              >
-                {index === presets.length ? <Trans>Max</Trans> : formatMultiplier(preset)}
-              </Button>
-            ))}
-          </Box>
-        </>
-      )}
-    </Box>
+        )
+      }
+      loading={!range && !state.error}
+      disabled={cannotLeverage || state.actionsLoading || state.mainTxState.loading}
+      onValueChange={setDragValue}
+      onValueCommit={release}
+      data-cy="leverageMultiplierSlider"
+    />
   );
 };

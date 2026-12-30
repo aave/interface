@@ -187,6 +187,8 @@ export type TokensSwapState = {
   debouncedLeverageMultiplier?: number;
   /** Last multiplier range a leverage quote returned, kept through a failed quote. */
   leverageRange?: { min: number; max: number };
+  /** healthFactorInputs that hfAfterSwap and its flags were worked out for. */
+  hfInputs?: string;
 };
 
 /**
@@ -229,6 +231,34 @@ export const isLeverageQuoteUnchosen = (state: SwapState): boolean =>
     !isBackendRates(state.swapRate) ||
     state.swapRate.leverage?.multiplier !== state.leverageMultiplier);
 
+export const chosenLeverageRates = (state: SwapState) =>
+  isBackendRates(state.swapRate) && !isLeverageQuoteUnchosen(state) ? state.swapRate : undefined;
+
+// What the user asked for; a refreshed quote for the same inputs reuses the last preview.
+export const healthFactorInputs = (state: SwapState) => [
+  state.chainId,
+  state.swapType,
+  state.side,
+  state.sourceToken?.underlyingAddress,
+  state.destinationToken?.underlyingAddress,
+  // The leverage quote writes its amounts back, so its multiplier keys it instead: the chosen one
+  // changes before the quote does, which would file the old quote's preview under it.
+  state.swapType === SwapType.Leverage
+    ? isBackendRates(state.swapRate) && state.swapRate.leverage?.multiplier
+    : state.debouncedInputAmount,
+  state.swapType === SwapType.Leverage ? '' : state.debouncedOutputAmount,
+];
+
+export const isLeverageQuoteLoading = (state: SwapState): boolean =>
+  state.leverageMultiplier !== undefined &&
+  (state.ratesLoading || (!state.error && isLeverageQuoteUnchosen(state)));
+
+export const isLeverageHealthFactorLoading = (state: SwapState): boolean =>
+  isLeverageQuoteLoading(state) ||
+  (state.leverageMultiplier !== undefined &&
+    !state.error &&
+    (state.hfPreviewLoading || state.hfInputs !== JSON.stringify(healthFactorInputs(state))));
+
 /**
  * State for protocol-aware flows. Includes reserve context for computing
  * HF effects, borrow/collateral semantics, and determining flashloan usage.
@@ -259,6 +289,24 @@ export const isProtocolSwapState = (state: SwapState): state is ProtocolSwapStat
 
 export const isTokensSwapState = (state: SwapState): state is TokensSwapState => {
   return 'swapType' in state && state.swapType === SwapType.Swap;
+};
+
+export const swapStateReducer = (state: SwapState, action: Partial<SwapState>): SwapState => {
+  // Deep merge actionsBlocked to prevent overwrites when multiple warnings update simultaneously
+  const newState = { ...state, ...action } as SwapState;
+  if (action.actionsBlocked !== undefined) {
+    // Merge actionsBlocked: spread existing, then apply updates (undefined values delete keys)
+    const mergedActionsBlocked = { ...state.actionsBlocked };
+    Object.entries(action.actionsBlocked).forEach(([key, value]) => {
+      if (value === undefined || value === false) {
+        delete mergedActionsBlocked[key as ActionsBlockedReason];
+      } else {
+        mergedActionsBlocked[key as ActionsBlockedReason] = value;
+      }
+    });
+    newState.actionsBlocked = mergedActionsBlocked;
+  }
+  return newState;
 };
 
 const defaultToken: SwappableToken = {

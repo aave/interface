@@ -1,25 +1,21 @@
 import { ProtocolAction } from '@aave/contract-helpers';
 import { Trans } from '@lingui/macro';
-import { Box, Button } from '@mui/material';
-import { isChainIdSupportedByCoWProtocol } from 'src/components/transactions/Swap/constants/cow.constants';
-import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
-import { SwapClosedTooltip } from 'src/components/transactions/Swap/shared/SwapClosedTooltip';
-import { SwapType } from 'src/components/transactions/Swap/types';
+import { Box } from '@mui/material';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
 import { useRootStore } from 'src/store/root';
 import { mobileCardActionsSx } from 'src/utils/buttonStyles';
+import { canBeEnabledAsCollateral } from 'src/utils/canBeEnabledAsCollateral';
 import { DashboardReserve } from 'src/utils/dashboardSortUtils';
 import { showExternalIncentivesTooltip } from 'src/utils/utils';
-import { useShallow } from 'zustand/shallow';
 
 import { IncentivesCard } from '../../../../components/incentives/IncentivesCard';
 import { Row } from '../../../../components/primitives/Row';
 import { useModalContext } from '../../../../hooks/useModal';
-import { isFeatureEnabled } from '../../../../utils/marketsAndNetworksConfig';
 import { ListItemUsedAsCollateral } from '../ListItemUsedAsCollateral';
 import { ListMobileItemWrapper } from '../ListMobileItemWrapper';
 import { ListValueRow } from '../ListValueRow';
+import { SuppliedPositionActions } from './SuppliedPositionActions';
 
 export const SuppliedPositionsListMobileItem = ({
   reserve,
@@ -29,13 +25,9 @@ export const SuppliedPositionsListMobileItem = ({
   underlyingAsset,
 }: DashboardReserve) => {
   const { user } = useAppDataContext();
-  const [currentMarketData, currentMarket] = useRootStore(
-    useShallow((state) => [state.currentMarketData, state.currentMarket])
-  );
-  const { openSupply, openCollateralSwap, openWithdraw, openCollateralChange, openLeverage } =
-    useModalContext();
+  const currentMarket = useRootStore((state) => state.currentMarket);
+  const { openCollateralChange } = useModalContext();
   const { debtCeiling } = useAssetCaps();
-  const isSwapButton = isFeatureEnabled.liquiditySwap(currentMarketData);
   const {
     symbol,
     iconSymbol,
@@ -44,34 +36,10 @@ export const SuppliedPositionsListMobileItem = ({
     isIsolated,
     aIncentivesData,
     aTokenAddress,
-    isFrozen,
-    isActive,
     isPaused,
   } = reserve;
 
-  // Check if asset has non-zero liquidation threshold (base or in user's e-mode)
-  const userEMode = reserve.eModes?.find((e) => e.id === user?.userEmodeCategoryId);
-  const hasLiquidationThreshold =
-    reserve.reserveLiquidationThreshold !== '0' ||
-    !!(user?.isInEmode && userEMode?.collateralEnabled);
-
-  const canBeEnabledAsCollateral = user
-    ? !debtCeiling.isMaxed &&
-      hasLiquidationThreshold &&
-      ((!reserve.isIsolated && !user.isInIsolationMode) ||
-        user.isolatedReserve?.underlyingAsset === reserve.underlyingAsset ||
-        (reserve.isIsolated && user.totalCollateralMarketReferenceCurrency === '0'))
-    : false;
-
-  const collateralSwap = useSwapEligibility(SwapType.CollateralSwap);
-  const leverage = useSwapEligibility(SwapType.Leverage);
-  const swapBlocked = !isActive || isPaused || reserve.symbol == 'stETH';
-  const swapClosedReason = swapBlocked ? undefined : collateralSwap.closedReason(underlyingAsset);
-  const leverageClosedReason = swapBlocked ? undefined : leverage.closedReason(underlyingAsset);
-  const disableSwap = swapBlocked || !!swapClosedReason;
-  const disableLeverage = swapBlocked || !!leverageClosedReason;
-  const disableWithdraw = !isActive || isPaused;
-  const disableSupply = !isActive || isFrozen || isPaused;
+  const canBeCollateral = canBeEnabledAsCollateral(reserve, user, debtCeiling.isMaxed);
 
   const handleCollateralChange = () =>
     openCollateralChange(
@@ -81,7 +49,7 @@ export const SuppliedPositionsListMobileItem = ({
       'dashboard',
       usageAsCollateralEnabledOnUser
     );
-  const rowOpensCollateralChange = canBeEnabledAsCollateral && !isPaused && !isIsolated;
+  const rowOpensCollateralChange = canBeCollateral && !isPaused && !isIsolated;
 
   return (
     <ListMobileItemWrapper
@@ -137,65 +105,19 @@ export const SuppliedPositionsListMobileItem = ({
           disabled={reserve.isPaused}
           isIsolated={isIsolated}
           usageAsCollateralEnabledOnUser={usageAsCollateralEnabledOnUser}
-          canBeEnabledAsCollateral={canBeEnabledAsCollateral}
+          canBeEnabledAsCollateral={canBeCollateral}
           onToggleSwitch={handleCollateralChange}
         />
       </Row>
 
-      <Box
-        sx={{
-          ...mobileCardActionsSx,
-          display: 'grid',
-          gridAutoFlow: 'column',
-          gridAutoColumns: '1fr',
-        }}
-      >
-        {isSwapButton ? (
-          <SwapClosedTooltip reason={swapClosedReason} symbol={symbol} fullWidth>
-            <Button
-              disabled={disableSwap}
-              variant="contained"
-              onClick={() => openCollateralSwap(underlyingAsset)}
-              fullWidth
-            >
-              <Trans>Swap</Trans>
-            </Button>
-          </SwapClosedTooltip>
-        ) : (
-          <Button
-            disabled={disableSupply}
-            variant="contained"
-            onClick={() => openSupply(underlyingAsset, currentMarket, reserve.name, 'dashboard')}
-            fullWidth
-          >
-            <Trans>Supply</Trans>
-          </Button>
-        )}
-        <Button
-          disabled={disableWithdraw}
-          variant="tertiary"
-          onClick={() => openWithdraw(underlyingAsset, currentMarket, reserve.name, 'dashboard')}
-          fullWidth
-        >
-          <Trans>Withdraw</Trans>
-        </Button>
+      <Box sx={mobileCardActionsSx}>
+        <SuppliedPositionActions
+          reserve={reserve}
+          underlyingAsset={underlyingAsset}
+          usageAsCollateralEnabledOnUser={usageAsCollateralEnabledOnUser}
+          mobile
+        />
       </Box>
-
-      {isSwapButton &&
-        usageAsCollateralEnabledOnUser &&
-        isChainIdSupportedByCoWProtocol(currentMarketData.chainId) && (
-          <SwapClosedTooltip reason={leverageClosedReason} symbol={symbol} fullWidth>
-            <Button
-              disabled={disableLeverage}
-              variant="outlined"
-              onClick={() => openLeverage(underlyingAsset)}
-              sx={{ mt: 1.5 }}
-              fullWidth
-            >
-              <Trans>Leverage</Trans>
-            </Button>
-          </SwapClosedTooltip>
-        )}
     </ListMobileItemWrapper>
   );
 };

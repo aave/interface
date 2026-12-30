@@ -10,18 +10,37 @@ import { TxAction } from 'src/ui-config/errorMapping';
 import { ApprovalTooltip } from '../infoTooltips/ApprovalTooltip';
 import { RightHelperText } from './FlowCommons/RightHelperText';
 
-const STICKY_ACTIONS_SX = {
+export const PINNED_FOOTER_SX = {
   position: 'sticky',
-  bottom: '-1.5rem',
   zIndex: 1,
-  mt: 0,
   mx: '-1.5rem',
-  mb: '-1.5rem',
   px: '1.5rem',
-  pt: '2rem',
-  pb: '1.5rem',
   background: 'linear-gradient(to bottom, transparent, var(--modal-surface) 2rem)',
 } as const;
+
+const STICKY_ACTIONS_SX = {
+  ...PINNED_FOOTER_SX,
+  bottom: '-1.5rem',
+  mt: 0,
+  mb: '-1.5rem',
+  pt: '2rem',
+  pb: '1.5rem',
+} as const;
+
+export const TxActionsFooter = ({ sx, children, ...rest }: BoxProps) => {
+  const { readOnlyModeAddress } = useWeb3Context();
+
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', ...STICKY_ACTIONS_SX, ...sx }} {...rest}>
+      {children}
+      {readOnlyModeAddress && (
+        <Typography variant="helperText" color="fg-3" sx={{ textAlign: 'center', mt: 2 }}>
+          <Trans>Read-only mode. Connect to a wallet to perform transactions.</Trans>
+        </Typography>
+      )}
+    </Box>
+  );
+};
 
 interface TxActionsWrapperProps extends BoxProps {
   actionInProgressText: ReactNode;
@@ -160,7 +179,7 @@ export const TxActionsWrapper = ({
   const { content, disabled, loading, handleClick } = getMainParams();
   const approvalParams = getApprovalParams();
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', ...STICKY_ACTIONS_SX, ...sx }} {...rest}>
+    <TxActionsFooter sx={sx} {...rest}>
       {approvalParams && !readOnlyModeAddress && (
         // Wraps rather than squeezes: an exact allowance can be a full-precision 18-decimal
         // figure, which does not share a line with the approval method toggle.
@@ -209,11 +228,6 @@ export const TxActionsWrapper = ({
         {loading && <CircularProgress color="inherit" size="16px" sx={{ mr: 2 }} />}
         {content}
       </Button>
-      {readOnlyModeAddress && (
-        <Typography variant="helperText" color="fg-3" sx={{ textAlign: 'center', mt: 2 }}>
-          <Trans>Read-only mode. Connect to a wallet to perform transactions.</Trans>
-        </Typography>
-      )}
-    </Box>
+    </TxActionsFooter>
   );
 };

@@ -1,15 +1,13 @@
 import { ProtocolAction } from '@aave/contract-helpers';
 import { ReserveIncentiveResponse } from '@aave/math-utils/dist/esm/formatters/incentive/calculate-reserve-incentives';
+import { ArrowCircleUpIcon } from '@heroicons/react/outline';
 import { Trans } from '@lingui/macro';
-import { Box, Button, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Button, SvgIcon, useMediaQuery, useTheme } from '@mui/material';
+import { SwapIcon } from 'src/components/icons/SwapIcon';
 import { IncentivesCard } from 'src/components/incentives/IncentivesCard';
 import { LIST_CARDS_BELOW } from 'src/components/lists/listBreakpoints';
 import { Row } from 'src/components/primitives/Row';
-import {
-  SwapClosedReason,
-  useSwapEligibility,
-} from 'src/components/transactions/Swap/hooks/useSwapEligibility';
-import { SwapClosedTooltip } from 'src/components/transactions/Swap/shared/SwapClosedTooltip';
+import { useSwapEligibility } from 'src/components/transactions/Swap/hooks/useSwapEligibility';
 import { SwapType } from 'src/components/transactions/Swap/types';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { useAssetCaps } from 'src/hooks/useAssetCaps';
@@ -25,6 +23,7 @@ import { useShallow } from 'zustand/shallow';
 
 import { ListAPRColumn, ListGhoAPRColumn } from '../ListAPRColumn';
 import { ListButtonsColumn } from '../ListButtonsColumn';
+import { ExtraAction, ListItemExtraActions } from '../ListItemExtraActions';
 import { ListItemWrapper } from '../ListItemWrapper';
 import { ListMobileItemWrapper } from '../ListMobileItemWrapper';
 import { ListValueColumn } from '../ListValueColumn';
@@ -69,32 +68,48 @@ export const BorrowedPositionsListItem = ({
     : debtSwap.closedReason(reserve.underlyingAsset);
   const disableSwitch = switchBlocked || !!switchClosedReason;
 
+  const extraActions: ExtraAction[] = [
+    {
+      label: <Trans>Repay</Trans>,
+      icon: (
+        <SvgIcon fontSize="small">
+          <ArrowCircleUpIcon />
+        </SvgIcon>
+      ),
+      disabled: disableRepay,
+      onClick: () =>
+        openRepay(
+          reserve.underlyingAsset,
+          reserve.isFrozen,
+          currentMarket,
+          reserve.name,
+          'dashboard'
+        ),
+      'data-cy': 'repayButton',
+    },
+  ];
+  if (showSwitchButton) {
+    extraActions.push({
+      label: <Trans>Swap debt</Trans>,
+      icon: <SwapIcon fontSize="small" />,
+      disabled: disableSwitch,
+      closedReason: switchClosedReason,
+      onClick: () => openDebtSwitch(reserve.underlyingAsset),
+      'data-cy': 'swapButton',
+    });
+  }
+
   const props: BorrowedPositionsListItemProps = {
     ...item,
     disableBorrow,
-    disableSwitch,
-    switchClosedReason,
-    disableRepay,
-    showSwitchButton,
+    extraActions,
     totalBorrows: item.variableBorrows,
     totalBorrowsUSD: item.variableBorrowsUSD,
     borrowAPY: Number(reserve.variableBorrowAPY),
     incentives: reserve.vIncentivesData,
     variableDebtTokenAddress: reserve.variableDebtTokenAddress,
-    onDetbSwitchClick: () => {
-      openDebtSwitch(reserve.underlyingAsset);
-    },
     onOpenBorrow: () => {
       openBorrow(reserve.underlyingAsset, currentMarket, reserve.name, 'dashboard');
-    },
-    onOpenRepay: () => {
-      openRepay(
-        reserve.underlyingAsset,
-        reserve.isFrozen,
-        currentMarket,
-        reserve.name,
-        'dashboard'
-      );
     },
   };
 
@@ -107,32 +122,22 @@ export const BorrowedPositionsListItem = ({
 
 interface BorrowedPositionsListItemProps extends DashboardReserve {
   disableBorrow: boolean;
-  disableSwitch: boolean;
-  switchClosedReason: SwapClosedReason | undefined;
-  disableRepay: boolean;
-  showSwitchButton: boolean;
+  extraActions: ExtraAction[];
   borrowAPY: number;
   incentives: ReserveIncentiveResponse[] | undefined;
-  onDetbSwitchClick: () => void;
   onOpenBorrow: () => void;
-  onOpenRepay: () => void;
 }
 
 const BorrowedPositionsListItemDesktop = ({
   reserve,
   disableBorrow,
-  disableSwitch,
-  switchClosedReason,
-  disableRepay,
-  showSwitchButton,
+  extraActions,
   totalBorrows,
   totalBorrowsUSD,
   borrowAPY,
   variableDebtTokenAddress,
   incentives,
-  onDetbSwitchClick,
   onOpenBorrow,
-  onOpenRepay,
 }: BorrowedPositionsListItemProps) => {
   const currentMarket = useRootStore((state) => state.currentMarket);
 
@@ -182,26 +187,15 @@ const BorrowedPositionsListItemDesktop = ({
       )}
 
       <ListButtonsColumn>
-        {showSwitchButton ? (
-          <SwapClosedTooltip reason={switchClosedReason} symbol={reserve.symbol}>
-            <Button
-              size="small"
-              disabled={disableSwitch}
-              variant="contained"
-              onClick={onDetbSwitchClick}
-              data-cy={`swapButton`}
-            >
-              <Trans>Swap</Trans>
-            </Button>
-          </SwapClosedTooltip>
-        ) : (
-          <Button disabled={disableBorrow} variant="contained" onClick={onOpenBorrow} size="small">
-            <Trans>Borrow</Trans>
-          </Button>
-        )}
-        <Button disabled={disableRepay} variant="tertiary" onClick={onOpenRepay} size="small">
-          <Trans>Repay</Trans>
+        <Button disabled={disableBorrow} variant="contained" onClick={onOpenBorrow} size="small">
+          <Trans>Borrow</Trans>
         </Button>
+        <ListItemExtraActions
+          id={`borrowed-${reserve.underlyingAsset}`}
+          symbol={reserve.symbol}
+          actions={extraActions}
+          data-cy="borrowedExtraActionsButton"
+        />
       </ListButtonsColumn>
     </ListItemWrapper>
   );
@@ -212,16 +206,11 @@ const BorrowedPositionsListItemMobile = ({
   totalBorrows,
   totalBorrowsUSD,
   disableBorrow,
-  showSwitchButton,
-  disableSwitch,
-  switchClosedReason,
+  extraActions,
   borrowAPY,
   incentives,
   variableDebtTokenAddress,
-  disableRepay,
-  onDetbSwitchClick,
   onOpenBorrow,
-  onOpenRepay,
 }: BorrowedPositionsListItemProps) => {
   const currentMarket = useRootStore((state) => state.currentMarket);
 
@@ -262,34 +251,17 @@ const BorrowedPositionsListItemMobile = ({
         />
       </Row>
 
-      <Box
-        sx={{
-          ...mobileCardActionsSx,
-          display: 'grid',
-          gridAutoFlow: 'column',
-          gridAutoColumns: '1fr',
-        }}
-      >
-        {showSwitchButton ? (
-          <SwapClosedTooltip reason={switchClosedReason} symbol={symbol} fullWidth>
-            <Button
-              disabled={disableSwitch}
-              variant="contained"
-              fullWidth
-              onClick={onDetbSwitchClick}
-              data-cy={`swapButton`}
-            >
-              <Trans>Swap</Trans>
-            </Button>
-          </SwapClosedTooltip>
-        ) : (
-          <Button disabled={disableBorrow} variant="contained" onClick={onOpenBorrow} fullWidth>
-            <Trans>Borrow</Trans>
-          </Button>
-        )}
-        <Button disabled={disableRepay} variant="tertiary" onClick={onOpenRepay} fullWidth>
-          <Trans>Repay</Trans>
+      <Box sx={mobileCardActionsSx}>
+        <Button disabled={disableBorrow} variant="contained" onClick={onOpenBorrow} fullWidth>
+          <Trans>Borrow</Trans>
         </Button>
+        <ListItemExtraActions
+          id={`borrowed-${reserve.underlyingAsset}`}
+          symbol={symbol}
+          actions={extraActions}
+          size="medium"
+          data-cy="borrowedExtraActionsButton"
+        />
       </Box>
     </ListMobileItemWrapper>
   );

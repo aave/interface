@@ -1,5 +1,8 @@
 import { CustomMarket } from 'src/ui-config/marketsConfig';
 
+/** Supplies worth less than this in USD are hidden from Your Supplies by default. */
+export const SMALL_BALANCE_THRESHOLD = 0.001;
+
 export const HIDDEN_ASSETS: Partial<Record<CustomMarket, string[]>> = {
   [CustomMarket.proto_horizon_v3]: [
     '0x17418038ecf73ba4026c4f428547bf099706f27b'.toLowerCase(), // aCRED

@@ -13,7 +13,7 @@ import {
 import { useUserSummariesAndIncentives } from './useUserSummaryAndIncentives';
 import { combineQueries, SimplifiedUseQueryResult } from './utils';
 
-type UserMeritIncentivesData = {
+export type UserMeritIncentivesData = {
   currentAPR: {
     actionsAPY: Record<string, number>;
   };
@@ -25,106 +25,123 @@ export interface UserYield {
   netAPY: number;
 }
 
-const formatUserYield = memoize(
-  (
-    formattedPoolReserves: FormattedReservesAndIncentives[],
-    user: FormatUserSummaryAndIncentivesResponse,
-    userMeritIncentives?: UserMeritIncentivesData,
-    marketTitle?: string
-  ) => {
-    const proportions = user.userReservesData.reduce(
-      (acc, value) => {
-        const reserve = formattedPoolReserves.find(
-          (r) => r.underlyingAsset === value.reserve.underlyingAsset
-        );
+type UserYieldPosition = Pick<
+  FormatUserSummaryAndIncentivesResponse,
+  'totalLiquidityUSD' | 'totalBorrowsUSD' | 'netWorthUSD'
+> & {
+  userReservesData: (Pick<
+    FormatUserSummaryAndIncentivesResponse['userReservesData'][number],
+    'underlyingBalanceUSD' | 'variableBorrowsUSD'
+  > & { reserve: { underlyingAsset: string } })[];
+};
 
-        if (reserve) {
-          if (value.underlyingBalanceUSD !== '0') {
-            acc.positiveProportion = acc.positiveProportion.plus(
-              new BigNumber(reserve.supplyAPY).multipliedBy(value.underlyingBalanceUSD)
-            );
-            if (reserve.aIncentivesData) {
-              reserve.aIncentivesData.forEach((incentive) => {
-                acc.positiveProportion = acc.positiveProportion.plus(
-                  new BigNumber(incentive.incentiveAPR).multipliedBy(value.underlyingBalanceUSD)
-                );
+export const calculateUserYield = (
+  formattedPoolReserves: Pick<
+    FormattedReservesAndIncentives,
+    | 'underlyingAsset'
+    | 'symbol'
+    | 'supplyAPY'
+    | 'variableBorrowAPY'
+    | 'aIncentivesData'
+    | 'vIncentivesData'
+  >[],
+  user: UserYieldPosition,
+  userMeritIncentives?: UserMeritIncentivesData,
+  marketTitle?: string
+): UserYield => {
+  const proportions = user.userReservesData.reduce(
+    (acc, value) => {
+      const reserve = formattedPoolReserves.find(
+        (r) => r.underlyingAsset === value.reserve.underlyingAsset
+      );
+
+      if (reserve) {
+        if (value.underlyingBalanceUSD !== '0') {
+          acc.positiveProportion = acc.positiveProportion.plus(
+            new BigNumber(reserve.supplyAPY).multipliedBy(value.underlyingBalanceUSD)
+          );
+          if (reserve.aIncentivesData) {
+            reserve.aIncentivesData.forEach((incentive) => {
+              acc.positiveProportion = acc.positiveProportion.plus(
+                new BigNumber(incentive.incentiveAPR).multipliedBy(value.underlyingBalanceUSD)
+              );
+            });
+          }
+
+          // Add merit incentives for supply positions
+          if (userMeritIncentives?.currentAPR?.actionsAPY) {
+            const meritData = getMeritData(marketTitle || '', reserve.symbol);
+            if (meritData) {
+              meritData.forEach((merit) => {
+                if (merit.protocolAction === ProtocolAction.supply) {
+                  const meritAPY = userMeritIncentives.currentAPR.actionsAPY[merit.action];
+                  if (meritAPY) {
+                    acc.positiveProportion = acc.positiveProportion.plus(
+                      new BigNumber(meritAPY / 100).multipliedBy(value.underlyingBalanceUSD)
+                    );
+                  }
+                }
               });
             }
-
-            // Add merit incentives for supply positions
-            if (userMeritIncentives?.currentAPR?.actionsAPY) {
-              const meritData = getMeritData(marketTitle || '', reserve.symbol);
-              if (meritData) {
-                meritData.forEach((merit) => {
-                  if (merit.protocolAction === ProtocolAction.supply) {
-                    const meritAPY = userMeritIncentives.currentAPR.actionsAPY[merit.action];
-                    if (meritAPY) {
-                      acc.positiveProportion = acc.positiveProportion.plus(
-                        new BigNumber(meritAPY / 100).multipliedBy(value.underlyingBalanceUSD)
-                      );
-                    }
-                  }
-                });
-              }
-            }
           }
-          if (value.variableBorrowsUSD !== '0') {
-            acc.negativeProportion = acc.negativeProportion.plus(
-              new BigNumber(reserve.variableBorrowAPY).multipliedBy(value.variableBorrowsUSD)
-            );
-            if (reserve.vIncentivesData) {
-              reserve.vIncentivesData.forEach((incentive) => {
-                acc.positiveProportion = acc.positiveProportion.plus(
-                  new BigNumber(incentive.incentiveAPR).multipliedBy(value.variableBorrowsUSD)
-                );
-              });
-            }
-
-            // Add merit incentives for borrow positions (reduces borrowing cost)
-            if (userMeritIncentives?.currentAPR?.actionsAPY) {
-              const meritData = getMeritData(marketTitle || '', reserve.symbol);
-              if (meritData) {
-                meritData.forEach((merit) => {
-                  if (merit.protocolAction === ProtocolAction.borrow) {
-                    const meritAPY = userMeritIncentives.currentAPR.actionsAPY[merit.action];
-                    if (meritAPY) {
-                      // For borrow positions, merit incentives reduce the effective borrow cost
-                      acc.positiveProportion = acc.positiveProportion.plus(
-                        new BigNumber(meritAPY / 100).multipliedBy(value.variableBorrowsUSD)
-                      );
-                    }
-                  }
-                });
-              }
-            }
-          }
-        } else {
-          throw new Error('no possible to calculate net apy');
         }
+        if (value.variableBorrowsUSD !== '0') {
+          acc.negativeProportion = acc.negativeProportion.plus(
+            new BigNumber(reserve.variableBorrowAPY).multipliedBy(value.variableBorrowsUSD)
+          );
+          if (reserve.vIncentivesData) {
+            reserve.vIncentivesData.forEach((incentive) => {
+              acc.positiveProportion = acc.positiveProportion.plus(
+                new BigNumber(incentive.incentiveAPR).multipliedBy(value.variableBorrowsUSD)
+              );
+            });
+          }
 
-        return acc;
-      },
-      {
-        positiveProportion: new BigNumber(0),
-        negativeProportion: new BigNumber(0),
+          // Add merit incentives for borrow positions (reduces borrowing cost)
+          if (userMeritIncentives?.currentAPR?.actionsAPY) {
+            const meritData = getMeritData(marketTitle || '', reserve.symbol);
+            if (meritData) {
+              meritData.forEach((merit) => {
+                if (merit.protocolAction === ProtocolAction.borrow) {
+                  const meritAPY = userMeritIncentives.currentAPR.actionsAPY[merit.action];
+                  if (meritAPY) {
+                    // For borrow positions, merit incentives reduce the effective borrow cost
+                    acc.positiveProportion = acc.positiveProportion.plus(
+                      new BigNumber(meritAPY / 100).multipliedBy(value.variableBorrowsUSD)
+                    );
+                  }
+                }
+              });
+            }
+          }
+        }
+      } else {
+        throw new Error('no possible to calculate net apy');
       }
-    );
 
-    const earnedAPY = proportions.positiveProportion.dividedBy(user.totalLiquidityUSD).toNumber();
-    const debtAPY = proportions.negativeProportion.dividedBy(user.totalBorrowsUSD).toNumber();
-    const netAPY =
-      (earnedAPY || 0) *
-        (Number(user.totalLiquidityUSD) /
-          Number(user.netWorthUSD !== '0' ? user.netWorthUSD : '1')) -
-      (debtAPY || 0) *
-        (Number(user.totalBorrowsUSD) / Number(user.netWorthUSD !== '0' ? user.netWorthUSD : '1'));
-    return {
-      earnedAPY,
-      debtAPY,
-      netAPY,
-    };
-  }
-);
+      return acc;
+    },
+    {
+      positiveProportion: new BigNumber(0),
+      negativeProportion: new BigNumber(0),
+    }
+  );
+
+  const earnedAPY = proportions.positiveProportion.dividedBy(user.totalLiquidityUSD).toNumber();
+  const debtAPY = proportions.negativeProportion.dividedBy(user.totalBorrowsUSD).toNumber();
+  const netAPY =
+    (earnedAPY || 0) *
+      (Number(user.totalLiquidityUSD) / Number(user.netWorthUSD !== '0' ? user.netWorthUSD : '1')) -
+    (debtAPY || 0) *
+      (Number(user.totalBorrowsUSD) / Number(user.netWorthUSD !== '0' ? user.netWorthUSD : '1'));
+  return {
+    earnedAPY,
+    debtAPY,
+    netAPY,
+  };
+};
+
+const formatUserYield = memoize(calculateUserYield);
 
 export const useUserYields = (
   marketsData: MarketDataType[],

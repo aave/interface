@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/macro';
-import { Alert } from '@mui/material';
+import { Alert, AlertTitle } from '@mui/material';
 import { Dispatch } from 'react';
 
-import { SwapParams, SwapState } from '../../types';
+import { SwapParams, SwapState, SwapType } from '../../types';
 
 export function LiquidationCriticalWarning({
   state,
@@ -23,10 +23,22 @@ export function LiquidationCriticalWarning({
         mb: 2,
       }}
     >
-      <Trans>
-        Your health factor after this swap will be critically low and may result in liquidation.
-        Please choose a different asset or reduce the swap amount to stay safe.
-      </Trans>
+      {state.swapType === SwapType.Leverage ? (
+        <>
+          <AlertTitle>
+            <Trans>Liquidation risk</Trans>
+          </AlertTitle>
+          <Trans>
+            Your health factor after this leverage will be critically low and may result in
+            liquidation. Please choose a different asset or reduce the leverage to stay safe.
+          </Trans>
+        </>
+      ) : (
+        <Trans>
+          Your health factor after this swap will be critically low and may result in liquidation.
+          Please choose a different asset or reduce the swap amount to stay safe.
+        </Trans>
+      )}
     </Alert>
   );
 }

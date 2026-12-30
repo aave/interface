@@ -1,11 +1,15 @@
+import { Trans } from '@lingui/macro';
 import { CircularProgress } from '@mui/material';
 import { useEffect, useReducer } from 'react';
 import { useModalContext } from 'src/hooks/useModal';
 
+import { TxModalTitle } from '../../../FlowCommons/TxModalTitle';
 import { BaseSwapActions } from '../../actions';
+import { LeverageActions } from '../../actions/Leverage/LeverageActions';
 import { SwapInputChanges } from '../../analytics/constants';
 import { useHandleAnalytics } from '../../analytics/useTrackAnalytics';
 import { BaseSwapDetails } from '../../details';
+import { LeverageDetails } from '../../details/LeverageDetails';
 import { SwapErrors } from '../../errors/SwapErrors';
 import { useFlowSelector } from '../../hooks/useFlowSelector';
 import { useMaxNativeAmount } from '../../hooks/useMaxNativeAmount';
@@ -15,11 +19,13 @@ import { useSwapOrderAmounts } from '../../hooks/useSwapOrderAmounts';
 import { useSwapQuote } from '../../hooks/useSwapQuote';
 import { useUserContext } from '../../hooks/useUserContext';
 import { SwapInputs } from '../../inputs/SwapInputs';
+import { LeverageFooter } from '../../shared/LeverageFooter';
 import { OrderTypeSelector } from '../../shared/OrderTypeSelector';
 import { SwapModalTitle } from '../../shared/SwapModalTitle';
 import {
-  ActionsBlockedReason,
   Expiry,
+  isProtocolSwapParams,
+  isProtocolSwapState,
   OrderType,
   SwapDefaultParams,
   swapDefaultState,
@@ -27,6 +33,7 @@ import {
   SwapProvider,
   SwapState,
   swapStateFromParamsOrDefault,
+  swapStateReducer,
   SwapType,
 } from '../../types';
 import { SwapPostInputWarnings } from '../../warnings/SwapPostInputWarnings';
@@ -56,23 +63,7 @@ export const BaseSwapModalContent = ({
 
   // Shared core state for all the components
   const [state, setStateBase] = useReducer(
-    (state: SwapState, action: Partial<SwapState>): SwapState => {
-      // Deep merge actionsBlocked to prevent overwrites when multiple warnings update simultaneously
-      const newState = { ...state, ...action } as SwapState;
-      if (action.actionsBlocked !== undefined) {
-        // Merge actionsBlocked: spread existing, then apply updates (undefined values delete keys)
-        const mergedActionsBlocked = { ...state.actionsBlocked };
-        Object.entries(action.actionsBlocked).forEach(([key, value]) => {
-          if (value === undefined || value === false) {
-            delete mergedActionsBlocked[key as ActionsBlockedReason];
-          } else {
-            mergedActionsBlocked[key as ActionsBlockedReason] = value;
-          }
-        });
-        newState.actionsBlocked = mergedActionsBlocked;
-      }
-      return newState;
-    },
+    swapStateReducer,
     swapStateFromParamsOrDefault(params, swapDefaultState)
   );
 
@@ -128,6 +119,48 @@ export const BaseSwapModalContent = ({
   // Order result view
   if (mainTxState.success) {
     return <SwapResultView params={params} state={state} trackingHandlers={trackingHandlers} />;
+  }
+
+  if (
+    params.swapType === SwapType.Leverage &&
+    isProtocolSwapParams(params) &&
+    isProtocolSwapState(state)
+  ) {
+    return (
+      <>
+        <TxModalTitle title={<Trans>Leverage</Trans>} />
+        <SwapInputs
+          params={params}
+          state={state}
+          setState={setState}
+          trackingHandlers={trackingHandlers}
+        />
+        {state.sourceReserve && state.destinationReserve && <LeverageDetails state={state} />}
+        <LeverageFooter
+          params={params}
+          state={state}
+          setState={setState}
+          alerts={
+            <>
+              <SwapPreInputWarnings params={params} state={state} />
+              <SwapErrors
+                params={params}
+                state={state}
+                setState={setState}
+                trackingHandlers={trackingHandlers}
+              />
+            </>
+          }
+        >
+          <LeverageActions
+            params={params}
+            state={state}
+            setState={setState}
+            trackingHandlers={trackingHandlers}
+          />
+        </LeverageFooter>
+      </>
+    );
   }
 
   return (

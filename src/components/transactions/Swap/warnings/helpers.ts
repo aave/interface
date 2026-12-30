@@ -1,3 +1,5 @@
+import { HF_WARNING_THRESHOLD } from 'src/utils/healthFactorWarning';
+
 import {
   LIQUIDATION_DANGER_THRESHOLD,
   LIQUIDATION_SAFETY_THRESHOLD,
@@ -28,5 +30,17 @@ export const shouldRequireConfirmation = (lostValue: number) => {
 export const shouldRequireConfirmationHFlow = (healthFactor: number) => {
   return (
     healthFactor < LIQUIDATION_SAFETY_THRESHOLD && healthFactor >= LIQUIDATION_DANGER_THRESHOLD
+  );
+};
+
+/**
+ * Without an e-mode a leverage warns earlier than the confirmation above, which covers every
+ * position from LIQUIDATION_SAFETY_THRESHOLD down.
+ */
+export const shouldWarnLeverageHF = (healthFactor: number, userEmodeCategoryId: number) => {
+  return (
+    userEmodeCategoryId === 0 &&
+    healthFactor >= LIQUIDATION_SAFETY_THRESHOLD &&
+    healthFactor < HF_WARNING_THRESHOLD
   );
 };

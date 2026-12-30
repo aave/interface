@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, SxProps, Theme } from '@mui/material';
 import { AnimatePresence, motion } from 'motion/react';
 import { Children, createContext, forwardRef, isValidElement, ReactNode } from 'react';
 import { AutoResizer } from 'src/components/AutoResizer';
@@ -39,11 +39,11 @@ export const DynamicCard = ({ children }: { children: ReactNode }) => (
   </motion.div>
 );
 
-const DynamicCardInner = ({ children }: { children: ReactNode }) => {
+const DynamicCardInner = ({ children, sx }: { children: ReactNode; sx?: SxProps<Theme> }) => {
   const items = Children.toArray(children).filter(isValidElement);
 
   return (
-    <Box sx={INNER_SX}>
+    <Box sx={[INNER_SX, ...(Array.isArray(sx) ? sx : [sx])]}>
       <AutoResizer duration={400} overflow>
         <AnimatePresence initial={false} mode="popLayout">
           {items.map((item, index) => (

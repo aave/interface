@@ -85,7 +85,7 @@ export const BASE_SUCCESS_CASES: MockCase<BaseSuccessTxViewProps>[] = [
   },
 ];
 
-const COW_ORDER: SwapTxSuccessViewProps = {
+export const COW_ORDER: SwapTxSuccessViewProps = {
   amount: '1.5',
   symbol: 'WETH',
   iconSymbol: 'WETH',

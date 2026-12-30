@@ -23,10 +23,16 @@ import { useShallow } from 'zustand/shallow';
 import { getWrappedNativeAddress } from '../../constants/shared.constants';
 import { invalidateAppStateForSwap } from '../../helpers/shared';
 import { useSwapEligibility } from '../../hooks/useSwapEligibility';
+import {
+  preferTokensOutside,
+  sortByUsdValue,
+  useSwappablePositions,
+} from '../../hooks/useSwappablePositions';
 import { SwappableToken, SwapParams, SwapType } from '../../types';
 import { BaseSwapModalContent } from './BaseSwapModalContent';
 
-export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset: string }) => {
+/** Opened without a position, the user picks it among the swappable ones, from the largest. */
+export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset?: string }) => {
   const { user, reserves } = useAppDataContext();
   const currentNetworkConfig = useRootStore((store) => store.currentNetworkConfig);
   const [account, chainId, currentMarket] = useRootStore(
@@ -34,10 +40,16 @@ export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset: str
   );
 
   const eligibility = useSwapEligibility(SwapType.DebtSwap);
-  const tokensFrom = eligibility.sources(
+  const { canSwap } = useSwappablePositions(SwapType.DebtSwap);
+  const borrowedTokens = eligibility.sources(
     getTokensFrom(user, currentNetworkConfig.wagmiChain.id, currentNetworkConfig)
   );
-  const defaultInputToken = getDefaultInputToken(tokensFrom, underlyingAsset);
+  const tokensFrom = underlyingAsset
+    ? borrowedTokens
+    : sortByUsdValue(borrowedTokens.filter((token) => canSwap(token.underlyingAddress)));
+  const defaultInputToken = underlyingAsset
+    ? getDefaultInputToken(tokensFrom, underlyingAsset)
+    : tokensFrom[0];
   // The swap inputs filter this list again whenever the user picks another source.
   const tokensTo = getTokensTo(
     user,
@@ -46,8 +58,9 @@ export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset: str
     currentMarket,
     currentNetworkConfig
   );
+  const reachableTokens = eligibility.destinations(tokensTo, defaultInputToken);
   const defaultOutputToken = getDefaultOutputToken(
-    eligibility.destinations(tokensTo, defaultInputToken),
+    underlyingAsset ? reachableTokens : preferTokensOutside(reachableTokens, tokensFrom),
     defaultInputToken
   );
   const queryClient = useQueryClient();
@@ -63,7 +76,9 @@ export const DebtSwapModalContent = ({ underlyingAsset }: { underlyingAsset: str
   const params: Partial<SwapParams> = {
     swapType: SwapType.DebtSwap,
     allowLimitOrders: true,
-    forcedInputToken: defaultInputToken,
+    forcedInputToken: underlyingAsset ? defaultInputToken : undefined,
+    selectedInputToken: underlyingAsset ? undefined : defaultInputToken,
+    suggestedDefaultInputToken: defaultInputToken,
     suggestedDefaultOutputToken: defaultOutputToken,
     invalidateAppState,
     sourceTokens: tokensFrom,
