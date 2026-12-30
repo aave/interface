@@ -1,0 +1,51 @@
+src/modules/sGho/formatSGhoApy.ts
+  s_ef73f6f587a843::t_7045ab94ea59c1 1-5
+src/locales/en/messages.po
+  s_ef73f6f587a843::t_7045ab94ea59c1 2340-2343,2605-2608,3283-3286,5355-5358,5403-5404
+src/locales/es/messages.js
+  s_ef73f6f587a843::t_de760eb957c9cc 1
+src/locales/fr/messages.js
+  s_ef73f6f587a843::t_de760eb957c9cc 1
+src/modules/sGho/__tests__/formatSGhoApy.test.ts
+  s_ef73f6f587a843::t_7045ab94ea59c1 1-13
+src/modules/sGho/SGhoDepositRow.tsx
+  s_ef73f6f587a843::t_7045ab94ea59c1 10,17,48,50
+src/modules/markets/Gho/GhoBanner.tsx
+  s_ef73f6f587a843::t_7045ab94ea59c1 104,141-148,162,190-197
+src/locales/el/messages.js
+  s_ef73f6f587a843::t_de760eb957c9cc 1
+src/modules/sGho/SGhoCard.tsx
+  s_ef73f6f587a843::t_7045ab94ea59c1 29,62
+src/modules/sGho/SGhoDepositPanel.tsx
+  s_ef73f6f587a843::t_7045ab94ea59c1 14,25,36,48
+src/modules/sGho/SGhoVaultContext.tsx
+  s_ef73f6f587a843::t_7045ab94ea59c1 1-6,12-33,52,63
+src/modules/sGho/SGhoLoggedOutPreview.tsx
+  s_ef73f6f587a843::t_7045ab94ea59c1 7,10,19,27,44,46
+package.json
+  s_ef73f6f587a843::t_7045ab94ea59c1 62,64
+src/modules/sGho/SGhoHeader.tsx
+  s_ef73f6f587a843::t_7045ab94ea59c1 14-15,26-27,37-39,56,60-61,81
+src/locales/en/messages.js
+  s_ef73f6f587a843::t_de760eb957c9cc 1
+src/modules/dev/ComponentShowcase/components/EmptyStatesSection/index.tsx
+  s_ef73f6f587a843::t_7045ab94ea59c1 40
+pnpm-lock.yaml
+  s_ef73f6f587a843::t_c0dd25bfbfc2af 43-44,49-50,400-401,448-449,457-458,10410,10413,10480,10496,10498-10499
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d488011df79f0de05c4fd1425b7a1d3c8918d651",
+  "prompts": {},
+  "sessions": {
+    "s_ef73f6f587a843": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfcd09b1-9d37-4801-9b7f-91125ad99833",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Abhijeet Singh <abhijeetsinghmain@gmail.com>"
+    }
+  }
+}
