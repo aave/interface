@@ -11,7 +11,7 @@ export interface SGhoDepositPanelProps {
   walletGhoBalance: string;
   userBalance: string;
   userBalanceUSD: string;
-  rate: number;
+  apy: number;
   onDeposit?: () => void;
   onWithdraw?: () => void;
   onGetGho?: () => void;
@@ -22,7 +22,7 @@ export const SGhoDepositPanel = ({
   walletGhoBalance,
   userBalance,
   userBalanceUSD,
-  rate,
+  apy,
   onDeposit,
   onWithdraw,
   onGetGho,
@@ -33,7 +33,7 @@ export const SGhoDepositPanel = ({
   // never resolve when no user is set, so we'd otherwise be stuck on the
   // skeleton forever.
   if (!currentAccount) {
-    return <SGhoLoggedOutPreview rate={rate} />;
+    return <SGhoLoggedOutPreview apy={apy} />;
   }
 
   if (loading) {
@@ -45,7 +45,7 @@ export const SGhoDepositPanel = ({
       <Grid item xs={12}>
         <SGhoDepositRow
           walletBalance={walletGhoBalance}
-          rate={rate}
+          apy={apy}
           onDeposit={onDeposit}
           onGetGho={onGetGho}
         />

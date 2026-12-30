@@ -26,7 +26,7 @@ export const SGhoCard = () => {
   // the "sGHO" StakeActionBox should reflect the token the user actually holds.
   const sghoBalance = vault?.user?.shares.amount.value ?? '0';
   const sghoBalanceUSD = vault?.user?.shares.usd ?? '0';
-  const targetRate = vault?.targetRate ? +vault.targetRate.value : 0;
+  const apy = vault?.apy ? +vault.apy.value : 0;
 
   const onDeposit = () => {
     openSGhoVaultDeposit();
@@ -59,7 +59,7 @@ export const SGhoCard = () => {
         walletGhoBalance={walletGhoBalance}
         userBalance={sghoBalance}
         userBalanceUSD={sghoBalanceUSD}
-        rate={targetRate}
+        apy={apy}
         onDeposit={onDeposit}
         onWithdraw={onWithdraw}
         onGetGho={onGetGho}
