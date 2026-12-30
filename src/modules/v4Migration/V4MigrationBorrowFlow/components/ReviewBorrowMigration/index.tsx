@@ -71,10 +71,11 @@ const BUTTON_ROW_SX = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1
 
 const STOPS = [0, 25, 50, 75, 100];
 
-const iconSymbols = (holdings: Holding[]) =>
+const iconSymbols = (holdings: Pick<Holding, 'currency'>[]) =>
   holdings.map((holding) => getAssetIconSymbol(holding.currency));
 
-const names = (holdings: Holding[]) => holdings.map((holding) => holding.currency.symbol);
+const names = (holdings: Pick<Holding, 'currency'>[]) =>
+  holdings.map((holding) => holding.currency.symbol);
 
 const sameAsset = (a: { address: string }, b: { address: string }) =>
   a.address.toLowerCase() === b.address.toLowerCase();
@@ -87,30 +88,30 @@ const V4_ASSET_SX = { display: 'inline-flex', alignItems: 'center', gap: '0.5rem
  * the move adds.
  */
 const assetCells = (
-  holding: Holding,
+  { currency, holding }: { currency: Holding['currency']; holding?: Holding },
   remaining: Holding | undefined,
   leg: Leg | undefined,
   side: 'supplied' | 'borrowed',
   includeExisting: boolean
 ): Pick<V4MigrationPreviewRow, 'v3' | 'v4'> => {
-  const { symbol } = holding.currency;
-  const icon = getAssetIconSymbol(holding.currency);
+  const { symbol } = currency;
+  const icon = getAssetIconSymbol(currency);
   const held = Number(leg?.[side].current.value ?? 0);
   const landed = leg?.[side].after.value;
   const added = landed === undefined ? undefined : String(Math.max(Number(landed) - held, 0));
 
   return {
-    v3: (
+    v3: holding ? (
       <ValueChange
         current={tokens(symbol, holding.amount.amount.value)}
         // An asset that moves in full is gone from V3 afterwards.
         after={tokens(symbol, remaining?.amount.amount.value ?? '0', icon)}
       />
-    ),
+    ) : undefined,
     v4:
       landed === undefined || added === undefined ? undefined : !includeExisting ? (
         tokens(symbol, added, icon)
-      ) : held > 0 ? (
+      ) : holding ? (
         // The symbol is spelled once, on the value after, so both fit the column.
         <Box component="span" sx={V4_ASSET_SX}>
           <TokenIcon symbol={icon} sx={{ fontSize: '1.25rem' }} />
@@ -132,8 +133,9 @@ const assetCells = (
 };
 
 /**
- * The row for the position's collateral or its debt. A single asset fits on the row itself;
- * several show as icons, with one line per asset underneath.
+ * The row for the position's collateral or its debt, and for what the wallet already holds of
+ * either on the V4 market. A single asset fits on the row itself; several show as icons, with one
+ * line per asset underneath.
  */
 const assetsRow = (
   id: string,
@@ -145,13 +147,24 @@ const assetsRow = (
   loading: boolean,
   includeExisting: boolean
 ): V4MigrationPreviewRow => {
-  const cells = holdings.map((holding) => ({
-    id: `${id}-${holding.currency.address}`,
+  const existing = includeExisting
+    ? (legs ?? []).filter(
+        (leg) =>
+          !holdings.some((holding) => sameAsset(holding.currency, leg.currency)) &&
+          Number(leg[side].current.value) > 0
+      )
+    : [];
+  const assets = [
+    ...holdings.map((holding) => ({ currency: holding.currency, holding })),
+    ...existing.map((leg) => ({ currency: leg.currency })),
+  ];
+  const cells = assets.map((asset) => ({
+    id: `${id}-${asset.currency.address}`,
     ...(remaining && legs
       ? assetCells(
-          holding,
-          remaining.find((item) => sameAsset(item.currency, holding.currency)),
-          legs.find((leg) => sameAsset(leg.currency, holding.currency)),
+          asset,
+          remaining.find((item) => sameAsset(item.currency, asset.currency)),
+          legs.find((leg) => sameAsset(leg.currency, asset.currency)),
           side,
           includeExisting
         )
@@ -161,14 +174,20 @@ const assetsRow = (
 
   if (cells.length === 1) return { ...cells[0], id, ...copy };
 
-  const icons = <AssetGroup symbols={iconSymbols(holdings)} names={names(holdings)} size={20} />;
-  return { id, ...copy, v3: icons, v4: icons, details: cells };
+  return {
+    id,
+    ...copy,
+    v3: <AssetGroup symbols={iconSymbols(holdings)} names={names(holdings)} size={20} />,
+    v4: <AssetGroup symbols={iconSymbols(assets)} names={names(assets)} size={20} />,
+    details: cells,
+  };
 };
 
 const previewRows = ({
   opportunity,
   market,
   preview,
+  lastLegs,
   loading,
   includeExisting,
   showChanges,
@@ -177,6 +196,7 @@ const previewRows = ({
   opportunity: MigrationOpportunity;
   market: BorrowMarket;
   preview?: MigrationPreview;
+  lastLegs?: Leg[];
   loading: boolean;
   /** Whether the V4 side counts what the wallet already holds on the market. */
   includeExisting: boolean;
@@ -185,6 +205,7 @@ const previewRows = ({
 }): V4MigrationPreviewRow[] => {
   const source = preview?.source;
   const target = preview?.target;
+  const legs = target?.legs ?? lastLegs;
   // The hubs the position's assets sit in, known before any preview from the V4 API; the
   // preview's own are the fallback if that call failed.
   const hubs = (market.hubs.length ? market.hubs : target?.hubs ?? [])
@@ -292,7 +313,7 @@ const previewRows = ({
       'supplied',
       opportunity.supplies,
       source?.after.supplies,
-      target?.legs,
+      legs,
       loading,
       includeExisting
     ),
@@ -309,7 +330,7 @@ const previewRows = ({
       'borrowed',
       opportunity.debts,
       source?.after.debts,
-      target?.legs,
+      legs,
       loading,
       includeExisting
     ),
@@ -343,12 +364,14 @@ interface PreviewProps {
   market: BorrowMarket;
   /** Opens the list of markets. Missing when there is no other market to move to. */
   onChangeMarket?: () => void;
+  lastLegs?: Leg[];
 }
 
 const Preview = ({
   opportunity,
   market,
   onChangeMarket,
+  lastLegs,
   preview,
   loading = false,
 }: PreviewProps & { preview?: MigrationPreview; loading?: boolean }) => {
@@ -363,6 +386,7 @@ const Preview = ({
           opportunity,
           market,
           preview,
+          lastLegs,
           loading,
           includeExisting,
           showChanges,
@@ -385,6 +409,7 @@ const LivePreview = ({
   opportunity,
   market,
   onChangeMarket,
+  lastLegs,
   user,
   percentage,
   onPreviewed,
@@ -439,6 +464,7 @@ const LivePreview = ({
       opportunity={opportunity}
       market={market}
       onChangeMarket={onChangeMarket}
+      lastLegs={lastLegs}
       preview={data}
       loading={loading}
     />
@@ -472,6 +498,7 @@ export const ReviewBorrowMigration = ({
   const [confirmed, setConfirmed] = useState<ConfirmedPreview>();
   const canMigrate =
     percent > 0 && confirmed?.marketId === market.id && confirmed.percentage === percent;
+  const lastLegs = confirmed?.marketId === market.id ? confirmed.preview.target.legs : undefined;
   const signing = run.status === 'signing';
   const chainId = opportunity.market.chain.chainId;
   // Permits authorise the move, and a contract wallet cannot sign them.
@@ -577,12 +604,18 @@ export const ReviewBorrowMigration = ({
           opportunity={opportunity}
           market={market}
           onChangeMarket={openMarketPicker}
+          lastLegs={lastLegs}
           user={user}
           percentage={previewPercent}
           onPreviewed={setConfirmed}
         />
       ) : (
-        <Preview opportunity={opportunity} market={market} onChangeMarket={openMarketPicker} />
+        <Preview
+          opportunity={opportunity}
+          market={market}
+          onChangeMarket={openMarketPicker}
+          lastLegs={lastLegs}
+        />
       )}
 
       {/* The migration moves every supply and debt in the market, whatever share is picked. */}

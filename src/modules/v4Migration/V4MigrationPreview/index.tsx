@@ -1,5 +1,5 @@
 import { Box, ButtonBase, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { MouseEvent, ReactNode, useId, useState } from 'react';
 import { SKELETON } from 'src/components/DynamicCard/DescriptionItem';
 import { AaveLogo } from 'src/components/icons/AaveLogo';
@@ -53,14 +53,24 @@ const CARD_SX = { ...CARD_SURFACE_SX, overflowX: 'auto' } as const;
 
 const CARDS_SX = { display: 'flex', flexDirection: 'column', gap: '1rem' } as const;
 
+const SUBGRID_SX = {
+  display: 'grid',
+  gridTemplateColumns: 'subgrid',
+  gridColumn: '1 / -1',
+  '@supports not (grid-template-columns: subgrid)': { gridTemplateColumns: `1fr ${V4_WIDTH}` },
+} as const;
+
 const TABLE_SX = {
-  display: 'flex',
-  flexDirection: 'column',
   minWidth: 'max-content',
   '--label-inset': INSET,
   '--row-height': '3.0625rem',
   '&[data-gutter="true"]': { '--label-inset': `calc(${INSET} + ${GUTTER})` },
-  '&[data-layout="cards"]': { '--row-height': '3rem' },
+  '&[data-layout="table"]': {
+    display: 'grid',
+    gridTemplateColumns: `1fr minmax(${V4_WIDTH}, max-content)`,
+    '& [role="row"], & [role="rowgroup"], & [data-open]': SUBGRID_SX,
+  },
+  '&[data-layout="cards"]': { display: 'flex', flexDirection: 'column', '--row-height': '3rem' },
 } as const;
 
 const ROW_SX = {
@@ -101,6 +111,8 @@ const GROUP_SX = {
   '&[data-open="true"]::before': { opacity: 1 },
 } as const;
 
+const LEAD_SX = { display: 'flex', flex: '1 0 auto' } as const;
+
 const LABEL_CELL_SX = {
   flex: '1 0 auto',
   display: 'flex',
@@ -134,8 +146,6 @@ const V3_CELL_SX = { ...VALUE_SX, flex: 'none', px: '1rem' } as const;
 const V4_CELL_SX = {
   ...VALUE_SX,
   position: 'relative',
-  flex: 'none',
-  width: V4_WIDTH,
   pl: '1rem',
   pr: INSET,
   '&::before': {
@@ -173,6 +183,15 @@ const VERSIONS = { v3: 'V3', v4: 'V4' } as const;
 
 const EXPAND_TRANSITION = { duration: 0.25, ease: motionTokens.bezier.smooth } as const;
 
+const DETAILS_OPEN = { height: 'auto', opacity: 1, visibility: 'visible' } as const;
+
+const DETAILS_CLOSED = {
+  height: 0,
+  opacity: 0,
+  visibility: 'hidden',
+  transition: { duration: 0.15 },
+} as const;
+
 const LOGO_SX = { display: 'flex', alignItems: 'center', gap: '0.375rem', color: 'fg-1' } as const;
 
 const TAG_SX = {
@@ -207,6 +226,16 @@ const VersionLogo = ({ version }: { version: keyof typeof VERSION_TAG_SX }) => (
 const Cell = ({ value, loading }: { value: ReactNode; loading?: boolean }) =>
   loading ? SKELETON : value == null ? <NoData color="fg-4" /> : <>{value}</>;
 
+const RowCells = ({ head, cells }: { head: ReactNode; cells: ReactNode[] }) => (
+  <>
+    <Box sx={LEAD_SX}>
+      {head}
+      {cells.slice(0, -1)}
+    </Box>
+    {cells.slice(-1)}
+  </>
+);
+
 const PreviewRow = ({
   row,
   columns,
@@ -229,6 +258,42 @@ const PreviewRow = ({
     if (!(event.target as Element).closest('a, button, input')) toggle();
   };
 
+  const head = (
+    <Box role="rowheader" sx={LABEL_CELL_SX}>
+      {gutter ? (
+        <Box sx={GUTTER_SX}>
+          {expandable ? (
+            <ButtonBase
+              data-chevron
+              onClick={toggle}
+              aria-expanded={open}
+              aria-controls={`${id}details`}
+              aria-labelledby={`${id}label`}
+              sx={CHEVRON_SX}
+            >
+              <motion.span
+                animate={{ rotate: open ? 90 : 0 }}
+                transition={{ duration: 0.2 }}
+                style={{ display: 'flex' }}
+              >
+                <ChevronRightIcon sx={{ fontSize: '1rem' }} />
+              </motion.span>
+            </ButtonBase>
+          ) : null}
+        </Box>
+      ) : null}
+      {row.label != null ? (
+        <InfoLabel id={`${id}label`} label={row.label} tooltip={row.tooltip} iconMargin={2} />
+      ) : null}
+    </Box>
+  );
+
+  const cells = columns.map((column) => (
+    <Box key={column.key} role="cell" sx={column.sx}>
+      <Cell value={row[column.key]} loading={row.loading} />
+    </Box>
+  ));
+
   const line = (
     <Box
       role="row"
@@ -238,38 +303,7 @@ const PreviewRow = ({
       onClick={expandable ? toggleFromRow : undefined}
       sx={ROW_SX}
     >
-      <Box role="rowheader" sx={LABEL_CELL_SX}>
-        {gutter ? (
-          <Box sx={GUTTER_SX}>
-            {expandable ? (
-              <ButtonBase
-                data-chevron
-                onClick={toggle}
-                aria-expanded={open}
-                aria-controls={`${id}details`}
-                aria-labelledby={`${id}label`}
-                sx={CHEVRON_SX}
-              >
-                <motion.span
-                  animate={{ rotate: open ? 90 : 0 }}
-                  transition={{ duration: 0.2 }}
-                  style={{ display: 'flex' }}
-                >
-                  <ChevronRightIcon sx={{ fontSize: '1rem' }} />
-                </motion.span>
-              </ButtonBase>
-            ) : null}
-          </Box>
-        ) : null}
-        {row.label != null ? (
-          <InfoLabel id={`${id}label`} label={row.label} tooltip={row.tooltip} iconMargin={2} />
-        ) : null}
-      </Box>
-      {columns.map((column) => (
-        <Box key={column.key} role="cell" sx={column.sx}>
-          <Cell value={row[column.key]} loading={row.loading} />
-        </Box>
-      ))}
+      <RowCells head={head} cells={cells} />
     </Box>
   );
 
@@ -278,31 +312,25 @@ const PreviewRow = ({
   return (
     <Box data-open={open} sx={GROUP_SX}>
       {line}
-      <AnimatePresence initial={false}>
-        {open ? (
-          <motion.div
-            key="details"
-            id={`${id}details`}
-            role="rowgroup"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0, transition: { duration: 0.15 } }}
-            transition={EXPAND_TRANSITION}
-            style={{ overflow: 'hidden' }}
-          >
-            {details.map((item, index) => (
-              <PreviewRow
-                key={item.id}
-                row={item}
-                columns={columns}
-                gutter={gutter}
-                divider={index < details.length - 1}
-                detail
-              />
-            ))}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      <motion.div
+        id={`${id}details`}
+        role="rowgroup"
+        initial={false}
+        animate={open ? DETAILS_OPEN : DETAILS_CLOSED}
+        transition={EXPAND_TRANSITION}
+        style={{ overflow: 'clip' }}
+      >
+        {details.map((item, index) => (
+          <PreviewRow
+            key={item.id}
+            row={item}
+            columns={columns}
+            gutter={gutter}
+            divider={index < details.length - 1}
+            detail
+          />
+        ))}
+      </motion.div>
     </Box>
   );
 };
@@ -321,12 +349,14 @@ const PreviewTable = ({
   <Box sx={CARD_SX}>
     <Box role="table" data-gutter={gutter} data-layout={layout} sx={TABLE_SX}>
       <Box role="row" data-header data-divider sx={ROW_SX}>
-        <Box role="columnheader" sx={LABEL_CELL_SX} />
-        {columns.map((column) => (
-          <Box key={column.key} role="columnheader" sx={column.sx}>
-            <VersionLogo version={VERSIONS[column.key]} />
-          </Box>
-        ))}
+        <RowCells
+          head={<Box role="columnheader" sx={LABEL_CELL_SX} />}
+          cells={columns.map((column) => (
+            <Box key={column.key} role="columnheader" sx={column.sx}>
+              <VersionLogo version={VERSIONS[column.key]} />
+            </Box>
+          ))}
+        />
       </Box>
       {rows.map((row, index) => (
         <PreviewRow
